@@ -1,0 +1,24 @@
+const builtins=[
+{id:"manga",name:"漫画手账",src:"wallpapers/manga.webp"},
+{id:"sakura",name:"樱花物语",src:"wallpapers/sakura.webp"},
+{id:"summer",name:"夏日海岸",src:"wallpapers/summer.webp"},
+{id:"night",name:"深夜小屋",src:"wallpapers/night.webp"}
+];
+let state={id:"manga",auto:true,interval:30,excluded:[]};try{state={...state,...JSON.parse(localStorage.getItem("zx-wall-state")||"{}")}}catch{}
+if(!Array.isArray(state.excluded))state.excluded=[];
+let custom=[],timer=null,db;
+const allWalls=()=>[...builtins,...custom];
+const dialog=document.getElementById("wallDialog"),grid=document.getElementById("wallGrid"),status=document.getElementById("wallStatus"),auto=document.getElementById("wallAuto"),interval=document.getElementById("wallInterval");
+function persist(){try{localStorage.setItem("zx-wall-state",JSON.stringify(state))}catch{}}
+function openDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open("zx-wallpapers",1);req.onupgradeneeded=()=>req.result.createObjectStore("images",{keyPath:"id"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function records(){return new Promise((resolve,reject)=>{const r=db.transaction("images").objectStore("images").getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function dbWrite(action,data){return new Promise((resolve,reject)=>{const t=db.transaction("images","readwrite");t.objectStore("images")[action](data);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
+function renderWalls(){grid.replaceChildren();for(const w of allWalls()){const tile=document.createElement("div");tile.className="wall-item";const btn=document.createElement("button");btn.type="button";btn.className="wall-option"+(state.id===w.id?" active":"");btn.setAttribute("aria-pressed",state.id===w.id);const img=new Image();img.src=w.src;img.alt=w.name;const label=document.createElement("span");label.textContent=w.name;btn.append(img,label);btn.onclick=()=>selectWall(w.id,true);tile.append(btn);const pick=document.createElement("label");pick.className="wall-pick";const check=document.createElement("input");check.type="checkbox";check.checked=!state.excluded.includes(w.id);check.onchange=()=>{if(!check.checked&&allWalls().filter(x=>!state.excluded.includes(x.id)).length<=1){check.checked=true;status.textContent="至少保留一张参与轮播。";return}state.excluded=state.excluded.filter(id=>id!==w.id);if(!check.checked)state.excluded.push(w.id);persist();restart()};pick.append(check," 加入轮播");tile.append(pick);if(w.local){const del=document.createElement("button");del.type="button";del.className="remove-wall";del.textContent="移除";del.onclick=async()=>{try{await dbWrite("delete",w.id);custom=custom.filter(c=>c.id!==w.id);state.excluded=state.excluded.filter(id=>id!==w.id);if(allWalls().every(x=>state.excluded.includes(x.id)))state.excluded=[];persist();URL.revokeObjectURL(w.src);if(state.id===w.id)selectWall("manga",true);else renderWalls()}catch{status.textContent="移除失败，请稍后重试。"}};tile.append(del)}grid.append(tile)}}
+function selectWall(id,reset=true){const w=allWalls().find(x=>x.id===id);if(!w)return;state.id=w.id;document.documentElement.style.setProperty("--wall",'url("'+w.src+'")');persist();status.textContent="当前壁纸："+w.name;renderWalls();if(reset)restart()}
+function move(n,reset=true){const items=reset?allWalls():allWalls().filter(x=>!state.excluded.includes(x.id));if(!items.length)return;const i=items.findIndex(w=>w.id===state.id);selectWall(items[(i+n+items.length)%items.length].id,reset)}
+function restart(){clearInterval(timer);if(state.auto)timer=setInterval(()=>move(1,false),Math.max(10,Number(state.interval)||30)*1000)}
+auto.checked=!!state.auto;interval.value=String(state.interval);auto.onchange=()=>{state.auto=auto.checked;persist();restart()};interval.onchange=()=>{state.interval=Number(interval.value);persist();restart()};
+document.getElementById("wallSettings").onclick=()=>{renderWalls();dialog.showModal()};
+document.getElementById("wallClose").onclick=()=>dialog.close();document.getElementById("wallPrev").onclick=()=>move(-1);document.getElementById("wallNext").onclick=()=>move(1);
+document.getElementById("wallUpload").onchange=async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;if(!db){status.textContent="当前浏览器无法保存自定义壁纸。";return}let count=0,last;for(const file of files){if(!file.type.startsWith("image/")||file.size>25*1024*1024)continue;let id="custom-"+crypto.randomUUID(),w={id,name:file.name,blob:file};try{await dbWrite("put",w);custom.push({id,name:file.name,src:URL.createObjectURL(file),local:true});last=id;count++}catch{}}if(last)selectWall(last,true);status.textContent=count?"已上传 "+count+" 张图片（单张最大 25 MB）。":"未能上传图片，请检查图片类型或大小。"};
+(async()=>{try{db=await openDb();custom=(await records()).map(w=>({id:w.id,name:w.name,src:URL.createObjectURL(w.blob),local:true}))}catch{status.textContent="自定义壁纸存储不可用。"}selectWall(allWalls().some(w=>w.id===state.id)?state.id:"manga",true)})();
