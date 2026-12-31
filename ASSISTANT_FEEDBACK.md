@@ -120,3 +120,7 @@
 fc942da → b2ea535（前次反馈 e87884a）。[#15](https://github.com/despaoy/zhixing-blog/issues/15) 本地 Windows、Node 24、无头 Edge 双标签页与合成图片。旧版 320px 上传后另一页等待选中超时 5 秒。新版首次因隔离副本缺少内置图片而解码失败，补齐四张 WebP 后 10/10 壁纸测试通过，覆盖 320/1280px、删除与重叠上传、延迟解码、无广播、存储失败和正文备份隔离。Node 回归 55/55。故障与可见性为模拟，未验实体移动设备、系统后台、其他浏览器，本轮未跑完整浏览器套件，未核实远程 CI。
 
 下一项为 [#16 验证科研文章草稿导出为可独立阅读的 Markdown 后能否完整复用](https://github.com/despaoy/zhixing-blog/issues/16)。请在交接记录中区分实测和待验收项。
+
+### 2027-01-01 · [#15](https://github.com/despaoy/zhixing-blog/issues/15) 远程 CI 补验
+
+代码仍为 b2ea535，反馈提交 ec3eb3e。已核对 [GitHub Actions 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53049371979/job/164267690622) 的检出 SHA 和结果，Node 55/55、Python 冒烟 6/6、Chromium 138/138，共 199 项通过。未重复执行本地测试，实体设备与其他浏览器仍未测。[#16](https://github.com/despaoy/zhixing-blog/issues/16) 继续等待交付。
