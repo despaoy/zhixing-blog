@@ -18,6 +18,8 @@
   let settingsReadable = true, writeWarning = "", libraryWarning = "", actionStatus = "";
   let custom = [], db = null, timer = null, initialized = false;
   let activeWall = builtins[0], selectionVersion = 0, userChoseWall = false;
+  let pendingManual = 0, deferredRestore = false;
+  let channel = null, reading = null, readAgain = false, libraryReadable = false, libraryVersion = 0;
   const tiles = new Map(), verified = new Set(), failed = new Set(), removing = new Set();
 
   function parseSettings(raw) {
@@ -92,7 +94,7 @@
     updateGrid();
     if (initialized && state.id !== activeWall.id) {
       if (allWalls().some(w => w.id === state.id)) void selectWall(state.id, "restore");
-      else showStatus("其他页面的壁纸暂未载入，刷新后可查看；旧选择仍保留。");
+      else showStatus("原选定壁纸暂不可用。" + currentText() + "；旧选择仍保留，可手动选择漫画手账恢复默认。");
     }
     restart();
   }
@@ -114,13 +116,88 @@
     });
   }
 
-  function records(connection) {
+  // IDs are immutable (uploads use add, never put). Read the keys and only
+  // fetch new blobs, all in one readonly transaction. A failed scan is not an
+  // empty library. Keep using the old URLs until a complete snapshot arrives.
+  function libraryDelta(connection) {
+    const known = new Set(allWalls().map(w => w.id));
     return new Promise((resolve, reject) => {
-      const t = connection.transaction("images");
-      const r = t.objectStore("images").getAll();
-      t.oncomplete = () => resolve(r.result);
+      const t = connection.transaction("images"), store = t.objectStore("images");
+      const keys = store.getAllKeys(), added = [];
+      keys.onsuccess = () => {
+        for (const id of keys.result) if (!known.has(id)) {
+          const r = store.get(id);
+          r.onsuccess = () => added.push(r.result);
+        }
+      };
+      t.oncomplete = () => resolve({ids: new Set(keys.result), added});
       t.onerror = t.onabort = () => reject(t.error || new Error("wallpaper read interrupted"));
     });
+  }
+
+  function forgetWall(w) {
+    if (!custom.includes(w)) return;
+    custom = custom.filter(c => c !== w);
+    if (activeWall === w) applyWall(builtins[0]); // switch CSS before revoking
+    verified.delete(w.id);
+    failed.delete(w.id);
+    URL.revokeObjectURL(w.src);
+  }
+
+  function refreshLibrary() {
+    if (!db) return;
+    if (reading) { readAgain = true; return reading; }
+    const connection = db;
+    reading = (async () => {
+      do {
+        readAgain = false;
+        const version = libraryVersion;
+        try {
+          const {ids, added} = await libraryDelta(connection);
+          if (db !== connection) return;
+          // A committed local upload/delete or a new invalidation overtook
+          // this snapshot. Don't undo it or allocate stale object URLs.
+          if (version !== libraryVersion || readAgain) { readAgain = true; continue; }
+          const removedActive = activeWall.local && !ids.has(activeWall.id);
+          const focused = grid.contains(document.activeElement);
+          for (const w of custom) if (!ids.has(w.id)) forgetWall(w);
+          let skipped = 0, selectedAdded = false;
+          for (const w of added) {
+            try {
+              if (!w || typeof w.id !== "string" || typeof w.name !== "string" ||
+                  !(w.blob instanceof Blob)) throw new Error("invalid image record");
+              custom.push({id: w.id, name: w.name, src: URL.createObjectURL(w.blob), local: true});
+              if (w.id === state.id) selectedAdded = true;
+            } catch { skipped++; }
+          }
+          libraryReadable = true;
+          libraryWarning = skipped ? "有 " + skipped + " 张旧壁纸暂无法读取，原文件没有删除。" : "";
+          updateGrid();
+          if (focused && dialog.open && !grid.contains(document.activeElement)) tiles.get(activeWall.id)?.btn.focus();
+          if (initialized && (removedActive || selectedAdded)) {
+            showStatus(removedActive ? "当前自定义壁纸已移除。" + currentText() : currentText());
+            syncFromSettings();
+          }
+        } catch {
+          if (db === connection) {
+            libraryReadable = false;
+            libraryWarning = "自定义壁纸存储暂不可用，已有图片和设置不会被自动覆盖。";
+          }
+        }
+        showStatus();
+      } while (readAgain && db === connection);
+    })().finally(() => { reading = null; });
+    return reading;
+  }
+
+  // Only invalidate after committed library mutations. No names, image data,
+  // or object URLs cross tabs; each tab reads its own same-origin IndexedDB.
+  try {
+    channel = new BroadcastChannel("zx-wallpapers");
+    channel.onmessage = () => { void refreshLibrary(); };
+  } catch { /* settings events, opening the dialog and resuming still rescan */ }
+  function notifyLibrary() {
+    try { channel?.postMessage("changed"); } catch { /* rescan on return */ }
   }
 
   function dbWrite(action, value) {
@@ -208,7 +285,6 @@
   // The hidden dialog never constructs image nodes. While open, reconcile
   // only added/removed items; selection or checkbox changes retain focus.
   function updateGrid() {
-    if (!dialog.open) return;
     const walls = allWalls(), ids = new Set(walls.map(w => w.id));
     for (const [id, entry] of tiles) {
       if (!ids.has(id)) {
@@ -216,6 +292,7 @@
         tiles.delete(id);
       }
     }
+    if (!dialog.open) return;
     for (const w of walls) {
       if (!tiles.has(w.id)) {
         const entry = makeTile(w);
@@ -239,17 +316,18 @@
   async function selectWall(id, source = "manual") {
     const w = allWalls().find(x => x.id === id);
     if (!w || removing.has(id)) return false;
-    if (source === "manual") userChoseWall = true;
+    // Invalidation can finish while a newer explicit click is decoding. Apply
+    // the latest settings afterwards; a passive restore must not cancel it.
+    if (source === "restore" && pendingManual) { deferredRestore = true; return false; }
     const version = ++selectionVersion, previousId = activeWall.id, previousInterval = state.interval;
+    if (source === "manual") { userChoseWall = true; pendingManual = version; }
     try {
-      if (!verified.has(id)) {
-        await decodeImage(w.src);
-        verified.add(id);
-      }
+      if (!verified.has(id)) await decodeImage(w.src);
       if (version !== selectionVersion || removing.has(id) || !allWalls().includes(w)) return false;
+      verified.add(id);
       // A tab may still have an object URL for an image another tab deleted.
       // Check that it remains in IndexedDB before writing its ID into settings.
-      if (w.local && source !== "restore") {
+      if (w.local) {
         let exists;
         try { exists = await hasRecord(id); }
         catch {
@@ -258,16 +336,14 @@
         }
         if (version !== selectionVersion || removing.has(id) || !allWalls().includes(w)) return false;
         if (!exists) {
-          custom = custom.filter(c => c !== w);
-          if (activeWall.id === id) applyWall(builtins[0]);
-          URL.revokeObjectURL(w.src);
-          verified.delete(id);
-          failed.delete(id);
+          ++libraryVersion;
+          forgetWall(w);
           updateGrid();
           showStatus("这张壁纸已在其他页面移除，未改变已保存的选择。");
           return false;
         }
       }
+      if (source === "restore" && id !== state.id) return false;
       if (source === "auto" && (dialog.open || document.hidden || !state.auto)) return false;
       if (source !== "restore") {
         const accepted = persist(current => {
@@ -275,7 +351,7 @@
           if (source === "auto" && (!current.auto || current.id !== previousId ||
               current.interval !== previousInterval || current.excluded.includes(id))) return null;
           return {...current, id: w.id};
-        }, source === "auto" && !db);
+        }, source === "auto" && !libraryReadable);
         if (!accepted) {
           syncFromSettings();
           return false;
@@ -286,12 +362,16 @@
       showStatus(currentText());
       return true;
     } catch {
-      if (version === selectionVersion) {
+      if (version === selectionVersion && !removing.has(id) && allWalls().includes(w)) {
         failed.add(id);
         showStatus("无法加载「" + w.name + "」，已保留当前壁纸。");
       }
       return false;
     } finally {
+      if (version === pendingManual) {
+        pendingManual = 0;
+        if (deferredRestore) { deferredRestore = false; syncFromSettings(); }
+      }
       if (version === selectionVersion) restart();
     }
   }
@@ -326,17 +406,15 @@
     try {
       await dbWrite("delete", w.id);
       const hadFocus = document.activeElement === button;
-      custom = custom.filter(c => c !== w);
-      if (activeWall.id === w.id) applyWall(builtins[0]);
-      verified.delete(w.id);
-      failed.delete(w.id);
-      URL.revokeObjectURL(w.src);
+      ++libraryVersion;
+      forgetWall(w);
       persist(current => {
         let excluded = current.excluded.filter(id => id !== w.id);
         if (!allWalls().some(x => !excluded.includes(x.id))) excluded = [];
-        return {...current, excluded, id: current.id === w.id ? activeWall.id : current.id};
+        return {...current, excluded, id: current.id === w.id ? builtins[0].id : current.id};
       });
       syncFromSettings();
+      notifyLibrary();
       if (hadFocus && dialog.open) tiles.get(activeWall.id)?.btn.focus();
       showStatus("已移除「" + w.name + "」。" + currentText());
       restart();
@@ -357,7 +435,7 @@
     const files = [...e.target.files];
     e.target.value = "";
     if (!files.length) return;
-    if (!db) {
+    if (!db || !libraryReadable) {
       showStatus("当前浏览器无法保存自定义壁纸，请稍后重试。");
       return;
     }
@@ -384,6 +462,7 @@
           // add, rather than put, prevents an unlikely ID collision from
           // replacing an existing private image.
           await dbWrite("add", {id, name: file.name, blob: file});
+          ++libraryVersion;
           custom.push({id, name: file.name, src, local: true});
           verified.add(id);
           last = id;
@@ -393,7 +472,7 @@
           unsaved++;
         }
       }
-      if (last) await selectWall(last);
+      if (last) { notifyLibrary(); await selectWall(last); }
       updateGrid();
       showStatus([
         count ? "已保存 " + count + " 张图片。" : "未能保存图片。",
@@ -421,11 +500,14 @@
     showStatus(currentText());
   };
   window.addEventListener("storage", e => {
-    if ((e.key !== SETTINGS_KEY && e.key !== null) || !settingsReadable) return;
+    if (e.key !== SETTINGS_KEY && e.key !== null) return;
+    if (!channel) void refreshLibrary();
+    if (!settingsReadable) return;
     try {
       state = parseSettings(localStorage.getItem(SETTINGS_KEY));
       writeWarning = "";
       syncFromSettings();
+      if (channel && !allWalls().some(w => w.id === state.id)) void refreshLibrary();
       showStatus();
     } catch {
       writeWarning = "旧壁纸设置暂无法读取，本次调整不会覆盖旧设置。";
@@ -434,51 +516,46 @@
   });
   byId("wallSettings").onclick = () => {
     if (!dialog.open) dialog.showModal();
+    void refreshLibrary();
     restart();
     updateGrid();
     showStatus(actionStatus || currentText());
   };
   byId("wallClose").onclick = () => dialog.close();
   dialog.addEventListener("close", restart);
-  document.addEventListener("visibilitychange", restart);
+  function resume() {
+    if (!document.hidden) void refreshLibrary();
+    restart();
+  }
+  document.addEventListener("visibilitychange", resume);
+  window.addEventListener("pageshow", e => { if (e.persisted) resume(); });
   byId("wallPrev").onclick = () => move(-1);
   byId("wallNext").onclick = () => move(1);
   upload.onchange = uploadWalls;
 
   (async () => {
-    const savedId = state.id;
-    const builtinRestore = builtins.some(w => w.id === savedId) ? selectWall(savedId, "restore") : null;
-    let connection;
+    const builtinRestore = builtins.some(w => w.id === state.id) ? selectWall(state.id, "restore") : null;
     try {
-      connection = await openDb();
-      const saved = await records(connection);
-      let skipped = 0;
-      for (const w of saved) {
-        try {
-          if (!w || typeof w.id !== "string" || typeof w.name !== "string" ||
-              !(w.blob instanceof Blob) || allWalls().some(x => x.id === w.id)) throw new Error("invalid image record");
-          custom.push({id: w.id, name: w.name, src: URL.createObjectURL(w.blob), local: true});
-        } catch { skipped++; }
-      }
-      if (skipped) libraryWarning = "有 " + skipped + " 张旧壁纸暂无法读取，原文件没有删除。";
+      const connection = await openDb();
       db = connection;
       connection.onversionchange = () => {
         connection.close();
         db = null;
+        libraryReadable = false;
         libraryWarning = "自定义壁纸存储已被其他页面更新，请刷新后重试。";
         showStatus();
       };
+      await refreshLibrary();
     } catch {
-      connection?.close();
       libraryWarning = "自定义壁纸存储暂不可用，旧图片和设置不会被自动覆盖。";
     }
 
-    if (!userChoseWall) {
-      if (builtinRestore) await builtinRestore;
-      else if (allWalls().some(w => w.id === savedId)) await selectWall(savedId, "restore");
+    if (builtinRestore) await builtinRestore;
+    initialized = true;
+    if (!userChoseWall && state.id !== activeWall.id) {
+      if (allWalls().some(w => w.id === state.id)) await selectWall(state.id, "restore");
       else showStatus("原选定壁纸暂不可用，已显示默认壁纸；旧选择仍保留。");
     }
-    initialized = true;
     updateGrid();
     showStatus(actionStatus || currentText());
     restart();

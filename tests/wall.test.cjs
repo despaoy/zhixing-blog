@@ -50,6 +50,7 @@ function fixture(options = {}) {
         this.children.push(child);
       }
     }
+    contains(el) { return !!el && (el === this || this.children.some(c => c.contains?.(el))); }
     replaceChildren(...items) {
       for (const child of this.children) if (typeof child === "object") child.parent = null;
       this.children = [];
@@ -94,6 +95,19 @@ function fixture(options = {}) {
             });
           };
           return {
+            getAllKeys() {
+              const req = {result: [...dbRows.keys()]};
+              queueMicrotask(() => {
+                if (options.failRead) { t.error = new Error("read aborted"); t.onabort?.(); }
+                else { req.onsuccess?.(); queueMicrotask(() => t.oncomplete?.()); }
+              });
+              return req;
+            },
+            get(id) {
+              const req = {result: dbRows.get(id)};
+              queueMicrotask(() => req.onsuccess?.());
+              return req;
+            },
             getAll() {
               const req = {result: [...dbRows.values()]};
               queueMicrotask(() => {

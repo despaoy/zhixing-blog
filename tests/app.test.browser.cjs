@@ -855,3 +855,5 @@ require('./note-fallback.browser-cases.cjs')({test,assert,isolated,go,note,read,
 require("./editor-exit.browser-cases.cjs")({test,assert,isolated,go,note});
 
 require('./render-budget.browser-cases.cjs')({test,isolated,go,read,selectBackup});
+
+require('./wall-sync.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});
