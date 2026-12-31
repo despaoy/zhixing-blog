@@ -73,14 +73,14 @@
     if (page === "studio") {
       const markdownImport = globalThis.ZXArticleMarkdownImport;
       el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
-        <p class="muted">${note} 私人笔记不会自动带入。要带走单篇 Markdown 源稿，请打开对应的草稿。</p>${scopeHelp}
+        <p class="muted">${note} 私人笔记不会自动带入。要带走单篇 Markdown 源稿，请打开对应的草稿；带回本机文件，请使用下方「导入单篇 Markdown」。</p>${scopeHelp}
         <div class="studio-actions"><a class="primary" href="#compose">＋ 新建文章草稿</a><a class="smallbutton" href="#notebook">查看私人笔记</a></div>
-        ${markdownImport.markup}
         <h3>待编辑的草稿</h3><div class="studio-filters" role="search" aria-label="查找本机文章草稿">
         <label>关键词<input id="studioQuery" type="search" autocomplete="off" spellcheck="false" placeholder="标题、分类、摘要或正文"></label>
         <label>草稿分类<select id="studioCategory"></select></label>
         <button type="button" class="smallbutton" id="studioReset">清空筛选</button></div>
-        <p class="note-help" role="status" id="studioCount"></p><div id="articleDraftList"></div>${backup.markup}</section>`;
+        <p class="note-help" role="status" id="studioCount"></p><div id="articleDraftList"></div>
+        ${markdownImport.markup}${backup.markup}</section>`;
       const target = byId("articleDraftList"), count = byId("studioCount");
       const search = byId("studioQuery"), select = byId("studioCategory");
       const filters = visit.studioFilters ||= {query:"", category:null};
