@@ -1,0 +1,12 @@
+✔ entry scope: native file save, reload, download and manual restore at other entry (38253.257191ms)
+✔ entry scope: file without Web Locks refuses save and restore, saved drafts still export (21046.690305ms)
+✔ entry scope: native http save, reload, download and manual restore at other entry (31384.27954ms)
+✔ entry scope: http without Web Locks refuses save and restore, saved drafts still export (16758.619399ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112806.769972
