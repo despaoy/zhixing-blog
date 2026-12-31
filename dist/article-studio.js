@@ -67,6 +67,18 @@
       const filters = visit.studioFilters ||= {query:"", category:null};
       search.value = filters.query;
       let articles = [], readError = "";
+      // One lazy fold per immutable record in this visit. A refresh rereads JSON,
+      // so even a same-ID external edit gets a fresh key. Never index other stores.
+      const foldedBodies = new WeakMap();
+      function containsQuery(a, q) {
+        if ([a.title,a.category,a.summary].some(s => s.toLowerCase().includes(q))) return true;
+        let body = foldedBodies.get(a);
+        if (body === undefined) {
+          body = a.body.toLowerCase();
+          foldedBodies.set(a,body);
+        }
+        return body.includes(q);
+      }
       // The empty option is 'all'; even an empty or literal '全部' category gets its own prefixed value.
       const optionValue = c => c === null ? "" : ":" + c;
       const label = c => c === "" ? "未分类（空分类）" : "分类：" + (c.trim() === c && !c.startsWith('"') ? c : JSON.stringify(c));
@@ -86,7 +98,7 @@
           target.removeAttribute("role");
           const q = filters.query.trim().toLowerCase();
           const rows = articles.filter(a => (filters.category === null || a.category === filters.category) &&
-            (!q || [a.title,a.category,a.summary,a.body].some(s => s.toLowerCase().includes(q))));
+            (!q || containsQuery(a,q)));
           count.textContent = `显示 ${rows.length} / ${articles.length} 篇本机文章草稿`;
           target.innerHTML = rows.length ? rows.map(a => `<a class="post studio-row" href="#compose/${a.id}"><span class="tag">未发布</span> <span class="tag">${esc(label(a.category))}</span><h3>${esc(a.title)}</h3><p>${esc(a.summary || a.body.slice(0,100))}</p></a>`).join("") :
             `<p class="muted">${articles.length ? "没有符合当前条件的文章草稿。可修改关键词或清空筛选。" : "这个入口还没有已保存的文章草稿。"}</p>`;

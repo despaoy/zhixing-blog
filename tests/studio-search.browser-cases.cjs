@@ -1,4 +1,4 @@
-// Issue #8: only synthetic manuscripts, loopback origin and an isolated profile.
+// Issues #8–9: only synthetic manuscripts, loopback origin and an isolated profile.
 const fs = require('node:fs');
 module.exports = ({test,assert,isolated,go,note}) => {
   const key='zx-article-drafts-v1';
@@ -91,6 +91,23 @@ module.exports = ({test,assert,isolated,go,note}) => {
     await query(page).fill('合成');assert.match(await page.locator('#articleDraftList').innerText(),/异常/);
     await other.evaluate(([k,v])=>localStorage.setItem(k,v),[key,good]);await rows(page).first().waitFor();
     assert.deepEqual(await ids(page),[d.id]);assert.equal(await query(page).inputValue(),'合成');
+  });
+  test('studio search: separate fields, Unicode folding, and refreshed contents with unchanged ID/revision',async t=>{
+    const {context,page,docs}=await setup(t), other=await context.newPage();
+    await go(other,'#studio');
+    const row={...docs[0],summary:'分界词',body:'第二字段 İZMIR 旧尾词'};
+    const replace=async records=>other.evaluate(([k,records])=>{
+      localStorage.setItem(k,JSON.stringify({version:1,articles:records}));
+    },[key,records]);
+    await replace([row]);await page.waitForFunction(()=>document.querySelector('#studioCount').textContent==='显示 1 / 1 篇本机文章草稿');
+    for(const [value,want] of [['分界词第二字段',[]],['分界词 第二字段',[]],['I\u0307z',[row.id]],['旧尾词',[row.id]]]){
+      await query(page).fill(value);assert.deepEqual(await ids(page),want);
+    }
+    // Backup/manual storage notifications need not advance a record's revision.
+    await replace([{...row,body:'第二字段 新尾词'}]);
+    await page.waitForFunction(()=>document.querySelector('#studioCount').textContent==='显示 0 / 1 篇本机文章草稿');
+    assert.equal(await query(page).inputValue(),'旧尾词');assert.deepEqual(await ids(page),[]);
+    await query(page).fill('新尾词');assert.deepEqual(await ids(page),[row.id]);
   });
   test('studio search: 320px keyboard-only filter, open and reset with import preview intact',async t=>{
     const {page,docs,raw}=await setup(t);await page.setViewportSize({width:320,height:740});

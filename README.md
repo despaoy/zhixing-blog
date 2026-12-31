@@ -83,7 +83,7 @@ npx playwright install chromium
 node --test tests/app.test.browser.cjs
 ```
 
-可通过 `CHROMIUM_PATH` 为 Node 浏览器回归指定现有 Chromium。
+可通过 `CHROMIUM_PATH` 为 Node 浏览器回归指定现有 Chromium。大量文章草稿、中文连续输入及跨标签页变更的可选负载核验见[实测口径与复跑命令](docs/assistant-evidence/round9/README.md)。它只在临时浏览器资料中生成合成稿件，不打开现有资料。
 
 只复测文件入口与环回 HTTP 的草稿保存、下载和手动恢复，可运行：
 
