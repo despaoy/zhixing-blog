@@ -173,4 +173,5 @@ module.exports = ({test,assert,isolated,go,note}) => {
   assert.ok(fs.readFileSync(await(await dl).path(),'utf8').endsWith('本页最后一份'));
   await attempt(f.p,'reload',false);assert.equal(await f.p.locator(f.body).inputValue(),f.original);assert.deepEqual(await stores(f.observer),initial);
  });
+ require('./parked-editor.browser-cases.cjs')({test,assert,go,setup,dirty,attempt,noPrompt,stores,initial});
 };

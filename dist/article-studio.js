@@ -137,7 +137,7 @@
       return {};
     }
     el.innerHTML = `${goStudio}<section class="page editor studio-page"><div class="folio-label">MANUSCRIPT · 本机</div>
-      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 保存完成后，刷新可继续编辑。保存前关闭或刷新可能丢失输入，手机上不一定会提醒。</p>${scopeHelp}
+      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 保存完成后，刷新可继续编辑。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。关闭或刷新可能丢失输入，手机上不一定会提醒。</p>${scopeHelp}
       <form id="articleForm" autocomplete="off"><label for="articleTitle">文章标题</label><input id="articleTitle" maxlength="100" required>
       <label for="articleCategory">分类</label><input id="articleCategory" maxlength="100" placeholder="例如：生活随笔（可选）">
       <label for="articleSummary">摘要</label><input id="articleSummary" maxlength="200" placeholder="一句话概括（可选）">

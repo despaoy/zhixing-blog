@@ -287,6 +287,7 @@ function showNoteBody(target,source){
 // A different tab can release its lock WHILE the native dialog is open. On a
 // leave attempt, withdraw only the queued write; keep the input for "stay".
 // Only pagehide confirms that the document actually left.
+function warnDocumentExit(event){event.preventDefault();event.returnValue=true}
 function guardEditorExit(form,atRisk,withdraw,discard){
  let armed=false;
  function warn(event){
@@ -294,7 +295,7 @@ function guardEditorExit(form,atRisk,withdraw,discard){
   withdraw();
   // Saving an unchanged existing form can queue, too. After withdrawal there
   // is nothing to lose; do not ask the browser to show a confirmation.
-  if(atRisk()){event.preventDefault();event.returnValue=true}
+  if(atRisk())warnDocumentExit(event);
  }
  function departed(event){
   if(!atRisk())return;
@@ -322,9 +323,9 @@ function guardEditorExit(form,atRisk,withdraw,discard){
 const visitCache=new Map();
 let view=null,sequence=0,openedCard=null;
 window.addEventListener("click",e=>{
- const a=e.target?.closest?.('a.post, a[href="#compose"], a[href="#studio"]');
+ const a=e.target?.closest?.('a[href^="#"]');
  openedCard=a&&view&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey?
-  {from:view.key,to:a.getAttribute("href")}:null;
+  {from:view.key,to:a.getAttribute("href"),fromLive:(location.hash||"#home")===view.hash&&window.history?.state?.zxVisit===view.key}:null;
 });
 const visitSession=globalThis.crypto?.randomUUID?.()||Math.random().toString(36);
 const historyAPI=window.history;
@@ -343,6 +344,62 @@ function rememberView(){
  if(studioController?.snapshot)view.articleInput=studioController.snapshot();
  if(activeEditor)view.unsaved=activeEditor.snapshot();
 }
+// Only a list reached from a dirty editor owns a return receipt. It holds
+// identifiers, not a second copy of the text. Never reopen a same-hash form
+// as a substitute for traversing to that particular history entry.
+let clearReturnNotice=()=>{};
+function listReturnNotice(previous,neighbor,directClick){
+ const list=view;
+ if(![...listPages,"archive","notearchive","studio"].includes(list.page))return;
+ const nav=window.navigation;
+ let receipts=list.editReturns||[];
+ if(previous!==list&&neighbor&&(previous?.unsaved||previous?.articleInput)){
+  const old=receipts.find(r=>r.visit===previous.key);
+  const back=Number.isInteger(previous.index)&&Number.isInteger(list.index)?
+   previous.index<list.index:!!(directClick||old?.back);
+  const receipt={visit:previous.key,entry:previous.entryKey,back};
+  // Only one neighbor per side. A new forward branch replaces the old
+  // forward receipt, never the still-reachable draft behind this list.
+  receipts=list.editReturns=[receipt,...receipts.filter(r=>r!==old&&r.back!==back)];
+ }
+ const entries=nav?.entries()||[];
+ const exact=r=>r.entry&&entries.some(e=>e.key===r.entry&&e.sameDocument);
+ const target=receipts.find(r=>{
+  const s=visitCache.get(r.visit);
+  return (s?.unsaved||s?.articleInput)&&(r.entry?s.entryKey===r.entry&&exact(r):
+   r.back||previous?.key===r.visit||(previous===list&&list.shownReturn===r));
+ });
+ // A storage-driven redraw may keep the receipt already shown, not bring
+ // back an unverified forward branch that disappeared on reentering the list.
+ list.shownReturn=target;
+ if(!target)return;
+ const source=visitCache.get(target.visit);
+ // With no Navigation API we know Back only for a fresh, directly clicked
+ // list entry. Do not guess a direction for an unknown/multi-step traversal.
+ const canReturn=!!(target.entry||target.back);
+ const kind=source.page==="write"?"私人笔记":"文章草稿";
+ el.insertAdjacentHTML("afterbegin",`<aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">${kind}有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。${source.page==="write"&&source.unsaved.base?.id?"若原笔记已在其他页更改或删除，返回时以最新记录为准。":""}</p>${canReturn?'<button type="button" class="smallbutton" id="returnEdit">返回编辑</button>':'请使用浏览器历史返回原编辑页，再保存。'}</aside>`);
+ const box=document.getElementById("returnNotice"),button=document.getElementById("returnEdit");
+ const live=()=>view===list&&historyAPI?.state?.zxVisit===list.key&&box.isConnected;
+ if(button)button.onclick=()=>{
+  if(!live()||button.disabled)return;
+  button.disabled=true;
+  if(target.entry&&nav.entries().some(e=>e.key===target.entry&&e.sameDocument)){
+   nav.traverseTo(target.entry).finished.catch(()=>{if(live())button.disabled=false});
+  }else if(!target.entry&&target.back)historyAPI.back();
+  else button.disabled=false;
+ };
+ const warn=e=>{if(live())warnDocumentExit(e)};
+ window.addEventListener("beforeunload",warn);
+ clearReturnNotice=()=>{window.removeEventListener("beforeunload",warn);box.remove();clearReturnNotice=()=>{}};
+ return box;
+}
+// A genuine document departure is not an in-page route. A BFCache return
+// must not resurrect any other parked visit after the user has left.
+window.addEventListener("pagehide",()=>{
+ clearReturnNotice();
+ for(const v of visitCache.values()){delete v.unsaved;delete v.articleInput;delete v.editReturns;delete v.shownReturn}
+});
 // Ignore obsolete hashchange events during fast switches. No transition callback
 // mounts, removes or disables a view. Storage refreshes do not navigate.
 function route(refresh=false){
@@ -359,16 +416,18 @@ function route(refresh=false){
    // A fresh same-URL entry may retain the live editor/selection. An article
    // must NOT inherit the old entry's origin: an intermediate hash may now
    // precede it, so history.back() would land somewhere else.
-   try{historyAPI.replaceState({...historyAPI.state,zxVisit:view.key},"")}catch{}
+   try{historyAPI.replaceState({...historyAPI.state,zxVisit:view.key},"");view.entryKey=window.navigation?.currentEntry?.key;view.index=window.navigation?.currentEntry?.index}catch{}
    return;
   }
  }
  const previous=view;
+ clearReturnNotice();
  rememberView();
  const key=refresh===true&&view?view.key:visitKey();
  const known=visitCache.get(key);
  const incomingIndex=window.navigation?.currentEntry?.index;
  view=known||{key,hash,y:0,index:incomingIndex};
+ view.entryKey=window.navigation?.currentEntry?.key;
  visitCache.set(key,view);
  if(visitCache.size>64)visitCache.delete(visitCache.keys().next().value);
  activeEditor=null;
@@ -392,6 +451,9 @@ function route(refresh=false){
  // verify it when available; older engines recognize a normal card activation.
  const adjacent=Number.isInteger(incomingIndex)&&Number.isInteger(previous?.index)?
   incomingIndex===previous.index+1:openedCard?.from===previous?.key&&openedCard?.to===hash;
+ const neighbor=previous&&(!refresh?.oldURL||eventHash(refresh.oldURL)===previous.hash)&&
+  (!Number.isInteger(incomingIndex)||!Number.isInteger(previous.index)||Math.abs(incomingIndex-previous.index)===1);
+ const directClick=!known&&openedCard?.fromLive&&openedCard.from===previous?.key&&openedCard?.to===hash&&refresh?.oldURL&&eventHash(refresh.oldURL)===previous.hash;
  openedCard=null;
  if(!known&&page==="post"&&previous&&adjacent&&(!refresh?.oldURL||eventHash(refresh.oldURL)===previous.hash)&&
     ["home","articles","archive","notebook","notearchive"].includes(previous.page)){
@@ -444,7 +506,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  }else{
  let p=existing||{};
  const singlePage=!hasDraftLock();
- el.innerHTML=`<section class="page editor"><h2 id="noteHeading">${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。保存完成前刷新或关闭可能丢失输入，手机上不一定会提醒。</div>${singlePage?`<div class="notice" id="singlePageWarning"><strong>私人笔记 · 单页写入模式</strong><p>${draftSinglePage}</p><p>${draftRecoveryHelp}</p></div>`:""}<form id="editor" autocomplete="off"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button>${singlePage?'<button class="smallbutton" type="button" id="keepNoteInput">另存当前输入（TXT）</button>':""}<a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p>${singlePage?'<a id="checkNote" target="_blank" rel="noopener" hidden>在新页核对已保存的版本</a>':""}</form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。按 ID 仅新增，不含壁纸，也不会上传。${singlePage?"单页模式：恢复期间其他页面请勿写入。":""}</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2 id="noteHeading">${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。刷新或关闭可能丢失输入，手机上不一定会提醒。</div>${singlePage?`<div class="notice" id="singlePageWarning"><strong>私人笔记 · 单页写入模式</strong><p>${draftSinglePage}</p><p>${draftRecoveryHelp}</p></div>`:""}<form id="editor" autocomplete="off"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button>${singlePage?'<button class="smallbutton" type="button" id="keepNoteInput">另存当前输入（TXT）</button>':""}<a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p>${singlePage?'<a id="checkNote" target="_blank" rel="noopener" hidden>在新页核对已保存的版本</a>':""}</form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。按 ID 仅新增，不含壁纸，也不会上传。${singlePage?"单页模式：恢复期间其他页面请勿写入。":""}</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
  const choices=categories.slice(1,-1);
  if(existing&&!choices.includes(p.category))choices.push(p.category);
@@ -508,9 +570,10 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  activeEditor={note:p,form,syncExit:exit.sync,keepLive:()=>!disposed&&!pendingSave?.committed,snapshot(){
   exit.stop();
   if(disposed||pendingSave?.committed)return;
-  if(pendingSave){pendingSave.cancelled=true;pendingSave.controller?.abort()} // no later write
-
   const values=readFields();
+  // Native Back can remove a still-focused textarea, firing change after
+  // exit.stop(). Dispose this mount so that event cannot re-arm its guard.
+  discard();
   return values.some((value,i)=>value!==originalFields[i])?{values,base:p}:undefined;
  }};
  renderDraftManager();
@@ -566,14 +629,22 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
 
 // Restore synchronously after the content has its final layout, not after an
 // animation. The heading receives focus on a new view; a return focuses its card.
+ const returnNotice=listReturnNotice(previous,neighbor,directClick);
  if(previous&&refresh!==true){
   const card=(known||page==="studio")&&view.card&&[...document.querySelectorAll(".post")].find(a=>a.getAttribute("href")===view.card);
-  const focusTarget=card||el.querySelector(".article-title, h2");
+  const focusTarget=returnNotice||card||el.querySelector(".article-title, h2");
   if(focusTarget){if(!card)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
  }
- window.scrollTo(0,view.y);
+ if(returnNotice&&previous!==view)returnNotice.scrollIntoView({block:"nearest"});
+ else window.scrollTo(0,view.y);
 }
 let theme="light";try{theme=localStorage.getItem("zx-theme")||"light"}catch{};function setTheme(t){theme=t;document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("zx-theme",t)}catch{}}setTheme(theme);document.getElementById("theme").onclick=()=>setTheme(theme==="dark"?"light":"dark");window.addEventListener("hashchange",route);
+// A traversal between two visited entries with the SAME hash fires popstate
+// but no hashchange. In particular two #studio lists can own different receipts.
+window.addEventListener("popstate",event=>{
+ const token=event.state?.zxVisit;
+ if(view?.hash===(location.hash||"#home")&&token&&token!==view.key)route();
+});
 window.addEventListener("storage",event=>{
  if(view?.page==="studio"||view?.page==="compose"){
   if(event.key===globalThis.ZXArticleStudio.KEY||event.key===null)studioController?.refresh?.();
