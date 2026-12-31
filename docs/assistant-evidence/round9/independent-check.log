@@ -1,0 +1,2 @@
+seed {"chrome":"151.0.7922.34","limitUTF16":5242620,"actualUTF16":4870573,"pct":"92.90","num":128}
+PASS {"checks":20,"status":{"priv":0,"writes":0,"realIme":true},"requests":0,"errors":[],"fullExport":128,"viewport":320,"ime":"CDP composition replacement, commit and cancellation; grapheme-exact Unicode lowercasing","scope":"isolated fresh localhost profile, synthetic inert fixture only"}
