@@ -244,7 +244,7 @@ function showNoteBody(target,source){
 const visitCache=new Map();
 let view=null,sequence=0,openedCard=null;
 window.addEventListener("click",e=>{
- const a=e.target?.closest?.("a.post");
+ const a=e.target?.closest?.('a.post, a[href="#compose"], a[href="#studio"]');
  openedCard=a&&view&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey?
   {from:view.key,to:a.getAttribute("href")}:null;
 });
@@ -322,6 +322,18 @@ function route(refresh=false){
   previous.card="#post/"+encodeURIComponent(id??"");
  }
  if(known&&listPages.includes(page)){category=view.category??category;query=view.query??query}
+ // Studio criteria stay in the tab's visit cache, never in URLs or history.state.
+ const fromPrevious=adjacent&&(!refresh?.oldURL||eventHash(refresh.oldURL)===previous?.hash);
+ if(!known&&page==="compose"){
+  if(fromPrevious&&previous?.page==="studio"){
+   view.studioOrigin=previous.key;
+   previous.card=id?"#compose/"+encodeURIComponent(id):null;
+  }else if(previous?.savedRoute===hash){view.studioOrigin=previous.studioOrigin}
+ }
+ if(!known&&page==="studio"&&fromPrevious&&previous?.page==="compose"){
+  const from=visitCache.get(previous.studioOrigin);
+  if(from){view.studioFilters={...from.studioFilters};view.card=from.card;view.y=from.y}
+ }
  const originView=visitCache.get(view.origin);
  const privateReader=page==="post"&&drafts.some(p=>p.id===id);
  const returnHash=originView?({home:"#home",articles:"#articles",archive:"#archive",notebook:"#notebook",notearchive:"#notearchive"})[originView.page]:(privateReader?"#notebook":"#articles");
@@ -438,7 +450,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
 // Restore synchronously after the content has its final layout, not after an
 // animation. The heading receives focus on a new view; a return focuses its card.
  if(previous&&refresh!==true){
-  const card=known&&view.card&&[...document.querySelectorAll(".post")].find(a=>a.getAttribute("href")===view.card);
+  const card=(known||page==="studio")&&view.card&&[...document.querySelectorAll(".post")].find(a=>a.getAttribute("href")===view.card);
   const focusTarget=card||el.querySelector(".article-title, h2");
   if(focusTarget){if(!card)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
  }

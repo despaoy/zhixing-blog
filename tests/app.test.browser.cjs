@@ -847,3 +847,4 @@ require('./studio.browser-cases.cjs')({ test, assert, isolated, go, note, read, 
 require('./article-backup.browser-cases.cjs')({ test, assert, isolated, go, note, read, seed });
 
 require('./entry-scope.browser-cases.cjs')({ test, assert, isolated });
+require('./studio-search.browser-cases.cjs')({test,assert,isolated,go,note});

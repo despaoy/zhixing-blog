@@ -82,6 +82,9 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .studio-page .folio-label{margin-bottom:.65rem}
 .studio-page :is(h2,h3,p),.studio-proof :is(h2,p,.tag){overflow-wrap:anywhere}
 .studio-actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-block:.75rem 1.5rem}
+.studio-filters{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin-block:1rem .4rem}
+.studio-filters label{display:grid;gap:.2rem;flex:1 1 12rem;min-width:0;font-size:.9rem}
+.studio-filters :is(input,select){width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:.45rem .65rem;background:var(--surface);color:var(--fg)}
 #articleDraftList{display:grid;gap:.75rem}
 #articleDraftList h3{margin:.4em 0 .15em}
 .studio-error:not(:empty){padding:.7rem 1rem;background:var(--soft);border-left:3px solid var(--accent);color:var(--fg)}

@@ -57,16 +57,53 @@
       el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
         <p class="muted">${note} 这里是为读者准备文章的地方；私人笔记不会自动带入。</p>${scopeHelp}
         <div class="studio-actions"><a class="primary" href="#compose">＋ 新建文章草稿</a><a class="smallbutton" href="#notebook">查看私人笔记</a></div>
-        <h3>待编辑的草稿</h3><div id="articleDraftList" aria-live="polite"></div>${backup.markup}</section>`;
-      const refresh = () => {
-        const target = byId("articleDraftList");
-        if (!target) return;
-        try {
-          const { articles } = readStore();
+        <h3>待编辑的草稿</h3><div class="studio-filters" role="search" aria-label="查找本机文章草稿">
+        <label>关键词<input id="studioQuery" type="search" autocomplete="off" spellcheck="false" placeholder="标题、分类、摘要或正文"></label>
+        <label>草稿分类<select id="studioCategory"></select></label>
+        <button type="button" class="smallbutton" id="studioReset">清空筛选</button></div>
+        <p class="note-help" role="status" id="studioCount"></p><div id="articleDraftList"></div>${backup.markup}</section>`;
+      const target = byId("articleDraftList"), count = byId("studioCount");
+      const search = byId("studioQuery"), select = byId("studioCategory");
+      const filters = visit.studioFilters ||= {query:"", category:null};
+      search.value = filters.query;
+      let articles = [], readError = "";
+      // The empty option is 'all'; even an empty or literal '全部' category gets its own prefixed value.
+      const optionValue = c => c === null ? "" : ":" + c;
+      const label = c => c === "" ? "未分类（空分类）" : "分类：" + (c.trim() === c && !c.startsWith('"') ? c : JSON.stringify(c));
+      function categories() {
+        const names = new Set(articles.map(a => a.category));
+        const options = [new Option("全部分类（不限）", "")];
+        for (const c of names) options.push(new Option(label(c), optionValue(c)));
+        if (filters.category !== null && !names.has(filters.category))
+          options.push(new Option("当前无草稿：" + label(filters.category), optionValue(filters.category)));
+        select.replaceChildren(...options); select.value = optionValue(filters.category);
+      }
+      function render() {
+        const focused = target.contains(document.activeElement) ? document.activeElement.getAttribute("href") : null;
+        if (readError) {
+          count.textContent = ""; target.setAttribute("role", "alert"); target.textContent = readError;
+        } else {
           target.removeAttribute("role");
-          target.innerHTML = articles.length ? articles.map(a => `<a class="post studio-row" href="#compose/${a.id}"><span class="tag">未发布</span><h3>${esc(a.title)}</h3><p>${esc(a.summary || a.category)}</p></a>`).join("") :
-            '<p class="muted">这个入口还没有已保存的文章草稿。</p>';
-        } catch (e) { target.setAttribute("role","alert"); target.textContent = e.message; }
+          const q = filters.query.trim().toLowerCase();
+          const rows = articles.filter(a => (filters.category === null || a.category === filters.category) &&
+            (!q || [a.title,a.category,a.summary,a.body].some(s => s.toLowerCase().includes(q))));
+          count.textContent = `显示 ${rows.length} / ${articles.length} 篇本机文章草稿`;
+          target.innerHTML = rows.length ? rows.map(a => `<a class="post studio-row" href="#compose/${a.id}"><span class="tag">未发布</span> <span class="tag">${esc(label(a.category))}</span><h3>${esc(a.title)}</h3><p>${esc(a.summary || a.body.slice(0,100))}</p></a>`).join("") :
+            `<p class="muted">${articles.length ? "没有符合当前条件的文章草稿。可修改关键词或清空筛选。" : "这个入口还没有已保存的文章草稿。"}</p>`;
+        }
+        if (focused) ([...target.children].find(a => a.getAttribute("href") === focused) || search).focus({preventScroll:true});
+      }
+      // Read only on mount, import or a real storage notification, never on each keystroke.
+      const refresh = () => {
+        try { articles = readStore().articles; readError = ""; }
+        catch (e) { articles = []; readError = e.message; }
+        categories(); render();
+      };
+      search.oninput = () => { filters.query = search.value; render(); };
+      select.onchange = () => { filters.category = select.value ? select.value.slice(1) : null; categories(); render(); };
+      byId("studioReset").onclick = () => {
+        filters.query = search.value = ""; filters.category = null;
+        categories(); render(); search.focus();
       };
       refresh();
       bind({live:() => location.hash === expectedHash, dirty:() => false, refresh});
@@ -142,7 +179,8 @@
         if (!saved || !live()) return;
         if (!base) {
           disposed = true; delete visit.articleInput;
-          location.replace("#compose/" + saved.id);
+          visit.savedRoute = "#compose/" + saved.id;
+          location.replace(visit.savedRoute);
         } else {
           base = saved; origText = fields.body.value; fields.title.value = saved.title; clean = values(); status.textContent = "文章草稿已保存到当前入口，未发布。";
         }
