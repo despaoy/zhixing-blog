@@ -1,0 +1,11 @@
+Browser 151.0.7922.34
+PASS: real download: strict portable article fields, Chinese/CRLF/Markdown/historical metadata; private and unknown-field sentinels absent
+PASS: fresh profile import, open, metadata-only edit and resave: exact Markdown/CRLF and category retained
+PASS: same-ID conflict + reordered equivalent duplicate, no-op leaves raw bytes
+PASS: wrong private file, raw DB, malformed UTF-8, duplicate IDs, unknown fields and unknown version all rejected without write
+PASS: real Web Lock preview/commit race: 2 removed not resurrected, newer same-ID winner and unrelated write survive, actual counts correct
+PASS: queued cancellation and leaving Studio do not resurrect/persist abandoned import
+PASS: real localStorage quota exceeded (6.5M single ASCII record) from unsaved editor, failure retains raw data and live fields
+PASS: unsaved editor never exported as if saved; successful add-only import also keeps inputs
+PASS: corrupt concurrent destination preserved byte-for-byte and clear import failure
+PASS: public destinations do not expose unpublished title; test contexts saw only localhost GETs; no page errors

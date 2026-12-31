@@ -1,0 +1,5 @@
+Browser 151.0.7922.34
+PASS: actual wallpaper upload (IndexedDB), authored private note, authored article, both real JSON downloads and wrong-file reversals; no leakage; notebook text untouched
+PASS: navigate away/back retaining dirty text and original base after concurrent update or deletion; stale saves refused
+PASS: Web Locks unavailable: fail closed, no fallback write
+PASS: valid Chinese article JSON above legacy 5 MiB (5400222 UTF-8 bytes), actual download+fresh profile reimport preserves full body

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "draft-import-preview.png",
+    "size": [
+      840,
+      1120
+    ],
+    "sha256": "80ddaed19c5de2675351cafe4f3728153048b01ef51430596a86cd598732fe41",
+    "bytes": 126570
+  },
+  {
+    "file": "wrong-notebook-file.png",
+    "size": [
+      770,
+      391
+    ],
+    "sha256": "fc3cc29066158bc7702f927c4e20d68493d2467b6d8b097a1ecbdfbf028f728d",
+    "bytes": 59544
+  }
+]

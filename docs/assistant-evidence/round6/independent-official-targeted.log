@@ -1,0 +1,16 @@
+✔ article backup: actual JSON download transfers only draft source to an empty separate profile, edits persist (9183.050866ms)
+✔ article backup: duplicate and same-ID conflict import does not even normalize local storage bytes (1912.108186ms)
+✔ article backup: incorrect file, encoding, duplicate IDs, mixed schemas or damaged target produce actionable no-write errors (1862.666805ms)
+✔ article backup: real storage quota failure is atomic, preserves typed editor and private bytes, retry works after freeing test space (4638.918976ms)
+✔ article backup: rechecks actual Web Lock state; concurrent conflict, duplicate, deleted and unrelated rows stay safe (3000.897787ms)
+✔ article backup: cancelling or leaving a queued restore never writes; rapid back and real editor input survive (4683.105178ms)
+✔ article backup: returning from studio retains unsaved fields against original revision after another tab changes or deletes article (4799.820725ms)
+✔ article backup: missing Web Locks refuses restore and preserves previewed file and unsaved input (4448.897166ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36603.666596
