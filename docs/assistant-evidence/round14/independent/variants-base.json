@@ -1,0 +1,80 @@
+[
+  [
+    "4097-unit valid but too-long formula",
+    {
+      "whole": false,
+      "hint": null,
+      "math": 1,
+      "raw": 1,
+      "firstRawTitle": "未排版，显示公式源码",
+      "pre": [],
+      "w": 320
+    }
+  ],
+  [
+    "unknown TeX and language not quota",
+    {
+      "whole": false,
+      "hint": null,
+      "math": 0,
+      "raw": 1,
+      "firstRawTitle": "未排版，显示公式源码",
+      "pre": [
+        [
+          "",
+          0
+        ]
+      ],
+      "w": 320
+    }
+  ],
+  [
+    "scan budget independent of document length",
+    {
+      "whole": true,
+      "hint": null,
+      "math": 0,
+      "raw": 0,
+      "firstRawTitle": null,
+      "pre": [],
+      "w": 320
+    }
+  ],
+  [
+    "recover after scan",
+    {
+      "whole": false,
+      "hint": null,
+      "math": 1,
+      "raw": 0,
+      "firstRawTitle": null,
+      "pre": [],
+      "w": 320
+    }
+  ],
+  [
+    "different loopback ports, same browser; hand carry; byte-identical fresh exports; original store unaltered",
+    {
+      "origins": [
+        "http://127.0.0.1:36405",
+        "http://127.0.0.1:32791"
+      ],
+      "noteUnits": 133019,
+      "articleUnits": 133019,
+      "noteFileBytes": 399482,
+      "articleFileBytes": 399264
+    }
+  ],
+  [
+    "renderer unavailable not a limit",
+    {
+      "whole": true,
+      "hint": null,
+      "math": 0,
+      "raw": 0,
+      "firstRawTitle": null,
+      "pre": [],
+      "w": 320
+    }
+  ]
+]

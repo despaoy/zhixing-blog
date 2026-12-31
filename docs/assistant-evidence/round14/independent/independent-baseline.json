@@ -1,0 +1,1255 @@
+{
+  "groups": [
+    {
+      "name": "body 131071 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "body 131072 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "body 131073 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "formulas 127 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "formulas 128 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "formulas 129 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "code 11999 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "code 12000 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "code 12001 / three entry points",
+      "ok": true
+    },
+    {
+      "name": "320 local scrolling / three entry points",
+      "ok": true
+    },
+    {
+      "name": "large single formula fallback / three entry points",
+      "ok": true
+    },
+    {
+      "name": "real clipboard & native Undo / immediate proof then settled latest",
+      "ok": true
+    },
+    {
+      "name": "real UTF-8 JSON downloads -> clean browser restore -> metadata-only CRLF roundtrip / isolated stores",
+      "ok": true
+    },
+    {
+      "name": "purely local rendering / browser error log",
+      "ok": true
+    }
+  ],
+  "measurements": [
+    [
+      "私人笔记",
+      "formulas 127",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 230,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3285,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "阅读页",
+      "formulas 127",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 261,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3254,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "文章校样",
+      "formulas 127",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 265,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3250,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "私人笔记",
+      "formulas 128",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 230,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3285,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "阅读页",
+      "formulas 128",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 261,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3254,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "文章校样",
+      "formulas 128",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 265,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3250,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "私人笔记",
+      "formulas 129",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 230,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3285,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "阅读页",
+      "formulas 129",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 261,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3254,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "文章校样",
+      "formulas 129",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 265,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3250,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "私人笔记",
+      "code 11999",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 228,
+            "scroll": 167941,
+            "before": 0,
+            "after": 167713,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "阅读页",
+      "code 11999",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 259,
+            "scroll": 167941,
+            "before": 0,
+            "after": 167682,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "文章校样",
+      "code 11999",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 263,
+            "scroll": 167941,
+            "before": 0,
+            "after": 167678,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "私人笔记",
+      "code 12000",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 228,
+            "scroll": 167955,
+            "before": 0,
+            "after": 167727,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "阅读页",
+      "code 12000",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 259,
+            "scroll": 167955,
+            "before": 0,
+            "after": 167696,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "文章校样",
+      "code 12000",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 263,
+            "scroll": 167955,
+            "before": 0,
+            "after": 167692,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "私人笔记",
+      "code 12001",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 228,
+            "scroll": 167969,
+            "before": 0,
+            "after": 167741,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "阅读页",
+      "code 12001",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 259,
+            "scroll": 167969,
+            "before": 0,
+            "after": 167710,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "文章校样",
+      "code 12001",
+      [
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 263,
+            "scroll": 167969,
+            "before": 0,
+            "after": 167706,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "私人笔记",
+      "320 local scrolling",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 230,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3285,
+            "overflow": "auto"
+          }
+        ],
+        [
+          ".math-inline",
+          {
+            "selector": "SPAN",
+            "client": 230,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3285,
+            "overflow": "auto"
+          }
+        ],
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 228,
+            "scroll": 4338,
+            "before": 0,
+            "after": 4110,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "阅读页",
+      "320 local scrolling",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 261,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3254,
+            "overflow": "auto"
+          }
+        ],
+        [
+          ".math-inline",
+          {
+            "selector": "SPAN",
+            "client": 261,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3254,
+            "overflow": "auto"
+          }
+        ],
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 259,
+            "scroll": 4338,
+            "before": 0,
+            "after": 4079,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ],
+    [
+      "文章校样",
+      "320 local scrolling",
+      [
+        [
+          ".math-block",
+          {
+            "selector": "DIV",
+            "client": 265,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3250,
+            "overflow": "auto"
+          }
+        ],
+        [
+          ".math-inline",
+          {
+            "selector": "SPAN",
+            "client": 265,
+            "scroll": 3515,
+            "before": 0,
+            "after": 3250,
+            "overflow": "auto"
+          }
+        ],
+        [
+          "pre",
+          {
+            "selector": "PRE",
+            "client": 263,
+            "scroll": 4338,
+            "before": 0,
+            "after": 4075,
+            "overflow": "auto"
+          }
+        ]
+      ]
+    ]
+  ],
+  "copy": [
+    [
+      "私人笔记",
+      "body 131071",
+      {
+        "whole": false,
+        "hint": null,
+        "pseudo": "none",
+        "h1": "边界笔记",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "body 131071",
+      {
+        "whole": false,
+        "hint": null,
+        "pseudo": "none",
+        "h1": "边界笔记",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 body 131071",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "formulas 127",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 127,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "formulas 127",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 127,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 formulas 127",
+        "rawTitle": null
+      }
+    ],
+    [
+      "文章校样",
+      "formulas 127",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 127,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 formulas 127",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "formulas 128",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 128,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "formulas 128",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 128,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 formulas 128",
+        "rawTitle": null
+      }
+    ],
+    [
+      "文章校样",
+      "formulas 128",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 128,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 formulas 128",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "formulas 129",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 128,
+        "raw": [
+          9
+        ],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": "未排版，显示公式源码"
+      }
+    ],
+    [
+      "阅读页",
+      "formulas 129",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 128,
+        "raw": [
+          9
+        ],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 formulas 129",
+        "rawTitle": "未排版，显示公式源码"
+      }
+    ],
+    [
+      "文章校样",
+      "formulas 129",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "公式审计",
+        "math": 128,
+        "raw": [
+          9
+        ],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 formulas 129",
+        "rawTitle": "未排版，显示公式源码"
+      }
+    ],
+    [
+      "私人笔记",
+      "code 11999",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          3,
+          4
+        ],
+        "code": [
+          11999,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "code 11999",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          3,
+          4
+        ],
+        "code": [
+          11999,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 code 11999",
+        "rawTitle": null
+      }
+    ],
+    [
+      "文章校样",
+      "code 11999",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          3,
+          4
+        ],
+        "code": [
+          11999,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 code 11999",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "code 12000",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          3,
+          4
+        ],
+        "code": [
+          12000,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "code 12000",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          3,
+          4
+        ],
+        "code": [
+          12000,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 code 12000",
+        "rawTitle": null
+      }
+    ],
+    [
+      "文章校样",
+      "code 12000",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          3,
+          4
+        ],
+        "code": [
+          12000,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 code 12000",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "code 12001",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          0,
+          4
+        ],
+        "code": [
+          12001,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "code 12001",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          0,
+          4
+        ],
+        "code": [
+          12001,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 code 12001",
+        "rawTitle": null
+      }
+    ],
+    [
+      "文章校样",
+      "code 12001",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "代码审计",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          0,
+          4
+        ],
+        "code": [
+          12001,
+          15
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 code 12001",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "320 local scrolling",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "窄屏核运算",
+        "math": 2,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          498
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "320 local scrolling",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "窄屏核运算",
+        "math": 2,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          498
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 320 local scrolling",
+        "rawTitle": null
+      }
+    ],
+    [
+      "文章校样",
+      "320 local scrolling",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "窄屏核运算",
+        "math": 2,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          498
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 320 local scrolling",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "large single formula fallback",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "单式过长",
+        "math": 1,
+        "raw": [
+          4101
+        ],
+        "tokens": [],
+        "code": [],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": "未排版，显示公式源码"
+      }
+    ],
+    [
+      "阅读页",
+      "large single formula fallback",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "单式过长",
+        "math": 1,
+        "raw": [
+          4101
+        ],
+        "tokens": [],
+        "code": [],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 large single formula fallback",
+        "rawTitle": "未排版，显示公式源码"
+      }
+    ],
+    [
+      "文章校样",
+      "large single formula fallback",
+      {
+        "whole": false,
+        "pseudo": "none",
+        "h1": "单式过长",
+        "math": 1,
+        "raw": [
+          4101
+        ],
+        "tokens": [],
+        "code": [],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 large single formula fallback",
+        "rawTitle": "未排版，显示公式源码"
+      }
+    ],
+    [
+      "文章校样",
+      "body 131071",
+      {
+        "whole": false,
+        "hint": null,
+        "pseudo": "none",
+        "h1": "边界笔记",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 body 131071",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "body 131072",
+      {
+        "whole": false,
+        "hint": null,
+        "pseudo": "none",
+        "h1": "边界笔记",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "body 131072",
+      {
+        "whole": false,
+        "hint": null,
+        "pseudo": "none",
+        "h1": "边界笔记",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 body 131072",
+        "rawTitle": null
+      }
+    ],
+    [
+      "文章校样",
+      "body 131072",
+      {
+        "whole": false,
+        "hint": null,
+        "pseudo": "none",
+        "h1": "边界笔记",
+        "math": 1,
+        "raw": [],
+        "tokens": [
+          4
+        ],
+        "code": [
+          12
+        ],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 body 131072",
+        "rawTitle": null
+      }
+    ],
+    [
+      "私人笔记",
+      "body 131073",
+      {
+        "whole": true,
+        "hint": null,
+        "pseudo": "\"纯文本原文\"",
+        "h1": null,
+        "math": 0,
+        "raw": [],
+        "tokens": [],
+        "code": [],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "正文预览",
+        "rawTitle": null
+      }
+    ],
+    [
+      "阅读页",
+      "body 131073",
+      {
+        "whole": true,
+        "hint": null,
+        "pseudo": "\"纯文本原文\"",
+        "h1": null,
+        "math": 0,
+        "raw": [],
+        "tokens": [],
+        "code": [],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n科研笔记\n2027-01-01\n本地笔记\n合成笔记 body 131073",
+        "rawTitle": null
+      }
+    ],
+    [
+      "文章校样",
+      "body 131073",
+      {
+        "whole": true,
+        "hint": null,
+        "pseudo": "\"纯文本原文\"",
+        "h1": null,
+        "math": 0,
+        "raw": [],
+        "tokens": [],
+        "code": [],
+        "pageWidth": 320,
+        "windowWidth": 320,
+        "visible": [],
+        "first": "FIELD NOTES\n内页\n未分类\n文章草稿 · 未发布\n合成稿件 body 131073",
+        "rawTitle": null
+      }
+    ]
+  ],
+  "timing": [
+    [
+      "note input-to-undo (ms)",
+      [
+        746,
+        87,
+        63
+      ]
+    ],
+    [
+      "article input-to-undo (ms)",
+      [
+        507,
+        20,
+        66
+      ]
+    ]
+  ],
+  "external": [],
+  "errors": [],
+  "browser": "151.0.7922.34",
+  "node": "v24.24.0",
+  "exportBytes": [
+    392405,
+    392289
+  ],
+  "initialTestTimeout": "Initial 6-second input-action timeout expired on the three largest bodies during concurrent jobs; re-ran just those body samples and their dependent backup/restore assertions with a 45-second action timeout. Same site and inputs, no resource-budget change."
+}

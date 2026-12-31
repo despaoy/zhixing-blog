@@ -1,0 +1,80 @@
+[
+  [
+    "4097-unit valid but too-long formula",
+    {
+      "whole": false,
+      "hint": "超过 4096 个 UTF-16 单元的单个公式显示源码，其余公式不受此长度限制影响。",
+      "math": 1,
+      "raw": 1,
+      "firstRawTitle": "未排版，显示公式源码",
+      "pre": [],
+      "w": 320
+    }
+  ],
+  [
+    "unknown TeX and language not quota",
+    {
+      "whole": false,
+      "hint": null,
+      "math": 0,
+      "raw": 1,
+      "firstRawTitle": "未排版，显示公式源码",
+      "pre": [
+        [
+          "",
+          0
+        ]
+      ],
+      "w": 320
+    }
+  ],
+  [
+    "scan budget independent of document length",
+    {
+      "whole": true,
+      "hint": "公式或代码标记较复杂，已达到扫描上限。整篇显示纯文本原文，正文未截断。",
+      "math": 0,
+      "raw": 0,
+      "firstRawTitle": null,
+      "pre": [],
+      "w": 320
+    }
+  ],
+  [
+    "recover after scan",
+    {
+      "whole": false,
+      "hint": null,
+      "math": 1,
+      "raw": 0,
+      "firstRawTitle": null,
+      "pre": [],
+      "w": 320
+    }
+  ],
+  [
+    "different loopback ports, same browser; hand carry; byte-identical fresh exports; original store unaltered",
+    {
+      "origins": [
+        "http://127.0.0.1:42745",
+        "http://127.0.0.1:41835"
+      ],
+      "noteUnits": 133019,
+      "articleUnits": 133019,
+      "noteFileBytes": 399482,
+      "articleFileBytes": 399264
+    }
+  ],
+  [
+    "renderer unavailable not a limit",
+    {
+      "whole": true,
+      "hint": "排版暂不可用，整篇显示纯文本原文，正文未截断。",
+      "math": 0,
+      "raw": 0,
+      "firstRawTitle": null,
+      "pre": [],
+      "w": 320
+    }
+  ]
+]

@@ -1,0 +1,396 @@
+[
+  {
+    "name": "native close pending and new-editor focus (bounded schedule)",
+    "ok": true,
+    "result": {
+      "final": "articlePreview",
+      "sameAsShort": true,
+      "clipboardApplied": false,
+      "trace": [
+        [
+          1855,
+          "focusin",
+          "articlePreview",
+          "",
+          true,
+          "articlePreview",
+          24
+        ],
+        [
+          1856,
+          "click",
+          "articlePreview",
+          "",
+          true,
+          "articlePreview",
+          24
+        ],
+        [
+          2126,
+          "focusin",
+          "returnToDraft",
+          "",
+          true,
+          "returnToDraft",
+          24
+        ],
+        [
+          2319,
+          "click",
+          "returnToDraft",
+          "",
+          true,
+          "returnToDraft",
+          24
+        ],
+        [
+          2321,
+          "focusin",
+          "articlePreview",
+          "",
+          true,
+          "articlePreview",
+          24
+        ],
+        [
+          2325,
+          "focusin",
+          "articleSource",
+          "",
+          true,
+          "articleSource",
+          24
+        ],
+        [
+          2326,
+          "test-focus-after-native-close",
+          "articleSource",
+          "",
+          true,
+          "articleSource",
+          24
+        ],
+        [
+          2356,
+          "close",
+          "articleProof",
+          "",
+          true,
+          "articleSource",
+          24
+        ],
+        [
+          2356,
+          "focusin",
+          "articlePreview",
+          "",
+          true,
+          "articlePreview",
+          24
+        ],
+        [
+          2469,
+          "keydown",
+          "articlePreview",
+          "Control",
+          true,
+          "articlePreview",
+          24
+        ],
+        [
+          2474,
+          "keydown",
+          "articlePreview",
+          "v",
+          true,
+          "articlePreview",
+          24
+        ]
+      ]
+    }
+  },
+  {
+    "name": "ordinary Exit routes / no late user input",
+    "ok": true,
+    "result": [
+      [
+        "Escape",
+        "articlePreview"
+      ],
+      [
+        "Return",
+        "articlePreview"
+      ],
+      [
+        "Enter",
+        "articlePreview"
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 0",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 1",
+    "ok": false,
+    "error": "Error: native paste was not delivered to source; len=24 wanted=140027; [[1221,\"input\",\"articleSource\",\"insertFromPaste\",true,\"articleSource\",140027],[1240,\"keydown\",\"articleSource\",\"Control\",true,\"articleSource\",140027],[1241,\"keydown\",\"articleSource\",\"z\",true,\"articleSource\",140027],[1242,\"input\",\"articleSource\",\"historyUndo\",true,\"articleSource\",24],[1316,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",24],[1316,\"click\",\"articlePreview\",\"\",true,\"articlePreview\",24],[1344,\"focusin\",\"returnToDraft\",\"\",true,\"returnToDraft\",24],[1431,\"click\",\"returnToDraft\",\"\",true,\"returnToDraft\",24],[1432,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",24],[1444,\"focusin\",\"articleSource\",\"\",true,\"articleSource\",24],[1519,\"close\",\"articleProof\",\"\",true,\"articleSource\",24],[1519,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",24],[1547,\"keydown\",\"articlePreview\",\"Control\",true,\"articlePreview\",24],[1551,\"keydown\",\"articlePreview\",\"a\",true,\"articlePreview\",24],[1574,\"keydown\",\"articlePreview\",\"Control\",true,\"articlePreview\",24],[1577,\"keydown\",\"articlePreview\",\"v\",true,\"articlePreview\",24]]"
+  },
+  {
+    "name": "actual clipboard loop 2",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 3",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 4",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 5",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 6",
+    "ok": false,
+    "error": "Error: native paste was not delivered to source; len=24 wanted=140027; [[963,\"input\",\"articleSource\",\"insertFromPaste\",true,\"articleSource\",140027],[977,\"keydown\",\"articleSource\",\"Control\",true,\"articleSource\",140027],[977,\"keydown\",\"articleSource\",\"z\",true,\"articleSource\",140027],[979,\"input\",\"articleSource\",\"historyUndo\",true,\"articleSource\",24],[1118,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",24],[1118,\"click\",\"articlePreview\",\"\",true,\"articlePreview\",24],[1231,\"focusin\",\"returnToDraft\",\"\",true,\"returnToDraft\",24],[1284,\"keydown\",\"returnToDraft\",\"Escape\",true,\"returnToDraft\",24],[1285,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",24],[1306,\"focusin\",\"articleSource\",\"\",true,\"articleSource\",24],[1321,\"close\",\"articleProof\",\"\",true,\"articleSource\",24],[1321,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",24],[1387,\"keydown\",\"articlePreview\",\"Control\",true,\"articlePreview\",24],[1401,\"keydown\",\"articlePreview\",\"a\",true,\"articlePreview\",24],[1415,\"keydown\",\"articlePreview\",\"Control\",true,\"articlePreview\",24],[1421,\"keydown\",\"articlePreview\",\"v\",true,\"articlePreview\",24]]"
+  },
+  {
+    "name": "actual clipboard loop 7",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 8",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 9",
+    "ok": false,
+    "error": "Error: erase lost focus; [[1769,\"keydown\",\"articleSource\",\"Control\",true,\"articleSource\",24],[1770,\"keydown\",\"articleSource\",\"a\",true,\"articleSource\",24],[1772,\"keydown\",\"articleSource\",\"Control\",true,\"articleSource\",24],[1777,\"keydown\",\"articleSource\",\"v\",true,\"articleSource\",24],[1825,\"input\",\"articleSource\",\"insertFromPaste\",true,\"articleSource\",140027],[1910,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",140027],[1911,\"click\",\"articlePreview\",\"\",true,\"articlePreview\",140027],[2000,\"focusin\",\"returnToDraft\",\"\",true,\"returnToDraft\",140027],[2288,\"click\",\"returnToDraft\",\"\",true,\"returnToDraft\",140027],[2289,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",140027],[2296,\"focusin\",\"articleSource\",\"\",true,\"articleSource\",140027],[2301,\"close\",\"articleProof\",\"\",true,\"articleSource\",140027],[2301,\"focusin\",\"articlePreview\",\"\",true,\"articlePreview\",140027],[2305,\"keydown\",\"articlePreview\",\"Control\",true,\"articlePreview\",140027],[2307,\"keydown\",\"articlePreview\",\"a\",true,\"articlePreview\",140027],[2314,\"keydown\",\"articlePreview\",\"Backspace\",true,\"articlePreview\",140027]]"
+  },
+  {
+    "name": "native close event after re-opening proof",
+    "ok": true,
+    "result": [
+      [
+        1738,
+        "focusin",
+        "articlePreview",
+        "",
+        true,
+        "articlePreview",
+        24
+      ],
+      [
+        1739,
+        "click",
+        "articlePreview",
+        "",
+        true,
+        "articlePreview",
+        24
+      ],
+      [
+        1925,
+        "focusin",
+        "returnToDraft",
+        "",
+        true,
+        "returnToDraft",
+        24
+      ],
+      [
+        2169,
+        "click",
+        "returnToDraft",
+        "",
+        true,
+        "returnToDraft",
+        24
+      ],
+      [
+        2185,
+        "focusin",
+        "articlePreview",
+        "",
+        true,
+        "articlePreview",
+        24
+      ],
+      [
+        2199,
+        "focusin",
+        "returnToDraft",
+        "",
+        true,
+        "returnToDraft",
+        24
+      ],
+      [
+        2216,
+        "close",
+        "articleProof",
+        "",
+        true,
+        "returnToDraft",
+        24
+      ]
+    ]
+  }
+]

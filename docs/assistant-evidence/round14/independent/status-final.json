@@ -1,0 +1,270 @@
+[
+  [
+    "#bodyPreview",
+    "mixed",
+    {
+      "visible": true,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "本篇已用满 128 次公式排版额度，后续公式显示源码。 超过 12000 个 UTF-16 单元的代码块不加高亮，代码完整保留。",
+      "layout": [
+        45,
+        275,
+        230,
+        106.9375
+      ],
+      "whole": false,
+      "math": 128,
+      "raw": 1,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": null
+    }
+  ],
+  [
+    "#bodyPreview",
+    "clean",
+    {
+      "visible": false,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "",
+      "layout": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "whole": false,
+      "math": 1,
+      "raw": 0,
+      "codeTokens": 4,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": null
+    }
+  ],
+  [
+    "#bodyPreview",
+    "mixed",
+    {
+      "visible": true,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "本篇已用满 128 次公式排版额度，后续公式显示源码。 超过 12000 个 UTF-16 单元的代码块不加高亮，代码完整保留。",
+      "layout": [
+        45,
+        275,
+        230,
+        106.9375
+      ],
+      "whole": false,
+      "math": 128,
+      "raw": 1,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": null
+    }
+  ],
+  [
+    "#bodyPreview",
+    "empty",
+    {
+      "visible": false,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "",
+      "layout": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "whole": false,
+      "math": 0,
+      "raw": 0,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": null
+    }
+  ],
+  [
+    "#bodyPreview",
+    "mixed",
+    {
+      "visible": true,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "本篇已用满 128 次公式排版额度，后续公式显示源码。 超过 12000 个 UTF-16 单元的代码块不加高亮，代码完整保留。",
+      "layout": [
+        45,
+        275,
+        230,
+        106.9375
+      ],
+      "whole": false,
+      "math": 128,
+      "raw": 1,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": null
+    }
+  ],
+  [
+    "#articleBody",
+    "mixed",
+    {
+      "visible": true,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "本篇已用满 128 次公式排版额度，后续公式显示源码。 超过 12000 个 UTF-16 单元的代码块不加高亮，代码完整保留。",
+      "layout": [
+        31,
+        292,
+        261,
+        106.9375
+      ],
+      "whole": false,
+      "math": 128,
+      "raw": 1,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": null
+    }
+  ],
+  [
+    "#articleProof [data-proof=body]",
+    "mixed",
+    {
+      "visible": true,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "本篇已用满 128 次公式排版额度，后续公式显示源码。 超过 12000 个 UTF-16 单元的代码块不加高亮，代码完整保留。",
+      "layout": [
+        29,
+        294,
+        265,
+        106.9375
+      ],
+      "whole": false,
+      "math": 128,
+      "raw": 1,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": true
+    }
+  ],
+  [
+    "#articleProof [data-proof=body]",
+    "clean",
+    {
+      "visible": false,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "",
+      "layout": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "whole": false,
+      "math": 1,
+      "raw": 0,
+      "codeTokens": 4,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": true
+    }
+  ],
+  [
+    "#articleProof [data-proof=body]",
+    "mixed",
+    {
+      "visible": true,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "本篇已用满 128 次公式排版额度，后续公式显示源码。 超过 12000 个 UTF-16 单元的代码块不加高亮，代码完整保留。",
+      "layout": [
+        29,
+        294,
+        265,
+        106.9375
+      ],
+      "whole": false,
+      "math": 128,
+      "raw": 1,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": true
+    }
+  ],
+  [
+    "#articleProof [data-proof=body]",
+    "empty",
+    {
+      "visible": false,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "",
+      "layout": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "whole": false,
+      "math": 0,
+      "raw": 0,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": true
+    }
+  ],
+  [
+    "#articleProof [data-proof=body]",
+    "mixed",
+    {
+      "visible": true,
+      "role": "status",
+      "inside": false,
+      "count": 1,
+      "text": "本篇已用满 128 次公式排版额度，后续公式显示源码。 超过 12000 个 UTF-16 单元的代码块不加高亮，代码完整保留。",
+      "layout": [
+        29,
+        294,
+        265,
+        106.9375
+      ],
+      "whole": false,
+      "math": 128,
+      "raw": 1,
+      "codeTokens": 0,
+      "doc": 320,
+      "inner": 320,
+      "openDialog": true
+    }
+  ],
+  [
+    "missing renderer",
+    "排版暂不可用，整篇显示纯文本原文，正文未截断。"
+  ]
+]

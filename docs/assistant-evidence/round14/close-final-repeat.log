@@ -1,0 +1,88 @@
+=== pass 1 ===
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (6005.806528ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (2967.144222ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12188.762951
+=== pass 2 ===
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (13093.112871ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (2949.333691ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16854.125113
+=== pass 3 ===
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (6686.006936ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (2970.395265ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10432.110627
+=== pass 4 ===
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (7030.582618ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (2957.687382ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11601.071767
+=== pass 5 ===
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (6382.580276ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (2291.677875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9550.472773
+=== pass 6 ===
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (11337.989742ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (2225.817122ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14797.22005
+=== pass 7 ===
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (7024.404945ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (2536.417859ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10282.513348
+=== pass 8 ===
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (5518.036475ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (2580.8495ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10443.468718

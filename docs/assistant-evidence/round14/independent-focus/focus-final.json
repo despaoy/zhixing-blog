@@ -1,0 +1,459 @@
+[
+  {
+    "name": "native close pending and new-editor focus (bounded schedule)",
+    "ok": true,
+    "result": {
+      "final": "articleSource",
+      "sameAsShort": false,
+      "clipboardApplied": true,
+      "trace": [
+        [
+          1953,
+          "focusin",
+          "articlePreview",
+          "",
+          true,
+          "articlePreview",
+          24
+        ],
+        [
+          1953,
+          "click",
+          "articlePreview",
+          "",
+          true,
+          "articlePreview",
+          24
+        ],
+        [
+          2176,
+          "focusin",
+          "returnToDraft",
+          "",
+          true,
+          "returnToDraft",
+          24
+        ],
+        [
+          2427,
+          "click",
+          "returnToDraft",
+          "",
+          true,
+          "returnToDraft",
+          24
+        ],
+        [
+          2428,
+          "focusin",
+          "articlePreview",
+          "",
+          true,
+          "articlePreview",
+          24
+        ],
+        [
+          2429,
+          "focusin",
+          "articleSource",
+          "",
+          true,
+          "articleSource",
+          24
+        ],
+        [
+          2429,
+          "test-focus-after-native-close",
+          "articleSource",
+          "",
+          true,
+          "articleSource",
+          24
+        ],
+        [
+          2445,
+          "close",
+          "articleProof",
+          "",
+          true,
+          "articleSource",
+          24
+        ],
+        [
+          2705,
+          "keydown",
+          "articleSource",
+          "Control",
+          true,
+          "articleSource",
+          24
+        ],
+        [
+          2713,
+          "keydown",
+          "articleSource",
+          "v",
+          true,
+          "articleSource",
+          24
+        ],
+        [
+          2735,
+          "input",
+          "articleSource",
+          "insertFromPaste",
+          true,
+          "articleSource",
+          29
+        ]
+      ]
+    }
+  },
+  {
+    "name": "ordinary Exit routes / no late user input",
+    "ok": true,
+    "result": [
+      [
+        "Escape",
+        "articlePreview"
+      ],
+      [
+        "Return",
+        "articlePreview"
+      ],
+      [
+        "Enter",
+        "articlePreview"
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 0",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 1",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 2",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 3",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 4",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 5",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 6",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 7",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 8",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "actual clipboard loop 9",
+    "ok": true,
+    "result": [
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "historyUndo",
+        "articleSource",
+        24
+      ],
+      [
+        "insertFromPaste",
+        "articleSource",
+        140027
+      ],
+      [
+        "deleteContentBackward",
+        "articleSource",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "native close event after re-opening proof",
+    "ok": true,
+    "result": [
+      [
+        1113,
+        "focusin",
+        "articlePreview",
+        "",
+        true,
+        "articlePreview",
+        24
+      ],
+      [
+        1113,
+        "click",
+        "articlePreview",
+        "",
+        true,
+        "articlePreview",
+        24
+      ],
+      [
+        1424,
+        "focusin",
+        "returnToDraft",
+        "",
+        true,
+        "returnToDraft",
+        24
+      ],
+      [
+        1585,
+        "click",
+        "returnToDraft",
+        "",
+        true,
+        "returnToDraft",
+        24
+      ],
+      [
+        1609,
+        "focusin",
+        "articlePreview",
+        "",
+        true,
+        "articlePreview",
+        24
+      ],
+      [
+        1631,
+        "focusin",
+        "returnToDraft",
+        "",
+        true,
+        "returnToDraft",
+        24
+      ],
+      [
+        1640,
+        "close",
+        "articleProof",
+        "",
+        true,
+        "returnToDraft",
+        24
+      ]
+    ]
+  }
+]

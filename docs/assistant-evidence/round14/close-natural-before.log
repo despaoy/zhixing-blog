@@ -1,0 +1,37 @@
+✔ budget editing 0: trusted clipboard paste, native undo and empty-field recovery (5564.96317ms)
+✔ budget editing 1: trusted clipboard paste, native undo and empty-field recovery (3167.521021ms)
+✔ budget editing 2: trusted clipboard paste, native undo and empty-field recovery (1778.046244ms)
+✔ budget editing 3: trusted clipboard paste, native undo and empty-field recovery (3861.905152ms)
+✖ budget editing 4: trusted clipboard paste, native undo and empty-field recovery (32781.629568ms)
+✔ budget editing 5: trusted clipboard paste, native undo and empty-field recovery (1778.177904ms)
+✔ budget editing 6: trusted clipboard paste, native undo and empty-field recovery (3029.351813ms)
+✔ budget editing 7: trusted clipboard paste, native undo and empty-field recovery (3577.955039ms)
+✔ budget editing 8: trusted clipboard paste, native undo and empty-field recovery (3843.409998ms)
+✔ budget editing 9: trusted clipboard paste, native undo and empty-field recovery (2840.439989ms)
+✔ budget editing 10: trusted clipboard paste, native undo and empty-field recovery (3081.269749ms)
+✔ budget editing 11: trusted clipboard paste, native undo and empty-field recovery (3281.865417ms)
+✔ budget editing 12: trusted clipboard paste, native undo and empty-field recovery (3538.696952ms)
+✔ budget editing 13: trusted clipboard paste, native undo and empty-field recovery (3481.872743ms)
+✔ budget editing 14: trusted clipboard paste, native undo and empty-field recovery (3816.196303ms)
+✔ budget editing 15: trusted clipboard paste, native undo and empty-field recovery (1901.168647ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82613.366685
+
+✖ failing tests:
+
+test at tests/render-budget.browser-cases.cjs:115:40
+✖ budget editing 4: trusted clipboard paste, native undo and empty-field recovery (32781.629568ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('[data-proof="body"]').filter({ hasText: '尚未撰写正文' }) to be visible
+
+      at TestContext.<anonymous> (tests/render-budget.browser-cases.cjs:155:77) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('[data-proof="body"]').filter({ hasText: '尚未撰写正文' }) to be visible` ]
+  }

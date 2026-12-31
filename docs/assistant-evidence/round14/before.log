@@ -1,0 +1,67 @@
+✖ budget matrix: three real surfaces at 320px, including recovery and local scroll (23472.540765ms)
+✖ budget long formula: an oversized single TeX remains complete at 320px and does not consume the next formula slot (1187.31139ms)
+✖ budget editing: trusted clipboard paste, native undo and empty-field recovery (1854.319723ms)
+✔ budget backups: actual UTF-8 downloads into an empty profile keep both over-budget bodies in their own stores (15342.353408ms)
+ℹ body UTF-16 units: 131073; UTF-8 body bytes: 387687; both restored, re-exported files byte-identical
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43412.72143
+
+✖ failing tests:
+
+test at tests/render-budget.browser-cases.cjs:76:3
+✖ budget matrix: three real surfaces at 320px, including recovery and local scroll (23472.540765ms)
+  AssertionError [ERR_ASSERTION]: #bodyPreview visible mode explanation
+
+  false !== true
+
+      at inspect (tests/render-budget.browser-cases.cjs:58:10)
+      at async TestContext.<anonymous> (tests/render-budget.browser-cases.cjs:81:7)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/render-budget.browser-cases.cjs:98:3
+✖ budget long formula: an oversized single TeX remains complete at 320px and does not consume the next formula slot (1187.31139ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (tests/render-budget.browser-cases.cjs:109:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/render-budget.browser-cases.cjs:115:3
+✖ budget editing: trusted clipboard paste, native undo and empty-field recovery (1854.319723ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (tests/render-budget.browser-cases.cjs:149:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
