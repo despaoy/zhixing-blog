@@ -1,0 +1,129 @@
+
+=== side-visit.log ===
+{"browser":"151.0.7922.34","mode":"candidate"}
+EVIDENCE {"name":"note","sameListVisit":true,"afterFreshBlankVisitReturn":0,"firstDraftStillRestorable":true}
+FAIL clean side visit must not silence first parked note on its own prior list {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/side-visit.cjs:25:11\n    at async run ([review]/side-visit.cjs:10:406)\n    at async [review]/side-visit.cjs:20:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:45747/#write"}
+EVIDENCE {"name":"article","sameListVisit":true,"afterFreshBlankVisitReturn":0,"firstDraftStillRestorable":true}
+FAIL clean side visit must not silence first parked article on its own prior list {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/side-visit.cjs:25:11\n    at async run ([review]/side-visit.cjs:10:406)\n    at async [review]/side-visit.cjs:20:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:45747/#compose"}
+{"pass":0,"fail":2}
+
+=== side-dirty-cancel.log ===
+{"browser":"151.0.7922.34","mode":"candidate"}
+EVIDENCE {"name":"note","sameListVisit":true,"afterFreshBlankVisitReturn":0,"firstDraftStillRestorable":true}
+FAIL clean side visit must not silence first parked note on its own prior list {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/side-dirty-cancel.cjs:27:11\n    at async run ([review]/side-dirty-cancel.cjs:10:406)\n    at async [review]/side-dirty-cancel.cjs:20:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:36669/#write"}
+EVIDENCE {"name":"article","sameListVisit":true,"afterFreshBlankVisitReturn":0,"firstDraftStillRestorable":true}
+FAIL clean side visit must not silence first parked article on its own prior list {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/side-dirty-cancel.cjs:27:11\n    at async run ([review]/side-dirty-cancel.cjs:10:406)\n    at async [review]/side-dirty-cancel.cjs:20:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:36669/#compose"}
+{"pass":0,"fail":2}
+
+=== before-same-hash.log ===
+{"browser":"151.0.7922.34","mode":"jump"}
+FAIL same-hash two-visit jump: cancelled article list → go(-2) original list with older note {"name":"TimeoutError","message":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n","stack":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n\n    at [review]/dual-and-320.cjs:32:324\n    at async run ([review]/dual-and-320.cjs:10:406)\n    at async [review]/dual-and-320.cjs:31:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:44253/#studio"}
+{"pass":0,"fail":1}
+
+=== truncate-before.log ===
+{"browser":"151.0.7922.34","mode":"before"}
+EVIDENCE {"name":"note","legacy":false,"follow":"cancel","replaced":5,"notice":0,"button":0,"originalRestored":true}
+FAIL modern note real forward-branch truncation, cancel {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/truncate-forward.cjs:60:10\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#write"}
+FAIL modern note real forward-branch truncation, clean {"name":"TimeoutError","message":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n","stack":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n\n    at [review]/truncate-forward.cjs:32:59\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#notebook"}
+EVIDENCE {"name":"note","legacy":false,"follow":"save","replaced":5,"notice":0,"button":0,"originalRestored":true}
+FAIL modern note real forward-branch truncation, save {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/truncate-forward.cjs:60:10\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#write"}
+EVIDENCE {"name":"article","legacy":false,"follow":"cancel","replaced":5,"notice":0,"button":0,"originalRestored":true}
+FAIL modern article real forward-branch truncation, cancel {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/truncate-forward.cjs:60:10\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#compose"}
+FAIL modern article real forward-branch truncation, clean {"name":"TimeoutError","message":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n","stack":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n\n    at [review]/truncate-forward.cjs:32:59\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#studio"}
+EVIDENCE {"name":"article","legacy":false,"follow":"save","replaced":5,"notice":0,"button":0,"originalRestored":true}
+FAIL modern article real forward-branch truncation, save {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/truncate-forward.cjs:60:10\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#compose"}
+EVIDENCE {"name":"note","legacy":true,"follow":"cancel","replaced":5,"notice":0,"button":0,"originalRestored":true}
+FAIL legacy note real forward-branch truncation, cancel {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/truncate-forward.cjs:60:10\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#write"}
+FAIL legacy note real forward-branch truncation, clean {"name":"TimeoutError","message":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n","stack":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n\n    at [review]/truncate-forward.cjs:32:59\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#notebook"}
+EVIDENCE {"name":"note","legacy":true,"follow":"save","replaced":5,"notice":0,"button":0,"originalRestored":true}
+FAIL legacy note real forward-branch truncation, save {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/truncate-forward.cjs:60:10\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#write"}
+EVIDENCE {"name":"article","legacy":true,"follow":"cancel","replaced":5,"notice":0,"button":0,"originalRestored":true}
+FAIL legacy article real forward-branch truncation, cancel {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/truncate-forward.cjs:60:10\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#compose"}
+FAIL legacy article real forward-branch truncation, clean {"name":"TimeoutError","message":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n","stack":"locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#returnNotice') to be visible\u001b[22m\n\n    at [review]/truncate-forward.cjs:32:59\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#studio"}
+EVIDENCE {"name":"article","legacy":true,"follow":"save","replaced":5,"notice":0,"button":0,"originalRestored":true}
+FAIL legacy article real forward-branch truncation, save {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/truncate-forward.cjs:60:10\n    at async run ([review]/truncate-forward.cjs:10:406)\n    at async [review]/truncate-forward.cjs:23:2","dialogs":[],"errors":[],"url":"http://127.0.0.1:37727/#compose"}
+{"pass":0,"fail":12}
+
+=== truncate-after.log ===
+{"browser":"151.0.7922.34","mode":"candidate"}
+EVIDENCE {"name":"note","legacy":false,"follow":"cancel","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern note real forward-branch truncation, cancel {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":false,"follow":"clean","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern note real forward-branch truncation, clean {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":false,"follow":"save","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern note real forward-branch truncation, save {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":false,"follow":"cancel","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern article real forward-branch truncation, cancel {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":false,"follow":"clean","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern article real forward-branch truncation, clean {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":false,"follow":"save","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern article real forward-branch truncation, save {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":true,"follow":"cancel","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy note real forward-branch truncation, cancel {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":true,"follow":"clean","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy note real forward-branch truncation, clean {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":true,"follow":"save","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy note real forward-branch truncation, save {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":true,"follow":"cancel","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy article real forward-branch truncation, cancel {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":true,"follow":"clean","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy article real forward-branch truncation, clean {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":true,"follow":"save","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy article real forward-branch truncation, save {"dialogs":[]}
+{"pass":12,"fail":0}
+
+=== archive-legacy.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+EVIDENCE {"legacy":false,"parkLeft":false,"before":0,"after":0,"btn":0}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":false,"parkLeft":false} {"dialogs":[]}
+EVIDENCE {"legacy":false,"parkLeft":true,"before":1,"after":1,"btn":1}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":false,"parkLeft":true} {"dialogs":[]}
+EVIDENCE {"legacy":true,"parkLeft":false,"before":0,"after":1,"btn":0}
+FAIL archive storage refresh after unreachable forward draft cut {"legacy":true,"parkLeft":false} {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n1 !== 0\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at [review]/archive-legacy.cjs:29:40\n    at async run ([review]/archive-legacy.cjs:10:406)\n    at async [review]/archive-legacy.cjs:19:69","dialogs":[],"errors":[],"url":"http://127.0.0.1:44163/#archive"}
+EVIDENCE {"legacy":true,"parkLeft":true,"before":1,"after":1,"btn":0}
+FAIL archive storage refresh after unreachable forward draft cut {"legacy":true,"parkLeft":true} {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/archive-legacy.cjs:29:70\n    at async run ([review]/archive-legacy.cjs:10:406)\n    at async [review]/archive-legacy.cjs:19:69","dialogs":[],"errors":[],"url":"http://127.0.0.1:44163/#archive"}
+{"pass":2,"fail":2}
+
+=== archive-native-before.log ===
+{"browser":"151.0.7922.34","mode":"before"}
+EVIDENCE {"legacy":false,"parkLeft":false,"before":0,"after":0,"btn":0,"dialogs":["beforeunload"]}
+FAIL archive storage refresh after unreachable forward draft cut {"legacy":false,"parkLeft":false} {"name":"AssertionError","message":"no reachable input must not produce a native unload prompt\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n","stack":"AssertionError [ERR_ASSERTION]: no reachable input must not produce a native unload prompt\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n\n    at [review]/archive-legacy.cjs:30:9\n    at async run ([review]/archive-legacy.cjs:10:406)\n    at async [review]/archive-legacy.cjs:19:69","dialogs":["beforeunload"],"errors":[],"url":"http://127.0.0.1:41715/#archive"}
+EVIDENCE {"legacy":false,"parkLeft":true,"before":1,"after":1,"btn":1,"dialogs":[]}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":false,"parkLeft":true} {"dialogs":[]}
+EVIDENCE {"legacy":true,"parkLeft":false,"before":0,"after":1,"btn":0,"dialogs":["beforeunload"]}
+FAIL archive storage refresh after unreachable forward draft cut {"legacy":true,"parkLeft":false} {"name":"AssertionError","message":"no reachable input must not produce a native unload prompt\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n","stack":"AssertionError [ERR_ASSERTION]: no reachable input must not produce a native unload prompt\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n\n    at [review]/archive-legacy.cjs:30:9\n    at async run ([review]/archive-legacy.cjs:10:406)\n    at async [review]/archive-legacy.cjs:19:69","dialogs":["beforeunload"],"errors":[],"url":"http://127.0.0.1:41715/#archive"}
+EVIDENCE {"legacy":true,"parkLeft":true,"before":1,"after":1,"btn":0,"dialogs":[]}
+FAIL archive storage refresh after unreachable forward draft cut {"legacy":true,"parkLeft":true} {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n0 !== 1\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at [review]/archive-legacy.cjs:31:70\n    at async run ([review]/archive-legacy.cjs:10:406)\n    at async [review]/archive-legacy.cjs:19:69","dialogs":[],"errors":[],"url":"http://127.0.0.1:41715/#archive"}
+{"pass":1,"fail":3}
+
+=== archive-trace2.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+TRACE {"legacy":false,"parkLeft":false,"count":1,"trace":[["add","#write","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["remove","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"],["remove","#write","e=>{if(live())warnDocumentExit(e)}"]]}
+EVIDENCE {"legacy":false,"parkLeft":false,"before":0,"after":0,"btn":0,"dialogs":["beforeunload"]}
+FAIL archive storage refresh after unreachable forward draft cut {"legacy":false,"parkLeft":false} {"name":"AssertionError","message":"no reachable input must not produce a native unload prompt\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n","stack":"AssertionError [ERR_ASSERTION]: no reachable input must not produce a native unload prompt\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n\n    at [review]/archive-trace.cjs:35:9\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async run ([review]/archive-trace.cjs:10:406)\n    at async [review]/archive-trace.cjs:19:69","dialogs":["beforeunload"],"errors":[],"url":"http://127.0.0.1:41401/#archive"}
+TRACE {"legacy":false,"parkLeft":true,"count":2,"trace":[["add","#write","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["remove","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"],["remove","#write","e=>{if(live())warnDocumentExit(e)}"],["add","#write","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["remove","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"],["remove","#write","e=>{if(live())warnDocumentExit(e)}"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"],["remove","#archive","e=>{if(live())warnDocumentExit(e)}"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"]]}
+EVIDENCE {"legacy":false,"parkLeft":true,"before":1,"after":1,"btn":1,"dialogs":[]}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":false,"parkLeft":true} {"dialogs":[]}
+TRACE {"legacy":true,"parkLeft":false,"count":1,"trace":[["add","#write","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["remove","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"],["remove","#write","e=>{if(live())warnDocumentExit(e)}"]]}
+EVIDENCE {"legacy":true,"parkLeft":false,"before":0,"after":0,"btn":0,"dialogs":["beforeunload"]}
+FAIL archive storage refresh after unreachable forward draft cut {"legacy":true,"parkLeft":false} {"name":"AssertionError","message":"no reachable input must not produce a native unload prompt\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n","stack":"AssertionError [ERR_ASSERTION]: no reachable input must not produce a native unload prompt\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n\n    at [review]/archive-trace.cjs:35:9\n    at async run ([review]/archive-trace.cjs:10:406)\n    at async [review]/archive-trace.cjs:19:69","dialogs":["beforeunload"],"errors":[],"url":"http://127.0.0.1:41401/#archive"}
+TRACE {"legacy":true,"parkLeft":true,"count":2,"trace":[["add","#write","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["remove","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"],["remove","#write","e=>{if(live())warnDocumentExit(e)}"],["add","#write","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["remove","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","function warn(event){\n  if(!atRisk())return;\n  withdraw();\n  // Saving an unchanged existing form can queue, t"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"],["remove","#write","e=>{if(live())warnDocumentExit(e)}"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"],["remove","#archive","e=>{if(live())warnDocumentExit(e)}"],["add","#archive","e=>{if(live())warnDocumentExit(e)}"]]}
+EVIDENCE {"legacy":true,"parkLeft":true,"before":1,"after":1,"btn":1,"dialogs":[]}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":true,"parkLeft":true} {"dialogs":[]}
+{"pass":2,"fail":2}
+
+=== focused-before.log ===
+{"browser":"151.0.7922.34","mode":"before"}
+EVIDENCE note {"dialogs":["beforeunload"]}
+FAIL real Back with caret in dirty note, then unrelated page has no unload {"name":"AssertionError","message":"Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'beforeunload'\n+ ]\n- []\n\n    at [review]/focused-back.cjs:22:81\n    at async run ([review]/focused-back.cjs:10:406)\n    at async [review]/focused-back.cjs:19:25","dialogs":["beforeunload"],"errors":[],"url":"http://127.0.0.1:32941/#about"}
+EVIDENCE article {"dialogs":[]}
+PASS real Back with caret in dirty article, then unrelated page has no unload {"dialogs":[]}
+{"pass":1,"fail":1}
+
+=== rapid-legacy.log ===
+{"browser":"151.0.7922.34","mode":"before"}
+EVIDENCE {"legacy":false,"button":0,"safeNoButton":true}
+PASS controlled rapid real hash clicks before route delivery {"legacy":false} {"dialogs":[]}
+EVIDENCE {"legacy":true,"button":1,"dest":"#about"}
+FAIL controlled rapid real hash clicks before route delivery {"legacy":true} {"name":"AssertionError","message":"Expected values to be strictly equal:\n\n'#about' !== '#write'\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'#about' !== '#write'\n\n    at [review]/rapid-legacy.cjs:25:224\n    at async run ([review]/rapid-legacy.cjs:10:406)\n    at async [review]/rapid-legacy.cjs:19:34","dialogs":[],"errors":[],"url":"http://127.0.0.1:33113/#about"}
+{"pass":1,"fail":1}

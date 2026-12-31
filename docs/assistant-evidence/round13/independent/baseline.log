@@ -1,0 +1,28 @@
+
+=== before.log ===
+Real Chromium 151.0.7922.34 mode before
+{"case":"volatile-write-new back","list":{"hash":"#notebook","focus":"<h2 tabindex=\"-1\">我的私人笔记</h2>","heading":"我的私人笔记","notices":[],"state":{"zxVisit":"45cff457-aec1-4be5-95af-1e3709ff812e-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"volatile-write-new","dialogs":[]}
+{"case":"volatile-write-new reload","list":{"hash":"#notebook","focus":"<h2 tabindex=\"-1\">我的私人笔记</h2>","heading":"我的私人笔记","notices":[],"state":{"zxVisit":"7742df10-bb10-41ef-8150-f1689ff43581-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"","dialogs":[]}
+{"case":"volatile-write-new close","list":{"hash":"#notebook","focus":"<h2 tabindex=\"-1\">我的私人笔记</h2>","heading":"我的私人笔记","notices":[],"state":{"zxVisit":"2b4d4132-d862-4248-a92b-c20be3ee187d-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"","dialogs":[]}
+{"case":"volatile-write-existing back","list":{"hash":"#notebook","focus":"<h2 tabindex=\"-1\">我的私人笔记</h2>","heading":"我的私人笔记","notices":[],"state":{"zxVisit":"a3991059-4e11-42fc-b8fc-d47aa8c53664-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"volatile-write-existing","dialogs":[]}
+{"case":"volatile-write-existing reload","list":{"hash":"#notebook","focus":"<h2 tabindex=\"-1\">我的私人笔记</h2>","heading":"我的私人笔记","notices":[],"state":{"zxVisit":"a2f9adb7-a6e8-43cb-84d5-789ddf8636d3-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"note original","dialogs":[]}
+{"case":"volatile-write-existing close","list":{"hash":"#notebook","focus":"<h2 tabindex=\"-1\">我的私人笔记</h2>","heading":"我的私人笔记","notices":[],"state":{"zxVisit":"bdec4fd3-f940-49c5-a9bc-7c65d30b7dec-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"note original","dialogs":[]}
+{"case":"volatile-compose-new back","list":{"hash":"#studio","focus":"<h2 tabindex=\"-1\">文章草稿箱</h2>","heading":"文章草稿箱","notices":["只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"21f92070-53a3-4b2c-92b8-85e24fbaa7ce-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"volatile-compose-new","dialogs":[]}
+{"case":"volatile-compose-new reload","list":{"hash":"#studio","focus":"<h2 tabindex=\"-1\">文章草稿箱</h2>","heading":"文章草稿箱","notices":["只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"43ff6101-c314-4b67-bbaa-d5d8da5c62a8-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"","dialogs":[]}
+{"case":"volatile-compose-new close","list":{"hash":"#studio","focus":"<h2 tabindex=\"-1\">文章草稿箱</h2>","heading":"文章草稿箱","notices":["只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"94ec68d5-469b-45ef-b7c4-a4fba6a68e0c-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"","dialogs":[]}
+{"case":"volatile-compose-existing back","list":{"hash":"#studio","focus":"<h2 tabindex=\"-1\">文章草稿箱</h2>","heading":"文章草稿箱","notices":["只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"4275d3e9-d5e1-40b6-917c-830627b85bae-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"volatile-compose-existing","dialogs":[]}
+{"case":"volatile-compose-existing reload","list":{"hash":"#studio","focus":"<h2 tabindex=\"-1\">文章草稿箱</h2>","heading":"文章草稿箱","notices":["只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"e915d538-9a87-4543-8631-88c769791e30-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"article original","dialogs":[]}
+{"case":"volatile-compose-existing close","list":{"hash":"#studio","focus":"<h2 tabindex=\"-1\">文章草稿箱</h2>","heading":"文章草稿箱","notices":["只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"981edbdd-b954-4d9e-8b4f-b9ff60ba76ac-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"article original","dialogs":[]}
+{"control":"save","f":"#write/local-rr","dialogs":[],"stored":true}
+{"control":"cancel","f":"#write/local-rr","dialogs":[],"stored":false}
+{"control":"revert","f":"#write/local-rr","dialogs":[],"stored":false}
+{"control":"save","f":"#compose/pub-rr","dialogs":[],"stored":true}
+{"control":"cancel","f":"#compose/pub-rr","dialogs":[],"stored":false}
+{"control":"revert","f":"#compose/pub-rr","dialogs":[],"stored":false}
+{"multi":"article + note: Back ×3, Forward ×2, rapidly queued Back/Forward","dialogs":[],"final":"volatile-compose-existing"}
+
+=== baseline-extra.log ===
+{"browser":"151.0.7922.34","mode":"baseline"}
+PASS two independent new note visits with identical URL, cancel newer only {"dialogs":[]}
+PASS two independent new article visits with identical URL, cancel newer only {"dialogs":[]}
+{"pass":2,"fail":0}

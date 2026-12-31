@@ -1,0 +1,21 @@
+✔ parked editor: two new visits with identical hashes and rapid traversal 私人笔记 (2059.170558ms)
+✖ parked editor: two new visits with identical hashes and rapid traversal 文章草稿 (31351.926585ms)
+✔ parked editor: verified direct-list Back without Navigation API (2081.838603ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36076.218958
+
+✖ failing tests:
+
+test at tests/parked-editor.browser-cases.cjs:54:3
+✖ parked editor: two new visits with identical hashes and rapid traversal 文章草稿 (31351.926585ms)
+  page.waitForFunction: Timeout 30000ms exceeded.
+      at TestContext.<anonymous> (./tests/parked-editor.browser-cases.cjs:79:49) {
+    name: 'TimeoutError',
+    log: []
+  }

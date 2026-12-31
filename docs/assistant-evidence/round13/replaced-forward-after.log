@@ -1,0 +1,6 @@
+{"browser":"151.0.7922.34","mode":"candidate"}
+EVIDENCE {"name":"note","sameListVisit":true,"afterNewerDiscard":1,"firstDraftStillRestorable":true}
+PASS discarding newer dirty visit must not silence first parked note on its own prior list {"dialogs":[]}
+EVIDENCE {"name":"article","sameListVisit":true,"afterNewerDiscard":1,"firstDraftStillRestorable":true}
+PASS discarding newer dirty visit must not silence first parked article on its own prior list {"dialogs":[]}
+{"pass":2,"fail":0}

@@ -1,0 +1,148 @@
+
+=== delivery-archive.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+EVIDENCE {"legacy":false,"parkLeft":false,"before":0,"after":0,"btn":0,"dialogs":[]}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":false,"parkLeft":false} {"dialogs":[]}
+EVIDENCE {"legacy":false,"parkLeft":true,"before":1,"after":1,"btn":1,"dialogs":[]}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":false,"parkLeft":true} {"dialogs":[]}
+EVIDENCE {"legacy":true,"parkLeft":false,"before":0,"after":0,"btn":0,"dialogs":[]}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":true,"parkLeft":false} {"dialogs":[]}
+EVIDENCE {"legacy":true,"parkLeft":true,"before":1,"after":1,"btn":1,"dialogs":[]}
+PASS archive storage refresh after unreachable forward draft cut {"legacy":true,"parkLeft":true} {"dialogs":[]}
+{"pass":4,"fail":0}
+
+=== delivery-crossdoc.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+PASS cross document positive BFCache baseline {"dialogs":[]}
+PASS real document departure on protected list then Back: note {"dialogs":["beforeunload"]}
+PASS real document departure on protected list then Back: article {"dialogs":["beforeunload"]}
+BFCACHE [{"case":"eligible clean document baseline","ev":[false]},{"case":"note","ev":[false],"backToOriginalEditor":""},{"case":"article","ev":[false],"backToOriginalEditor":""}]
+{"pass":3,"fail":0}
+
+=== delivery-dual.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+PASS two parked, reload confirm discards both - original visits are distinct {"dialogs":["beforeunload"]}
+PASS two parked, close confirm discards both - original visits are distinct {"dialogs":["beforeunload"]}
+PASS no Navigation API: newer forward-only editor gets no wrong Back; earlier direct Back receipt stays exact {"dialogs":[]}
+GEOM note {"focus":"returnNotice","rect":{"top":200.1875,"bottom":339.6875,"left":10,"right":310},"width":320,"height":640}
+PASS 320px departure: warning fully visible, actual focus and next Tab to return note {"dialogs":[]}
+GEOM article {"focus":"returnNotice","rect":{"top":233.1875,"bottom":372.6875,"left":10,"right":310},"width":320,"height":640}
+PASS 320px departure: warning fully visible, actual focus and next Tab to return article {"dialogs":[]}
+PASS same-hash two-visit jump: cancelled article list → go(-2) original list with older note {"dialogs":[]}
+{"pass":6,"fail":0}
+
+=== delivery-file.log ===
+{"browser":"151.0.7922.34","mode":"candidate"}
+FOCUS note <aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type="button" class="smallbutton" id="returnEdit">返回编辑</button></aside>
+PASS real reload native Stay, return button and Leave for note {"dialogs":["beforeunload","beforeunload"]}
+FOCUS note <aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type="button" class="smallbutton" id="returnEdit">返回编辑</button></aside>
+PASS real close native Stay, return button and Leave for note {"dialogs":["beforeunload","beforeunload"]}
+PASS legacy without Navigation API: clicked list, return via real browser history note {"dialogs":[]}
+PASS do not carry loss dialog into unrelated routes, fresh editor, or explicit cancel note {"dialogs":[]}
+FOCUS article <aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type="button" class="smallbutton" id="returnEdit">返回编辑</button></aside>
+PASS real reload native Stay, return button and Leave for article {"dialogs":["beforeunload","beforeunload"]}
+FOCUS article <aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type="button" class="smallbutton" id="returnEdit">返回编辑</button></aside>
+PASS real close native Stay, return button and Leave for article {"dialogs":["beforeunload","beforeunload"]}
+PASS legacy without Navigation API: clicked list, return via real browser history article {"dialogs":[]}
+PASS do not carry loss dialog into unrelated routes, fresh editor, or explicit cancel article {"dialogs":[]}
+{"pass":8,"fail":0}
+
+=== delivery-focus.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+EVIDENCE note {"dialogs":[]}
+PASS real Back with caret in dirty note, then unrelated page has no unload {"dialogs":[]}
+EVIDENCE article {"dialogs":[]}
+PASS real Back with caret in dirty article, then unrelated page has no unload {"dialogs":[]}
+{"pass":2,"fail":0}
+
+=== delivery-main.log ===
+{"browser":"151.0.7922.34","mode":"candidate"}
+PASS two independent new note visits with identical URL, cancel newer only {"dialogs":[]}
+PASS two independent new article visits with identical URL, cancel newer only {"dialogs":[]}
+FOCUS note <aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type="button" class="smallbutton" id="returnEdit">返回编辑</button></aside>
+PASS real reload native Stay, return button and Leave for note {"dialogs":["beforeunload","beforeunload"]}
+FOCUS note <aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type="button" class="smallbutton" id="returnEdit">返回编辑</button></aside>
+PASS real close native Stay, return button and Leave for note {"dialogs":["beforeunload","beforeunload"]}
+PASS legacy without Navigation API: clicked list, return via real browser history note {"dialogs":[]}
+PASS do not carry loss dialog into unrelated routes, fresh editor, or explicit cancel note {"dialogs":[]}
+FOCUS article <aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type="button" class="smallbutton" id="returnEdit">返回编辑</button></aside>
+PASS real reload native Stay, return button and Leave for article {"dialogs":["beforeunload","beforeunload"]}
+FOCUS article <aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type="button" class="smallbutton" id="returnEdit">返回编辑</button></aside>
+PASS real close native Stay, return button and Leave for article {"dialogs":["beforeunload","beforeunload"]}
+PASS legacy without Navigation API: clicked list, return via real browser history article {"dialogs":[]}
+PASS do not carry loss dialog into unrelated routes, fresh editor, or explicit cancel article {"dialogs":[]}
+{"pass":10,"fail":0}
+
+=== delivery-matrix.log ===
+Real Chromium 151.0.7922.34 mode candidate
+{"case":"volatile-write-new back","list":{"hash":"#notebook","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"我的私人笔记","notices":["私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。"],"state":{"zxVisit":"3930b604-928f-4962-9b5f-e723a3991143-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"volatile-write-new","dialogs":[]}
+{"case":"volatile-write-new reload","list":{"hash":"#notebook","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"我的私人笔记","notices":["私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。"],"state":{"zxVisit":"113ddcbd-4966-4b1f-9e48-13a057fa9618-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"","dialogs":["beforeunload"]}
+{"case":"volatile-write-new close","list":{"hash":"#notebook","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"我的私人笔记","notices":["私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。"],"state":{"zxVisit":"cde34b74-fa84-459b-bf67-2f290f6c879d-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"","dialogs":["beforeunload"]}
+{"case":"volatile-write-existing back","list":{"hash":"#notebook","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。若原笔记已在其他页更改或删除，返回时以最新记录为准。</p><button type=\"","heading":"我的私人笔记","notices":["私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。若原笔记已在其他页更改或删除，返回时以最新记录为准。"],"state":{"zxVisit":"977052b8-b656-4567-8adc-e02d2700d737-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"volatile-write-existing","dialogs":[]}
+{"case":"volatile-write-existing reload","list":{"hash":"#notebook","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。若原笔记已在其他页更改或删除，返回时以最新记录为准。</p><button type=\"","heading":"我的私人笔记","notices":["私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。若原笔记已在其他页更改或删除，返回时以最新记录为准。"],"state":{"zxVisit":"ce56e0d8-458a-4cd8-8617-d25888928aa9-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"note original","dialogs":["beforeunload"]}
+{"case":"volatile-write-existing close","list":{"hash":"#notebook","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。若原笔记已在其他页更改或删除，返回时以最新记录为准。</p><button type=\"","heading":"我的私人笔记","notices":["私人笔记有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。若原笔记已在其他页更改或删除，返回时以最新记录为准。"],"state":{"zxVisit":"166530f5-401e-41e2-abca-d96f134feb12-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"note original","dialogs":["beforeunload"]}
+{"case":"volatile-compose-new back","list":{"hash":"#studio","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"文章草稿箱","notices":["文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。","只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"7e0072eb-1781-4496-84c8-e76af357062a-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"volatile-compose-new","dialogs":[]}
+{"case":"volatile-compose-new reload","list":{"hash":"#studio","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"文章草稿箱","notices":["文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。","只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"257babae-eafe-4fb4-b7e0-c711b0e8a132-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"","dialogs":["beforeunload"]}
+{"case":"volatile-compose-new close","list":{"hash":"#studio","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"文章草稿箱","notices":["文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。","只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"37995173-0ddd-47a6-941c-2ae8f0505bf4-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"","dialogs":["beforeunload"]}
+{"case":"volatile-compose-existing back","list":{"hash":"#studio","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"文章草稿箱","notices":["文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。","只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"ce4ad95a-d345-4318-8d14-cd00ee4af7f3-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"volatile-compose-existing","dialogs":[]}
+{"case":"volatile-compose-existing reload","list":{"hash":"#studio","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"文章草稿箱","notices":["文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。","只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"dd69873b-b6da-4c9c-94ea-81526410e161-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"article original","dialogs":["beforeunload"]}
+{"case":"volatile-compose-existing close","list":{"hash":"#studio","focus":"<aside id=\"returnNotice\" class=\"notice\" tabindex=\"-1\" aria-labelledby=\"returnRisk\"><p id=\"returnRisk\">文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。</p><button type=\"button\" class=\"smallbutton","heading":"文章草稿箱","notices":["文章草稿有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。","只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。"],"state":{"zxVisit":"26d1b60f-2ba3-4a14-8326-c2da29e8941a-2"},"session":{},"localKeys":["zx-theme","zx-drafts","zx-article-drafts-v1"]},"result":"article original","dialogs":["beforeunload"]}
+{"control":"save","f":"#write/local-rr","dialogs":[],"stored":true}
+{"control":"cancel","f":"#write/local-rr","dialogs":[],"stored":false}
+{"control":"revert","f":"#write/local-rr","dialogs":[],"stored":false}
+{"control":"save","f":"#compose/pub-rr","dialogs":[],"stored":true}
+{"control":"cancel","f":"#compose/pub-rr","dialogs":[],"stored":false}
+{"control":"revert","f":"#compose/pub-rr","dialogs":[],"stored":false}
+{"multi":"article + note: Back ×3, Forward ×2, rapidly queued Back/Forward","dialogs":[],"final":"volatile-compose-existing"}
+
+=== delivery-rapid.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+EVIDENCE {"legacy":false,"button":0,"safeNoButton":true}
+PASS controlled rapid real hash clicks before route delivery {"legacy":false} {"dialogs":[]}
+EVIDENCE {"legacy":true,"button":0,"safeNoButton":true}
+PASS controlled rapid real hash clicks before route delivery {"legacy":true} {"dialogs":[]}
+{"pass":2,"fail":0}
+
+=== delivery-side-clean.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+EVIDENCE {"name":"note","sameListVisit":true,"afterFreshBlankVisitReturn":1,"firstDraftStillRestorable":true}
+PASS clean side visit must not silence first parked note on its own prior list {"dialogs":[]}
+EVIDENCE {"name":"article","sameListVisit":true,"afterFreshBlankVisitReturn":1,"firstDraftStillRestorable":true}
+PASS clean side visit must not silence first parked article on its own prior list {"dialogs":[]}
+{"pass":2,"fail":0}
+
+=== delivery-side-dirty.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+EVIDENCE {"name":"note","sameListVisit":true,"afterNewerDiscard":1,"firstDraftStillRestorable":true}
+PASS discarding newer dirty visit must not silence first parked note on its own prior list {"dialogs":[]}
+EVIDENCE {"name":"article","sameListVisit":true,"afterNewerDiscard":1,"firstDraftStillRestorable":true}
+PASS discarding newer dirty visit must not silence first parked article on its own prior list {"dialogs":[]}
+{"pass":2,"fail":0}
+
+=== delivery-truncate.log ===
+{"browser":"151.0.7922.34","mode":"final"}
+EVIDENCE {"name":"note","legacy":false,"follow":"cancel","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern note real forward-branch truncation, cancel {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":false,"follow":"clean","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern note real forward-branch truncation, clean {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":false,"follow":"save","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern note real forward-branch truncation, save {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":false,"follow":"cancel","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern article real forward-branch truncation, cancel {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":false,"follow":"clean","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern article real forward-branch truncation, clean {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":false,"follow":"save","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS modern article real forward-branch truncation, save {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":true,"follow":"cancel","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy note real forward-branch truncation, cancel {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":true,"follow":"clean","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy note real forward-branch truncation, clean {"dialogs":[]}
+EVIDENCE {"name":"note","legacy":true,"follow":"save","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy note real forward-branch truncation, save {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":true,"follow":"cancel","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy article real forward-branch truncation, cancel {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":true,"follow":"clean","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy article real forward-branch truncation, clean {"dialogs":[]}
+EVIDENCE {"name":"article","legacy":true,"follow":"save","replaced":5,"notice":1,"button":1,"originalRestored":true}
+PASS legacy article real forward-branch truncation, save {"dialogs":[]}
+{"pass":12,"fail":0}
