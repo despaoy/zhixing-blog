@@ -96,3 +96,9 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .article-backup{margin-block-start:2rem;border-block-start:1px solid var(--line);min-width:0}
 .article-backup input[type="file"]{display:block;max-width:100%;margin:.45rem 0}
 .article-backup .studio-actions{margin-block:.65rem}
+
+.md-import label{display:block;font-weight:600}
+.md-import :is(input:not([type="file"]),textarea){width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);padding:.5rem .65rem;margin:.25rem 0 .7rem}
+.md-import textarea{font: .9rem/1.5 monospace;resize:vertical}
+.md-import #mdCancel{margin:.5rem 0}
+.md-import [hidden]{display:none}

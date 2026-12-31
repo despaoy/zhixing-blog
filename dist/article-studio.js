@@ -71,9 +71,11 @@
     const expectedHash = location.hash;
     const bind = options => backup.bind({readStore,locked,write,downloadData,...options});
     if (page === "studio") {
+      const markdownImport = globalThis.ZXArticleMarkdownImport;
       el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
         <p class="muted">${note} 私人笔记不会自动带入。要带走单篇 Markdown 源稿，请打开对应的草稿。</p>${scopeHelp}
         <div class="studio-actions"><a class="primary" href="#compose">＋ 新建文章草稿</a><a class="smallbutton" href="#notebook">查看私人笔记</a></div>
+        ${markdownImport.markup}
         <h3>待编辑的草稿</h3><div class="studio-filters" role="search" aria-label="查找本机文章草稿">
         <label>关键词<input id="studioQuery" type="search" autocomplete="off" spellcheck="false" placeholder="标题、分类、摘要或正文"></label>
         <label>草稿分类<select id="studioCategory"></select></label>
@@ -135,8 +137,9 @@
         categories(); render(); search.focus();
       };
       refresh();
-      bind({live:() => location.hash === expectedHash, dirty:() => false, refresh});
-      return { refresh };
+      const live = () => location.hash === expectedHash;
+      bind({live, dirty:() => false, refresh});
+      return { refresh, dispose: markdownImport.bind({live,save,refresh}) };
     }
     let base = null, initialError = "";
     try { const db = readStore(); base = db.articles.find(a => a.id === id) || null; }

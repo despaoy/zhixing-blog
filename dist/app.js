@@ -357,6 +357,7 @@ function rememberView(){
  if(!view)return;
  view.y=window.scrollY||0;
  if(listPages.includes(view.page)){view.category=category;view.query=query;scopes[listScope]={category,query}}
+ studioController?.dispose?.();
  if(studioController?.snapshot)view.articleInput=studioController.snapshot();
  if(activeEditor)view.unsaved=activeEditor.snapshot();
 }
