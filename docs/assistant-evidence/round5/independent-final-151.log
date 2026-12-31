@@ -1,0 +1,12 @@
+Browser 151.0.7922.34
+["Create using UI, isolated public counts/search/archives; keyboard proof returns to unsaved text; refreshing saved editor; no upload","ok"]
+quota filler chars 5242333
+["Real localStorage quota exception (fills isolated origin) leaves 2 stores unchanged; retry after freeing space succeeds","ok"]
+["Malformed and duplicated-ID stores are fail-closed; preview and private notes stay independent","ok"]
+["Stale real second tab edit: winner version and loser buffer retained; preview shows own buffer not private note","ok"]
+["Metadata-only CRLF preservation, two successive body edits undoing back to original content on same mounted editor","ok"]
+["Queued save → cancel while lock held; Back restores persisted version; distinct origin untouched","ok"]
+["Independent store identities with equal IDs: #post reads only private note, studio proof reads only draft; public list remains clean","ok"]
+["Navigation history continuation does not serialize draft text into history.state or URLs; explicit cancel→immediate Back discards it","ok"]
+["Fresh isolated browser context: private and draft direct links do not retrieve any record","ok"]
+[["Create using UI, isolated public counts/search/archives; keyboard proof returns to unsaved text; refreshing saved editor; no upload","ok"],["Real localStorage quota exception (fills isolated origin) leaves 2 stores unchanged; retry after freeing space succeeds","ok"],["Malformed and duplicated-ID stores are fail-closed; preview and private notes stay independent","ok"],["Stale real second tab edit: winner version and loser buffer retained; preview shows own buffer not private note","ok"],["Metadata-only CRLF preservation, two successive body edits undoing back to original content on same mounted editor","ok"],["Queued save → cancel while lock held; Back restores persisted version; distinct origin untouched","ok"],["Independent store identities with equal IDs: #post reads only private note, studio proof reads only draft; public list remains clean","ok"],["Navigation history continuation does not serialize draft text into history.state or URLs; explicit cancel→immediate Back discards it","ok"],["Fresh isolated browser context: private and draft direct links do not retrieve any record","ok"]]
