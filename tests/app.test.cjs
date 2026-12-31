@@ -1,0 +1,255 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const source = fs.readFileSync(path.join(__dirname, '../dist/app.js'), 'utf8');
+const key = 'zx-drafts';
+function note(id, title = id) {
+  return { id, title, body: '正文', category: '生活日常', summary: '摘要', tags: ['生活'], date: '2026-12-18', local: true };
+}
+function memoryStorage(raw) {
+  const map = new Map(raw === undefined ? [] : [[key, raw]]);
+  return {
+    failWrite: false, failRead: false,
+    getItem(name) {
+      if (this.failRead && name === key) throw Error('read blocked');
+      return map.has(name) ? map.get(name) : null;
+    },
+    setItem(name, value) {
+      if (this.failWrite && name === key) throw Error('write blocked');
+      map.set(name, value);
+    },
+  };
+}
+// Execute the real application script and its DOM event handlers. This small
+// DOM double implements only APIs used by app.js; it is not a browser/layout test.
+function session(storage, initialHash = '', locks) {
+  const elements = [];
+  const listeners = {};
+  const downloads = [];
+  let hash = initialHash;
+  function make(tag = 'div', attrs = {}, parent = null) {
+    const value = {
+      tag, id: attrs.id, dataset: {}, parent, value: attrs.value || '',
+      textContent: '', hidden: false, disabled: false, attrs: {},
+      classList: { toggle() {} },
+      setAttribute(name, val) { this.attrs[name] = String(val); },
+      addEventListener(name, fn) { this['on' + name] = fn; },
+      append(...children) { for (const c of children) if (typeof c === 'object') c.parent = this; },
+      before() {},
+      querySelector(selector) { return selector === 'button[type=submit]' ? elements.find(x => x.parent && x.tag === 'button' && x.attrs.type === 'submit') : null; },
+      click() { if (this.tag === 'a' && this.download) downloads.push(downloads.blobs.get(this.href)); return this.onclick?.(); },
+    };
+    for (const [name, val] of Object.entries(attrs)) {
+      if (name.startsWith('data-')) value.dataset[name.slice(5)] = val;
+      value.attrs[name] = val;
+    }
+    Object.defineProperty(value, 'innerHTML', {
+      get() { return this.html || ''; },
+      set(html) {
+        this.html = html;
+        const owned = el => el.parent === this || (el.parent && owned(el.parent));
+        for (let i = elements.length - 1; i >= 0; i--) if (owned(elements[i])) elements.splice(i, 1);
+        for (const match of html.matchAll(/<([a-z]+)([^>]*)>/g)) {
+          const attrs = Object.fromEntries([...match[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
+          if (attrs.id || attrs['data-delete'] || attrs['data-cat'] || attrs.type === 'submit') make(match[1], attrs, this);
+        }
+      }
+    });
+    elements.push(value);
+    return value;
+  }
+  for (const id of ['content', 'crumb', 'theme']) make('div', { id });
+  const doc = {
+    documentElement: { dataset: {} },
+    createElement: tag => make(tag),
+    getElementById: id => elements.find(e => e.id === id) || null,
+    querySelectorAll: selector => selector === '[data-delete]' ? elements.filter(e => e.dataset.delete)
+      : selector === '.chip' ? elements.filter(e => e.attrs.class === 'chip') : [],
+  };
+  let nextUrl = 0;
+  downloads.blobs = new Map();
+  const location = {};
+  Object.defineProperty(location, 'hash', { get: () => hash, set: v => { hash = v.startsWith('#') ? v : '#' + v; } });
+  const context = vm.createContext({
+    document: doc, localStorage: storage, location, navigator: { locks }, crypto: globalThis.crypto,
+    window: { scrollTo() {}, addEventListener(name, fn) { listeners[name] = fn; } },
+    alert: () => {}, confirm: () => true,
+    Blob, URL: { createObjectURL(blob) { const id = 'blob:' + ++nextUrl; downloads.blobs.set(id, blob); return id; }, revokeObjectURL() {} },
+    setTimeout: fn => fn(),
+  });
+  vm.runInContext(source, context);
+  const dom = id => doc.getElementById(id);
+  return {
+    go(value) { location.hash = value; listeners.hashchange(); },
+    field(id) { return dom(id).value; },
+    edit(title) {
+      dom('title').value = title;
+      dom('category').value = '生活日常';
+      dom('body').value = '正文 ' + title;
+    },
+    async submit() { await dom('editor').onsubmit({ preventDefault() {} }); },
+    async remove(id) { await doc.querySelectorAll('[data-delete]').find(el => el.dataset.delete === id).onclick(); },
+    // The marked notice can have its text split across span/button children.
+    notice(substring) { return elements.some(e => !e.hidden && typeof e.textContent === 'string' && e.textContent.includes(substring)); },
+    button(text) { return elements.find(e => e.tag === 'button' && e.textContent === text); },
+    storageChanged() { listeners.storage?.({ key }); },
+    content() { return dom('content').innerHTML; },
+    crumb() { return dom('crumb').textContent; },
+    hash() { return location.hash; },
+    downloads,
+  };
+}
+const stored = storage => JSON.parse(storage.getItem(key));
+
+test('independent notes added from already-open tabs both survive', async () => {
+  const storage = memoryStorage();
+  const a = session(storage, '#write'), b = session(storage, '#write');
+  a.edit('A'); b.edit('B');
+  await a.submit();
+  await b.submit();
+  assert.deepEqual(stored(storage).map(n => n.title).sort(), ['A', 'B']);
+});
+
+test('simultaneous note writes use a shared Web Lock when supported', async () => {
+  const storage = memoryStorage();
+  let pending = Promise.resolve();
+  const requested = [];
+  const locks = { request(name, cb) {
+    requested.push(name);
+    const next = pending.then(cb);
+    pending = next.catch(() => {});
+    return next;
+  } };
+  const a = session(storage, '#write', locks), b = session(storage, '#write', locks);
+  a.edit('A'); b.edit('B');
+  await Promise.all([a.submit(), b.submit()]);
+  assert.deepEqual(stored(storage).map(n => n.title).sort(), ['A', 'B']);
+  assert.equal(requested.length, 2);
+  assert.equal(requested[0], requested[1]);
+});
+
+test('stale edit is rejected without discarding the editor text', async () => {
+  const storage = memoryStorage(JSON.stringify([note('local-1', '初稿')]));
+  const a = session(storage, '#write/local-1'), b = session(storage, '#write/local-1');
+  a.edit('版本 A'); b.edit('版本 B');
+  await a.submit();
+  b.storageChanged();
+  await b.submit();
+  assert.equal(stored(storage)[0].title, '版本 A');
+  assert.equal(b.field('title'), '版本 B');
+  assert.equal(b.field('body'), '正文 版本 B');
+  assert.match(b.hash(), /^#write/);
+  assert.ok(b.notice('已在其他页面修改'));
+});
+
+test('malformed storage is never silently replaced and offers raw recovery', async () => {
+  const raw = '{broken', storage = memoryStorage(raw);
+  const tab = session(storage, '#write');
+  tab.edit('不允许覆盖');
+  await tab.submit();
+  assert.equal(storage.getItem(key), raw);
+  assert.ok(tab.notice('无法读取本地笔记'));
+  assert.equal(tab.field('title'), '不允许覆盖');
+  tab.button('下载原始笔记数据').click();
+  assert.equal(await tab.downloads[0].text(), raw);
+});
+
+test('invalid shapes, records and duplicate ids fail closed without crashing', () => {
+  for (const raw of ['null', '{}', '[null]', '[{"id":"local-x"}]', JSON.stringify([note('local-dup'), note('local-dup')])]) {
+    const storage = memoryStorage(raw), tab = session(storage);
+    assert.ok(tab.notice('无法读取本地笔记'), raw);
+    assert.match(tab.crumb(), /首页/);
+    assert.equal(storage.getItem(key), raw);
+  }
+});
+
+test('localStorage write failure keeps editor and previous data unchanged', async () => {
+  const raw = JSON.stringify([note('local-1')]), storage = memoryStorage(raw);
+  const tab = session(storage, '#write');
+  storage.failWrite = true;
+  tab.edit('未保存的新笔记');
+  await tab.submit();
+  assert.ok(tab.notice('笔记未保存'));
+  assert.equal(storage.getItem(key), raw);
+  assert.equal(tab.field('title'), '未保存的新笔记');
+  storage.failWrite = false;
+  await tab.submit();
+  assert.equal(stored(storage).length, 2);
+});
+
+test('read-blocked storage still leaves the sample site usable and warns the user', () => {
+  const storage = memoryStorage();
+  storage.failRead = true;
+  const tab = session(storage);
+  assert.match(tab.crumb(), /首页/);
+  assert.ok(tab.notice('无法读取本地笔记'));
+});
+
+test('malformed or inherited route names fall back to usable home', () => {
+  const tab = session(memoryStorage());
+  for (const route of ['#%', '#constructor', '#__proto__', '#post/%E0%A4%A']) {
+    tab.go(route);
+    assert.match(tab.crumb(), /首页/);
+    assert.match(tab.content(), /class="hero"/);
+  }
+  tab.go('#articles');
+  assert.match(tab.crumb(), /文章/);
+});
+
+test('deleting another note does not redraw the open editor', async () => {
+  const storage = memoryStorage(JSON.stringify([note('local-1'), note('local-2')]));
+  const tab = session(storage, '#write/local-1');
+  tab.edit('尚未保存的编辑');
+  await tab.remove('local-2');
+  assert.equal(tab.field('title'), '尚未保存的编辑');
+  assert.equal(tab.field('body'), '正文 尚未保存的编辑');
+  assert.deepEqual(stored(storage).map(n => n.id), ['local-1']);
+});
+
+test('a stale deletion cannot remove another tab’s newly edited note', async () => {
+  const storage = memoryStorage(JSON.stringify([note('local-1')]));
+  const a = session(storage, '#write/local-1'), b = session(storage, '#write');
+  a.edit('修改后');
+  await a.submit();
+  await b.remove('local-1');
+  assert.equal(stored(storage)[0].title, '修改后');
+  assert.ok(b.notice('已在其他页面修改'));
+});
+
+test('legacy note remains readable and editable with the same key and fields', async () => {
+  const original = note('local-legacy','旧笔记'), storage = memoryStorage(JSON.stringify([original]));
+  const tab = session(storage, '#post/local-legacy');
+  assert.match(tab.content(), /旧笔记/);
+  tab.go('#write/local-legacy');
+  tab.edit('新笔记');
+  await tab.submit();
+  const result = stored(storage)[0];
+  assert.deepEqual(Object.keys(result).sort(), Object.keys(original).sort());
+  assert.equal(result.id, original.id);
+  assert.match(session(storage, '#post/local-legacy').content(), /新笔记/);
+});
+
+test('an editor cannot resurrect a note deleted in another tab', async () => {
+  const storage = memoryStorage(JSON.stringify([note('local-1')]));
+  const a = session(storage, '#write/local-1'), b = session(storage, '#write');
+  a.edit('未保存的内容');
+  await b.remove('local-1');
+  await a.submit();
+  assert.deepEqual(stored(storage), []);
+  assert.equal(a.field('title'), '未保存的内容');
+  assert.ok(a.notice('已在其他页面修改或删除'));
+});
+
+test('archive headings escape stored dates and note links encode their IDs', () => {
+  const p = { ...note('local/含%义'), date: '<b>2026-12' };
+  const storage = memoryStorage(JSON.stringify([p]));
+  const tab = session(storage, '#archive');
+  assert.match(tab.content(), /&lt;b&gt;2026/);
+  assert.doesNotMatch(tab.content(), /<h3><b>/);
+  assert.match(tab.content(), /#post\/local%2F/);
+  tab.go('#post/' + encodeURIComponent(p.id));
+  assert.match(tab.content(), /local\/含%义/);
+});

@@ -9,22 +9,182 @@ initial.unshift({id:"anime-sample",category:"动漫游戏",title:"留一份给�
 const categories=["全部","科研笔记","技术学习","生活日常","动漫游戏","日常思考","本地笔记"];
 const el=document.getElementById("content"), crumb=document.getElementById("crumb");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-function readDrafts(){try{return JSON.parse(localStorage.getItem("zx-drafts")||"[]")}catch{return []}}
-let drafts=readDrafts(),category="全部",query="";
-function saveDrafts(next){try{localStorage.setItem("zx-drafts",JSON.stringify(next));drafts=next;return true}catch{alert("本地存储不可用，笔记未保存。");return false}}
+const DRAFT_KEY="zx-drafts";
+let drafts=[],draftLoadFailed=false,activeEditor=null,category="全部",query="";
+
+// Keep malformed or unreadable storage untouched. Sample articles remain
+// available, with a visible recovery action for the original stored value.
+const draftNotice=document.createElement("div");
+draftNotice.className="notice";
+draftNotice.setAttribute("role","alert");
+draftNotice.hidden=true;
+const draftNoticeText=document.createElement("span");
+const draftRecovery=document.createElement("button");
+draftRecovery.className="smallbutton";
+draftRecovery.type="button";
+draftRecovery.textContent="下载原始笔记数据";
+draftRecovery.hidden=true;
+draftNotice.append(draftNoticeText," ",draftRecovery);
+el.before(draftNotice);
+function downloadData(text,name,type="application/json"){
+ const url=URL.createObjectURL(new Blob([text],{type}));
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function showDraftNotice(message="",raw=null){
+ draftNoticeText.textContent=message;
+ draftNotice.hidden=!message;
+ draftRecovery.hidden=raw===null;
+ draftRecovery.onclick=raw===null?null:()=>downloadData(raw,"知行札记-原始笔记数据.txt","text/plain");
+}
+function validDrafts(value){
+ if(!Array.isArray(value))return false;
+ const ids=new Set(initial.map(p=>p.id));
+ for(const p of value){
+  if(!p||typeof p!=="object"||Array.isArray(p)||p.local!==true||
+    !["id","title","category","summary","body","date"].every(k=>typeof p[k]==="string")||
+    !p.id||!Array.isArray(p.tags)||!p.tags.every(t=>typeof t==="string")||ids.has(p.id))return false;
+  try{encodeURIComponent(p.id)}catch{return false}
+  ids.add(p.id);
+ }
+ return true;
+}
+function readDrafts(){
+ let raw;
+ try{raw=localStorage.getItem(DRAFT_KEY)}
+ catch{return {error:"无法读取本地笔记：浏览器的本地存储不可用。"}}
+ if(raw===null)return {notes:[]};
+ try{
+  const notes=JSON.parse(raw);
+  if(validDrafts(notes))return {notes};
+ }catch{}
+ return {error:"无法读取本地笔记：数据格式异常。为避免覆盖原始内容，已暂停笔记写入；请先下载原始数据。",raw};
+}
+function reloadDrafts(){
+ const snapshot=readDrafts();
+ drafts=snapshot.notes||[];
+ draftLoadFailed=!!snapshot.error;
+ showDraftNotice(snapshot.error,snapshot.raw);
+ return !draftLoadFailed;
+}
+function sameDraft(a,b){return !!a&&!!b&&JSON.stringify(a)===JSON.stringify(b)}
+const draftConflict="这篇笔记已在其他页面修改或删除，本次操作未执行。请先复制尚未保存的内容，再打开最新笔记。";
+function newDraftId(current){
+ const base="local-"+(globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2));
+ let id=base,n=0;
+ while(current.some(p=>p.id===id))id=base+"-"+(++n);
+ return id;
+}
+// Read/validate/update in one lock when supported, rather than overwriting a
+// stale page snapshot. Without Web Locks, the synchronous fresh-read fallback
+// protects sequential changes; truly simultaneous old-browser writes are
+// not guaranteed atomic by localStorage.
+async function changeDrafts(update){
+ const apply=()=>{
+  if(!reloadDrafts())return false;
+  const result=update(drafts);
+  if(result.error){showDraftNotice(result.error);return false}
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify(result.notes))}
+  catch{showDraftNotice("本地存储不可用或空间不足，笔记未保存。请保留当前内容后重试。");return false}
+  drafts=result.notes;
+  showDraftNotice();
+  return true;
+ };
+ try{
+  return navigator.locks?.request?await navigator.locks.request(DRAFT_KEY,apply):apply();
+ }catch{showDraftNotice("无法取得笔记存储权限，笔记未保存。请稍后重试。");return false}
+}
+function renderDraftManager(){
+ const manager=document.getElementById("draftManager");
+ if(!manager)return;
+ manager.innerHTML=draftLoadFailed?'<p class="muted">本地笔记暂时无法读取。</p>':drafts.length?
+  drafts.map(d=>`<div class="draft-row"><a href="#post/${encodeURIComponent(d.id)}">${esc(d.title)}</a><a class="smallbutton" href="#write/${encodeURIComponent(d.id)}">编辑</a><button class="smallbutton danger" data-delete="${esc(d.id)}">删除</button></div>`).join("")+'<button class="smallbutton" id="export">导出全部笔记</button>':
+  '<p class="muted">还没有本地笔记。</p>';
+ document.querySelectorAll("[data-delete]").forEach(b=>{
+  const shown=drafts.find(d=>d.id===b.dataset.delete);
+  b.onclick=async()=>{
+   if(!shown||b.disabled||!confirm("确定删除这篇本地笔记？"))return;
+   b.disabled=true;
+   const removed=await changeDrafts(current=>{
+    if(!sameDraft(current.find(d=>d.id===shown.id),shown))return {error:draftConflict};
+    return {notes:current.filter(d=>d.id!==shown.id)};
+   });
+   if(document.getElementById("draftManager")!==manager)return;
+   if(removed&&activeEditor?.note.id===shown.id)location.hash="write";
+   else renderDraftManager();
+  };
+ });
+ document.getElementById("export")?.addEventListener("click",()=>{
+  if(reloadDrafts())downloadData(JSON.stringify(drafts,null,2),"知行札记-本地笔记.json");
+  renderDraftManager();
+ });
+}
 const all=()=>[...drafts,...initial];
 function formatDate(d){return d.replaceAll("-",".")}
 function post(p){return `<a class="post" href="#post/${encodeURIComponent(p.id)}"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${formatDate(esc(p.date))}</span><span>·</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="post-footer"><span>阅读全文</span><span>${p.tags.map(t=>"#"+esc(t)).join("　")}</span></div></a>`}
 function renderList(){const target=document.getElementById("posts");if(!target)return;const list=all().filter(p=>(category==="全部"||(category==="本地笔记"?p.local:p.category===category))&&[p.title,p.summary,p.category,...p.tags,p.body].join(" ").toLowerCase().includes(query.toLowerCase()));target.innerHTML=list.length?list.map(post).join(""):'<div class="empty">没有找到匹配的文章，试试其他关键词。</div>';document.getElementById("count").textContent=list.length+" 篇文章";document.querySelectorAll(".chip").forEach(b=>{b.classList.toggle("active",b.textContent===category);b.setAttribute("aria-pressed",b.textContent===category)})}
 function listPage(home){return (home?`<section class="hero"><div class="dotfield"></div><div class="hero-inner"><div class="eyebrow">HELLO, MY LITTLE WORLD!</div><h2>欢迎来到<br>我的小小世界！</h2><p>科研、技术、动漫、游戏，还有生活里不经意的小确幸。把喜欢的事慢慢记录下来吧。</p><a class="hero-link" href="#articles">去看看文章</a><span class="hero-note">✧ 随意逛逛</span></div></section>`:"")+`<section class="list-wrap"><div class="section-title"><h2>${home?"最近文章":"全部文章"}</h2><span id="count"></span></div><div class="filters"><div class="chips">${categories.map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><input class="search" id="search" type="search" placeholder="搜索文章…" aria-label="搜索文章"></div><div id="posts" class="post-list"></div></section>`}
-function route(){let hash=decodeURIComponent(location.hash.slice(1)||"home"), [page,id]=hash.split("/");const names={home:"首页",articles:"文章",projects:"项目",archive:"归档",about:"关于",write:"写笔记",post:"文章"};if(!names[page])page="home";crumb.textContent="个人博客 / "+names[page];document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===(page==="post"?"articles":page)));
+function route(){
+ activeEditor=null;
+ reloadDrafts();
+ const names={home:"首页",articles:"文章",projects:"项目",archive:"归档",about:"关于",write:"写笔记",post:"文章"};
+ let page="home",id;
+ try{
+  const parts=(location.hash.slice(1)||"home").split("/");
+  const decoded=parts.map(part=>decodeURIComponent(part));
+  if(decoded.length<=2&&Object.prototype.hasOwnProperty.call(names,decoded[0])&&
+    (decoded.length===1||decoded[0]==="post"||decoded[0]==="write"))[page,id]=decoded;
+ }catch{}
+ crumb.textContent="个人博客 / "+names[page];document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===(page==="post"?"articles":page)));
 if(page==="home"||page==="articles"){el.innerHTML=listPage(page==="home");document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderList()});let s=document.getElementById("search");s.value=query;s.oninput=()=>{query=s.value;renderList()};renderList()}
-else if(page==="post"){let p=all().find(x=>x.id===id);el.innerHTML=p?`<a class="back" href="#articles">返回文章列表</a><article class="page"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="muted">${p.tags.map(t=>"#"+esc(t)).join("　")}</div><div class="article-body">${esc(p.body)}</div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${esc(p.id)}">编辑笔记</a></div>`:""}</article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>'}
+else if(page==="post"){let p=all().find(x=>x.id===id);el.innerHTML=p?`<a class="back" href="#articles">返回文章列表</a><article class="page"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="muted">${p.tags.map(t=>"#"+esc(t)).join("　")}</div><div class="article-body">${esc(p.body)}</div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}</article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>'}
 else if(page==="projects"){el.innerHTML=`<section class="page"><h2>项目与研究</h2><p class="muted">持续记录研究过程、技术方案与复现心得。</p><div class="project-grid"><div class="project"><span class="tag">三维视觉</span><h3>PointVRWKV</h3><p>以 RWKV 为基础，探索三维点云分类中的跨域泛化与特征表示。</p><a href="#post/point-dg">阅读研究笔记</a></div><div class="project"><span class="tag">参数高效微调</span><h3>联邦 LoRA 微调</h3><p>关注低秩适配、联邦聚合和通信效率之间的关系。</p><a href="#post/lora">阅读技术笔记</a></div></div></section>`}
-else if(page==="archive"){el.innerHTML=`<section class="page"><h2>文章归档</h2><p class="muted">按时间浏览所有笔记。</p>${[...new Set(all().map(p=>p.date.slice(0,7)))].sort().reverse().map(m=>`<h3>${m.replace("-"," 年 ")} 月</h3><div class="post-list">${all().filter(p=>p.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)).map(post).join("")}</div>`).join("")}</section>`}
+else if(page==="archive"){el.innerHTML=`<section class="page"><h2>文章归档</h2><p class="muted">按时间浏览所有笔记。</p>${[...new Set(all().map(p=>p.date.slice(0,7)))].sort().reverse().map(m=>`<h3>${esc(m.replace("-"," 年 "))} 月</h3><div class="post-list">${all().filter(p=>p.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)).map(post).join("")}</div>`).join("")}</section>`}
 else if(page==="about"){el.innerHTML=`<section class="page"><h2>关于知行札记</h2><p>这里是一个属于自己的小天地，记录科研探索、技术学习、动漫游戏与生活中的小事。</p><h3>关注方向</h3><p>三维视觉、机器学习、域泛化、深度学习架构和参数高效微调。</p><h3>关于文章</h3><p>网站目前提供了一些示例文章，以便展示博客的阅读体验。真实的个人经历、成果和联系方式可以后续补充。</p><h3>笔记管理</h3><p>通过右上角「写笔记」可以撰写和编辑本地笔记。本地笔记只保存在当前浏览器，不会同步或公开发布。</p></section>`}
-else if(page==="write"){const p=drafts.find(x=>x.id===id)||{};el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category">${categories.slice(1,-1).map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><textarea id="body" required placeholder="写下你的思考…">${esc(p.body)}</textarea><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3>${drafts.length?drafts.map(d=>`<div class="draft-row"><a href="#post/${esc(d.id)}">${esc(d.title)}</a><a class="smallbutton" href="#write/${esc(d.id)}">编辑</a><button class="smallbutton danger" data-delete="${esc(d.id)}">删除</button></div>`).join(""):'<p class="muted">还没有本地笔记。</p>'}${drafts.length?'<button class="smallbutton" id="export">导出全部笔记</button>':""}</div></section>`;
-document.getElementById("editor").onsubmit=e=>{e.preventDefault();let v=k=>document.getElementById(k).value.trim();if(!v("title")||!v("body"))return;let d={id:p.id||"local-"+Date.now(),title:v("title"),category:v("category"),summary:v("summary")||v("body").slice(0,90),body:v("body"),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};if(saveDrafts([d,...drafts.filter(x=>x.id!==d.id)])){category="全部";query="";location.hash="post/"+d.id}};
-document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("确定删除这篇本地笔记？")){if(saveDrafts(drafts.filter(d=>d.id!==b.dataset.delete))){if(id===b.dataset.delete)location.hash="write";else route()}}});document.getElementById("export")?.addEventListener("click",()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(drafts,null,2)],{type:"application/json"}));let a=document.createElement("a");a.href=url;a.download="知行札记-本地笔记.json";a.click();URL.revokeObjectURL(url)})}
+else if(page==="write"){const existing=drafts.find(x=>x.id===id);
+ if(id&&!existing){
+  el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
+ }else{
+ const p=existing||{};
+ el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category">${categories.slice(1,-1).map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><textarea id="body" required placeholder="写下你的思考…">${esc(p.body)}</textarea><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div></div></section>`;
+ const form=document.getElementById("editor");
+ const submit=form.querySelector("button[type=submit]");
+ activeEditor={note:p,form};
+ renderDraftManager();
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  if(submit.disabled)return;
+  const v=k=>document.getElementById(k).value.trim();
+  if(!v("title")||!v("body")){if(reloadDrafts())showDraftNotice("请输入标题和正文，笔记未保存。");return}
+  const fields={title:v("title"),category:v("category"),summary:v("summary")||v("body").slice(0,90),body:v("body"),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
+  let savedId;
+  // Prevent new keystrokes or another submit while a cross-tab lock is pending.
+  const controls=[submit,...["title","category","summary","tags","body"].map(k=>document.getElementById(k))];
+  controls.forEach(control=>control.disabled=true);
+  const saved=await changeDrafts(current=>{
+   if(p.id&&!sameDraft(current.find(x=>x.id===p.id),p))return {error:draftConflict};
+   savedId=p.id||newDraftId(current);
+   const d={...p,id:savedId,...fields};
+   return {notes:[d,...current.filter(x=>x.id!==savedId)]};
+  });
+  if(document.getElementById("editor")!==form)return;
+  if(saved){category="全部";query="";location.hash="post/"+encodeURIComponent(savedId)}
+  else{controls.forEach(control=>control.disabled=false);renderDraftManager()}
+ };
+ }}
+
 window.scrollTo(0,0)}
-let theme="light";try{theme=localStorage.getItem("zx-theme")||"light"}catch{};function setTheme(t){theme=t;document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("zx-theme",t)}catch{}}setTheme(theme);document.getElementById("theme").onclick=()=>setTheme(theme==="dark"?"light":"dark");window.addEventListener("hashchange",route);route();
+let theme="light";try{theme=localStorage.getItem("zx-theme")||"light"}catch{};function setTheme(t){theme=t;document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("zx-theme",t)}catch{}}setTheme(theme);document.getElementById("theme").onclick=()=>setTheme(theme==="dark"?"light":"dark");window.addEventListener("hashchange",route);
+window.addEventListener("storage",event=>{
+ if(event.key!==DRAFT_KEY&&event.key!==null)return;
+ if(!activeEditor){
+  if(document.getElementById("posts")){reloadDrafts();renderList()}
+  else route();
+  return;
+ }
+ if(reloadDrafts()&&activeEditor.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note))showDraftNotice(draftConflict);
+ // Refresh the management rows, never the user's open editor.
+ renderDraftManager();
+});
+route();
