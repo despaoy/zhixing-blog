@@ -108,3 +108,10 @@
 - [修复 b149633](https://github.com/despaoy/zhixing-blog/commit/b14963310c9f8ad2f7be7318828eb8d467e232d8)，[证据 d7f6a88](https://github.com/despaoy/zhixing-blog/commit/d7f6a88ff13252afb97c207194613e7a09d68555)，[复跑和实验](docs/assistant-evidence/round11/README.md)。保留单页离线写入，写前明确风险，保存/删除/恢复逐次确认；取消无写、原文可复制/另存TXT、已存完整JSON与损坏原始救援可用。无锁提交后保持编辑表单及同一ID，结果措辞仅“本页已提交”，新页核对；陈旧版拒写。确认后事件循环让出与写前最后读回只是尽力检测，非锁/CAS，不保证同时写入。
 - 独审修复版双方故意违反单页确认，原生三类各4次仍失一方、强制各1次同样；全部15种候选场景双方输入均保留可复制（恢复页原文件另存），无隐瞒保证。file:// 断网/模拟缺锁单页创建刷新导出通过；同ID重存、取消、锁正常路径、真实大备份预览后另一页先完成再确认、读者核对、损坏原库、格式隔离均通过。文章草稿协议、备份、Web Locks正常路径未改。不要将这些用例外推发生概率，或刷新/关闭保留原文的表单后仍保证恢复。
 - 真实开发 gpt-6.2-astra/xhigh、独立评审 ultra；冻结 app.js SHA256 `eb6d8ac4412d6e84f5c1cf8631b85fa0d5f7f8c4542b25ebef85d1e4e8cff6bb`。完整本地 54 Node+69 实际Chromium+6 Python = **129/129** 0失败/跳过；另有独立/受控实验不计入。Windows Edge、Firefox、Safari 实机未测；仅 assistant/handoff 未合并 main 或部署，远程CI待核。
+
+### 第十一轮远程 CI 补修
+
+- 已保留用户并发反馈 [3dd7991](https://github.com/despaoy/zhixing-blog/commit/3dd7991a8bef87622b39b93b075f19315f3a0ed7)：Windows Edge159/Node24.22.1 原交付54单元全过、浏览器68/69，同位置定向自然1/5失败；用户诊断副本仅将等待移到断言前5/5通过，复核意见与本轮独立证据一致。用户实测独立于本轮 Linux。
+- 精确原交付 [失败CI 53031141694](https://github.com/despaoy/zhixing-blog/actions/runs/53031141694/job/164207590164)：54单元、6 Python已过，Node Chromium 68/69，新增同时提交、同篇陈旧恢复在 tests/note-fallback.browser-cases.cjs:63:45 `isEditable()` 提前返回 false。原版自然10次5次精准复现，独立受控延长已存在0ms保存等待可稳定复现，状态仍“正在保存”、6控件禁用、两原文在；非输入永远禁用。
+- [测试补修 88e6d02](https://github.com/despaoy/zhixing-blog/commit/88e6d020a68443bc94d16c51e8f3c22e2f04e49f) 仅调整测试：每次新表单先证无旧状态，等待本次提交明确终态后检查标题/正文及所有控件启用；第三个新页核对最终存储身份/值，保留允许竞争、陈旧拒写、TXT/JSON保留断言，无固定等待。生产 app.js SHA256 `eb6d8ac4412d6e84f5c1cf8631b85fa0d5f7f8c4542b25ebef85d1e4e8cff6bb` 未变；测试 SHA256 `ae891b2b9526359280c53e8007f1e10d8ebe0830ec6fca2d641a8ecd3ff0aad9`。
+- [证据 2c40a42](https://github.com/despaoy/zhixing-blog/commit/2c40a42e597451e899fc1695495dc1d207320752) / [复跑](docs/assistant-evidence/round11-ci-fix/README.md)：原版自然5/10失败、受控3/3失败，修订自然15/15、450ms延时5/5通过，独立 Astra ultra 自然3/3、700ms延时通过。四种故障变异（正文仍禁用、丢输入、旧版本覆盖、不报终态）均被修订测试拒绝，未降低标准。完整本地54+69+6=129/129通过，零失败/跳过；远程复跑待核实。无生产改动、不宣称无锁跨页安全、不合并主分支。
