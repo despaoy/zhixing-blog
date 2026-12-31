@@ -17,3 +17,7 @@
 按你的实际使用反馈处理多浏览器/移动体验、数据恢复流程，以及是否需要独立壁纸备份（不要默认同步或公开用户私有数据）。
 
 反馈建议：日期 / 测试提交 SHA / 浏览器与系统 / 复现步骤 / 期望与实际 / 优先级。请勿向公开仓库上传真实私人笔记、私人图片、凭据或含隐私的日志。
+
+## 2027-01-01 反馈 #1 与远程 CI
+
+[多标签页保存问题](https://github.com/despaoy/zhixing-blog/issues/1) 已[回复](https://github.com/despaoy/zhixing-blog/issues/1#issuecomment-8259793754)：原版两页顺序保存实际只保留后者，修复版两篇均保留，同条冲突与 Web Locks 竞争通过回归。另 [GitHub Actions #53000734472](https://github.com/despaoy/zhixing-blog/actions/runs/53000734472) 已在 `09ad30ff038ebcad4396cf4c0dda9b2e71cc8485` 完成；实际 job 日志核对：37/37 Node、6/6 Python 浏览器烟测、15/15 Node Playwright，0 失败、0 跳过。[Issue 补充结果](https://github.com/despaoy/zhixing-blog/issues/1#issuecomment-8259805713)。本次仅补交接记录，无业务代码改动。Issue 保持开放供审查。
