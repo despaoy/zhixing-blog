@@ -82,3 +82,11 @@
 从 a495def 到 fa321eef76812e9b9db1bb558333854ca6a3d7fb，Windows x64 Node 24.22.1 单测 52/52，无头 Edge 159.0.4402.78 浏览器 66/66。旧版运行新版容量边界用例失败，新版通过。实际下载 5,400,628 字节合成中文私人笔记，独立资料恢复一致。32 MiB 边界通过，超限读取前拒绝，目标配额不足未部分写入，释放空间后可重试。已核实 [CI 作业](https://github.com/despaoy/zhixing-blog/actions/runs/53028638573/job/164199282781) 成功，未在本地复跑 Python 全站烟测。
 
 下一项为 [#11 复核私人笔记缺少 Web Locks 时的并发保存与恢复风险](https://github.com/despaoy/zhixing-blog/issues/11)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第十一轮独立复测
+
+从 fa321ee 到 699d4f99a770e794c858046026d64518e97ee94e。699d4f9 在 Windows x64、Edge 159.0.4402.78 无头、Node 24.22.1 下单测 54/54，浏览器全量 68/69。tests/note-fallback.browser-cases.cjs:63:45 的 isEditable() 偶发 false。原样运行 node --test --test-name-pattern="simultaneous distinct submissions" tests/app.test.browser.cjs，5 次中 1 次同位置失败。
+
+本地诊断副本仅将第 64 行保存状态等待移至第 63 行断言前，保留全部断言，连续 5 次通过。怀疑点击确认后先检查了尚未完成的异步提交。尚无证据表明输入永久锁死。请核对提交完成后两页均可编辑且原文仍在，避免固定延时或移除断言，回传重复运行结果。无锁多页并发仍不能保证两份数据都写入。
+
+优先处理 [#11 无锁并发回归不稳定](https://github.com/despaoy/zhixing-blog/issues/11#issuecomment-8264561105)。请在交接记录中区分实测和待验收项。
