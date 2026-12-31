@@ -1,0 +1,52 @@
+{
+  "browser": "158.0.8127.0",
+  "fixture": "18 synthetic notes; search 观测手记; 13th card; viewport height 700; 640px article bookmark",
+  "before": {
+    "320": {
+      "listBefore": 2931,
+      "articleFocus": "BODY",
+      "articleBefore": 640,
+      "listBack": 2931,
+      "backFocus": "BODY",
+      "articleForward": 640,
+      "explicitHref": "#articles",
+      "explicitBackY": 0,
+      "explicitBackFocus": "BODY"
+    },
+    "1280": {
+      "listBefore": 1541,
+      "articleFocus": "BODY",
+      "articleBefore": 640,
+      "listBack": 1541,
+      "backFocus": "BODY",
+      "articleForward": 640,
+      "explicitHref": "#articles",
+      "explicitBackY": 0,
+      "explicitBackFocus": "BODY"
+    }
+  },
+  "after": {
+    "320": {
+      "listBefore": 3275,
+      "articleFocus": "article-title",
+      "articleBefore": 640,
+      "listBack": 3275,
+      "backFocus": "#post/sky-12",
+      "articleForward": 640,
+      "explicitHref": "#home",
+      "explicitBackY": 3275,
+      "explicitBackFocus": "#post/sky-12"
+    },
+    "1280": {
+      "listBefore": 1576,
+      "articleFocus": "article-title",
+      "articleBefore": 640,
+      "listBack": 1576,
+      "backFocus": "#post/sky-12",
+      "articleForward": 640,
+      "explicitHref": "#home",
+      "explicitBackY": 1576,
+      "explicitBackFocus": "#post/sky-12"
+    }
+  }
+}

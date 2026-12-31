@@ -1,0 +1,129 @@
+{
+  "browser": "158.0.8127.0",
+  "home_resources": {
+    "desktop": [
+      {
+        "path": "/",
+        "status": 200,
+        "bodyBytes": 10725,
+        "transferBytes": 11025
+      },
+      {
+        "path": "/manga.css",
+        "status": 200,
+        "bodyBytes": 8164,
+        "transferBytes": 8464
+      },
+      {
+        "path": "/note-render.css",
+        "status": 200,
+        "bodyBytes": 2995,
+        "transferBytes": 3295
+      },
+      {
+        "path": "/vendor/markdown-it.min.js",
+        "status": 200,
+        "bodyBytes": 105632,
+        "transferBytes": 105932
+      },
+      {
+        "path": "/vendor/katex.min.js",
+        "status": 200,
+        "bodyBytes": 273280,
+        "transferBytes": 273580
+      },
+      {
+        "path": "/vendor/prism-notes.min.js",
+        "status": 200,
+        "bodyBytes": 15346,
+        "transferBytes": 15646
+      },
+      {
+        "path": "/note-render.js",
+        "status": 200,
+        "bodyBytes": 9273,
+        "transferBytes": 9573
+      },
+      {
+        "path": "/app.js",
+        "status": 200,
+        "bodyBytes": 25756,
+        "transferBytes": 26056
+      },
+      {
+        "path": "/wall.js",
+        "status": 200,
+        "bodyBytes": 18001,
+        "transferBytes": 18301
+      },
+      {
+        "path": "/wallpapers/manga.webp",
+        "status": 200,
+        "bodyBytes": 462960,
+        "transferBytes": 463260
+      }
+    ],
+    "narrow": [
+      {
+        "path": "/",
+        "status": 200,
+        "bodyBytes": 10725,
+        "transferBytes": 11025
+      },
+      {
+        "path": "/manga.css",
+        "status": 200,
+        "bodyBytes": 8164,
+        "transferBytes": 8464
+      },
+      {
+        "path": "/note-render.css",
+        "status": 200,
+        "bodyBytes": 2995,
+        "transferBytes": 3295
+      },
+      {
+        "path": "/vendor/markdown-it.min.js",
+        "status": 200,
+        "bodyBytes": 105632,
+        "transferBytes": 105932
+      },
+      {
+        "path": "/vendor/prism-notes.min.js",
+        "status": 200,
+        "bodyBytes": 15346,
+        "transferBytes": 15646
+      },
+      {
+        "path": "/vendor/katex.min.js",
+        "status": 200,
+        "bodyBytes": 273280,
+        "transferBytes": 273580
+      },
+      {
+        "path": "/app.js",
+        "status": 200,
+        "bodyBytes": 25756,
+        "transferBytes": 26056
+      },
+      {
+        "path": "/note-render.js",
+        "status": 200,
+        "bodyBytes": 9273,
+        "transferBytes": 9573
+      },
+      {
+        "path": "/wall.js",
+        "status": 200,
+        "bodyBytes": 18001,
+        "transferBytes": 18301
+      },
+      {
+        "path": "/wallpapers/manga.webp",
+        "status": 200,
+        "bodyBytes": 462960,
+        "transferBytes": 463260
+      }
+    ]
+  }
+}
