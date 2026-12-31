@@ -1,0 +1,17 @@
+browser "151.0.7922.34"
+baseline source {"rawUnits":1770711,"rawBytes":5308045,"originUnits":1770733,"notes":2,"backup":5308206,"sha":"0c45a4eb2f9954753dc05fe94325fd6a811a7f9e69b29c0fa9a6f44a46c5faf0"}
+baseline fresh rejects {"status":"导入失败：请选择有效的 JSON 文件，单个文件不超过 5 MB。","dlg":0}
+candidate imports actual previous pretty file {"status":"导入完成：新增 2 篇，重复 0 篇，冲突 0 篇。重复和冲突的笔记均已跳过，现有笔记未被覆盖。","dlg":1}
+candidate actual download {"bytes":5308045,"sha":"b5c7a3a8e6c864dd5aa2b08c07aa66324fc6bd15f4e0a93a7e128da81fbe7604","notes":2,"bodyLengths":[884744,884744]}
+new profile exact round trip + duplicate no-write {"status":"导入完成：新增 2 篇，重复 0 篇，冲突 0 篇。重复和冲突的笔记均已跳过，现有笔记未被覆盖。","dlg":1,"shaOfStored":"b5c7a3a8e6c864dd5aa2b08c07aa66324fc6bd15f4e0a93a7e128da81fbe7604","identicalStoredBytesOnDuplicate":true}
+non-overwrite {"status":"导入完成：新增 1 篇，重复 0 篇，冲突 1 篇。重复和冲突的笔记均已跳过，现有笔记未被覆盖。","dlg":1}
+candidate help "可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 32 MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。"
+threshold valid files {"cap":33554432,"exact":33554432,"over":33554433,"beforeDecode":true}
+invalid utf8 {"untouched":true}
+invalid json {"untouched":true}
+invalid wrong envelope {"untouched":true}
+existing corrupt {"status":"导入失败：无法安全读取现有笔记，原始数据未被修改。","dlg":0}
+real quota {"units":5242481,"err":"QuotaExceededError","status":"导入失败：未修改现有笔记，请查看提示后重试。","dlg":1}
+legacy extensions + many small notes {"n":320,"compact":63612,"pretty":220567,"download":63612}
+article isolated actual export/restore {"bytes":242,"articleCount":1,"privateNotesUntouched":true,"bidirectionalFormatRejection":true}
+INDEPENDENT PASS

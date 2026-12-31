@@ -1,0 +1,4 @@
+actual original download into fresh profile 导入完成：新增 3 篇，重复 0 篇，冲突 0 篇。重复和冲突的笔记均已跳过，现有笔记未被覆盖。
+source {"version":"151.0.7922.34","units":1800391,"all":1800413,"compactBytes":5400463,"actualDownloadBytes":5400463,"sha":"6e23e7025d65b01e0a5ed3e69cc87db99043e995931ece5efb2cc7e78564fa96","exportedRecords":3,"name":"知行札记-本地笔记.json"}
+fresh restore: 导入完成：新增 3 篇，重复 0 篇，冲突 0 篇。重复和冲突的笔记均已跳过，现有笔记未被覆盖。
+after reload records 3 matches original array true sha 6e23e7025d65b01e0a5ed3e69cc87db99043e995931ece5efb2cc7e78564fa96
