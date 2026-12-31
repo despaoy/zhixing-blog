@@ -1,0 +1,13 @@
+Chrome Headless Shell 151.0.7922.34 / Linux. Same exact base 152b68a4.
+First run without new guidance assertions: all four behavior-only scenarios passed according to developer reproduction (actual bidirectional file/HTTP round trips, both simulated no-lock environments refused writes and allowed export).
+Then final four test cases were run against unmodified production source. Actual test summary:
+tests 4
+pass 0
+fail 4
+skipped 0
+
+Both native-entry cases observed the old export error:
+导出失败：当前浏览器没有已保存的文章草稿可导出。
+Their new assertion expected “当前入口”.
+Both simulated missing-Web-Locks cases failed the new actionable error guidance assertion (“复制”).
+This is evidence of missing/misleading guidance, NOT four failed storage behaviors.
