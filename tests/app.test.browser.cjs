@@ -552,13 +552,17 @@ test('320px reading and live preview scroll long display formulas and code local
 });
 
 test('a long repeated mixed note remains complete and exportable when the render budget is exhausted', async t => {
-  const {page} = await isolated(t);
+  const {page, context} = await isolated(t);
   await go(page,'#write');
   const line = '实验用 `mean` 记录均值\n$$\nL=a+b\n$$\n';
   const source = line.repeat(480);
   await page.getByLabel('标题',{exact:true}).fill('长实验记录');
   const field = page.getByLabel('正文',{exact:true});
-  await field.fill(source);
+  // Paste as an author would; large CJK strings need not be synthesized as keystrokes.
+  await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+  await field.click();
+  await page.evaluate(text=>navigator.clipboard.writeText(text),source);
+  await field.press('Control+v');
   await page.locator('#bodyPreview.source-only').waitFor();
   assert.equal(await page.locator('#bodyPreview').textContent(),source);
   assert.equal(await field.inputValue(),source);
