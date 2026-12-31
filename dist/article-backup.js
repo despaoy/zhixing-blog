@@ -78,7 +78,7 @@
       try {
         if (dirty()) throw Error("当前文章有未保存的输入。请先保存，再导出；本次未生成备份。");
         const {articles} = readStore();
-        if (!articles.length) throw Error("当前浏览器没有已保存的文章草稿可导出。");
+        if (!articles.length) throw Error("当前入口没有已保存的文章草稿可导出。若刚换过入口，请回原文件或原网址导出。");
         const json = encode(articles);
         if (new Blob([json]).size > maxBytes) throw Error("文章草稿备份超过 32 MiB 的恢复上限，未生成不完整的备份。请另存源码。");
         downloadData(json,"知行札记-文章草稿-v1.json");

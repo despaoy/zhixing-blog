@@ -845,3 +845,5 @@ test('delayed cancel departure delivered after Back cannot revive discarded inpu
 require('./studio.browser-cases.cjs')({ test, assert, isolated, go, note, read, seed });
 
 require('./article-backup.browser-cases.cjs')({ test, assert, isolated, go, note, read, seed });
+
+require('./entry-scope.browser-cases.cjs')({ test, assert, isolated });

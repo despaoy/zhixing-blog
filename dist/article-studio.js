@@ -21,7 +21,7 @@
   // future extension fields); portable backup equality uses only its seven keys.
   const same = (a,b) => a && b && JSON.stringify(a) === JSON.stringify(b);
   function locked(operation) {
-    if (!navigator.locks?.request) fail("当前环境无法安全锁定跨标签写入。请使用支持 Web Locks 的浏览器，在本机 localhost 或安全上下文中打开。输入仍保留，可继续预览。");
+    if (!navigator.locks?.request) fail("当前入口缺少 Web Locks，无法安全写入。请先复制未保存的文字，不要关闭编辑页。仍可读取的已保存草稿，可在原入口另开草稿箱导出。按 README 启动本机服务后，用支持 Web Locks 的浏览器打开 http://127.0.0.1:8000，再手动导入备份。");
     return navigator.locks.request(KEY,operation);
   }
   function write(db) {
@@ -46,12 +46,16 @@
   const byId = id => document.getElementById(id);
   function mount({ el, page, id, visit, esc, showNoteBody, downloadData }) {
     const goStudio = '<a class="back" href="#studio">← 返回文章草稿箱</a>';
-    const note = "只在当前浏览器保存。草稿不会出现在首页、文章目录或归档，也不会上传。";
+    const note = "草稿只存本机，不会出现在首页、文章目录或归档，也不会上传。";
+    // Describe only this entry. Never probe another origin or expose a local file path.
+    const entry = location.protocol === "file:" ? "本地文件（file://，存储范围由浏览器决定）" : location.origin;
+    const scopeHelp = `<p id="articleScope" class="note-help">当前入口：<strong>${esc(entry)}</strong>。这里只显示当前浏览器资料在此入口可读取的草稿。</p>
+      <details id="articleScopeHelp"><summary>换了入口，找不到原来的草稿？</summary><p>看不到原稿不代表它已删除。请在原浏览器资料中打开原文件或原网址，在「文章草稿」中导出文章草稿 JSON；再到新入口选择该文件，核对篇数后点「确认仅新增」。私人笔记须单独备份。</p></details>`;
     const expectedHash = location.hash;
     const bind = options => backup.bind({readStore,locked,write,downloadData,...options});
     if (page === "studio") {
       el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
-        <p class="muted">${note} 这里是为读者准备文章的地方；私人笔记不会自动带入。</p>
+        <p class="muted">${note} 这里是为读者准备文章的地方；私人笔记不会自动带入。</p>${scopeHelp}
         <div class="studio-actions"><a class="primary" href="#compose">＋ 新建文章草稿</a><a class="smallbutton" href="#notebook">查看私人笔记</a></div>
         <h3>待编辑的草稿</h3><div id="articleDraftList" aria-live="polite"></div>${backup.markup}</section>`;
       const refresh = () => {
@@ -61,7 +65,7 @@
           const { articles } = readStore();
           target.removeAttribute("role");
           target.innerHTML = articles.length ? articles.map(a => `<a class="post studio-row" href="#compose/${a.id}"><span class="tag">未发布</span><h3>${esc(a.title)}</h3><p>${esc(a.summary || a.category)}</p></a>`).join("") :
-            '<p class="muted">还没有文章草稿。新建一篇，从空白页开始。</p>';
+            '<p class="muted">这个入口还没有已保存的文章草稿。</p>';
         } catch (e) { target.setAttribute("role","alert"); target.textContent = e.message; }
       };
       refresh();
@@ -79,11 +83,11 @@
       base = suspended.base; initialError ||= conflict;
     }
     if (id && !base) {
-      el.innerHTML = `${goStudio}<section class="page"><h2>无法打开这篇文章草稿</h2><p role="alert">${esc(initialError || "这份草稿不存在于当前浏览器。")}</p></section>`;
+      el.innerHTML = `${goStudio}<section class="page"><h2>无法打开这篇文章草稿</h2><p role="alert">${esc(initialError || "这个入口找不到这份草稿。")}</p>${scopeHelp}</section>`;
       return {};
     }
     el.innerHTML = `${goStudio}<section class="page editor studio-page"><div class="folio-label">MANUSCRIPT · 本机</div>
-      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 点击「保存文章草稿」后，刷新也能继续编辑。</p>
+      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 点击「保存文章草稿」后，刷新也能继续编辑。</p>${scopeHelp}
       <form id="articleForm"><label for="articleTitle">文章标题</label><input id="articleTitle" maxlength="100" required>
       <label for="articleCategory">分类</label><input id="articleCategory" maxlength="100" placeholder="例如：生活随笔（可选）">
       <label for="articleSummary">摘要</label><input id="articleSummary" maxlength="200" placeholder="一句话概括（可选）">
@@ -140,7 +144,7 @@
           disposed = true; delete visit.articleInput;
           location.replace("#compose/" + saved.id);
         } else {
-          base = saved; origText = fields.body.value; fields.title.value = saved.title; clean = values(); status.textContent = "文章草稿已保存到当前浏览器，未发布。";
+          base = saved; origText = fields.body.value; fields.title.value = saved.title; clean = values(); status.textContent = "文章草稿已保存到当前入口，未发布。";
         }
       } catch (err) {
         if (live()) { status.textContent = ""; report(err.message || "保存失败，输入仍保留。"); }
