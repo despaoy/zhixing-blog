@@ -10,6 +10,7 @@ const categories=["全部","科研笔记","技术学习","生活日常","动漫�
 const el=document.getElementById("content"), crumb=document.getElementById("crumb");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const DRAFT_KEY="zx-drafts";
+const MAX_DRAFT_IMPORT_BYTES=5*1024*1024;
 let drafts=[],draftLoadFailed=false,activeEditor=null,category="全部",query="";
 
 // Keep malformed or unreadable storage untouched. Sample articles remain
@@ -85,7 +86,8 @@ async function changeDrafts(update){
   if(!reloadDrafts())return false;
   const result=update(drafts);
   if(result.error){showDraftNotice(result.error);return false}
-  try{localStorage.setItem(DRAFT_KEY,JSON.stringify(result.notes))}
+  // A duplicate-only import is a no-op, including the stored raw JSON.
+  try{if(result.notes!==drafts)localStorage.setItem(DRAFT_KEY,JSON.stringify(result.notes))}
   catch{showDraftNotice("本地存储不可用或空间不足，笔记未保存。请保留当前内容后重试。");return false}
   drafts=result.notes;
   showDraftNotice();
@@ -94,6 +96,92 @@ async function changeDrafts(update){
  try{
   return navigator.locks?.request?await navigator.locks.request(DRAFT_KEY,apply):apply();
  }catch{showDraftNotice("无法取得笔记存储权限，笔记未保存。请稍后重试。");return false}
+}
+// The legacy export is a plain array of notes. IDs define identity; differing
+// object field order alone is not an edit, but differing values are a conflict.
+function sameBackupNote(a,b){
+ const keys=Object.keys(a);
+ return keys.length===Object.keys(b).length&&keys.every(k=>
+  Object.prototype.hasOwnProperty.call(b,k)&&JSON.stringify(a[k])===JSON.stringify(b[k]));
+}
+function planDraftImport(current,incoming,approvedIds){
+ const byId=new Map(current.map(note=>[note.id,note]));
+ const added=[];
+ let duplicates=0,conflicts=0,skipped=0;
+ for(const note of incoming){
+  if(!byId.has(note.id)){
+   // A concurrent deletion must not turn a previewed duplicate/conflict
+   // into an unapproved restore.
+   if(!approvedIds||approvedIds.has(note.id))added.push(note);
+   else skipped++;
+  }
+  else if(sameBackupNote(byId.get(note.id),note))duplicates++;
+  else conflicts++;
+ }
+ return {notes:added.length?[...added,...current]:current,added:added.length,addedIds:new Set(added.map(note=>note.id)),duplicates,conflicts,skipped};
+}
+function importCounts(plan){
+ return `新增 ${plan.added} 篇，重复 ${plan.duplicates} 篇，冲突 ${plan.conflicts} 篇`+(plan.skipped?`，因并发删除跳过 ${plan.skipped} 篇`:"");
+}
+function setupDraftImport(){
+ const input=document.getElementById("draftImport");
+ const status=document.getElementById("draftImportStatus");
+ input.onchange=async()=>{
+  const file=input.files?.[0];
+  input.value="";
+  if(!file||input.disabled)return;
+  input.disabled=true;
+  const stillOpen=()=>document.getElementById("draftImport")===input;
+  const report=message=>{if(stillOpen())status.textContent=message;else showDraftNotice(message)};
+  let completed=false;
+  try{
+   if(!file.size||file.size>MAX_DRAFT_IMPORT_BYTES){
+    report("导入失败：请选择有效的 JSON 文件，单个文件不超过 5 MB。");return;
+   }
+   report("正在读取本地备份…");
+   let incoming;
+   try{
+    incoming=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()));
+    if(!validDrafts(incoming))throw Error("invalid notes");
+   }catch{
+    if(stillOpen())report("导入失败：备份不是有效的笔记 JSON 数组，或包含无效笔记、重复 ID。未修改现有笔记。");
+    return;
+   }
+   if(!stillOpen())return;
+   if(!reloadDrafts()){
+    report("导入失败：无法安全读取现有笔记，原始数据未被修改。");return;
+   }
+   const preview=planDraftImport(drafts,incoming);
+   if(!confirm(`备份中共 ${incoming.length} 篇笔记，预计${importCounts(preview)}。\n重复及同 ID 的冲突笔记均跳过，不清空、不覆盖。仅在当前浏览器导入笔记，不含壁纸，也不会上传。\n仅新增本次预览为新增的笔记，保存时重新检查；其他页面后来删除的笔记不会意外恢复，实际新增数不超过预计。确定导入？`)){
+    report("已取消导入，未修改现有笔记。");return;
+   }
+   let applied;
+   const updated=await changeDrafts(current=>{
+    applied=planDraftImport(current,incoming,preview.addedIds);
+    return {notes:applied.notes};
+   });
+   completed=updated;
+   if(!updated){
+    if(stillOpen())report("导入失败：未修改现有笔记，请查看提示后重试。");
+    // Retain the storage error (and its original-data download) on navigation.
+   }else{
+    const changed=importCounts(applied)!==importCounts(preview);
+    report(`导入完成：${importCounts(applied)}。重复和冲突的笔记均已跳过，现有笔记未被覆盖。${changed?" 已按最新数据重新统计。":""}${applied.skipped?" 若要恢复因并发删除跳过的笔记，请重新选择备份确认。":""}`);
+   }
+   if(stillOpen()){
+    if(!draftLoadFailed&&activeEditor?.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note)&&updated)showDraftNotice(draftConflict);
+    renderDraftManager();
+   }else if(updated){
+    // Another route may have been opened during the confirmed import.
+    if(document.getElementById("posts"))renderList();
+    else if(activeEditor)renderDraftManager();
+   }
+  }catch{
+   if(stillOpen())report(completed?"备份已导入，但页面未能刷新；请先保存当前编辑，再重新打开笔记管理。":"导入失败：无法处理此备份文件，未修改现有笔记。");
+  }finally{
+   if(stillOpen())input.disabled=false;
+  }
+ };
 }
 function renderDraftManager(){
  const manager=document.getElementById("draftManager");
@@ -147,11 +235,12 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
  const p=existing||{};
- el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category">${categories.slice(1,-1).map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><textarea id="body" required placeholder="写下你的思考…">${esc(p.body)}</textarea><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category">${categories.slice(1,-1).map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><textarea id="body" required placeholder="写下你的思考…">${esc(p.body)}</textarea><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const form=document.getElementById("editor");
  const submit=form.querySelector("button[type=submit]");
  activeEditor={note:p,form};
  renderDraftManager();
+ setupDraftImport();
  form.onsubmit=async e=>{
   e.preventDefault();
   if(submit.disabled)return;

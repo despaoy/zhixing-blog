@@ -12,7 +12,7 @@ function note(id, title = id) {
 function memoryStorage(raw) {
   const map = new Map(raw === undefined ? [] : [[key, raw]]);
   return {
-    failWrite: false, failRead: false,
+    failWrite: false, failRead: false, writes: 0,
     getItem(name) {
       if (this.failRead && name === key) throw Error('read blocked');
       return map.has(name) ? map.get(name) : null;
@@ -20,6 +20,7 @@ function memoryStorage(raw) {
     setItem(name, value) {
       if (this.failWrite && name === key) throw Error('write blocked');
       map.set(name, value);
+      if (name === key) this.writes++;
     },
   };
 }
@@ -28,7 +29,8 @@ function memoryStorage(raw) {
 function session(storage, initialHash = '', locks) {
   const elements = [];
   const listeners = {};
-  const downloads = [];
+  const downloads = [], prompts = [];
+  let onConfirm = () => true;
   let hash = initialHash;
   function make(tag = 'div', attrs = {}, parent = null) {
     const value = {
@@ -76,8 +78,8 @@ function session(storage, initialHash = '', locks) {
   const context = vm.createContext({
     document: doc, localStorage: storage, location, navigator: { locks }, crypto: globalThis.crypto,
     window: { scrollTo() {}, addEventListener(name, fn) { listeners[name] = fn; } },
-    alert: () => {}, confirm: () => true,
-    Blob, URL: { createObjectURL(blob) { const id = 'blob:' + ++nextUrl; downloads.blobs.set(id, blob); return id; }, revokeObjectURL() {} },
+    alert: () => {}, confirm: message => { prompts.push(message); return onConfirm(message); },
+    Blob, TextDecoder, URL: { createObjectURL(blob) { const id = 'blob:' + ++nextUrl; downloads.blobs.set(id, blob); return id; }, revokeObjectURL() {} },
     setTimeout: fn => fn(),
   });
   vm.runInContext(source, context);
@@ -96,6 +98,15 @@ function session(storage, initialHash = '', locks) {
     notice(substring) { return elements.some(e => !e.hidden && typeof e.textContent === 'string' && e.textContent.includes(substring)); },
     button(text) { return elements.find(e => e.tag === 'button' && e.textContent === text); },
     storageChanged() { listeners.storage?.({ key }); },
+    confirmWith(fn) { onConfirm = fn; },
+    async importFile(file) {
+      const input = dom('draftImport');
+      input.files = [file];
+      await input.onchange();
+    },
+    importStatus() { return dom('draftImportStatus').textContent; },
+    importDisabled() { return dom('draftImport').disabled; },
+    prompts,
     content() { return dom('content').innerHTML; },
     crumb() { return dom('crumb').textContent; },
     hash() { return location.hash; },
@@ -252,4 +263,154 @@ test('archive headings escape stored dates and note links encode their IDs', () 
   assert.match(tab.content(), /#post\/local%2F/);
   tab.go('#post/' + encodeURIComponent(p.id));
   assert.match(tab.content(), /local\/含%义/);
+});
+
+const backup = notes => new Blob([JSON.stringify(notes)], { type: 'application/json' });
+
+test('legacy JSON export restores into empty storage without losing active edits', async () => {
+  const saved = [note('local-old', '旧备份'), note('local-life', '生活笔记')];
+  const storage = memoryStorage(), tab = session(storage, '#write');
+  tab.edit('正在编辑');
+  await tab.importFile(backup(saved));
+  assert.deepEqual(stored(storage), saved);
+  assert.match(tab.prompts[0], /新增 2 篇，重复 0 篇，冲突 0 篇/);
+  assert.match(tab.prompts[0], /不含壁纸，也不会上传/);
+  assert.match(tab.importStatus(), /导入完成：新增 2 篇/);
+  assert.equal(tab.field('title'), '正在编辑');
+  assert.equal(tab.field('body'), '正文 正在编辑');
+  assert.equal(tab.hash(), '#write');
+});
+
+test('import skips duplicates and same-ID conflicts without changing existing notes', async () => {
+  const original = [note('local-a'), note('local-b', '保留此版本')];
+  const storage = memoryStorage(JSON.stringify(original, null, 2));
+  const tab = session(storage, '#write/local-b');
+  tab.edit('尚未保存');
+  const reordered = Object.fromEntries(Object.entries(original[0]).reverse());
+  const file = backup([reordered, note('local-b', '其他版本'), note('local-c')]);
+  await tab.importFile(file);
+  assert.match(tab.prompts[0], /新增 1 篇，重复 1 篇，冲突 1 篇/);
+  assert.match(tab.importStatus(), /新增 1 篇，重复 1 篇，冲突 1 篇/);
+  assert.deepEqual(stored(storage), [note('local-c'), ...original]);
+  const raw = storage.getItem(key), writes = storage.writes;
+  await tab.importFile(file);
+  assert.match(tab.importStatus(), /新增 0 篇，重复 2 篇，冲突 1 篇/);
+  assert.equal(storage.getItem(key), raw);
+  assert.equal(storage.writes, writes, 'no-op imports must not rewrite storage');
+  assert.equal(tab.field('title'), '尚未保存');
+});
+
+test('invalid backup or oversized file rejects the entire import before confirmation', async () => {
+  const raw = JSON.stringify([note('local-a')]), storage = memoryStorage(raw);
+  const tab = session(storage, '#write');
+  let oversizedRead = false;
+  const malformedUtf8 = Buffer.from(JSON.stringify([note('local-b','INVALID')]));
+  malformedUtf8[malformedUtf8.indexOf('INVALID')] = 0xff;
+  for (const file of [
+    new Blob(['{broken']), backup({notes: []}), backup([note('local-b'), null]),
+    backup([note('local-b'), note('local-b')]), backup([note('point-dg')]),
+    backup([{...note('local-b'), tags:[3]}]), new Blob([malformedUtf8]), new Blob([]),
+    { size: 5*1024*1024+1, arrayBuffer() { oversizedRead = true; throw Error('oversized'); } },
+  ]) {
+    await tab.importFile(file);
+    assert.match(tab.importStatus(), /导入失败/);
+    assert.equal(storage.getItem(key), raw);
+    assert.equal(tab.importDisabled(), false);
+  }
+  assert.equal(tab.prompts.length, 0);
+  assert.equal(oversizedRead, false);
+  assert.equal(storage.writes, 0);
+});
+
+test('a valid empty backup and cancelled confirmation never write', async () => {
+  const raw = JSON.stringify([note('local-a')], null, 2), storage = memoryStorage(raw);
+  const tab = session(storage, '#write');
+  await tab.importFile(backup([]));
+  assert.match(tab.importStatus(), /新增 0 篇，重复 0 篇，冲突 0 篇/);
+  tab.confirmWith(() => false);
+  tab.edit('未提交');
+  await tab.importFile(backup([note('local-b')]));
+  assert.match(tab.importStatus(), /已取消导入/);
+  assert.equal(storage.getItem(key), raw);
+  assert.equal(storage.writes, 0);
+  assert.equal(tab.field('title'), '未提交');
+});
+
+test('both damaged current storage and damage after preview prevent import', async () => {
+  const damaged = '{broken';
+  let storage = memoryStorage(damaged), tab = session(storage, '#write');
+  await tab.importFile(backup([note('local-new')]));
+  assert.match(tab.importStatus(), /无法安全读取现有笔记/);
+  assert.equal(tab.prompts.length, 0);
+  assert.equal(storage.getItem(key), damaged);
+  assert.ok(tab.notice('无法读取本地笔记'));
+  tab.button('下载原始笔记数据').click();
+  assert.equal(await tab.downloads[0].text(), damaged);
+  storage = memoryStorage(JSON.stringify([note('local-a')]));
+  tab = session(storage, '#write');
+  tab.confirmWith(() => { storage.setItem(key, damaged); return true; });
+  await tab.importFile(backup([note('local-new')]));
+  assert.match(tab.importStatus(), /导入失败/);
+  assert.equal(storage.getItem(key), damaged);
+  assert.ok(tab.notice('无法读取本地笔记'));
+});
+
+test('post-confirmation import rechecks latest records under the same write lock', async () => {
+  const existing = note('local-a'), changed = note('local-b', '另一页刚保存');
+  const storage = memoryStorage(JSON.stringify([existing]));
+  const locks = { request(name, fn) { assert.equal(name, key); return Promise.resolve().then(fn); } };
+  const tab = session(storage, '#write', locks);
+  tab.edit('当前编辑未保存');
+  tab.confirmWith(() => {
+    storage.setItem(key, JSON.stringify([changed, note('local-external'), existing]));
+    return true;
+  });
+  await tab.importFile(backup([note('local-b', '旧备份'), note('local-c')]));
+  assert.match(tab.prompts[0], /新增 2 篇，重复 0 篇，冲突 0 篇/);
+  assert.match(tab.importStatus(), /新增 1 篇，重复 0 篇，冲突 1 篇/);
+  assert.match(tab.importStatus(), /已按最新数据重新统计/);
+  assert.deepEqual(stored(storage), [note('local-c'), changed, note('local-external'), existing]);
+  assert.equal(tab.field('title'), '当前编辑未保存');
+});
+
+test('storage write failure during import retains old data and editor, and allows retry', async () => {
+  const raw = JSON.stringify([note('local-a')]), storage = memoryStorage(raw);
+  const tab = session(storage, '#write');
+  tab.edit('当前未保存');
+  storage.failWrite = true;
+  const file = backup([note('local-new')]);
+  await tab.importFile(file);
+  assert.match(tab.importStatus(), /导入失败/);
+  assert.ok(tab.notice('笔记未保存'));
+  assert.equal(storage.getItem(key), raw);
+  assert.equal(tab.field('title'), '当前未保存');
+  assert.equal(tab.importDisabled(), false);
+  storage.failWrite = false;
+  await tab.importFile(file);
+  assert.deepEqual(stored(storage), [note('local-new'), note('local-a')]);
+});
+
+test('leaving the page while a file is being read cancels unconfirmed import', async () => {
+  const storage = memoryStorage(), tab = session(storage, '#write');
+  let resolveFile;
+  const waitingFile = { size: 10, arrayBuffer: () => new Promise(resolve => { resolveFile = resolve; }) };
+  const pending = tab.importFile(waitingFile);
+  tab.go('#articles');
+  resolveFile(await backup([note('local-new')]).arrayBuffer());
+  await pending;
+  assert.equal(tab.prompts.length, 0);
+  assert.equal(storage.getItem(key), null);
+});
+
+test('previewed existing IDs cannot be resurrected by a concurrent deletion', async () => {
+  const existing = [note('local-repeat'), note('local-conflict','最新内容')];
+  const storage = memoryStorage(JSON.stringify(existing));
+  const tab = session(storage, '#write');
+  tab.confirmWith(() => { storage.setItem(key, '[]'); return true; });
+  await tab.importFile(backup([existing[0], note('local-conflict','旧内容')]));
+  assert.match(tab.prompts[0], /新增 0 篇，重复 1 篇，冲突 1 篇/);
+  assert.match(tab.importStatus(), /新增 0 篇，重复 0 篇，冲突 0 篇，因并发删除跳过 2 篇/);
+  assert.match(tab.importStatus(), /重新选择备份确认/);
+  assert.equal(storage.getItem(key), '[]');
+  assert.equal(storage.writes, 1, 'only the simulated concurrent deletion wrote data');
 });

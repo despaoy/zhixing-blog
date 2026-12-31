@@ -202,3 +202,177 @@ test('pending cross-tab lock temporarily disables editor inputs, then saves', as
   await saved(page);
   assert.equal(JSON.parse(await read(page))[0].title, '等待锁的笔记');
 });
+
+const importInput = page => page.locator('#draftImport');
+const importStatus = page => page.locator('#draftImportStatus');
+function jsonBackup(notes) {
+  return Buffer.from(JSON.stringify(notes), 'utf8');
+}
+async function selectBackup(page, buffer, acceptDialog) {
+  let prompt;
+  const handle = dialog => {
+    prompt = dialog.message();
+    return acceptDialog ? dialog.accept() : dialog.dismiss();
+  };
+  page.once('dialog', handle);
+  try {
+    await importInput(page).setInputFiles({ name: '知行札记-本地笔记.json', mimeType: 'application/json', buffer });
+    await page.locator('#draftImport:not([disabled])').waitFor({ timeout: 5000 });
+    return prompt;
+  } finally {
+    page.off('dialog', handle);
+  }
+}
+
+test('actual export JSON round-trips to a fresh browser and preserves an open form', async t => {
+  const { page: sourcePage } = await isolated(t);
+  const legacy = [note('local-old', '旧版本笔记'), note('local-other', '日常')];
+  await seed(sourcePage, JSON.stringify(legacy));
+  await go(sourcePage, '#write');
+  const exportEvent = sourcePage.waitForEvent('download');
+  await sourcePage.getByRole('button', { name: '导出全部笔记' }).click();
+  const exported = fs.readFileSync(await (await exportEvent).path());
+
+  const { page } = await isolated(t);
+  await go(page, '#write');
+  await edit(page, '当前未保存');
+  const prompt = await selectBackup(page, exported, true);
+  assert.match(prompt, /新增 2 篇，重复 0 篇，冲突 0 篇/);
+  assert.match(prompt, /不含壁纸，也不会上传/);
+  assert.match(await importStatus(page).textContent(), /导入完成：新增 2 篇/);
+  assert.deepEqual(JSON.parse(await read(page)), legacy);
+  assert.equal(await page.locator('#title').inputValue(), '当前未保存');
+  assert.equal(await page.locator('#body').inputValue(), '正文 当前未保存');
+  await go(page, '#post/local-old');
+  assert.equal(await page.locator('.article-title').textContent(), '旧版本笔记');
+});
+
+test('real import preview and result distinguish new, duplicate and conflict', async t => {
+  const { page } = await isolated(t);
+  const original = [note('local-a'), note('local-b','本地版本')];
+  await seed(page, JSON.stringify(original, null, 2));
+  await go(page, '#write/local-b');
+  await edit(page, '未提交编辑');
+  const file = jsonBackup([Object.fromEntries(Object.entries(original[0]).reverse()), note('local-b','备份版本'), note('local-c')]);
+  const prompt = await selectBackup(page, file, true);
+  assert.match(prompt, /新增 1 篇，重复 1 篇，冲突 1 篇/);
+  assert.match(await importStatus(page).textContent(), /新增 1 篇，重复 1 篇，冲突 1 篇/);
+  assert.deepEqual(JSON.parse(await read(page)), [note('local-c'), ...original]);
+  const raw = await read(page);
+  assert.match(await selectBackup(page, file, true), /新增 0 篇，重复 2 篇，冲突 1 篇/);
+  assert.equal(await read(page), raw);
+  assert.equal(await page.locator('#title').inputValue(), '未提交编辑');
+});
+
+test('invalid files, corrupt storage and cancellation never overwrite data', async t => {
+  const { page } = await isolated(t);
+  const raw = JSON.stringify([note('local-a')], null, 2);
+  await seed(page, raw);
+  await go(page, '#write');
+  await edit(page, '保留编辑框');
+  for (const buffer of [
+    Buffer.from('{broken'), jsonBackup([note('local-new'), null]), jsonBackup([note('local-dup'), note('local-dup')]),
+    jsonBackup([note('point-dg')]), Buffer.alloc(5*1024*1024+1, 32),
+  ]) {
+    assert.equal(await selectBackup(page, buffer, false), undefined);
+    assert.match(await importStatus(page).textContent(), /导入失败/);
+    assert.equal(await read(page), raw);
+  }
+  assert.match(await selectBackup(page, jsonBackup([note('local-new')]), false), /新增 1 篇/);
+  assert.match(await importStatus(page).textContent(), /已取消导入/);
+  assert.equal(await read(page), raw);
+  assert.equal(await page.locator('#title').inputValue(), '保留编辑框');
+
+  const damage = '{broken';
+  await seed(page, damage);
+  assert.equal(await selectBackup(page, jsonBackup([note('local-new')]), true), undefined);
+  assert.match(await importStatus(page).textContent(), /无法安全读取现有笔记/);
+  await page.getByRole('button', { name: '下载原始笔记数据' }).waitFor();
+  assert.equal(await read(page), damage);
+});
+
+test('real quota failure during import preserves storage and draft, then allows retry', async t => {
+  const { page } = await isolated(t);
+  const raw = JSON.stringify([note('local-prev')]);
+  await seed(page, raw);
+  await go(page, '#write');
+  await edit(page, '未保存的内容');
+  await page.evaluate(key => {
+    window.originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (name, value) {
+      if (name === key) throw new DOMException('test quota', 'QuotaExceededError');
+      return window.originalSetItem.call(this, name, value);
+    };
+  }, key);
+  const file = jsonBackup([note('local-new')]);
+  await selectBackup(page, file, true);
+  assert.match(await importStatus(page).textContent(), /导入失败/);
+  await notice(page, '笔记未保存');
+  assert.equal(await read(page), raw);
+  assert.equal(await page.locator('#title').inputValue(), '未保存的内容');
+  await page.evaluate(() => { Storage.prototype.setItem = window.originalSetItem; });
+  await selectBackup(page, file, true);
+  assert.deepEqual(JSON.parse(await read(page)).map(n => n.id), ['local-new','local-prev']);
+});
+
+test('after actual cross-tab lock wait, import recomputes conflicts and preserves latest data', async t => {
+  const { page: a, context } = await isolated(t);
+  const existing = note('local-existing');
+  await seed(a, JSON.stringify([existing]));
+  const b = await context.newPage();
+  await Promise.all([go(a, '#write'), go(b, '#write')]);
+  await edit(a, '导入时正在编辑的内容');
+  await b.evaluate(() => new Promise(ready => {
+    navigator.locks.request('zx-drafts', () => new Promise(release => {
+      window.releaseImportLock = release;
+      ready();
+    }));
+  }));
+  let preview;
+  a.once('dialog', dialog => { preview=dialog.message(); return dialog.accept(); });
+  await importInput(a).setInputFiles({
+    name:'backup.json',mimeType:'application/json',
+    buffer:jsonBackup([note('local-concurrent','旧版备份'),note('local-new')]),
+  });
+  await a.locator('#draftImport[disabled]').waitFor();
+  assert.match(preview, /新增 2 篇，重复 0 篇，冲突 0 篇/);
+  const latest = note('local-concurrent','另一页刚保存');
+  await b.evaluate(([key, data]) => {
+    localStorage.setItem(key, JSON.stringify(data));
+    window.releaseImportLock();
+  }, [key, [latest, note('local-unrelated'), existing]]);
+  await a.locator('#draftImport:not([disabled])').waitFor();
+  assert.match(await importStatus(a).textContent(), /新增 1 篇，重复 0 篇，冲突 1 篇/);
+  assert.match(await importStatus(a).textContent(), /已按最新数据重新统计/);
+  assert.deepEqual(JSON.parse(await read(a)), [note('local-new'), latest, note('local-unrelated'), existing]);
+  assert.equal(await a.locator('#title').inputValue(), '导入时正在编辑的内容');
+});
+
+test('concurrent deletion cannot expand the preview-approved import set', async t => {
+  const { page: a, context } = await isolated(t);
+  const existing = [note('local-repeat'), note('local-conflict','本地版本')];
+  await seed(a, JSON.stringify(existing));
+  const b = await context.newPage();
+  await Promise.all([go(a, '#write'),go(b, '#write')]);
+  await b.evaluate(() => new Promise(ready => {
+    navigator.locks.request('zx-drafts', () => new Promise(release => {
+      window.releaseDeletionLock = release;
+      ready();
+    }));
+  }));
+  let preview;
+  a.once('dialog', dialog => { preview=dialog.message(); return dialog.accept(); });
+  await importInput(a).setInputFiles({
+    name:'backup.json', mimeType:'application/json',
+    buffer:jsonBackup([existing[0], note('local-conflict','备份版本'),note('local-new')]),
+  });
+  await a.locator('#draftImport[disabled]').waitFor();
+  assert.match(preview, /新增 1 篇，重复 1 篇，冲突 1 篇/);
+  await b.evaluate(key => {
+    localStorage.setItem(key,'[]');
+    window.releaseDeletionLock();
+  }, key);
+  await a.locator('#draftImport:not([disabled])').waitFor();
+  assert.match(await importStatus(a).textContent(), /新增 1 篇，重复 0 篇，冲突 0 篇，因并发删除跳过 2 篇/);
+  assert.deepEqual(JSON.parse(await read(a)), [note('local-new')]);
+});
