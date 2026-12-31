@@ -27,3 +27,35 @@ python -m http.server 8000 --directory dist
 本地笔记和设置使用浏览器的本地存储，自定义壁纸使用 IndexedDB。它们不会自动同步到 GitHub 或其他设备。部署时将 `dist` 目录作为静态网站根目录即可。
 
 本仓库是已部署站点前端源码的独立副本，不包含原托管平台的专属部署配置或凭据。
+
+## 开发与验证
+
+网站运行仍不需要安装依赖。使用 Node.js 24 可执行零依赖回归测试：
+
+```bash
+node --check dist/app.js
+node --check dist/wall.js
+node --test tests/*.test.cjs
+```
+
+需要浏览器、IndexedDB 和移动窄屏实际回归时，可选安装开发依赖：
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium
+python -B tests/browser_smoke.py
+```
+
+如需进一步验证笔记同条修改冲突、并发保存及原始数据导出，可运行 Node 浏览器回归（Playwright 仅作为开发依赖）：
+
+```bash
+npm install --no-save --package-lock=false playwright@1.62.1
+npx playwright install chromium
+node --test tests/app.test.browser.cjs
+```
+
+可通过 `CHROMIUM_PATH` 为 Node 浏览器回归指定现有 Chromium。
+
+浏览器测试启动本机临时 HTTP 服务并使用独立浏览器上下文、合成笔记与仓库自带的示例壁纸，不访问已有浏览器资料。也可以通过 `CHROMIUM_EXECUTABLE` 指定已安装的 Chromium。CI 检查仅构建测试环境和执行检查，不发布站点。
+
+笔记导出为 JSON，不包含壁纸；请在清理浏览器数据或更换站点地址前自行保存备份。若发现本地存储异常，请先保存原始数据，不要通过清空浏览器来解决。
