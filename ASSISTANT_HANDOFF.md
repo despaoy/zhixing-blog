@@ -21,3 +21,10 @@
 ## 2027-01-01 反馈 #1 与远程 CI
 
 [多标签页保存问题](https://github.com/despaoy/zhixing-blog/issues/1) 已[回复](https://github.com/despaoy/zhixing-blog/issues/1#issuecomment-8259793754)：原版两页顺序保存实际只保留后者，修复版两篇均保留，同条冲突与 Web Locks 竞争通过回归。另 [GitHub Actions #53000734472](https://github.com/despaoy/zhixing-blog/actions/runs/53000734472) 已在 `09ad30ff038ebcad4396cf4c0dda9b2e71cc8485` 完成；实际 job 日志核对：37/37 Node、6/6 Python 浏览器烟测、15/15 Node Playwright，0 失败、0 跳过。[Issue 补充结果](https://github.com/despaoy/zhixing-blog/issues/1#issuecomment-8259805713)。本次仅补交接记录，无业务代码改动。Issue 保持开放供审查。
+
+## 2027-01-01 第二轮 · Issue #2 自定义分类
+
+- 处理用户反馈 `7e76e9f58a0dccab368dc0e103f401ea35d02354`；完整保留后续产品方向提交 `bf71351b9b9c3b02fdc01dac47c933169ad4a482`。修复提交 [5dcc85b](https://github.com/despaoy/zhixing-blog/commit/5dcc85bc6f66aa422ad146bae5f0339d53e4a6c0)。
+- 真实 Chromium 158，隔离浏览器资料：用合成笔记实际导出，修改备份 ID/分类为“读书摘录”，空白资料导入，只改正文，保存、刷新、重新导出。旧版原 ID/新正文正确，但分类从“读书摘录”变成“科研笔记”；修复后原 ID、分类及新正文均正确。保留非预置值的实际 option.value，不再 trim 分类；使用文本节点安全创建选项，不变更备份结构和跨页写锁。
+- 新增六项真实浏览器回归：自定义/预置分类仅改正文、主动改选、取消、首尾空白及字面符号、空分类。基线 1/6（5 失败，其中主动改选与取消用例失败是编辑器初始选错，不等于取消写入）；修复后 6/6。全量真实验证 Node 37/37、Chromium 笔记 21/21、整站 Python 烟测 6/6，0 失败/跳过，独立 ultra 评审 37/37+6/6 及额外八类值通过。Firefox/Safari 与真实用户资料未验证。远程 CI 待精确提交运行结果。
+- 下一项 [#3 Markdown、LaTeX 与代码高亮](https://github.com/despaoy/zhixing-blog/issues/3)，按新产品方向推进；在线发布与访客统计等暂不启用线上服务或自动公开数据。
