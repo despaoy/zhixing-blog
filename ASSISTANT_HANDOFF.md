@@ -155,3 +155,9 @@
 - [产品与回归 1062d98](https://github.com/despaoy/zhixing-blog/commit/1062d985703d90a36e7f81ad063fc68a51f8a933)：复用当前source()/Blob下载；独立红测首次候选点击真实下载产生Navigation API downloadRequest、原JSON导入预览误清除，已仅忽略下载事件，真实离开、快速Back/reload仍撤回队列；预览与确认写入相互独立。ZWJ标题实际文件名与建议名可能不同，提示已变为以浏览器记录为准。
 - [证据 5c5a9a2](https://github.com/despaoy/zhixing-blog/commit/5c5a9a20d0132f4382cc749ce215b5402e4a7f2f)：真实Astra/xhigh开发与Astra/ultra独审，1280/320px开发21份真实下载逐字节（28/206/232B不同稿和编辑版本）；独审另32份、Pandoc读出公式/围栏/表格/硬换行，408007B超排版上限仍完整、同ID私人笔记和457882B壁纸隔离。冻结JS SHA256 studio a44d5273…、backup 9e72594e…；[完整指纹、红绿日志和复跑](docs/assistant-evidence/round16/README.md)。
 - 最终 Node24.24、Chromium151.0.7922.34、Playwright1.62.1/1.62.0 **206/206**（55单元、145真实浏览器含7新增、6 Python全站）；0失败/跳过，语法及diff通过。早期并行编译/浏览器高负载下Python 5项 Page.goto 5000ms超时，如实保留日志；同冻结版未改变期限或断言、编译结束后串行重跑6/6；完整浏览器702.2s不是页面时延。Windows原生另存、实体设备、其他GUI编辑器尚未验收，Pandoc仅说明第三方解析。仅协作分支，不改main、不发布，精确远程CI待核实。
+
+### 第16轮远程 CI 时序补修
+
+- 原精确 CI [53053589983 / 164281534957](https://github.com/despaoy/zhixing-blog/actions/runs/53053589983/job/164281534957) 检出 28a3d4e：Node55及Python6通过，浏览器144/145，唯一失败在新增用例选择 JSON 后等待“预计新增 1 篇”30秒超时，尚未下载 Markdown。保留失败记录，不直接重跑碰运气。
+- [测试补修 4d44f0e](https://github.com/despaoy/zhixing-blog/commit/4d44f0e28f636f6ce8f5439ce94f7af283b3a639)：列表与编辑均有 #articleImport，hash变化可能先于目标 DOM 挂载，旧 locator 可选旧 input。等待精确稿件URL、独有正文、核对摘要/正文，再将 input/status/apply 均限定编辑器；失败输出实际状态。未调超时、删断言或改生产。
+- [证据 bf1e7df](https://github.com/despaoy/zhixing-blog/commit/bf1e7df1bbae79eca56dd26543a4d5557c659c4b)：独审原顺序6次自然复跑有1次同30s超时、无下载，两库不变；保留同一真实 isTrusted hashchange 回调的受控红绿：旧input收文件后目标页无预览，限定编辑器后21B开发/206B独审实下载、预览保留、首次明确确认才新增；最终测试 SHA 3aa58cde… 定向3/3。不是远程内部事件直接观测或失败率估计。产品 dist 与28a3d4e逐文件无差，精确新分支完整 CI 另核；[复跑记录](docs/assistant-evidence/round16-ci-fix/README.md)。
