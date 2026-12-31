@@ -44,7 +44,14 @@ def capture(dist, out):
                 results = {"browser": browser.version, "home_resources": {}}
                 for size, w, h in [("desktop", 1280, 900), ("narrow", 320, 800)]:
                     context = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
-                    context.add_init_script("localStorage.setItem('zx-drafts'," + json.dumps(json.dumps([NOTE], ensure_ascii=False)) + ")")
+                    # Public-layout fixture supplied only in this isolated test response.
+                    # Do not populate the private notebook to manufacture a public article.
+                    def fixture(route):
+                        response = route.fetch()
+                        sample = {k: v for k, v in NOTE.items() if k != "local"}
+                        js = response.text().replace("const categories=", "initial.unshift(" + json.dumps(sample, ensure_ascii=False) + ");\nconst categories=", 1)
+                        route.fulfill(response=response, body=js)
+                    context.route("**/app.js", fixture)
                     page = context.new_page()
                     page.goto(url, wait_until="networkidle")
                     results["home_resources"][size] = page.evaluate("""() => [...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')].map(e=>({

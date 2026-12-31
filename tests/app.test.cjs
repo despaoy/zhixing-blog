@@ -257,7 +257,9 @@ test('an editor cannot resurrect a note deleted in another tab', async () => {
 test('archive headings escape stored dates and note links encode their IDs', () => {
   const p = { ...note('local/含%义'), date: '<b>2026-12' };
   const storage = memoryStorage(JSON.stringify([p]));
-  const tab = session(storage, '#archive');
+  const publicArchive = session(storage, '#archive');
+  assert.doesNotMatch(publicArchive.content(), /local%2F/);
+  const tab = session(storage, '#notearchive');
   assert.match(tab.content(), /&lt;b&gt;2026/);
   assert.doesNotMatch(tab.content(), /<h3><b>/);
   assert.match(tab.content(), /#post\/local%2F/);

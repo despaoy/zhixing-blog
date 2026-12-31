@@ -1,0 +1,158 @@
+// Local article preparation. This module never reads or writes the private notebook.
+(() => {
+  "use strict";
+  const KEY = "zx-article-drafts-v1";
+  const EMPTY = () => ({ version: 1, articles: [] });
+  const idPattern = /^pub-[a-z0-9-]+$/;
+  const fail = text => { throw Error(text); };
+  const corrupt = "草稿库格式异常，未写入或替换原数据。";
+  const conflict = "这篇文章草稿已在其他标签页修改或删除。你的输入还在；请先复制，再打开最新草稿。";
+  function readStore() {
+    let raw;
+    try { raw = localStorage.getItem(KEY); }
+    catch { fail("无法读取本机文章草稿，未修改数据。"); }
+    if (raw === null) return EMPTY();
+    let db;
+    try { db = JSON.parse(raw); } catch { fail(corrupt); }
+    if (!db || db.version !== 1 || !Array.isArray(db.articles)) fail(corrupt);
+    const ids = new Set();
+    for (const a of db.articles) {
+      if (!a || !["id","title","category","summary","body","updated"].every(k => typeof a[k] === "string") ||
+        !idPattern.test(a.id) || !Number.isSafeInteger(a.revision) || a.revision < 1 || ids.has(a.id)) fail(corrupt);
+      ids.add(a.id);
+    }
+    return db;
+  }
+  function same(a,b) { return a && b && JSON.stringify(a) === JSON.stringify(b); }
+  async function save(base, fields, live) {
+    // An ordinary localStorage read + set is not an atomic compare-and-swap
+    // across tabs. Fail closed if the browser cannot serialize writers.
+    if (!navigator.locks?.request) fail("当前环境无法安全锁定跨标签写入。请使用支持 Web Locks 的浏览器，在本机 localhost 或安全上下文中打开。输入仍保留，可继续预览。");
+    return navigator.locks.request(KEY, () => {
+      if (!live()) return null;
+      const db = readStore();
+      if (base && !same(db.articles.find(a => a.id === base.id), base)) fail(conflict);
+      let id = base?.id;
+      if (!id) do {
+        id = "pub-" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2));
+      } while (db.articles.some(a => a.id === id));
+      const article = { ...base, id, ...fields, revision: (base?.revision || 0) + 1, updated: new Date().toISOString() };
+      if (!Number.isSafeInteger(article.revision)) fail(corrupt);
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ ...db, articles: [article, ...db.articles.filter(a => a.id !== id)] }));
+      } catch { fail("文章草稿未保存：本地存储不可写或空间不足。输入仍保留，可以复制后重试。"); }
+      return article;
+    });
+  }
+  const byId = id => document.getElementById(id);
+  function mount({ el, page, id, visit, esc, showNoteBody }) {
+    const goStudio = '<a class="back" href="#studio">← 返回文章草稿箱</a>';
+    const note = "只在当前浏览器保存。草稿不会出现在首页、文章目录或归档，也不会上传。";
+    if (page === "studio") {
+      el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
+        <p class="muted">${note} 这里是为读者准备文章的地方；私人笔记不会自动带入。</p>
+        <div class="studio-actions"><a class="primary" href="#compose">＋ 新建文章草稿</a><a class="smallbutton" href="#notebook">查看私人笔记</a></div>
+        <h3>待编辑的草稿</h3><div id="articleDraftList" aria-live="polite"></div></section>`;
+      const refresh = () => {
+        const target = byId("articleDraftList");
+        if (!target) return;
+        try {
+          const { articles } = readStore();
+          target.removeAttribute("role");
+          target.innerHTML = articles.length ? articles.map(a => `<a class="post studio-row" href="#compose/${a.id}"><span class="tag">未发布</span><h3>${esc(a.title)}</h3><p>${esc(a.summary || a.category)}</p></a>`).join("") :
+            '<p class="muted">还没有文章草稿。新建一篇，从空白页开始。</p>';
+        } catch (e) { target.setAttribute("role","alert"); target.textContent = e.message; }
+      };
+      refresh();
+      return { refresh };
+    }
+    let base = null, initialError = "";
+    try { const db = readStore(); base = db.articles.find(a => a.id === id) || null; }
+    catch (e) { initialError = e.message; }
+    if (id && !base) {
+      el.innerHTML = `${goStudio}<section class="page"><h2>无法打开这篇文章草稿</h2><p role="alert">${esc(initialError || "这份草稿不存在于当前浏览器。")}</p></section>`;
+      return {};
+    }
+    el.innerHTML = `${goStudio}<section class="page editor studio-page"><div class="folio-label">MANUSCRIPT · 本机</div>
+      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 点击「保存文章草稿」后，刷新也能继续编辑。</p>
+      <form id="articleForm"><label for="articleTitle">文章标题</label><input id="articleTitle" maxlength="100" required>
+      <label for="articleCategory">分类</label><input id="articleCategory" maxlength="100" placeholder="例如：生活随笔（可选）">
+      <label for="articleSummary">摘要</label><input id="articleSummary" maxlength="200" placeholder="一句话概括（可选）">
+      <label for="articleSource">文章正文</label><p id="studioHelp" class="note-help">支持 Markdown、LaTeX 公式和代码块；预览使用文章阅读页的排版。</p>
+      <textarea id="articleSource" required aria-describedby="studioHelp"></textarea>
+      <div class="editor-buttons"><button type="submit" class="primary" id="articleSave">保存文章草稿</button>
+      <button type="button" class="smallbutton" id="articlePreview">预览阅读效果</button>
+      <a class="smallbutton" id="articleCancel" href="#studio">取消编辑</a></div>
+      <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form></section>
+      <dialog id="articleProof" class="studio-proof" aria-labelledby="proofLabel"><div class="proof-toolbar"><b id="proofLabel">阅读预览 · 仅本机</b><button type="button" class="smallbutton" id="returnToDraft" autofocus>← 返回编辑</button></div>
+      <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>`;
+    const fields = { title: byId("articleTitle"), category: byId("articleCategory"), summary: byId("articleSummary"), body: byId("articleSource") };
+    const fill = values => Object.entries(fields).forEach(([k,f]) => { f.value = values?.[k] ?? ""; });
+    const values = () => Object.fromEntries(Object.entries(fields).map(([k,f]) => [k,f.value]));
+    fill(base);
+    let origText = fields.body.value;
+    // Preserve an existing draft's original CRLF on metadata-only edits, as in the notebook.
+    const source = () => base && fields.body.value === origText ? base.body : fields.body.value;
+    if (visit.articleInput && (!base || same(base,visit.articleInput.base))) fill(visit.articleInput.fields);
+    delete visit.articleInput;
+    const expectedHash = location.hash, form = byId("articleForm"), preview = byId("articlePreview"), dialog = byId("articleProof");
+    const submit = byId("articleSave"), status = byId("studioStatus"), error = byId("studioError");
+    const report = msg => { error.textContent = msg; };
+    let disposed = false, pending = false;
+    const live = () => !disposed && form.isConnected && location.hash === expectedHash;
+    const disable = value => { for (const f of [...Object.values(fields), submit, preview]) f.disabled = value; };
+    preview.onclick = () => {
+      const display = { ...values(), title: fields.title.value.trim() || "无标题草稿", category: fields.category.value.trim() || "未分类" };
+      for (const k of ["title","category","summary"]) dialog.querySelector('[data-proof="'+k+'"]').textContent = display[k];
+      showNoteBody(dialog.querySelector('[data-proof="body"]'),source() || "尚未撰写正文。");
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      byId("returnToDraft").focus();
+    };
+    byId("returnToDraft").onclick = () => dialog.close();
+    dialog.onclose = () => { if (live()) preview.focus({preventScroll:true}); };
+    // Preview is an inert-background dialog, not a URL, a save, or a published article.
+    byId("articleCancel").onclick = event => {
+      if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+        disposed = true; delete visit.articleInput; fill(base);
+      }
+    };
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (pending || disposed) return;
+      const data = values(); data.title = data.title.trim(); data.body = source();
+      if (!data.title || !data.body.trim()) { report("请填写文章标题和正文。"); return; }
+      report(""); status.textContent = "正在保存文章草稿…"; pending = true; disable(true);
+      try {
+        const saved = await save(base,data,live);
+        if (!saved || !live()) return;
+        if (!base) {
+          disposed = true; delete visit.articleInput;
+          location.replace("#compose/" + saved.id);
+        } else {
+          base = saved; origText = fields.body.value; fields.title.value = saved.title; status.textContent = "文章草稿已保存到当前浏览器，未发布。";
+        }
+      } catch (err) {
+        if (live()) { status.textContent = ""; report(err.message || "保存失败，输入仍保留。"); }
+      } finally { if (live()) { pending = false; disable(false); } }
+    };
+    status.textContent = base ? "当前为已保存的本机草稿。修改后请再次保存。" : "新建草稿尚未保存。";
+    if (initialError) report(initialError);
+    return {
+      keepLive: () => !disposed,
+      snapshot() {
+        if (disposed) return undefined;
+        const fields = values();
+        disposed = true; // a queued write belongs to this mount only
+        return { base, fields };
+      },
+      refresh() {
+        try {
+          const current = readStore();
+          report(base && !same(base,current.articles.find(a=>a.id===base.id)) ? conflict : "");
+        } catch (e) { report(e.message); }
+      }
+    };
+  }
+  globalThis.ZXArticleStudio = Object.freeze({ KEY, mount });
+})();

@@ -76,3 +76,16 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 /* Entry animation is purely decorative; never hide, defer or replace the editor. */
 @media(prefers-reduced-motion:no-preference){.hero .folio-label,.index-heading,.reading-head{animation:ink-in .16s ease-out}}
 @media(prefers-reduced-motion:reduce){.post:hover{transform:none}}
+
+/* An author-only work area; the proof uses the same reading-sheet and article-body as a post. */
+.studio-page{max-width:840px;margin-inline:auto;min-width:0}
+.studio-page .folio-label{margin-bottom:.65rem}
+.studio-page :is(h2,h3,p),.studio-proof :is(h2,p,.tag){overflow-wrap:anywhere}
+.studio-actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-block:.75rem 1.5rem}
+#articleDraftList{display:grid;gap:.75rem}
+#articleDraftList h3{margin:.4em 0 .15em}
+.studio-error:not(:empty){padding:.7rem 1rem;background:var(--soft);border-left:3px solid var(--accent);color:var(--fg)}
+.studio-proof{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);padding:0;width:min(870px,calc(100% - 16px));max-width:calc(100% - 16px);max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+.studio-proof::backdrop{background:#19132f99}
+.proof-toolbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.65rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.studio-proof .reading-sheet{margin:0;width:100%;max-width:none;border:0;box-shadow:none;border-radius:0}

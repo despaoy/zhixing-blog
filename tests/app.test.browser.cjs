@@ -176,7 +176,7 @@ test('existing notes can be read, edited, refreshed, searched and exported', asy
   const stored = JSON.parse(await read(page))[0];
   assert.deepEqual(Object.keys(stored).sort(), Object.keys(original).sort());
   assert.equal(stored.id, original.id);
-  await go(page, '#articles');
+  await go(page, '#notebook'); // search now lives in the private notebook
   await page.locator('#search').fill('新笔记');
   assert.equal(await page.locator('#posts .post').count(), 1);
   await go(page, '#write');
@@ -583,7 +583,17 @@ for (const width of [320, 1280]) {
   test('journal list, keyboard focus and article history at ' + width + 'px', async t => {
     const { page } = await isolated(t);
     await page.setViewportSize({ width, height: 700 });
-    await seed(page, JSON.stringify(Array.from({length: 18}, (_, i) => longEntry(i))));
+    // Synthetic *public catalogue* for this layout/history regression. Do not
+    // put fixtures in the private store or expose a production fixture hook.
+    const publicEntries = Array.from({length: 18}, (_, i) => {
+      const { local, ...article } = longEntry(i); return article;
+    });
+    await page.route('**/app.js', async route => {
+      const app = await route.fetch();
+      await route.fulfill({response: app, body: (await app.text()).replace('const categories=', () =>
+        'initial.unshift(...' + JSON.stringify(publicEntries) + ');\nconst categories=')});
+    });
+    await page.reload();
     await page.locator('#search').fill('观测簿');
     const card = page.locator('#posts [href="#post/entry-12"]');
     await card.evaluate(a => { a.scrollIntoView({block:'center'}); a.focus({preventScroll:true}); });
@@ -767,3 +777,69 @@ test('rapid return to the same article URL creates a fresh entry, not a false li
   await back.click();await page.locator('#posts').waitFor();
   assert.match(page.url(),/#articles$/);
 });
+
+
+test('immediate Back after explicit cancel remounts an existing note from storage', async t=>{
+  const {page}=await isolated(t);
+  const original=note('local-rapid-discard','已保存版本');
+  await seed(page,JSON.stringify([original]));
+  await go(page,'#write/local-rapid-discard');
+  await edit(page,'不得复活的编辑');
+  // Both actions execute in the same browser task, before the cancel departure
+  // hashchange is necessarily processed. No wait on the destination DOM.
+  await page.evaluate(()=>{
+    window.discardedEditor=document.querySelector('#body');
+    document.querySelector('#cancelEdit').click();
+    history.back();
+  });
+  await page.waitForFunction(()=>location.hash==='#write/local-rapid-discard'&&
+    document.querySelector('#body')&&document.querySelector('#body')!==window.discardedEditor);
+  assert.equal(await page.locator('#title').inputValue(), original.title);
+  assert.equal(await page.locator('#body').inputValue(), original.body);
+  assert.equal(await read(page),JSON.stringify([original]));
+});
+
+test('delayed cancel departure delivered after Back cannot revive discarded input', async t=>{
+  const {page}=await isolated(t);
+  const original=note('local-delayed-discard','已保存版本');
+  // Install before app.js on the next reload, then arm only at the explicit cancel.
+  await page.addInitScript(()=>{
+    let from,to,held,replaying=false;
+    const capture=event=>{
+      if(!from||replaying)return;
+      if(!held&&new URL(event.oldURL).hash===from&&new URL(event.newURL).hash===to){
+        // Gate only app delivery, not real navigation/history state. Replay the
+        // obsolete departure when native Back's current URL is the editor.
+        held={oldURL:event.oldURL,newURL:event.newURL};
+        window.departureHeld=true;
+        event.stopImmediatePropagation();
+      }else if(held&&new URL(event.newURL).hash===from){
+        replaying=true;
+        window.dispatchEvent(new HashChangeEvent('hashchange',held));
+        window.removeEventListener('hashchange',capture,true);
+        setTimeout(()=>{window.returnSettled=true},0);
+      }
+    };
+    window.addEventListener('hashchange',capture,true);
+    window.armDelayedCancel=()=>{
+      from=location.hash;
+      window.discardedEditor=document.querySelector('#body');
+      to=document.querySelector('#cancelEdit').getAttribute('href');
+      document.querySelector('#cancelEdit').click();
+    };
+  });
+  await seed(page,JSON.stringify([original]));
+  await go(page,'#write/local-delayed-discard');
+  await edit(page,'不应重新出现');
+  await page.evaluate(()=>window.armDelayedCancel());
+  await page.waitForFunction(()=>window.departureHeld===true);
+  assert.equal(await page.evaluate(()=>document.querySelector('#body')===window.discardedEditor),true);
+  await page.goBack(); // real browser traversal, not a mocked history state
+  await page.waitForFunction(()=>window.returnSettled===true);
+  assert.equal(await page.evaluate(()=>document.querySelector('#body')!==window.discardedEditor),true);
+  assert.equal(await page.locator('#title').inputValue(),original.title);
+  assert.equal(await page.locator('#body').inputValue(),original.body);
+  assert.equal(await read(page),JSON.stringify([original]));
+});
+
+require('./studio.browser-cases.cjs')({ test, assert, isolated, go, note, read, seed });
