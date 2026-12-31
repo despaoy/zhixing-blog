@@ -857,3 +857,4 @@ require("./editor-exit.browser-cases.cjs")({test,assert,isolated,go,note});
 require('./render-budget.browser-cases.cjs')({test,isolated,go,read,selectBackup});
 
 require('./wall-sync.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});
+require('./article-markdown.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});

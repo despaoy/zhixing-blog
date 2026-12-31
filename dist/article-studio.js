@@ -21,7 +21,7 @@
   // future extension fields); portable backup equality uses only its seven keys.
   const same = (a,b) => a && b && JSON.stringify(a) === JSON.stringify(b);
   function locked(operation,signal) {
-    if (!navigator.locks?.request) fail("当前入口缺少 Web Locks，无法安全写入。请先复制未保存的文字，不要关闭编辑页。仍可读取的已保存草稿，可在原入口另开草稿箱导出。按 README 启动本机服务后，用支持 Web Locks 的浏览器打开 http://127.0.0.1:8000，再手动导入备份。");
+    if (!navigator.locks?.request) fail("当前入口缺少 Web Locks，无法安全写入。请先复制未保存的文字或导出当前正文（Markdown），不要关闭编辑页。仍可读取的已保存草稿，可在原入口另开草稿箱导出 JSON。按 README 启动本机服务后，用支持 Web Locks 的浏览器打开 http://127.0.0.1:8000，再手动导入备份。");
     return signal ? navigator.locks.request(KEY,{signal},operation) : navigator.locks.request(KEY,operation);
   }
   function write(db) {
@@ -45,6 +45,22 @@
     },attempt.controller?.signal);
   }
   const byId = id => document.getElementById(id);
+  function markdownFilename(title) {
+    // One portable path component. Budget in UTF-8 bytes (also bounds UTF-16
+    // units on Windows), leaving room for .md and browser duplicate suffixes.
+    const safe = title.replace(/[<>:"/\\|?*\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\p{Surrogate}]+/gu, "-").trim();
+    const encoder = new TextEncoder();
+    let stem = "", bytes = 0;
+    for (const ch of safe) {
+      bytes += encoder.encode(ch).length;
+      if (bytes > 180) break;
+      stem += ch;
+    }
+    stem = stem.replace(/^[. ]+|[. ]+$/g, "") || "无标题草稿";
+    // Device names are reserved even before an extension, including COM¹ etc.
+    if (/^(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[1-9¹²³]) *(?:\.|$)/i.test(stem)) stem = "_" + stem;
+    return stem + ".md";
+  }
   function mount({ el, page, id, visit, esc, showNoteBody, downloadData, guardEditorExit }) {
     const goStudio = '<a class="back" href="#studio">← 返回文章草稿箱</a>';
     const note = "草稿只存本机，不会出现在首页、文章目录或归档，也不会上传。";
@@ -56,7 +72,7 @@
     const bind = options => backup.bind({readStore,locked,write,downloadData,...options});
     if (page === "studio") {
       el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
-        <p class="muted">${note} 这里是为读者准备文章的地方；私人笔记不会自动带入。</p>${scopeHelp}
+        <p class="muted">${note} 私人笔记不会自动带入。要带走单篇 Markdown 源稿，请打开对应的草稿。</p>${scopeHelp}
         <div class="studio-actions"><a class="primary" href="#compose">＋ 新建文章草稿</a><a class="smallbutton" href="#notebook">查看私人笔记</a></div>
         <h3>待编辑的草稿</h3><div class="studio-filters" role="search" aria-label="查找本机文章草稿">
         <label>关键词<input id="studioQuery" type="search" autocomplete="off" spellcheck="false" placeholder="标题、分类、摘要或正文"></label>
@@ -145,7 +161,9 @@
       <textarea id="articleSource" required aria-describedby="studioHelp"></textarea>
       <div class="editor-buttons"><button type="submit" class="primary" id="articleSave">保存文章草稿</button>
       <button type="button" class="smallbutton" id="articlePreview">预览阅读效果</button>
+      <button type="button" class="smallbutton" id="articleMarkdown" aria-describedby="markdownHelp">导出当前正文（Markdown）</button>
       <a class="smallbutton" id="articleCancel" href="#studio">取消编辑</a></div>
+      <p id="markdownHelp" class="note-help">.md 只含当前编辑框的正文，包括尚未保存的修改；不写入草稿箱。标题用作文件名，同名稿请分别另存。</p>
       <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form>${backup.markup}</section>
       <dialog id="articleProof" class="studio-proof" aria-labelledby="proofLabel"><div class="proof-toolbar"><b id="proofLabel">阅读预览 · 仅本机</b><button type="button" class="smallbutton" id="returnToDraft" autofocus>← 返回编辑</button></div>
       <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>`;
@@ -173,7 +191,21 @@
       disable(false); status.textContent = "已撤回排队的保存。若留在本页，输入仍在；请再次点击保存。"; exit.sync();
     }, discard);
     const live = () => !disposed && form.isConnected && location.hash === expectedHash;
-    const disable = value => { for (const f of [...Object.values(fields), submit, preview]) f.disabled = value; };
+    const markdown = byId("articleMarkdown");
+    const disable = value => { for (const f of [...Object.values(fields), submit, preview, markdown]) f.disabled = value; };
+    markdown.onclick = () => {
+      if (!live() || pending) return;
+      const body = source(); // never search by title or reread a possibly newer revision
+      if (!body.length) { status.textContent = "当前没有正文可导出。"; return; }
+      if (/\p{Surrogate}/u.test(body)) {
+        status.textContent = "正文含不完整的 Unicode 字符，无法无损导出 UTF-8 文件。未生成 Markdown，原文未改动。"; return;
+      }
+      try {
+        const name = markdownFilename(fields.title.value);
+        downloadData(body,name,"text/markdown;charset=utf-8");
+        status.textContent = `已发起下载，建议文件名：${name}（以浏览器下载记录为准）。仅含本页当前正文，未写入草稿箱。`;
+      } catch { status.textContent = "无法下载 Markdown。请复制当前正文另存，原文未改动。"; }
+    };
     preview.onclick = () => {
       const display = { ...values(), title: fields.title.value.trim() || "无标题草稿", category: fields.category.value.trim() || "未分类" };
       for (const k of ["title","category","summary"]) dialog.querySelector('[data-proof="'+k+'"]').textContent = display[k];

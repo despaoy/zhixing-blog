@@ -93,7 +93,12 @@
       // A queued file read/write belongs to this visit, even if a very fast
       // Back restores the same hash and DOM before the original lock is granted.
       lifetime = new AbortController();
-      const left = () => { clear(); status.textContent = "已离开备份操作，导入已取消。"; };
+      const left = event => {
+        // A local .md download also dispatches "navigate", but the editor and
+        // this import preview stay put. Real departures must still abort.
+        if (event.type === "navigate" && event.downloadRequest != null) return;
+        clear(); status.textContent = "已离开备份操作，导入已取消。";
+      };
       const opts = {signal:lifetime.signal};
       window.navigation?.addEventListener("navigate",left,opts);
       window.addEventListener("hashchange",left,opts);
