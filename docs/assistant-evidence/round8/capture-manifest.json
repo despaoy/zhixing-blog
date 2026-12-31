@@ -1,0 +1,20 @@
+[
+  {
+    "file": "after.png",
+    "size": [
+      840,
+      1045
+    ],
+    "sha256": "4aaaddd5029f632f7c4a6b6119d2a6185a15923ac02e618bc752c0c9573e07f1",
+    "bytes": 125231
+  },
+  {
+    "file": "before.png",
+    "size": [
+      840,
+      1747
+    ],
+    "sha256": "05fd6fa2b41e33eedae410cc308a63ebfb18405141a746acbfce8b33d9de1fc3",
+    "bytes": 142444
+  }
+]

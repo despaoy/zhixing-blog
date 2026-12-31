@@ -1,0 +1,38 @@
+Chromium "151.0.7922.34"
+Source {"article-studio.js": "efb068c873f5e6b8006807c9372b255b159246f450bd135758a078258bb20ab2", "article-backup.js": "d915ed42b22e1ebeafa07f3f6be2457f42de1d00cc8afc1588459570e92f1276", "app.js": "5f362f3c595e5dad9f97174149de6ba303f3f406bc72fc0ade78dfefc94bb6d7", "manga.css": "cc3c3ffe7f2d37e53405304dccea940792e795716cd64294358dd93f2143b6c1"}
+DOM "AUTHOR'S DESK · 本机\n文章草稿箱\n\n草稿只存本机，不会出现在首页、文章目录或归档，也不会上传。 这里是为读者准备文章的地方；私人笔记不会自动带入。\n\n当前入口：http://127.0.0.1:43219。这里只显示当前浏览器资料在此入口可读取的草稿。\n\n换了入口，找不到原来的草稿？\n＋ 新建文章草稿\n查看私人笔记\n待编辑的草稿\n关键词\n草稿分类\n全部分类（不限）\n分类：科研\n分类：技术\n分类：生活\n分类：未分类\n未分类（空分类）\n分类：全部\n分类：异构 <Q> & \" ' [ ] / 🐇\n清空筛选\n\n显示 8 / 8 篇本机文章草稿\n\n未发布 分类：科研\n春季周记\n\n相机模型 定标\n\n未发布 分类：技术\n春季周记\n\n异步 CACHE 协议\n\n未发布 分类：生活\n春季周记\n\n周末花田\n\n未发布 分类：科研\n春季周记补充\n\n论文摘要\n\n未发布 分类：未分类\n再读\n\nliteral 文本分类\n\n未发布 未分类（空分类）\n空类\n\n无标签\n\n未发布 分类：全部\n所有\n\nliteral 全部\n\n未发布 分类：异构 <Q> & \" ' [ ] / 🐇\n标点\n\n边界\n\n文章草稿备份\n\n只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。\n\n导出文章草稿（JSON）\n导入文章草稿备份（JSON）\n\n单文件最大 32 MiB。先预览，再确认仅新增。重复和同 ID 冲突均不覆盖，不清空、不上传或发布。"
+Controls [1, 1, 1, ["全部分类（不限）", "分类：科研", "分类：技术", "分类：生活", "分类：未分类", "未分类（空分类）", "分类：全部", "分类：异构 <Q> & \" ' [ ] / 🐇"]]
+CN/English/body/keyword+category "PASS"
+No match "没有符合当前条件的文章草稿。可修改关键词或清空筛选。"
+private/public records do not surface "PASS"
+literal category 未分类 [["全部分类（不限）", ""], ["分类：科研", ":科研"], ["分类：技术", ":技术"], ["分类：生活", ":生活"], ["分类：未分类", ":未分类"], ["未分类（空分类）", ":"], ["分类：全部", ":全部"], ["分类：异构 <Q> & \" ' [ ] / 🐇", ":异构 <Q> & \" ' [ ] / 🐇"]]
+literal category 全部 [["全部分类（不限）", ""], ["分类：科研", ":科研"], ["分类：技术", ":技术"], ["分类：生活", ":生活"], ["分类：未分类", ":未分类"], ["未分类（空分类）", ":"], ["分类：全部", ":全部"], ["分类：异构 <Q> & \" ' [ ] / 🐇", ":异构 <Q> & \" ' [ ] / 🐇"]]
+literal category 异构 <Q> & " ' [ ] / 🐇 [["全部分类（不限）", ""], ["分类：科研", ":科研"], ["分类：技术", ":技术"], ["分类：生活", ":生活"], ["分类：未分类", ":未分类"], ["未分类（空分类）", ":"], ["分类：全部", ":全部"], ["分类：异构 <Q> & \" ' [ ] / 🐇", ":异构 <Q> & \" ' [ ] / 🐇"]]
+raw article/note unchanged; filtering performed zero storage writes []
+actual download is full eight saved seven-field drafts "PASS"
+live cross-tab input identity & selection "PASS"
+corrupt "草稿库格式异常，未写入或替换原数据。"
+corrupt stays untouched "PASS"
+error recovery uses retained view "PASS"
+keyboard selects identical-title target by ID "PASS"
+explicit edit return retains filters "#compose/pub-2"
+independent tab and history URL/state "PASS"
+320px width [320, 320]
+native Back/Forward preserves dirty input with matching ID "PASS"
+cancel kept saved source "PASS"
+real editor storage event removed final selected category without widening {"category": "当前无草稿：分类：技术", "text": "没有符合当前条件的文章草稿。可修改关键词或清空筛选。"}
+pending backup preview untouched by filters or cross-tab changes "PASS"
+actual non-matching import preserved; excluded from view only "PASS"
+Tab search -> category "PASS"
+Tab category -> reset "PASS"
+keyboard reset clears both fields ["studioQuery", "", ""]
+visible category labels are unique including literal placeholders ["全部分类（不限）", "分类：全部分类（不限）", "分类：未分类（空分类）", "分类：技术（当前无草稿）", "分类：当前无草稿：分类：科研", "分类：\"  科研  \"", "分类：\"\\\"  科研  \\\"\"", "未分类（空分类）", "分类：a\\b <安全文本>"]
+each visible label selected exactly one expected ID; long 320px layout "PASS"
+focused row removed returns keyboard focus to search "PASS"
+Navigation API mode matches simulated path "PASS"
+new save replace then return; Navigation API ON "PASS"
+fresh visit after public catalog resets; Navigation API ON "PASS"
+Navigation API mode matches simulated path "PASS"
+new save replace then return; Navigation API OFF "PASS"
+fresh visit after public catalog resets; Navigation API OFF "PASS"
+no errors or off-origin requests {"errors": [], "offsite": []}
