@@ -1,0 +1,22 @@
+2026-12-31T23:11:46.0300373Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +28a3d4e63542f4516a45312d8677bd14123ee1b7:refs/remotes/origin/assistant/handoff
+2026-12-31T23:11:46.7977997Z  * [new ref]         28a3d4e63542f4516a45312d8677bd14123ee1b7 -> origin/assistant/handoff
+2026-12-31T23:11:46.8358100Z 28a3d4e63542f4516a45312d8677bd14123ee1b7
+2026-12-31T23:11:48.4522229Z ℹ tests 55
+2026-12-31T23:11:48.4522690Z ℹ pass 55
+2026-12-31T23:11:48.4522980Z ℹ fail 0
+2026-12-31T23:11:48.4523595Z ℹ cancelled 0
+2026-12-31T23:11:48.4523949Z ℹ skipped 0
+2026-12-31T23:12:34.0269066Z Ran 6 tests in 24.522s
+2026-12-31T23:12:34.0269325Z OK
+2026-12-31T23:15:15.3295840Z ✖ article markdown: a real download does not cancel or apply an article JSON import preview (30268.115681ms)
+2026-12-31T23:15:15.7489187Z ℹ tests 145
+2026-12-31T23:15:15.7490088Z ℹ pass 144
+2026-12-31T23:15:15.7490843Z ℹ fail 1
+2026-12-31T23:15:15.7491209Z ℹ cancelled 0
+2026-12-31T23:15:15.7491595Z ℹ skipped 0
+2026-12-31T23:15:15.7498654Z ✖ article markdown: a real download does not cancel or apply an article JSON import preview (30268.115681ms)
+2026-12-31T23:15:15.7499175Z   locator.waitFor: Timeout 30000ms exceeded.
+2026-12-31T23:15:15.7500036Z     - waiting for locator('#articleBackupStatus').filter({ hasText: '预计新增 1 篇' }) to be visible
+2026-12-31T23:15:15.7501033Z       at TestContext.<anonymous> (<repo>/tests/article-markdown.browser-cases.cjs:125:94) {
+2026-12-31T23:15:15.7502134Z     log: [ "  - waiting for locator('#articleBackupStatus').filter({ hasText: '预计新增 1 篇' }) to be visible" ]
+2026-12-31T23:15:15.7559075Z ##[error]Process completed with exit code 1.
