@@ -573,3 +573,197 @@ test('a long repeated mixed note remains complete and exportable when the render
   await page.locator('#bodyPreview math').waitFor();
   assert.equal(await page.locator('#bodyPreview.source-only').count(),0);
 });
+
+// Issue #4: actual hash navigation and browser history, not mocked scroll events.
+const longEntry = i => ({ ...note('entry-' + i, '观测簿 ' + i), summary: '合成目录',
+  body: '## 夜空\n\n' + ('相同的合成段落。\n\n').repeat(80) + '$$\n' +
+    Array.from({ length: 85 }, (_, n) => 'x_{' + n + '}').join('+') +
+    '\n$$\n\n```text\n' + 'observation_'.repeat(45) + '\n```' });
+for (const width of [320, 1280]) {
+  test('journal list, keyboard focus and article history at ' + width + 'px', async t => {
+    const { page } = await isolated(t);
+    await page.setViewportSize({ width, height: 700 });
+    await seed(page, JSON.stringify(Array.from({length: 18}, (_, i) => longEntry(i))));
+    await page.locator('#search').fill('观测簿');
+    const card = page.locator('#posts [href="#post/entry-12"]');
+    await card.evaluate(a => { a.scrollIntoView({block:'center'}); a.focus({preventScroll:true}); });
+    const originY = await page.evaluate(() => scrollY);
+    assert.ok(originY > 300, 'test used a scrolled list');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement?.matches('.article-title'));
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    assert.equal(await page.locator('.back').first().getAttribute('href'), '#home');
+    assert.equal(await page.locator('.back').first().textContent(), '← 返回首页文章区');
+    const sizes = await page.evaluate(() => ({
+      doc: document.documentElement.scrollWidth, screen: innerWidth,
+      blocks: [...document.querySelectorAll('#articleBody pre,#articleBody .math-block')].map(x => [x.scrollWidth,x.clientWidth])
+    }));
+    assert.ok(sizes.doc <= sizes.screen); assert.equal(sizes.blocks.length,2);
+    assert.ok(sizes.blocks.every(([scroll, client]) => scroll > client), 'both long lines scroll inside their block');
+    await page.evaluate(() => scrollTo(0, 640));
+    const articleY=await page.evaluate(() => scrollY);
+    await page.goBack();
+    await page.waitForFunction(() => document.activeElement?.getAttribute('href') === '#post/entry-12');
+    assert.equal(await page.evaluate(() => scrollY), originY);
+    assert.equal(await page.locator('#search').inputValue(),'观测簿');
+    await page.goForward();
+    await page.waitForFunction(() => document.activeElement?.matches('.article-title'));
+    assert.equal(await page.evaluate(() => scrollY),articleY);
+    await page.locator('article .back').click(); // the visible, in-page return action
+    await page.waitForFunction(() => document.activeElement?.getAttribute('href') === '#post/entry-12');
+    assert.equal(await page.evaluate(() => scrollY),originY);
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '#post/entry-13');
+  });
+}
+
+test('reduced motion, rapid final route, same-editor DOM and explicit discard', async t => {
+  const { page }=await isolated(t);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const animations=() => page.evaluate(() => document.getAnimations().filter(a => a.playState !== 'finished').length);
+  await go(page,'#articles');
+  assert.equal(await animations(),0);
+  await page.locator('.post').first().click();
+  await page.locator('article .article-title').waitFor();
+  assert.equal(await animations(),0);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  assert.equal(await page.locator('.reading-head').evaluate(n=>getComputedStyle(n).animationName),'ink-in');
+  await go(page,'#write');
+  await edit(page,'暂未保存');
+  await page.locator('#body').evaluate(n => { window.keptEditor=n; n.focus(); n.setSelectionRange(2,3); });
+  await page.evaluate(() => {
+    for(const hash of ['#home','#articles','#post/anime-sample','#write'])location.hash=hash;
+  });
+  await page.waitForTimeout(250); // longer than the decorative transition
+  assert.deepEqual(await page.evaluate(() => [document.querySelector('#body')===window.keptEditor,
+    document.activeElement===window.keptEditor,window.keptEditor.selectionStart,window.keptEditor.selectionEnd]),[true,true,2,3]);
+  await page.locator('[data-nav=articles]').click(); // a real departure
+  await page.goBack();
+  await page.locator('#body').waitFor();
+  assert.equal(await page.locator('#body').inputValue(),'正文 暂未保存');
+  assert.equal(await read(page),null);
+  await page.locator('#cancelEdit').click();
+  await page.goBack();
+  await page.locator('#body').waitFor();
+  assert.equal(await page.locator('#body').inputValue(),'');
+  assert.equal(await read(page),null);
+});
+
+test('returning to an old edit history entry does not revive a changed or deleted note', async t=>{
+  const { page,context }=await isolated(t);
+  const base=note('local-history','初始版本');
+  await seed(page,JSON.stringify([base]));
+  await go(page,'#write/local-history');
+  await edit(page,'尚未提交');
+  await page.locator('[data-nav=articles]').click();
+  const other=await context.newPage(); await go(other,'#write/local-history');
+  await edit(other,'另一标签保存'); await submit(other); await saved(other);
+  await page.goBack(); await page.locator('#title').waitFor();
+  assert.equal(await page.locator('#title').inputValue(),'另一标签保存');
+  await edit(page,'即将失效的输入');
+  await page.locator('[data-nav=articles]').click();
+  await go(other,'#write'); other.once('dialog', d=>d.accept());
+  await other.locator('[data-delete="local-history"]').click();
+  await other.locator('[data-delete="local-history"]').waitFor({state:'detached'});
+  await page.goBack(); await page.getByText('本地笔记不存在或暂时无法读取').waitFor();
+  assert.equal(await page.locator('#editor').count(),0);
+  assert.deepEqual(JSON.parse(await read(page)),[]);
+});
+
+test('an intermediate hash skipped during rapid browsing is not claimed as the return entry', async t=>{
+  const {page}=await isolated(t);
+  await page.evaluate(()=>{location.hash='about';location.hash='post/anime-sample'});
+  await page.locator('.article-title').waitFor();
+  const back=page.locator('.back').first();
+  assert.equal(await back.getAttribute('href'),'#articles'); // the rendered home was not the previous history entry
+  await back.click(); await page.locator('#posts').waitFor();
+  assert.match(page.url(),/#articles$/);
+});
+
+test('a directly opened article has a usable list fallback after a reload',async t=>{
+  const {page}=await isolated(t);
+  await go(page,'#post/point-dg'); await page.reload();
+  await page.locator('.article-title').waitFor();
+  await page.locator('.back').first().click();
+  await page.locator('#posts').waitFor();
+  assert.match(page.url(),/#articles$/);
+});
+
+// Hold the real lock in a second tab, wait for a real pending writer, and
+// use another lock request as a barrier; no sleep or substitute storage API.
+async function holdDraftLock(holder){
+  await holder.evaluate(key=>{
+    window.journalLockHeld=false;
+    void navigator.locks.request(key,()=>new Promise(resolve=>{
+      window.releaseJournalLock=resolve;window.journalLockHeld=true;
+    }));
+  },key);
+  await holder.waitForFunction(()=>window.journalLockHeld);
+}
+async function releaseAndDrain(holder){
+  await holder.evaluate(async key=>{window.releaseJournalLock();await navigator.locks.request(key,()=>{});},key);
+}
+async function waitForQueued(page){
+  await page.waitForFunction(async key=>(await navigator.locks.query()).pending.some(x=>x.name===key),key);
+}
+test('real queued save is withdrawn by explicit cancel, leaving the exact stored bytes intact',async t=>{
+  const {context,page}=await isolated(t);
+  const raw=JSON.stringify([note('local-lock','保留的原文')],null,2);
+  await seed(page,raw);
+  const holder=await context.newPage(); await holder.goto(origin);
+  await holdDraftLock(holder);
+  await go(page,'#write/local-lock'); await edit(page,'已取消的版本'); await submit(page); await waitForQueued(page);
+  await page.locator('#cancelEdit').click(); await page.locator('#posts').waitFor();
+  await releaseAndDrain(holder);
+  assert.equal(await read(page),raw);
+  await page.goBack(); await page.locator('#title').waitFor();
+  assert.equal(await page.locator('#title').inputValue(),'保留的原文');
+});
+test('leaving an enqueued new draft cancels the old writer but history retains the unsaved text for one retry',async t=>{
+  const {context,page}=await isolated(t);
+  const holder=await context.newPage(); await holder.goto(origin);
+  await holdDraftLock(holder);
+  await go(page,'#write'); await edit(page,'排队手记'); await submit(page); await waitForQueued(page);
+  assert.match(await page.locator('#saveStatus').textContent(),/后退继续编辑/);
+  await page.locator('[data-nav=articles]').click(); await page.locator('#posts').waitFor();
+  // The original queued write would now fail. The departure revoked it, so
+  // releasing the real lock must make zero attempts, not swallow a later failure.
+  await page.evaluate(key=>{
+    const setItem=Storage.prototype.setItem;window.blockNoteWrite=true;window.noteWrites=0;
+    Storage.prototype.setItem=function(k,v){
+      if(k===key){window.noteWrites++;if(window.blockNoteWrite)throw new DOMException('synthetic quota','QuotaExceededError')}
+      return setItem.call(this,k,v);
+    };
+  },key);
+  await releaseAndDrain(holder);
+  assert.equal(await page.evaluate(()=>window.noteWrites),0);
+  await page.goBack(); await page.locator('#body').waitFor();
+  assert.equal(await page.locator('#body').inputValue(),'正文 排队手记');
+  assert.equal(await read(page),null);
+  await submit(page); await notice(page,'空间不足');
+  await page.locator('#editor button:not([disabled])').waitFor();
+  await page.locator('[data-nav=articles]').click(); await page.locator('#posts').waitFor();
+  await page.goBack(); await page.locator('#body').waitFor();
+  assert.equal(await page.locator('#body').inputValue(),'正文 排队手记');
+  assert.equal(await read(page),null);
+  await page.evaluate(()=>{window.blockNoteWrite=false});
+  await submit(page); await saved(page);
+  assert.deepEqual(JSON.parse(await read(page)).map(n=>n.title),['排队手记']);
+});
+
+test('rapid return to the same article URL creates a fresh entry, not a false link to its old origin',async t=>{
+  const {page}=await isolated(t);
+  await page.locator('.post[href="#post/lora"]').click();
+  const back=page.locator('.back').first();
+  assert.equal(await back.getAttribute('href'),'#home');
+  await page.evaluate(()=>{location.hash='about';location.hash='post/lora'});
+  await page.waitForFunction(()=>document.querySelector('.back')?.getAttribute('href')==='#articles');
+  await back.click(); await page.locator('#posts').waitFor();
+  assert.match(page.url(),/#articles$/);
+  // Here even an obsolete early event's new URL matches the eventual URL.
+  await go(page,'#home');await page.locator('.hero').waitFor();
+  await page.evaluate(()=>{location.hash='post/lora';location.hash='about';location.hash='post/lora'});
+  await page.waitForFunction(()=>document.querySelector('.back')?.getAttribute('href')==='#articles');
+  await back.click();await page.locator('#posts').waitFor();
+  assert.match(page.url(),/#articles$/);
+});

@@ -81,8 +81,11 @@ function newDraftId(current){
 // stale page snapshot. Without Web Locks, the synchronous fresh-read fallback
 // protects sequential changes; truly simultaneous old-browser writes are
 // not guaranteed atomic by localStorage.
-async function changeDrafts(update){
+async function changeDrafts(update,attempt){
  const apply=()=>{
+  // This check is inside the lock. An abandoned queued form may not mutate
+  // storage or replace the current page's error/notice with an old result.
+  if(attempt?.cancelled)return false;
   if(!reloadDrafts())return false;
   const result=update(drafts);
   if(result.error){showDraftNotice(result.error);return false}
@@ -90,12 +93,13 @@ async function changeDrafts(update){
   try{if(result.notes!==drafts)localStorage.setItem(DRAFT_KEY,JSON.stringify(result.notes))}
   catch{showDraftNotice("本地存储不可用或空间不足，笔记未保存。请保留当前内容后重试。");return false}
   drafts=result.notes;
+  if(attempt)attempt.committed=true; // the synchronous write is already final
   showDraftNotice();
   return true;
  };
  try{
   return navigator.locks?.request?await navigator.locks.request(DRAFT_KEY,apply):apply();
- }catch{showDraftNotice("无法取得笔记存储权限，笔记未保存。请稍后重试。");return false}
+ }catch{if(!attempt?.cancelled)showDraftNotice("无法取得笔记存储权限，笔记未保存。请稍后重试。");return false}
 }
 // The legacy export is a plain array of notes. IDs define identity; differing
 // object field order alone is not an edit, but differing values are a conflict.
@@ -210,9 +214,11 @@ function renderDraftManager(){
 }
 const all=()=>[...drafts,...initial];
 function formatDate(d){return d.replaceAll("-",".")}
-function post(p){return `<a class="post" href="#post/${encodeURIComponent(p.id)}"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${formatDate(esc(p.date))}</span><span>·</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="post-footer"><span>阅读全文</span><span>${p.tags.map(t=>"#"+esc(t)).join("　")}</span></div></a>`}
+function post(p,i){return `<a class="post" href="#post/${encodeURIComponent(p.id)}"><div class="post-meta"><span class="entry-no" aria-hidden="true">Nº ${String(i+1).padStart(2,"0")}</span><span class="tag">${esc(p.category)}</span><span>${formatDate(esc(p.date))}</span><span>·</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="post-footer"><span>阅读全文</span><span>${p.tags.map(t=>"#"+esc(t)).join("　")}</span></div></a>`}
 function renderList(){const target=document.getElementById("posts");if(!target)return;const list=all().filter(p=>(category==="全部"||(category==="本地笔记"?p.local:p.category===category))&&[p.title,p.summary,p.category,...p.tags,p.body].join(" ").toLowerCase().includes(query.toLowerCase()));target.innerHTML=list.length?list.map(post).join(""):'<div class="empty">没有找到匹配的文章，试试其他关键词。</div>';document.getElementById("count").textContent=list.length+" 篇文章";document.querySelectorAll(".chip").forEach(b=>{b.classList.toggle("active",b.textContent===category);b.setAttribute("aria-pressed",b.textContent===category)})}
-function listPage(home){return (home?`<section class="hero"><div class="dotfield"></div><div class="hero-inner"><div class="eyebrow">HELLO, MY LITTLE WORLD!</div><h2>欢迎来到<br>我的小小世界！</h2><p>科研、技术、动漫、游戏，还有生活里不经意的小确幸。把喜欢的事慢慢记录下来吧。</p><a class="hero-link" href="#articles">去看看文章</a><span class="hero-note">✧ 随意逛逛</span></div></section>`:"")+`<section class="list-wrap"><div class="section-title"><h2>${home?"最近文章":"全部文章"}</h2><span id="count"></span></div><div class="filters"><div class="chips">${categories.map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><input class="search" id="search" type="search" placeholder="搜索文章…" aria-label="搜索文章"></div><div id="posts" class="post-list"></div></section>`}
+// Original sticker drawing, inline so the cover does not need another request.
+const nightScout=`<svg viewBox="0 0 136 112" aria-hidden="true" focusable="false" class="scout"><g stroke="#443451" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fdf4db" d="M32 21 31 5l18 12q15-5 33 1L99 5l-1 23q10 13 4 32-5 17-24 19l7 16-39 3 4-16Q21 80 21 57q-2-21 11-36Z"/><path fill="#eda3a9" stroke="none" d="m35 14 0 10 8-5Zm57 1-8 6 8 3Z"/><path fill="none" d="M37 45q5-6 10 0m15-3q4-6 9-1m-20 9q4 6 8-1"/><path fill="#ebaabc" stroke="none" d="M32 50q5-4 10 0-5 5-10 0Zm34-2q5-4 10 0-5 5-10 0Z"/><path fill="#849ebe" d="m36 72 52-7 2 8-20 5 16 12-10 6-16-15-18 2Z"/><path fill="#fac663" d="m112 25 2 5 6 1-5 4 1 5-5-3-5 2 1-6-4-3 6-1Z"/></g></svg>`;
+function listPage(home){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${home?"最近文章":"全部文章"}</h2><span id="count"></span></div></div><div class="filters"><div class="chips">${categories.map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><input class="search" id="search" type="search" placeholder="搜索文章…" aria-label="搜索文章"></div><div id="posts" class="post-list"></div></section>`}
 // Only the vetted local renderer may produce HTML. Missing assets or any
 // whole-note rendering error leave a visible text-only view, never a write.
 function showNoteBody(target,source){
@@ -224,7 +230,56 @@ function showNoteBody(target,source){
   target.classList.toggle("source-only",true);
  }
 }
-function route(){
+// Per-history-entry reading positions live only in this tab. History receives an
+// opaque token, never notes, form content, filters or titles. New visits start fresh.
+const visitCache=new Map();
+let view=null,sequence=0,openedCard=null;
+window.addEventListener("click",e=>{
+ const a=e.target?.closest?.("a.post");
+ openedCard=a&&view&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey?
+  {from:view.key,to:a.getAttribute("href")}:null;
+});
+const visitSession=globalThis.crypto?.randomUUID?.()||Math.random().toString(36);
+const historyAPI=window.history;
+if(historyAPI&&"scrollRestoration" in historyAPI)historyAPI.scrollRestoration="manual";
+function visitKey(){
+ const token=historyAPI?.state?.zxVisit;
+ if(typeof token==="string"&&visitCache.has(token))return token;
+ const key=visitSession+"-"+(++sequence);
+ try{historyAPI?.replaceState({...historyAPI.state,zxVisit:key},"")}catch{}
+ return key;
+}
+function rememberView(){
+ if(!view)return;
+ view.y=window.scrollY||0;
+ if(view.page==="home"||view.page==="articles"){view.category=category;view.query=query}
+ if(activeEditor)view.unsaved=activeEditor.snapshot();
+}
+// Ignore obsolete hashchange events during fast switches. No transition callback
+// mounts, removes or disables a view. Storage refreshes do not navigate.
+function route(refresh=false){
+ const hash=location.hash||"#home";
+ const eventHash=url=>url?.includes("#")?url.slice(url.indexOf("#")):"#home";
+ if(refresh?.newURL&&eventHash(refresh.newURL)!==hash)return;
+ if(refresh!==true&&view?.hash===hash){
+  const token=historyAPI?.state?.zxVisit;
+  if(!historyAPI||token===view.key)return; // duplicate event for the *same entry*
+  if(!token&&activeEditor?.keepLive()){
+   // A fresh same-URL entry may retain the live editor/selection. An article
+   // must NOT inherit the old entry's origin: an intermediate hash may now
+   // precede it, so history.back() would land somewhere else.
+   try{historyAPI.replaceState({...historyAPI.state,zxVisit:view.key},"")}catch{}
+   return;
+  }
+ }
+ const previous=view;
+ rememberView();
+ const key=refresh===true&&view?view.key:visitKey();
+ const known=visitCache.get(key);
+ const incomingIndex=window.navigation?.currentEntry?.index;
+ view=known||{key,hash,y:0,index:incomingIndex};
+ visitCache.set(key,view);
+ if(visitCache.size>64)visitCache.delete(visitCache.keys().next().value);
  activeEditor=null;
  reloadDrafts();
  const names={home:"首页",articles:"文章",projects:"项目",archive:"归档",about:"关于",write:"写笔记",post:"文章"};
@@ -235,9 +290,38 @@ function route(){
   if(decoded.length<=2&&Object.prototype.hasOwnProperty.call(names,decoded[0])&&
     (decoded.length===1||decoded[0]==="post"||decoded[0]==="write"))[page,id]=decoded;
  }catch{}
- crumb.textContent="个人博客 / "+names[page];document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===(page==="post"?"articles":page)));
+ view.page=page;
+ // A repeated URL inside a burst is not proof of adjacency. Native indexes
+ // verify it when available; older engines recognize a normal card activation.
+ const adjacent=Number.isInteger(incomingIndex)&&Number.isInteger(previous?.index)?
+  incomingIndex===previous.index+1:openedCard?.from===previous?.key&&openedCard?.to===hash;
+ openedCard=null;
+ if(!known&&page==="post"&&previous&&adjacent&&(!refresh?.oldURL||eventHash(refresh.oldURL)===previous.hash)&&
+    ["home","articles","archive"].includes(previous.page)){
+  view.origin=previous.key;
+  // A pointer click doesn't always focus links on every platform.
+  previous.card="#post/"+encodeURIComponent(id??"");
+ }
+ if(known&&["home","articles"].includes(page)){category=view.category??category;query=view.query??query}
+ const originView=visitCache.get(view.origin);
+ const returnHash=originView?({home:"#home",articles:"#articles",archive:"#archive"})[originView.page]:"#articles";
+ const returnText=originView?.page==="home"?"返回首页文章区":originView?.page==="archive"?"返回归档":"返回文章列表";
+ const backLink=`<a class="back" data-return href="${returnHash}"><span aria-hidden="true">←</span> ${returnText}</a>`;
+ crumb.textContent="个人博客 / "+names[page];
+ document.querySelectorAll("[data-nav]").forEach(a=>{
+  const selected=a.dataset.nav===(page==="post"?"articles":page);
+  a.classList.toggle("active",selected);
+  if(selected)a.setAttribute("aria-current",page==="post"?"location":"page");
+  else a.removeAttribute("aria-current");
+ });
 if(page==="home"||page==="articles"){el.innerHTML=listPage(page==="home");document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderList()});let s=document.getElementById("search");s.value=query;s.oninput=()=>{query=s.value;renderList()};renderList()}
-else if(page==="post"){let p=all().find(x=>x.id===id);el.innerHTML=p?`<a class="back" href="#articles">返回文章列表</a><article class="page"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="muted">${p.tags.map(t=>"#"+esc(t)).join("　")}</div><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}</article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p)showNoteBody(document.getElementById("articleBody"),p.body)}
+else if(page==="post"){let p=all().find(x=>x.id===id);el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="muted">${p.tags.map(t=>"#"+esc(t)).join("　")}</div></header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
+  showNoteBody(document.getElementById("articleBody"),p.body);
+  if(originView&&historyAPI)document.querySelectorAll("[data-return]").forEach(a=>a.onclick=e=>{
+   if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();historyAPI.back();
+  });
+ }}
 else if(page==="projects"){el.innerHTML=`<section class="page"><h2>项目与研究</h2><p class="muted">持续记录研究过程、技术方案与复现心得。</p><div class="project-grid"><div class="project"><span class="tag">三维视觉</span><h3>PointVRWKV</h3><p>以 RWKV 为基础，探索三维点云分类中的跨域泛化与特征表示。</p><a href="#post/point-dg">阅读研究笔记</a></div><div class="project"><span class="tag">参数高效微调</span><h3>联邦 LoRA 微调</h3><p>关注低秩适配、联邦聚合和通信效率之间的关系。</p><a href="#post/lora">阅读技术笔记</a></div></div></section>`}
 else if(page==="archive"){el.innerHTML=`<section class="page"><h2>文章归档</h2><p class="muted">按时间浏览所有笔记。</p>${[...new Set(all().map(p=>p.date.slice(0,7)))].sort().reverse().map(m=>`<h3>${esc(m.replace("-"," 年 "))} 月</h3><div class="post-list">${all().filter(p=>p.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)).map(post).join("")}</div>`).join("")}</section>`}
 else if(page==="about"){el.innerHTML=`<section class="page"><h2>关于知行札记</h2><p>这里是一个属于自己的小天地，记录科研探索、技术学习、动漫游戏与生活中的小事。</p><h3>关注方向</h3><p>三维视觉、机器学习、域泛化、深度学习架构和参数高效微调。</p><h3>关于文章</h3><p>网站目前提供了一些示例文章，以便展示博客的阅读体验。真实的个人经历、成果和联系方式可以后续补充。</p><h3>笔记管理</h3><p>通过右上角「写笔记」可以撰写和编辑本地笔记。本地笔记只保存在当前浏览器，不会同步或公开发布。</p></section>`}
@@ -246,7 +330,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
  const p=existing||{};
- el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
  const choices=categories.slice(1,-1);
  if(existing&&!choices.includes(p.category))choices.push(p.category);
@@ -266,12 +350,36 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   if(bodyField.value)showNoteBody(preview,sourceBody());
   else{preview.classList.toggle("source-only",false);preview.textContent="输入正文后，这里会显示阅读效果。"}
  };
+ const editorVisit=view;
+ const fieldIds=["title","category","summary","tags","body"];
+ const readFields=()=>fieldIds.map(k=>document.getElementById(k).value);
+ const originalFields=readFields();
+ // Only an actual traversal to this same entry may restore unfinished input.
+ // A new visit, a save, an explicit cancel, or a changed/deleted base never does.
+ const suspended=editorVisit.unsaved;
+ delete editorVisit.unsaved;
+ if(suspended&&(!p.id||(!draftLoadFailed&&sameDraft(p,suspended.base)))){
+  fieldIds.forEach((k,i)=>{document.getElementById(k).value=suspended.values[i]});
+ }
+ let disposed=false,pendingSave=null;
+ document.getElementById("cancelEdit").onclick=e=>{
+  if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(pendingSave?.committed){e.preventDefault();return} // saved; do not imply undo
+  if(pendingSave)pendingSave.cancelled=true;
+  disposed=true;delete editorVisit.unsaved;
+ };
  let previewTimer;
  bodyField.oninput=()=>{clearTimeout(previewTimer);previewTimer=setTimeout(updatePreview,100)};
  updatePreview();
  const form=document.getElementById("editor");
  const submit=form.querySelector("button[type=submit]");
- activeEditor={note:p,form};
+ activeEditor={note:p,form,keepLive:()=>!disposed&&!pendingSave?.committed,snapshot(){
+  if(disposed||pendingSave?.committed)return;
+  if(pendingSave)pendingSave.cancelled=true; // leaving while waiting; no later write
+
+  const values=readFields();
+  return values.some((value,i)=>value!==originalFields[i])?{values,base:p}:undefined;
+ }};
  renderDraftManager();
  setupDraftImport();
  form.onsubmit=async e=>{
@@ -284,25 +392,36 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   // Prevent new keystrokes or another submit while a cross-tab lock is pending.
   const controls=[submit,...["title","category","summary","tags","body"].map(k=>document.getElementById(k))];
   controls.forEach(control=>control.disabled=true);
+  submit.textContent="正在保存…";
+  document.getElementById("saveStatus").textContent="正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。";
+  pendingSave={cancelled:false,committed:false};
   const saved=await changeDrafts(current=>{
    if(p.id&&!sameDraft(current.find(x=>x.id===p.id),p))return {error:draftConflict};
    savedId=p.id||newDraftId(current);
    const d={...p,id:savedId,...fields};
    return {notes:[d,...current.filter(x=>x.id!==savedId)]};
-  });
+  },pendingSave);
   if(document.getElementById("editor")!==form)return;
-  if(saved){category="全部";query="";location.hash="post/"+encodeURIComponent(savedId)}
-  else{controls.forEach(control=>control.disabled=false);renderDraftManager()}
+  if(saved){disposed=true;delete editorVisit.unsaved;category="全部";query="";location.hash="post/"+encodeURIComponent(savedId)}
+  else{pendingSave=null;submit.textContent="保存本地笔记";document.getElementById("saveStatus").textContent="未保存，输入仍保留。请查看上方提示后重试。";controls.forEach(control=>control.disabled=false);renderDraftManager()}
  };
  }}
 
-window.scrollTo(0,0)}
+// Restore synchronously after the content has its final layout, not after an
+// animation. The heading receives focus on a new view; a return focuses its card.
+ if(previous&&refresh!==true){
+  const card=known&&view.card&&[...document.querySelectorAll(".post")].find(a=>a.getAttribute("href")===view.card);
+  const focusTarget=card||el.querySelector(".article-title, h2");
+  if(focusTarget){if(!card)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
+ }
+ window.scrollTo(0,view.y);
+}
 let theme="light";try{theme=localStorage.getItem("zx-theme")||"light"}catch{};function setTheme(t){theme=t;document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("zx-theme",t)}catch{}}setTheme(theme);document.getElementById("theme").onclick=()=>setTheme(theme==="dark"?"light":"dark");window.addEventListener("hashchange",route);
 window.addEventListener("storage",event=>{
  if(event.key!==DRAFT_KEY&&event.key!==null)return;
  if(!activeEditor){
   if(document.getElementById("posts")){reloadDrafts();renderList()}
-  else route();
+  else route(true);
   return;
  }
  if(reloadDrafts()&&activeEditor.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note))showDraftNotice(draftConflict);
