@@ -275,14 +275,30 @@ const nightScout=`<svg viewBox="0 0 136 112" aria-hidden="true" focusable="false
 function listPage(home,personal=false){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${personal?"我的私人笔记":home?"最近文章":"全部文章"}</h2><span id="count"></span></div></div>${personal?'<p class="note-help">仅保存在当前浏览器，不进入文章目录、草稿箱或公开归档。</p><div class="studio-actions"><a class="primary" href="#write">写私人笔记</a><a class="smallbutton" href="#notearchive">私人归档</a></div>':""}<div class="filters"><div class="chips">${categories.slice(0,-1).map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><input class="search" id="search" type="search" placeholder="${personal?"搜索私人笔记":"搜索文章"}…" aria-label="${personal?"搜索私人笔记":"搜索文章"}"></div><div id="posts" class="post-list"></div></section>`}
 // Only the vetted local renderer may produce HTML. Missing assets or any
 // whole-note rendering error leave a visible text-only view, never a write.
+function showRenderStatus(target,text){
+ // Keep UI copy outside the source (including selection, backup and DOM text).
+ let status=target.previousElementSibling;
+ if(!status?.classList.contains("render-status")){
+  if(!text)return;
+  status=document.createElement("p");status.className="render-status note-help";
+  status.setAttribute("role","status");target.before(status);
+ }
+ if(status.textContent!==text)status.textContent=text;
+ status.hidden=!text;
+}
 function showNoteBody(target,source){
+ const feedback={};
+ let text;
  try{
-  target.innerHTML=globalThis.ZXNote.render(source);
+  target.innerHTML=globalThis.ZXNote.render(source,feedback);
+  text=[feedback.math,feedback.longMath,feedback.code].filter(Boolean).join(" ");
   target.classList.toggle("source-only",false);
  }catch{
   target.textContent=source;
   target.classList.toggle("source-only",true);
+  text=feedback.whole||"排版暂不可用，整篇显示纯文本原文，正文未截断。";
  }
+ showRenderStatus(target,text);
 }
 // A different tab can release its lock WHILE the native dialog is open. On a
 // leave attempt, withdraw only the queued write; keep the input for "stay".
@@ -528,7 +544,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  };
  const updatePreview=()=>{
   if(bodyField.value)showNoteBody(preview,sourceBody());
-  else{preview.classList.toggle("source-only",false);preview.textContent="输入正文后，这里会显示阅读效果。"}
+  else{showRenderStatus(preview,"");preview.classList.toggle("source-only",false);preview.textContent="输入正文后，这里会显示阅读效果。"}
  };
  const editorVisit=view;
  const fieldIds=["title","category","summary","tags","body"];

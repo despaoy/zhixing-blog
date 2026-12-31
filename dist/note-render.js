@@ -9,7 +9,10 @@
   // delimiter lookahead and repeated inline-code probes before parsing them.
   const MAX_SCAN = 96 * 1024;
   function spend(state, chars) {
-    if ((state.env.scanLeft -= chars) < 0) throw new RangeError("Use source view");
+    if ((state.env.scanLeft -= chars) < 0) {
+      state.env.feedback.whole = "公式或代码标记较复杂，已达到扫描上限。整篇显示纯文本原文，正文未截断。";
+      throw new RangeError("Use source view");
+    }
   }
 
   // Markdown-it dispatches these rules at token boundaries, not over generated HTML.
@@ -128,7 +131,9 @@
     md.renderer.rules.note_math = (tokens, i, opts, env) => {
       const { content, meta } = tokens[i];
       const tag = tokens[i].block ? "div" : "span", cls = meta.display ? "math-block" : "math-inline";
-      if (!meta.incomplete && (typeof document === "undefined" || globalThis.CSS?.supports?.("math-style", "normal")) && content.length <= MAX_TEX && ++env.formulas <= MAX_MATH_PER_NOTE) {
+      const available = !meta.incomplete && (typeof document === "undefined" || globalThis.CSS?.supports?.("math-style", "normal"));
+      const eligible = available && content.length <= MAX_TEX;
+      if (eligible && ++env.formulas <= MAX_MATH_PER_NOTE) {
         try {
           let denied = false;
           const html = globalThis.katex.renderToString(content, {
@@ -139,6 +144,10 @@
           });
           if (!denied) return `<${tag} class="${cls}">${html}</${tag}>`;
         } catch { /* Unsupported TeX or unavailable engine: keep the original delimiters. */ }
+      } else if (eligible) {
+        env.feedback.math = `本篇已用满 ${MAX_MATH_PER_NOTE} 次公式排版额度，后续公式显示源码。`;
+      } else if (available && content.length > MAX_TEX) {
+        env.feedback.longMath = `超过 ${MAX_TEX} 个 UTF-16 单元的单个公式显示源码，其余公式不受此长度限制影响。`;
       }
       return `<${tag} class="${cls} math-source" title="未排版，显示公式源码">${esc(meta.raw)}</${tag}>`;
     };
@@ -151,7 +160,7 @@
       tokens[i].attrSet("target", "_blank");
       return self.renderToken(tokens, i, options);
     };
-    md.renderer.rules.fence = (tokens, i) => {
+    md.renderer.rules.fence = (tokens, i, opts, env) => {
       const { info, content } = tokens[i];
       const language = languages.get(info.trim().split(/\s+/, 1)[0].toLowerCase());
       let html = esc(content);
@@ -160,6 +169,8 @@
           const prism = globalThis.Prism;
           html = prism.highlight(content, prism.languages[language], language);
         } catch { /* Plain escaped code is a complete, usable fallback. */ }
+      } else if (language) {
+        env.feedback.code = `超过 ${MAX_HIGHLIGHT} 个 UTF-16 单元的代码块不加高亮，代码完整保留。`;
       }
       // Neither the info string nor note code is used as raw markup.
       return `<pre><code${language ? ` class="language-${language}"` : ""}>${html}</code></pre>\n`;
@@ -170,10 +181,13 @@
   }
 
   globalThis.ZXNote = Object.freeze({
-    render(source) {
-      if (source.length > MAX_RICH_BODY) throw new RangeError("Use source view");
+    render(source, feedback = {}) {
+      if (source.length > MAX_RICH_BODY) {
+        feedback.whole = `正文超过排版上限（${MAX_RICH_BODY} 个 UTF-16 单元），整篇显示纯文本原文，未截断。缩短后会重新尝试排版。`;
+        throw new RangeError("Use source view");
+      }
       parser ||= makeParser();
-      return parser.render(source, { formulas: 0, scanLeft: MAX_SCAN });
+      return parser.render(source, { formulas: 0, scanLeft: MAX_SCAN, feedback });
     }
   });
 })();

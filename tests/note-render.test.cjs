@@ -76,3 +76,19 @@ test('repeated Markdown-code probes share one per-note budget, reset on the next
   assert.throws(() => render(row.repeat(480)),RangeError);
   assert.match(render(row),/<math\b/);
 });
+
+test('per-render budget explanations distinguish eligible formulas, per-block highlighting, and whole-note fallback', () => {
+  const info = source => { const feedback={}; render(source,feedback); return feedback; };
+  const good='$x$', bad=String.raw`$\unknownTestMacro{x}$`, oversized='$'+'x'.repeat(4097)+'$';
+  const formulas=Array(128).fill(good).join('，');
+  assert.deepEqual(info(bad),{});
+  assert.deepEqual(Object.keys(info(oversized)),['longMath']);
+  assert.deepEqual(Object.keys(info(oversized+'，'+formulas)),['longMath']); // too-long formula does not consume a slot
+  assert.deepEqual(Object.keys(info(formulas+'，'+good)),['math']);
+  const block=(lang,n)=>'```'+lang+'\n'+'x'.repeat(n-1)+'\n```';
+  assert.deepEqual(info([block('js',12000),block('js',12000),block('other',12001)].join('\n')),{});
+  assert.deepEqual(Object.keys(info(block('js',12001))),['code']);
+  const fb={};assert.throws(()=>render('文'.repeat(131073),fb),RangeError);assert.match(fb.whole,/131072/);
+  const scan={};assert.throws(()=>render('实验用 `mean` 记录均值\n$$\nL=a+b\n$$\n'.repeat(480),scan),RangeError);
+  assert.match(scan.whole,/扫描上限/);
+});

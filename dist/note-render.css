@@ -5,7 +5,8 @@
 .note-preview .article-body { margin: 0; padding: 1rem; }
 .article-body { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .article-body.source-only, .article-body .math-source { white-space: pre-wrap; }
-.article-body.source-only::before { content: "纯文本原文"; display: block; color: var(--muted); font-size: .8rem; }
+.render-status { margin-block: .6rem; padding-inline-start: .75rem; border-inline-start: 2px solid var(--accent); }
+.note-preview .render-status { margin-inline: 1rem; }
 .article-body > :first-child { margin-top: 0; }
 .article-body > :last-child { margin-bottom: 0; }
 .article-body :is(h1,h2,h3,h4) { margin: 1.3em 0 .45em; line-height: 1.4; }
