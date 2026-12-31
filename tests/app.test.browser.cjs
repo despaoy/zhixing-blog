@@ -432,3 +432,140 @@ for (const [scenario, importedCategory, changeTo, cancel] of [
     assert.equal(initialSelection, importedCategory);
   });
 }
+
+const researchBody = [
+  '', '# 两次测量的误差', '', '- 第一组：样本均值 $\\bar{x}$。', '- 第二组：标记为 `$raw$`。',
+  '', '$$', 'L = \\frac{1}{n}\\sum_{i=1}^n(x_i-\\bar{x})^2', '$$', '',
+  '```python', 'def label(x):', '    return "$x$ = " + str(x)  # $5', '```', '',
+  '减免 $2.50，$n$ 个样本。', '$$', 'L = a', '+ b', '- c', '$$', '',
+  '未完成 $a，后面是$b$。', '', '损坏的命令 $\\unknownTestMacro{a}$；未写完 $x_{i', '',
+].join('\n');
+
+test('same synthetic Chinese Markdown, MathML and highlighted Python survive a real edit, export and import', async t => {
+  const { page } = await isolated(t);
+  await go(page,'#write');
+  await page.getByLabel('标题',{exact:true}).fill('合成实验记录');
+  await page.getByLabel('正文',{exact:true}).fill(researchBody);
+  const preview = page.locator('#bodyPreview');
+  await preview.locator('.math-block math mfrac').waitFor();
+  assert.equal(await preview.locator('h1').textContent(), '两次测量的误差');
+  assert.equal(await preview.locator('li').count(),2);
+  assert.equal(await preview.locator('math').count(),5);
+  assert.equal(await preview.locator('math annotation').last().textContent(),'b');
+  assert.ok((await preview.innerText()).includes('未完成 $a，后面是'));
+  assert.equal(await preview.locator('math annotation').nth(2).textContent(),'n');
+  assert.equal(await preview.locator('.math-block math annotation').last().textContent(),'L = a\n+ b\n- c');
+  assert.ok((await preview.innerText()).includes('减免 $2.50，'));
+  assert.equal(await preview.locator('li code').textContent(),'$raw$');
+  assert.equal(await preview.locator('pre code').textContent(),'def label(x):\n    return "$x$ = " + str(x)  # $5\n');
+  assert.equal(await preview.locator('pre .token.keyword').first().textContent(),'def');
+  assert.match(await preview.innerText(),/\$\\unknownTestMacro\{a\}\$；未写完 \$x_\{i/);
+  const html = await preview.innerHTML();
+  await submit(page); await saved(page);
+  assert.equal(await page.locator('#articleBody').innerHTML(),html);
+  const [exported] = await exportFromManager(page);
+  assert.equal(exported.body,researchBody);
+  const { page: restored } = await isolated(t);
+  await go(restored,'#write');
+  const incoming = {...exported, category:'读书讨论', body:researchBody.replaceAll('\n','\r\n')};
+  await selectBackup(restored,jsonBackup([incoming]),true);
+  await restored.getByRole('link',{name:incoming.title}).click();
+  assert.equal(await restored.locator('#articleBody').innerHTML(),html);
+  await restored.getByRole('link',{name:'编辑笔记'}).click();
+  assert.equal(await restored.getByLabel('正文',{exact:true}).inputValue(),researchBody);
+  await restored.getByLabel('摘要',{exact:true}).fill('只更新摘要');
+  await submit(restored); await saved(restored);
+  const [roundTrip] = await exportFromManager(restored);
+  assert.equal(roundTrip.body,incoming.body);
+  assert.equal(roundTrip.category,incoming.category);
+});
+
+test('imported note renders inert markup and makes no media or third-party requests', async t => {
+  const { page, context } = await isolated(t);
+  const external = [];
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin === origin) return route.continue();
+    external.push(url.href);
+    return route.abort();
+  });
+  const sample = { ...note('inert','合成导入'), body:[
+    '<script>/* 只应是文字 */</script> <button onclick="void 0">按钮示例</button>',
+    '![未加载](https://media.example.invalid/p.png) [不可执行](javascript:void(0))',
+    '$\\includegraphics{https://media.example.invalid/math.png}$',
+    '[普通网页](https://docs.example.invalid/paper)',
+  ].join('\n\n') };
+  await go(page,'#write');
+  await selectBackup(page,jsonBackup([sample]),true);
+  await page.getByRole('link',{name:sample.title}).click();
+  for (const which of ['#articleBody','#bodyPreview']) {
+    if (which === '#bodyPreview') await page.getByRole('link',{name:'编辑笔记'}).click();
+    const body = page.locator(which);
+    assert.ok((await body.innerText()).includes('<button onclick="void 0">'));
+    assert.equal(await body.locator('script, [onclick], img, mglyph, button, iframe').count(),0);
+    assert.deepEqual(await body.locator('a').evaluateAll(all=>all.map(a=>a.href)),['https://docs.example.invalid/paper']);
+    assert.ok((await body.innerText()).includes('\\includegraphics{https://media.example.invalid/math.png}'));
+  }
+  assert.deepEqual(external,[]);
+});
+
+test('missing renderer and old plain text stay readable, editable and exportable', async t => {
+  const { page, context } = await isolated(t);
+  const old = {...note('legacy-source','旧纯文本'),body:'\n第一行\r\n第二行 <示例> & 记录\r\n末尾  '};
+  await seed(page,JSON.stringify([old]));
+  await go(page,'#post/legacy-source');
+  assert.match(await page.locator('#articleBody').innerText(),/第一行\s*第二行 <示例> & 记录/);
+  await context.route('**/note-render.js', route=>route.abort());
+  await page.reload();
+  assert.equal(await page.locator('#articleBody.source-only').textContent(),old.body);
+  await page.getByRole('link',{name:'编辑笔记'}).click();
+  assert.equal(await page.locator('#bodyPreview.source-only').textContent(),old.body);
+  const edited='\n保留源文本  \n<未排版>\n';
+  await page.getByLabel('正文',{exact:true}).fill(edited);
+  await page.waitForFunction(text=>document.getElementById('bodyPreview').textContent===text,edited);
+  await submit(page); await saved(page);
+  assert.equal(await page.locator('#articleBody.source-only').textContent(),edited);
+  assert.equal((await exportFromManager(page))[0].body,edited);
+});
+
+test('320px reading and live preview scroll long display formulas and code locally', async t => {
+  const { page } = await isolated(t);
+  await page.setViewportSize({width:320,height:700});
+  await go(page,'#write');
+  const wide = ['# 窄屏实验','', '$$'+Array.from({length:64},(_,i)=>'x_{'+i+'}').join('+')+'$$',
+                '', '```python', 'print("'+ 'a'.repeat(260) +'")','```'].join('\n');
+  await page.getByLabel('标题',{exact:true}).fill('窄屏预览');
+  await page.getByLabel('正文',{exact:true}).fill(wide);
+  for (const selector of ['#bodyPreview','#articleBody']) {
+    if (selector === '#articleBody') { await submit(page); await saved(page); }
+    const body=page.locator(selector);
+    await body.locator('math').waitFor();
+    for (const block of ['.math-block','pre']) {
+      const sizes=await body.locator(block).evaluate(el=>{
+        const before=el.scrollLeft; el.scrollLeft=el.scrollWidth;
+        return [el.clientWidth,el.scrollWidth,before,el.scrollLeft,getComputedStyle(el).overflowX];
+      });
+      assert.ok(sizes[1]>sizes[0] && sizes[0]>0 && sizes[2]===0 && sizes[3]>0 && sizes[4]==='auto', block+': '+sizes);
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal page overflow');
+  }
+});
+
+test('a long repeated mixed note remains complete and exportable when the render budget is exhausted', async t => {
+  const {page} = await isolated(t);
+  await go(page,'#write');
+  const line = '实验用 `mean` 记录均值\n$$\nL=a+b\n$$\n';
+  const source = line.repeat(480);
+  await page.getByLabel('标题',{exact:true}).fill('长实验记录');
+  const field = page.getByLabel('正文',{exact:true});
+  await field.fill(source);
+  await page.locator('#bodyPreview.source-only').waitFor();
+  assert.equal(await page.locator('#bodyPreview').textContent(),source);
+  assert.equal(await field.inputValue(),source);
+  await submit(page); await saved(page);
+  assert.equal(await page.locator('#articleBody.source-only').textContent(),source);
+  assert.equal((await exportFromManager(page))[0].body,source);
+  await page.getByLabel('正文',{exact:true}).fill(line);
+  await page.locator('#bodyPreview math').waitFor();
+  assert.equal(await page.locator('#bodyPreview.source-only').count(),0);
+});

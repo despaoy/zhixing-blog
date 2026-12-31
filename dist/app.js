@@ -213,6 +213,17 @@ function formatDate(d){return d.replaceAll("-",".")}
 function post(p){return `<a class="post" href="#post/${encodeURIComponent(p.id)}"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${formatDate(esc(p.date))}</span><span>·</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="post-footer"><span>阅读全文</span><span>${p.tags.map(t=>"#"+esc(t)).join("　")}</span></div></a>`}
 function renderList(){const target=document.getElementById("posts");if(!target)return;const list=all().filter(p=>(category==="全部"||(category==="本地笔记"?p.local:p.category===category))&&[p.title,p.summary,p.category,...p.tags,p.body].join(" ").toLowerCase().includes(query.toLowerCase()));target.innerHTML=list.length?list.map(post).join(""):'<div class="empty">没有找到匹配的文章，试试其他关键词。</div>';document.getElementById("count").textContent=list.length+" 篇文章";document.querySelectorAll(".chip").forEach(b=>{b.classList.toggle("active",b.textContent===category);b.setAttribute("aria-pressed",b.textContent===category)})}
 function listPage(home){return (home?`<section class="hero"><div class="dotfield"></div><div class="hero-inner"><div class="eyebrow">HELLO, MY LITTLE WORLD!</div><h2>欢迎来到<br>我的小小世界！</h2><p>科研、技术、动漫、游戏，还有生活里不经意的小确幸。把喜欢的事慢慢记录下来吧。</p><a class="hero-link" href="#articles">去看看文章</a><span class="hero-note">✧ 随意逛逛</span></div></section>`:"")+`<section class="list-wrap"><div class="section-title"><h2>${home?"最近文章":"全部文章"}</h2><span id="count"></span></div><div class="filters"><div class="chips">${categories.map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><input class="search" id="search" type="search" placeholder="搜索文章…" aria-label="搜索文章"></div><div id="posts" class="post-list"></div></section>`}
+// Only the vetted local renderer may produce HTML. Missing assets or any
+// whole-note rendering error leave a visible text-only view, never a write.
+function showNoteBody(target,source){
+ try{
+  target.innerHTML=globalThis.ZXNote.render(source);
+  target.classList.toggle("source-only",false);
+ }catch{
+  target.textContent=source;
+  target.classList.toggle("source-only",true);
+ }
+}
 function route(){
  activeEditor=null;
  reloadDrafts();
@@ -226,7 +237,7 @@ function route(){
  }catch{}
  crumb.textContent="个人博客 / "+names[page];document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===(page==="post"?"articles":page)));
 if(page==="home"||page==="articles"){el.innerHTML=listPage(page==="home");document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderList()});let s=document.getElementById("search");s.value=query;s.oninput=()=>{query=s.value;renderList()};renderList()}
-else if(page==="post"){let p=all().find(x=>x.id===id);el.innerHTML=p?`<a class="back" href="#articles">返回文章列表</a><article class="page"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="muted">${p.tags.map(t=>"#"+esc(t)).join("　")}</div><div class="article-body">${esc(p.body)}</div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}</article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>'}
+else if(page==="post"){let p=all().find(x=>x.id===id);el.innerHTML=p?`<a class="back" href="#articles">返回文章列表</a><article class="page"><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="muted">${p.tags.map(t=>"#"+esc(t)).join("　")}</div><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}</article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p)showNoteBody(document.getElementById("articleBody"),p.body)}
 else if(page==="projects"){el.innerHTML=`<section class="page"><h2>项目与研究</h2><p class="muted">持续记录研究过程、技术方案与复现心得。</p><div class="project-grid"><div class="project"><span class="tag">三维视觉</span><h3>PointVRWKV</h3><p>以 RWKV 为基础，探索三维点云分类中的跨域泛化与特征表示。</p><a href="#post/point-dg">阅读研究笔记</a></div><div class="project"><span class="tag">参数高效微调</span><h3>联邦 LoRA 微调</h3><p>关注低秩适配、联邦聚合和通信效率之间的关系。</p><a href="#post/lora">阅读技术笔记</a></div></div></section>`}
 else if(page==="archive"){el.innerHTML=`<section class="page"><h2>文章归档</h2><p class="muted">按时间浏览所有笔记。</p>${[...new Set(all().map(p=>p.date.slice(0,7)))].sort().reverse().map(m=>`<h3>${esc(m.replace("-"," 年 "))} 月</h3><div class="post-list">${all().filter(p=>p.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)).map(post).join("")}</div>`).join("")}</section>`}
 else if(page==="about"){el.innerHTML=`<section class="page"><h2>关于知行札记</h2><p>这里是一个属于自己的小天地，记录科研探索、技术学习、动漫游戏与生活中的小事。</p><h3>关注方向</h3><p>三维视觉、机器学习、域泛化、深度学习架构和参数高效微调。</p><h3>关于文章</h3><p>网站目前提供了一些示例文章，以便展示博客的阅读体验。真实的个人经历、成果和联系方式可以后续补充。</p><h3>笔记管理</h3><p>通过右上角「写笔记」可以撰写和编辑本地笔记。本地笔记只保存在当前浏览器，不会同步或公开发布。</p></section>`}
@@ -235,7 +246,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
  const p=existing||{};
- el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><textarea id="body" required placeholder="写下你的思考…">${esc(p.body)}</textarea><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
  const choices=categories.slice(1,-1);
  if(existing&&!choices.includes(p.category))choices.push(p.category);
@@ -246,6 +257,18 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   categoryField.append(option);
  }
  if(existing)categoryField.value=p.category;
+ const bodyField=document.getElementById("body"),preview=document.getElementById("bodyPreview");
+ bodyField.value=p.body??"";
+ // Textareas normalize CRLF/CR to LF. Preserve original bytes on a metadata-only save.
+ const initialBody=bodyField.value;
+ const sourceBody=()=>existing&&bodyField.value===initialBody?p.body:bodyField.value;
+ const updatePreview=()=>{
+  if(bodyField.value)showNoteBody(preview,sourceBody());
+  else{preview.classList.toggle("source-only",false);preview.textContent="输入正文后，这里会显示阅读效果。"}
+ };
+ let previewTimer;
+ bodyField.oninput=()=>{clearTimeout(previewTimer);previewTimer=setTimeout(updatePreview,100)};
+ updatePreview();
  const form=document.getElementById("editor");
  const submit=form.querySelector("button[type=submit]");
  activeEditor={note:p,form};
@@ -256,7 +279,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   if(submit.disabled)return;
   const v=k=>document.getElementById(k).value.trim();
   if(!v("title")||!v("body")){if(reloadDrafts())showDraftNotice("请输入标题和正文，笔记未保存。");return}
-  const fields={title:v("title"),category:categoryField.value,summary:v("summary")||v("body").slice(0,90),body:v("body"),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
+  const fields={title:v("title"),category:categoryField.value,summary:v("summary")||v("body").slice(0,90),body:sourceBody(),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
   let savedId;
   // Prevent new keystrokes or another submit while a cross-tab lock is pending.
   const controls=[submit,...["title","category","summary","tags","body"].map(k=>document.getElementById(k))];

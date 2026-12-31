@@ -11,6 +11,8 @@
 @media(max-width:650px){.shell{display:block}.sidebar{height:auto;position:static;padding:18px 17px 13px}.brand{margin:0 0 17px}.nav{display:flex;gap:4px;overflow-x:auto}.nav a{flex-shrink:0;padding:6px 10px;font-size:14px}.nav-icon,.side-bottom{display:none}.main{padding:22px 16px 34px}.topbar{margin-bottom:18px}.hero{padding:27px 21px;margin-bottom:26px}.hero h2{font-size:33px}.hero p{font-size:15px}.post{padding:19px 18px}.post h3{font-size:18px}.post p{font-size:14px}.search{width:100%}.page{padding:23px 20px}.article-title{font-size:27px!important}.footer{align-items:flex-start;flex-direction:column}.section-title h2{font-size:21px}.smallbutton,.primary{padding:7px 10px}}
 </style>
 <link rel="stylesheet" href="manga.css">
+<link rel="stylesheet" href="note-render.css">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 </head>
 <body>
 <div class="shell">
@@ -20,5 +22,9 @@
 <dialog class="settings" id="wallDialog" aria-labelledby="wallDialogTitle"><div class="settings-head"><h2 id="wallDialogTitle">我的壁纸</h2><button class="iconbutton" type="button" id="wallClose" aria-label="关闭">×</button></div>
 <div class="wall-grid" id="wallGrid"></div><div class="wall-controls"><button class="smallbutton" id="wallPrev">上一张</button><button class="smallbutton" id="wallNext">下一张</button><label class="smallbutton wall-upload">＋ 上传壁纸<input id="wallUpload" type="file" multiple accept="image/*" aria-label="上传自定义壁纸"></label></div>
 <div class="wall-controls"><label><input type="checkbox" id="wallAuto"> 自动轮播</label><label for="wallInterval">间隔</label><select id="wallInterval"><option value="10">10 秒</option><option value="30">30 秒</option><option value="60">1 分钟</option><option value="300">5 分钟</option></select></div><div class="wall-status" id="wallStatus" role="status"></div><p class="wall-note">点击壁纸即可切换，勾选想加入幻灯片的图片，也可上传多张自己喜欢的图片。你的自定义壁纸和播放设置仅保存在当前浏览器。</p></dialog>
+<script src="vendor/markdown-it.min.js"></script>
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/prism-notes.min.js" data-manual></script>
+<script src="note-render.js"></script>
 <script src="app.js"></script><script src="wall.js"></script>
 </body></html>
