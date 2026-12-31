@@ -1,0 +1,22 @@
+Chromium 151.0.7922.34 dist <candidate dist>
+different native aligned actions n=4 {
+  '{"result":{"count":3,"core":"local-core","names":["A"],"imports":0},"endings":[{"saved":false,"draft":"A","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""},{"saved":false,"draft":"B","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 2,
+  '{"result":{"count":3,"core":"local-core","names":["B"],"imports":0},"endings":[{"saved":false,"draft":"A","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""},{"saved":false,"draft":"B","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 2
+}
+different forced getItem barrier n=1 {
+  '{"result":{"count":3,"core":"local-core","names":["B"],"imports":0},"endings":[{"saved":false,"draft":"A","barrier":200,"saveStatus":"本页已提交保存，当","copyable":true,"importStat":""},{"saved":false,"draft":"B","barrier":200,"saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 1
+}
+same native aligned actions n=4 {
+  '{"result":{"count":2,"core":"A","names":["A"],"imports":0},"endings":[{"saved":false,"draft":"A","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""},{"saved":false,"draft":"B","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 3,
+  '{"result":{"count":2,"core":"B","names":["B"],"imports":0},"endings":[{"saved":false,"draft":"A","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""},{"saved":false,"draft":"B","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 1
+}
+same forced getItem barrier n=1 {
+  '{"result":{"count":2,"core":"B","names":["B"],"imports":0},"endings":[{"saved":false,"draft":"A","barrier":200,"saveStatus":"本页已提交保存，当","copyable":true,"importStat":""},{"saved":false,"draft":"B","barrier":200,"saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 1
+}
+import native aligned actions n=4 {
+  '{"result":{"count":2,"core":"B","names":["B"],"imports":0},"endings":[{"saved":false,"draft":"A","saveStatus":"","copyable":true,"importStat":"本页已提交导入：新"},{"saved":false,"draft":"B","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 2,
+  '{"result":{"count":102,"core":"local-core","names":[],"imports":100},"endings":[{"saved":false,"draft":"A","saveStatus":"","copyable":true,"importStat":"本页已提交导入：新"},{"saved":false,"draft":"B","saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 2
+}
+import forced getItem barrier n=1 {
+  '{"result":{"count":102,"core":"local-core","names":[],"imports":100},"endings":[{"saved":false,"draft":"A","barrier":200,"saveStatus":"","copyable":true,"importStat":"本页已提交导入：新"},{"saved":false,"draft":"B","barrier":200,"saveStatus":"本页已提交保存，当","copyable":true,"importStat":""}]}': 1
+}

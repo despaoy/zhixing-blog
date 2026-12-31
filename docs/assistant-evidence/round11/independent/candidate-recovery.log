@@ -1,0 +1,29 @@
+save cancel protected byte-identical, prewrite: 当前入口缺少 Web Locks，只适合一个页面写私人笔记。即使是不同笔记，同时保存、删除或恢复备份也可能互相覆盖。
+请先复制或另存各页未保存的文字，再让其他页停止写入。下方「导出全部笔记」只备份当前已保存的版本。
+
+要保存这篇私人笔记吗？ 仅在已确认只有本页写入时继续。
+delete cancel protected byte-identical, prewrite: 当前入口缺少 Web Locks，只适合一个页面写私人笔记。即使是不同笔记，同时保存、删除或恢复备份也可能互相覆盖。
+请先复制或另存各页未保存的文字，再让其他页停止写入。下方「导出全部笔记」只备份当前已保存的版本。
+
+确定删除这篇本地笔记？ 仅在已确认只有本页写入时继续。
+import cancel protected byte-identical, prewrite: 当前入口缺少 Web Locks，只适合一个页面写私人笔记。即使是不同笔记，同时保存、删除或恢复备份也可能互相覆盖。
+请先复制或另存各页未保存的文字，再让其他页停止写入。下方「导出全部笔记」只备份当前已保存的版本。
+
+备份中共 1 篇笔记，预计新增 1 篇，重复 0 篇，冲突 0 篇。
+按本页读取的版本跳过重复及同 ID 的冲突笔记，不主动覆盖。仅在当前浏览器导入笔记，不含壁纸，也不会上传。
+仅新增本次预览为新增的笔记，保存时重新检查；预览时存在的 ID 不会转为新增，实际新增数不超过预计。确定导入？ 仅在已确认只有本页写入时继续。
+ordinary export valid, copy exact
+TXT recovery includes exact pending source and title
+save ok dialogs [
+  '当前入口缺少 Web Locks，只适合一个页面写私人笔记。即使是不同笔记，同时保存、删除或恢复备份也可能互相覆盖。\n' +
+    '请先复制或另存各页未保存的文字，再让其他页停止写入。下方「导出全部笔记」只备份当前已保存的版本。\n' +
+    '\n' +
+    '要保存这篇私人笔记吗？ 仅在已确认只有本页写入时继续。'
+]
+solo save, UI after: 本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。 ; buttons [ '保存本地笔记', '另存当前输入（TXT）' ]
+continued edit reverting body uses new base correctly
+sole page create + re-save one stable ID and both notes
+solo import: 本页已提交导入：新增 1 篇，重复 0 篇，冲突 0 篇。这是本页处理时的统计；若其他页同时写入，最终内容可能不同。请保留原备份，在只读页核对结果。
+solo delete and export
+corrupt raw export exact
+lock path navigated, no new prompt; external writes []

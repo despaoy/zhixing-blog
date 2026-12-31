@@ -1,0 +1,5 @@
+eb6d8ac4412d6e84f5c1cf8631b85fa0d5f7f8c4542b25ebef85d1e4e8cff6bb  dist/app.js
+074853a7f1039d5f1a7456cacb0a532e8e3ed2a038f02ac70c16d815f3e993fc  tests/app.test.cjs
+8176bd70b2a79e6d5d82895a9819c29d4fa250caf9f2049037df79e66f94af7e  tests/app.test.browser.cjs
+be1b33be0652f35a6279c01a74dc1624650551a53973910babf901e261f63626  tests/note-fallback.browser-cases.cjs
+1e0f26a5b40f21b81f72c09eb987fe3d84efa51f46f1c0ca5d1a4b8d51015156  docs/assistant-evidence/round11/race-probe.cjs

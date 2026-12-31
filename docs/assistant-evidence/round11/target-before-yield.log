@@ -1,0 +1,30 @@
+✖ private notes without locks: large backup preview overlaps edit, preserves file, form and restored data (4399.090706ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5006.777949
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:79:2
+✖ private notes without locks: large backup preview overlaps edit, preserves file, form and restored data (4399.090706ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '正文' !== '恢复预览期间的更改'
+
+      at TestContext.<anonymous> (tests/note-fallback.browser-cases.cjs:95:70)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '正文',
+    expected: '恢复预览期间的更改',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

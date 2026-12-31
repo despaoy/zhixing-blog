@@ -1,0 +1,11 @@
+✔ private notes without locks: single-page opt-in, cancellation, TXT rescue and stored JSON export (2556.231269ms)
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2076.851969ms)
+✔ private notes without locks: large backup preview overlaps edit, preserves file, form and restored data (3417.530933ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8575.879049

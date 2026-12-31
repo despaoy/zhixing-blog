@@ -1,0 +1,22 @@
+Chromium 151.0.7922.34 dist <baseline dist>
+different native aligned actions n=10 {
+  '{"result":{"count":3,"core":"local-core","names":["A"],"imports":0},"endings":[{"saved":true},{"saved":true}]}': 5,
+  '{"result":{"count":3,"core":"local-core","names":["B"],"imports":0},"endings":[{"saved":true},{"saved":true}]}': 5
+}
+different forced getItem barrier n=1 {
+  '{"result":{"count":3,"core":"local-core","names":["A"],"imports":0},"endings":[{"saved":true,"barrier":200},{"saved":true,"barrier":200}]}': 1
+}
+same native aligned actions n=10 {
+  '{"result":{"count":2,"core":"B","names":["B"],"imports":0},"endings":[{"saved":true},{"saved":true}]}': 8,
+  '{"result":{"count":2,"core":"A","names":["A"],"imports":0},"endings":[{"saved":true},{"saved":true}]}': 2
+}
+same forced getItem barrier n=1 {
+  '{"result":{"count":2,"core":"B","names":["B"],"imports":0},"endings":[{"saved":true,"barrier":200},{"saved":true,"barrier":200}]}': 1
+}
+import native aligned actions n=10 {
+  '{"result":{"count":2,"core":"B","names":["B"],"imports":0},"endings":[{"saved":false,"draft":"A","importStat":"导入完成：新增 1"},{"saved":true}]}': 5,
+  '{"result":{"count":102,"core":"local-core","names":[],"imports":100},"endings":[{"saved":false,"draft":"A","importStat":"导入完成：新增 1"},{"saved":true}]}': 5
+}
+import forced getItem barrier n=1 {
+  '{"result":{"count":102,"core":"local-core","names":[],"imports":100},"endings":[{"saved":false,"draft":"A","barrier":200,"importStat":"导入完成：新增 1"},{"saved":true,"barrier":200}]}': 1
+}
