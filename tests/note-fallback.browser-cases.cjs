@@ -56,23 +56,38 @@ module.exports=({test,assert,isolated,go,note,read,seed,selectBackup})=>{
   await status(a,'#saveStatus',/本页已提交删除/);assert.deepEqual(JSON.parse(await download(a,'#export')).map(n=>n.id),[id]);
  });
  test('private notes without locks: simultaneous distinct submissions and stale same-note form recovery',async t=>{
-  const {a,b}=await uiLockOff(t);await go(a,'#write');
-  await Promise.all([fill(a,'A'),fill(b,'B')]);
-  await Promise.all([prompt(a,()=>submit(a),true),prompt(b,()=>submit(b),true)]);
-  for(const [p,body] of [[a,'A'],[b,'B']]){
-   assert.equal(await texts(p),body);assert.equal(await p.locator('#body').isEditable(),true);
-   await status(p,'#saveStatus',/本页已提交保存|未保存/);
+  const {context,a,b}=await uiLockOff(t);await go(a,'#write');
+  async function submitFresh(p,terminal,title,body=title){
+   // Each editor here is submitted only once per load. No old outcome may
+   // satisfy this wait; accepting the modal does not finish the async save.
+   assert.equal(await p.locator('#saveStatus').textContent(),'');
+   await prompt(p,()=>submit(p),true);await status(p,'#saveStatus',terminal);
+   assert.equal(await p.locator('#title').inputValue(),title);assert.equal(await texts(p),body);
+   assert.equal(await p.locator('#body').isEditable(),true);
+   assert.equal(await p.locator('#editor :disabled').count(),0);
   }
-  const snapshot=JSON.parse(await read(a));assert.ok(snapshot.length>=1&&snapshot.length<=2);
-  assert.ok(snapshot.every(n=>['A','B'].includes(n.body)));
+  await Promise.all([fill(a,'A'),fill(b,'B')]);
+  const either=/^(?:本页已提交保存|未保存)/;
+  await Promise.all([submitFresh(a,either,'A'),submitFresh(b,either,'B')]);
+  const submitted=new Map([
+   [await a.locator('#checkNote').getAttribute('href'),'A'],
+   [await b.locator('#checkNote').getAttribute('href'),'B']
+  ]);
+  const observer=await context.newPage();await go(observer,'#notebook');
+  const snapshot=JSON.parse(await read(observer));assert.ok(snapshot.length>=1&&snapshot.length<=2);
+  assert.equal(new Set(snapshot.map(n=>n.id)).size,snapshot.length);
+  for(const n of snapshot){
+   const source=submitted.get('#post/'+n.id);assert.ok(source,'stored ID belongs to a submitted editor');
+   assert.deepEqual([n.title,n.body],[source,source]);
+  }
   const item=snapshot[0],hash='#write/'+item.id;
   // Reload before starting the next case: both editors must open the same base.
   await Promise.all([go(a,hash),go(b,hash)]);await Promise.all([a.reload(),b.reload()]);
   await Promise.all([fill(a,'first','已提交版本'),fill(b,'second','请保留未提交版本')]);
-  await prompt(a,()=>submit(a),true);await status(a,'#saveStatus',/本页已提交保存/);
+  await submitFresh(a,/^本页已提交保存/,'first','已提交版本');
   await b.waitForFunction(id=>JSON.parse(localStorage.getItem('zx-drafts')).find(n=>n.id===id)?.body==='已提交版本',item.id);
-  await prompt(b,()=>submit(b),true);
-  await status(b,'#saveStatus',/未保存/);assert.equal(await texts(b),'请保留未提交版本');
+  await submitFresh(b,/^未保存/,'second','请保留未提交版本');
+  assert.equal(await b.getByRole('alert').filter({hasText:'已在其他页面修改或删除'}).isVisible(),true);
   assert.ok((await download(b,'#keepNoteInput')).endsWith('请保留未提交版本'));
   assert.equal(JSON.parse(await download(b,'#export')).find(n=>n.id===item.id).body,'已提交版本');
  });
