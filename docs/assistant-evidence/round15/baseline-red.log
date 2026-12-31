@@ -1,0 +1,35 @@
+✖ wall sync: newly uploaded and removed selection in two tabs, 320px (19629.123729ms)
+✖ wall sync: remote deletion during a delayed decode cannot revive the removed URL (21386.485489ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46375.170405
+
+✖ failing tests:
+
+test at tests/wall-sync.browser-cases.cjs:62:33
+✖ wall sync: newly uploaded and removed selection in two tabs, 320px (19629.123729ms)
+  page.waitForFunction: Timeout 5000ms exceeded.
+      at scan (<workspace>/baseline15/tests/wall-sync.browser-cases.cjs:9:34)
+      at selected (<workspace>/baseline15/tests/wall-sync.browser-cases.cjs:15:33)
+      at TestContext.<anonymous> (<workspace>/baseline15/tests/wall-sync.browser-cases.cjs:66:25) {
+    name: 'TimeoutError',
+    log: []
+  }
+
+test at tests/wall-sync.browser-cases.cjs:171:3
+✖ wall sync: remote deletion during a delayed decode cannot revive the removed URL (21386.485489ms)
+  locator.waitFor: Timeout 5000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.wall-option').filter({ hasText: '彩纸-合成.png' }) to be detached[22m
+  [2m    12 × locator resolved to visible <button type="button" aria-pressed="true" class="wall-option active">…</button>[22m
+
+      at gone (<workspace>/baseline15/tests/wall-sync.browser-cases.cjs:16:76)
+      at TestContext.<anonymous> (<workspace>/baseline15/tests/wall-sync.browser-cases.cjs:183:11) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('.wall-option').filter({ hasText: '彩纸-合成.png' }) to be detached", '    12 × locator resolved to visible <button type="button" aria-pressed="true" class="wall-option active">…</button>' ]
+  }

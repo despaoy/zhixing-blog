@@ -1,0 +1,32 @@
+✔ wall sync: newly uploaded and removed selection in two tabs, 320px (21567.184607ms)
+ℹ {"width":320,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":24,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":45,"external":0,"nonGET":0}
+✔ wall sync: newly uploaded and removed selection in two tabs, 1280px (21285.571578ms)
+ℹ {"width":1280,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":24,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":45,"external":0,"nonGET":0}
+✔ wall sync: non-selected delete with unchanged preferences, stable focus and object URLs (15224.831594ms)
+✔ wall sync: no BroadcastChannel, reopening reconciles an unchanged selection (7912.783182ms)
+✔ wall sync: preferences quota after committed delete preserves stale preference until explicit default (9995.729515ms)
+✔ wall sync: transaction abort preserves existing image and retry; failed scan is not empty (9097.529118ms)
+✔ wall sync: startup without IndexedDB falls back without rewriting, manual default recovers (11671.44921ms)
+✖ wall sync: delayed settings and invalidation cannot supersede a newer explicit click (13417.597619ms)
+✔ wall sync: remote deletion during a delayed decode cannot revive the removed URL (10058.227599ms)
+✔ wall sync: overlapping upload and delete notifications converge without duplicate cards (11472.535592ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136179.982093
+
+✖ failing tests:
+
+test at tests/wall-sync.browser-cases.cjs:144:3
+✖ wall sync: delayed settings and invalidation cannot supersede a newer explicit click (13417.597619ms)
+  page.waitForFunction: Timeout 5000ms exceeded.
+      at scan (<workspace>/zhixing-blog/tests/wall-sync.browser-cases.cjs:9:34)
+      at selected (<workspace>/zhixing-blog/tests/wall-sync.browser-cases.cjs:15:33)
+      at TestContext.<anonymous> (<workspace>/zhixing-blog/tests/wall-sync.browser-cases.cjs:155:93) {
+    name: 'TimeoutError',
+    log: []
+  }

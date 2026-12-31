@@ -1,0 +1,666 @@
+{
+  "baselineGit": "e87884a082e5665ecdd22f21e8dec9e7929620ad",
+  "candidateWallSHA256": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f",
+  "base": {
+    "320": {
+      "browser": "151.0.7922.34",
+      "width": 320,
+      "requests": 60,
+      "methods": [
+        "GET"
+      ],
+      "responseCodes": [
+        200
+      ],
+      "paths": [
+        "/",
+        "/app.js",
+        "/article-backup.js",
+        "/article-studio.js",
+        "/manga.css",
+        "/note-render.css",
+        "/note-render.js",
+        "/vendor/katex.min.js",
+        "/vendor/markdown-it.min.js",
+        "/vendor/prism-notes.min.js",
+        "/wall.js",
+        "/wallpapers/manga.webp",
+        "/wallpapers/night.webp",
+        "/wallpapers/sakura.webp",
+        "/wallpapers/summer.webp"
+      ],
+      "external": 0,
+      "errors": [],
+      "libraryBytesUnchanged": true,
+      "exports": null,
+      "stages": {
+        "A_added": {
+          "choice": "synthetic-review-private.png",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋",
+            "synthetic-review-private.png"
+          ],
+          "status": "已保存 1 张图片。",
+          "paint": "blob",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "B_first_open": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "其他页面的壁纸暂未载入，刷新后可查看；旧选择仍保留。",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "A_after_remove": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋",
+            "synthetic-review-private.png"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "A_reopen": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "这张壁纸已在其他页面移除，未改变已保存的选择。",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "A_reload": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "A_manual_default": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        }
+      },
+      "idbAfterDelete": []
+    },
+    "1200": {
+      "browser": "151.0.7922.34",
+      "width": 1200,
+      "requests": 60,
+      "methods": [
+        "GET"
+      ],
+      "responseCodes": [
+        200
+      ],
+      "paths": [
+        "/",
+        "/app.js",
+        "/article-backup.js",
+        "/article-studio.js",
+        "/manga.css",
+        "/note-render.css",
+        "/note-render.js",
+        "/vendor/katex.min.js",
+        "/vendor/markdown-it.min.js",
+        "/vendor/prism-notes.min.js",
+        "/wall.js",
+        "/wallpapers/manga.webp",
+        "/wallpapers/night.webp",
+        "/wallpapers/sakura.webp",
+        "/wallpapers/summer.webp"
+      ],
+      "external": 0,
+      "errors": [],
+      "libraryBytesUnchanged": true,
+      "exports": null,
+      "stages": {
+        "A_added": {
+          "choice": "synthetic-review-private.png",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋",
+            "synthetic-review-private.png"
+          ],
+          "status": "已保存 1 张图片。",
+          "paint": "blob",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "B_first_open": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "其他页面的壁纸暂未载入，刷新后可查看；旧选择仍保留。",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "A_after_remove": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋",
+            "synthetic-review-private.png"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "A_reopen": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "这张壁纸已在其他页面移除，未改变已保存的选择。",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "A_reload": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "A_manual_default": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        }
+      },
+      "idbAfterDelete": []
+    }
+  },
+  "candidate": {
+    "320": {
+      "browser": "151.0.7922.34",
+      "width": 320,
+      "requests": 45,
+      "methods": [
+        "GET"
+      ],
+      "responseCodes": [
+        200
+      ],
+      "paths": [
+        "/",
+        "/app.js",
+        "/article-backup.js",
+        "/article-studio.js",
+        "/manga.css",
+        "/note-render.css",
+        "/note-render.js",
+        "/vendor/katex.min.js",
+        "/vendor/markdown-it.min.js",
+        "/vendor/prism-notes.min.js",
+        "/wall.js",
+        "/wallpapers/manga.webp",
+        "/wallpapers/night.webp",
+        "/wallpapers/sakura.webp",
+        "/wallpapers/summer.webp"
+      ],
+      "external": 0,
+      "errors": [],
+      "libraryBytesUnchanged": true,
+      "exports": "two UI downloads match their original non-empty records; no wall or opposite-store payload",
+      "stages": {
+        "A_added": {
+          "choice": "synthetic-review-private.png",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋",
+            "synthetic-review-private.png"
+          ],
+          "status": "已保存 1 张图片。",
+          "paint": "blob",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "B_first_open": {
+          "choice": "synthetic-review-private.png",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋",
+            "synthetic-review-private.png"
+          ],
+          "status": "当前壁纸：synthetic-review-private.png",
+          "paint": "blob",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "A_after_remove": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "A_reopen": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "A_reload": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        },
+        "A_manual_default": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            320,
+            320
+          ]
+        }
+      },
+      "idbAfterDelete": []
+    },
+    "1200": {
+      "browser": "151.0.7922.34",
+      "width": 1200,
+      "requests": 45,
+      "methods": [
+        "GET"
+      ],
+      "responseCodes": [
+        200
+      ],
+      "paths": [
+        "/",
+        "/app.js",
+        "/article-backup.js",
+        "/article-studio.js",
+        "/manga.css",
+        "/note-render.css",
+        "/note-render.js",
+        "/vendor/katex.min.js",
+        "/vendor/markdown-it.min.js",
+        "/vendor/prism-notes.min.js",
+        "/wall.js",
+        "/wallpapers/manga.webp",
+        "/wallpapers/night.webp",
+        "/wallpapers/sakura.webp",
+        "/wallpapers/summer.webp"
+      ],
+      "external": 0,
+      "errors": [],
+      "libraryBytesUnchanged": true,
+      "exports": "two UI downloads match their original non-empty records; no wall or opposite-store payload",
+      "stages": {
+        "A_added": {
+          "choice": "synthetic-review-private.png",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋",
+            "synthetic-review-private.png"
+          ],
+          "status": "已保存 1 张图片。",
+          "paint": "blob",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "B_first_open": {
+          "choice": "synthetic-review-private.png",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋",
+            "synthetic-review-private.png"
+          ],
+          "status": "当前壁纸：synthetic-review-private.png",
+          "paint": "blob",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "A_after_remove": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "A_reopen": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "A_reload": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        },
+        "A_manual_default": {
+          "choice": "漫画手账",
+          "names": [
+            "漫画手账",
+            "樱花物语",
+            "夏日海岸",
+            "深夜小屋"
+          ],
+          "status": "当前壁纸：漫画手账",
+          "paint": "manga.webp",
+          "decode": true,
+          "dim": [
+            1200,
+            1200
+          ]
+        }
+      },
+      "idbAfterDelete": []
+    }
+  },
+  "deleteDuringNativeDecode": {
+    "before": {
+      "error": null,
+      "idb": [],
+      "finalDecode": 4,
+      "reelectedDeleted": true,
+      "revokedOnPeer": false,
+      "paintedDeletedAfterPeerDelete": true
+    },
+    "after": {
+      "error": null,
+      "idb": [],
+      "finalDecode": 1672,
+      "reelectedDeleted": false,
+      "revokedOnPeer": true,
+      "paintedDeletedAfterPeerDelete": false
+    }
+  },
+  "edge": {
+    "aborted_idb_writes_corrupt_upload": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "addFailed": "未能保存图片。 1 张因存储失败未保存，已有壁纸未被覆盖。",
+        "deleteFailed": "移除失败，原壁纸已保留，请稍后重试。",
+        "corrupt": "未能保存图片。 1 张格式无效或超过单张 25 MB 限制。",
+        "final": "当前壁纸：漫画手账"
+      },
+      "renderWidth": null,
+      "observedHeadlessHidden": null
+    },
+    "storage_write_denied_and_manual_default": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "memoryOnly": "当前壁纸：漫画手账 壁纸设置未能保存，本次调整可能在刷新后丢失。",
+        "afterReload": "当前壁纸：synthetic-review-private.png",
+        "manual": "当前壁纸：漫画手账"
+      },
+      "renderWidth": null,
+      "observedHeadlessHidden": null
+    },
+    "unreadable_idb_preserves_stored_selection": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "unavailable": "原选定壁纸暂不可用，已显示默认壁纸；旧选择仍保留。 自定义壁纸存储暂不可用，旧图片和设置不会被自动覆盖。"
+      },
+      "renderWidth": null,
+      "observedHeadlessHidden": null
+    },
+    "corrupt_existing_blob_native_decode": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "failure": "无法加载「invalid.png」，已保留当前壁纸。",
+        "manual": "当前壁纸：漫画手账"
+      },
+      "renderWidth": null,
+      "observedHeadlessHidden": null
+    },
+    "during_boot_peer_delete_while_local_restore_decode_inflight": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "stale": "当前壁纸：漫画手账",
+        "reopen": "当前壁纸：漫画手账"
+      },
+      "renderWidth": 1672,
+      "observedHeadlessHidden": null
+    },
+    "slideshow_modal_and_visibility": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "beforeCheck": "当前壁纸：漫画手账",
+        "modal": "当前壁纸：漫画手账",
+        "active": "当前壁纸：樱花物语",
+        "hidden": "当前壁纸：樱花物语",
+        "resumed": "当前壁纸：夏日海岸"
+      },
+      "renderWidth": null,
+      "observedHeadlessHidden": false
+    },
+    "same_settings_delete_local_notifications_and_reopen_fallback": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "live": "当前壁纸：漫画手账",
+        "noChannelReopen": "当前壁纸：漫画手账"
+      },
+      "renderWidth": null,
+      "observedHeadlessHidden": null
+    },
+    "read_abort_keeps_cached_image_and_retry_reconciles": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "failedScan": "当前壁纸：synthetic-review-private.png 自定义壁纸存储暂不可用，已有图片和设置不会被自动覆盖。",
+        "recovery": "当前壁纸：漫画手账"
+      },
+      "renderWidth": null,
+      "observedHeadlessHidden": null
+    },
+    "late_decode_rejection_after_peer_forgets_tile": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "beforeRelease": "当前壁纸：漫画手账",
+        "afterRelease": "当前壁纸：漫画手账"
+      },
+      "renderWidth": 1672,
+      "observedHeadlessHidden": null
+    },
+    "delete_committed_preference_write_failed_exact_default": {
+      "ok": true,
+      "error": null,
+      "reportedStatus": {
+        "stale": "原选定壁纸暂不可用。当前壁纸：漫画手账；旧选择仍保留，可手动选择漫画手账恢复默认。",
+        "writer": "已移除「synthetic-review-private.png」。当前壁纸：漫画手账 壁纸设置未能保存，本次调整可能在刷新后丢失。",
+        "repaired": "当前壁纸：漫画手账"
+      },
+      "renderWidth": null,
+      "observedHeadlessHidden": null
+    }
+  }
+}

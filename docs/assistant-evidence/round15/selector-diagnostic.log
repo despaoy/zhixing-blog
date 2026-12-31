@@ -1,0 +1,258 @@
+before focus {
+  open: true,
+  html: '<div class="wall-item"><button type="button" class="wall-option" aria-pressed="false"><img loading="lazy" decoding="async" alt="" src="wallpapers/manga.webp"><span>漫画手账</span></button><label class="wall-pick"><input type="checkbox" aria-label="漫画手账 加入轮播"> 加入轮播</label></div><div class="wall-item"><button type="button" class="wall-option active" aria-pressed="true"><img loading="lazy" decoding="async" alt="" src="wallpapers/sakura.webp"><span>樱花物语</span></button><label class="wall-pick"><input type="checkbox" aria-label="樱花物语 加入轮播"> 加入轮播</label></div><div class="wall-item"><button type="button" class="wall-option" aria-pressed="false"><img loading="lazy" decoding="async" alt="" src="wallpapers/summer.webp"><span>夏日海岸</span></button><label class="wall-pick"><input type="checkbox" aria-label="夏日海岸 加入轮播"> 加入轮播</label></div><div class="wall-item"><button type="button" class="wall-option" aria-pressed="false"><img loading="lazy" decoding="async" alt="" src="wallpapers/night.webp"><span>深夜小屋</span></button><label class="wall-pick"><input type="checkbox" aria-label="深夜小屋 加入轮播"> 加入轮播</label></div><div class="wall-item"><button type="button" class="wall-option" aria-pressed="false"><img loading="lazy" decoding="async" alt="" src="blob:http://127.0.0.1:33955/4c380145-d2d4-4331-b6d8-8717adb8a343"><span>彩纸-合成.png</span></button><label class="wall-pick"><input type="checkbox" aria-label="彩纸-合成.png 加入轮播"> 加入轮播</label><button type="button" class="remove-wall" aria-label="移除 彩纸-合成.png">移除</button></div>',
+  screen: '<button type="button" class="wall-option active" aria-pressed="true"><img loading="lazy" decoding="async" alt="" src="wallpapers/sakura.webp"><span>樱花物语</span></button>',
+  url: 'http://127.0.0.1:33955/'
+} - complementary:
+  - link "知 知行札记 MY LITTLE WORLD":
+    - /url: "#home"
+    - text: 知
+    - heading "知行札记" [level=1]
+    - text: MY LITTLE WORLD
+  - navigation "主导航":
+    - link "首页":
+      - /url: "#home"
+    - link "文章":
+      - /url: "#articles"
+    - link "私人笔记":
+      - /url: "#notebook"
+    - link "文章草稿":
+      - /url: "#studio"
+    - link "项目":
+      - /url: "#projects"
+    - link "归档":
+      - /url: "#archive"
+    - link "关于":
+      - /url: "#about"
+- main:
+  - text: 个人博客 / 首页
+  - button "背景设置": ▧ 壁纸
+  - button "切换明暗主题": ☾
+  - link "写笔记":
+    - /url: "#write"
+  - text: FIELD JOURNAL VOL. 01
+  - heading "把喜欢的事， 写进手账。" [level=2]:
+    - text: 把喜欢的事，
+    - emphasis: 写进手账。
+  - paragraph: 从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。
+  - link "翻开文章目录":
+    - /url: "#articles"
+  - text: NOTE INDEX 目录
+  - heading "最近文章" [level=2]
+  - text: 6 篇文章
+  - button "全部" [pressed]
+  - button "科研笔记"
+  - button "技术学习"
+  - button "生活日常"
+  - button "动漫游戏"
+  - button "日常思考"
+  - searchbox "搜索文章"
+  - 'link "动漫游戏 2026.12.18 · 示例文章 留一份给热爱的收藏夹 喜欢的动画、游戏和音乐，值得留在自己的小小收藏里。 阅读全文 #兴趣 #收藏"':
+    - /url: "#post/anime-sample"
+    - text: 动漫游戏 2026.12.18 · 示例文章
+    - heading "留一份给热爱的收藏夹" [level=3]
+    - paragraph: 喜欢的动画、游戏和音乐，值得留在自己的小小收藏里。
+    - text: "阅读全文 #兴趣 #收藏"
+  - 'link "生活日常 2026.12.18 · 示例文章 平凡日子里的小确幸 随手记录生活中的风景、想法与片刻心情。 阅读全文 #随笔 #生活"':
+    - /url: "#post/life-sample"
+    - text: 生活日常 2026.12.18 · 示例文章
+    - heading "平凡日子里的小确幸" [level=3]
+    - paragraph: 随手记录生活中的风景、想法与片刻心情。
+    - text: "阅读全文 #随笔 #生活"
+  - 'link "科研笔记 2026.12.18 · 示例文章 三维点云域泛化：从问题出发 为什么模型在合成点云上学得很好，却可能在真实扫描场景中失效？从域偏移、类别语义与评估协议出发梳理研究问题。 阅读全文 #点云 #领域泛化"':
+    - /url: "#post/point-dg"
+    - text: 科研笔记 2026.12.18 · 示例文章
+    - heading "三维点云域泛化：从问题出发" [level=3]
+    - paragraph: 为什么模型在合成点云上学得很好，却可能在真实扫描场景中失效？从域偏移、类别语义与评估协议出发梳理研究问题。
+    - text: "阅读全文 #点云 #领域泛化"
+  - 'link "科研笔记 2026.12.18 · 示例文章 理解 RWKV 中的 Key 与特征聚合 从序列建模到三维视觉，理解 Key 在加权聚合中的作用，并思考跨域约束应当保留什么信息。 阅读全文 #RWKV #特征表示"':
+    - /url: "#post/rwkv-key"
+    - text: 科研笔记 2026.12.18 · 示例文章
+    - heading "理解 RWKV 中的 Key 与特征聚合" [level=3]
+    - paragraph: 从序列建模到三维视觉，理解 Key 在加权聚合中的作用，并思考跨域约束应当保留什么信息。
+    - text: "阅读全文 #RWKV #特征表示"
+  - 'link "技术学习 2026.12.18 · 示例文章 LoRA 聚合中的一个矩阵问题 联邦微调中，分别平均低秩因子与先计算参数增量再平均并不总是等价。 阅读全文 #LoRA #联邦学习"':
+    - /url: "#post/lora"
+    - text: 技术学习 2026.12.18 · 示例文章
+    - heading "LoRA 聚合中的一个矩阵问题" [level=3]
+    - paragraph: 联邦微调中，分别平均低秩因子与先计算参数增量再平均并不总是等价。
+    - text: "阅读全文 #LoRA #联邦学习"
+  - 'link "日常思考 2026.12.18 · 示例文章 如何真正读懂一篇科研论文 不止理解论文做了什么，也要追问为什么这样做，以及实验究竟能够说明什么。 阅读全文 #科研方法 #阅读"':
+    - /url: "#post/reading"
+    - text: 日常思考 2026.12.18 · 示例文章
+    - heading "如何真正读懂一篇科研论文" [level=3]
+    - paragraph: 不止理解论文做了什么，也要追问为什么这样做，以及实验究竟能够说明什么。
+    - text: "阅读全文 #科研方法 #阅读"
+  - text: © 2026 知行札记 生活、热爱与奇思妙想。
+- dialog "我的壁纸":
+  - heading "我的壁纸" [level=2]
+  - button "关闭": ×
+  - button "漫画手账"
+  - checkbox "漫画手账 加入轮播" [checked]
+  - text: 加入轮播
+  - button "樱花物语 ✓" [pressed]
+  - checkbox "樱花物语 加入轮播" [checked]
+  - text: 加入轮播
+  - button "夏日海岸"
+  - checkbox "夏日海岸 加入轮播" [checked]
+  - text: 加入轮播
+  - button "深夜小屋"
+  - checkbox "深夜小屋 加入轮播" [checked]
+  - text: 加入轮播
+  - button "彩纸-合成.png"
+  - checkbox "彩纸-合成.png 加入轮播" [checked]
+  - text: 加入轮播
+  - button "移除 彩纸-合成.png": 移除
+  - button "上一张"
+  - button "下一张"
+  - text: ＋ 上传壁纸
+  - button "上传自定义壁纸"
+  - checkbox "自动轮播"
+  - text: 自动轮播 间隔
+  - combobox "间隔":
+    - option "10 秒"
+    - option "30 秒" [selected]
+    - option "1 分钟"
+    - option "5 分钟"
+  - status: 当前壁纸：樱花物语
+  - paragraph: 点击壁纸即可切换，勾选想加入幻灯片的图片，也可上传多张自己喜欢的图片。你的自定义壁纸和播放设置仅保存在当前浏览器。
+before focus {
+  open: true,
+  html: '<div class="wall-item"><button type="button" class="wall-option" aria-pressed="false"><img loading="lazy" decoding="async" alt="" src="wallpapers/manga.webp"><span>漫画手账</span></button><label class="wall-pick"><input type="checkbox" aria-label="漫画手账 加入轮播"> 加入轮播</label></div><div class="wall-item"><button type="button" class="wall-option active" aria-pressed="true"><img loading="lazy" decoding="async" alt="" src="wallpapers/sakura.webp"><span>樱花物语</span></button><label class="wall-pick"><input type="checkbox" aria-label="樱花物语 加入轮播"> 加入轮播</label></div><div class="wall-item"><button type="button" class="wall-option" aria-pressed="false"><img loading="lazy" decoding="async" alt="" src="wallpapers/summer.webp"><span>夏日海岸</span></button><label class="wall-pick"><input type="checkbox" aria-label="夏日海岸 加入轮播"> 加入轮播</label></div><div class="wall-item"><button type="button" class="wall-option" aria-pressed="false"><img loading="lazy" decoding="async" alt="" src="wallpapers/night.webp"><span>深夜小屋</span></button><label class="wall-pick"><input type="checkbox" aria-label="深夜小屋 加入轮播"> 加入轮播</label></div><div class="wall-item"><button type="button" class="wall-option" aria-pressed="false"><img loading="lazy" decoding="async" alt="" src="blob:http://127.0.0.1:33955/aac6c300-98e7-464c-85f2-4048582d935f"><span>彩纸-合成.png</span></button><label class="wall-pick"><input type="checkbox" aria-label="彩纸-合成.png 加入轮播"> 加入轮播</label><button type="button" class="remove-wall" aria-label="移除 彩纸-合成.png">移除</button></div>',
+  screen: '<button class="iconbutton" type="button" id="wallClose" aria-label="关闭">×</button>',
+  url: 'http://127.0.0.1:33955/'
+} - complementary:
+  - link "知 知行札记 MY LITTLE WORLD":
+    - /url: "#home"
+    - text: 知
+    - heading "知行札记" [level=1]
+    - text: MY LITTLE WORLD
+  - navigation "主导航":
+    - link "首页":
+      - /url: "#home"
+    - link "文章":
+      - /url: "#articles"
+    - link "私人笔记":
+      - /url: "#notebook"
+    - link "文章草稿":
+      - /url: "#studio"
+    - link "项目":
+      - /url: "#projects"
+    - link "归档":
+      - /url: "#archive"
+    - link "关于":
+      - /url: "#about"
+- main:
+  - text: 个人博客 / 首页
+  - button "背景设置": ▧ 壁纸
+  - button "切换明暗主题": ☾
+  - link "写笔记":
+    - /url: "#write"
+  - text: FIELD JOURNAL VOL. 01
+  - heading "把喜欢的事， 写进手账。" [level=2]:
+    - text: 把喜欢的事，
+    - emphasis: 写进手账。
+  - paragraph: 从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。
+  - link "翻开文章目录":
+    - /url: "#articles"
+  - text: NOTE INDEX 目录
+  - heading "最近文章" [level=2]
+  - text: 6 篇文章
+  - button "全部" [pressed]
+  - button "科研笔记"
+  - button "技术学习"
+  - button "生活日常"
+  - button "动漫游戏"
+  - button "日常思考"
+  - searchbox "搜索文章"
+  - 'link "动漫游戏 2026.12.18 · 示例文章 留一份给热爱的收藏夹 喜欢的动画、游戏和音乐，值得留在自己的小小收藏里。 阅读全文 #兴趣 #收藏"':
+    - /url: "#post/anime-sample"
+    - text: 动漫游戏 2026.12.18 · 示例文章
+    - heading "留一份给热爱的收藏夹" [level=3]
+    - paragraph: 喜欢的动画、游戏和音乐，值得留在自己的小小收藏里。
+    - text: "阅读全文 #兴趣 #收藏"
+  - 'link "生活日常 2026.12.18 · 示例文章 平凡日子里的小确幸 随手记录生活中的风景、想法与片刻心情。 阅读全文 #随笔 #生活"':
+    - /url: "#post/life-sample"
+    - text: 生活日常 2026.12.18 · 示例文章
+    - heading "平凡日子里的小确幸" [level=3]
+    - paragraph: 随手记录生活中的风景、想法与片刻心情。
+    - text: "阅读全文 #随笔 #生活"
+  - 'link "科研笔记 2026.12.18 · 示例文章 三维点云域泛化：从问题出发 为什么模型在合成点云上学得很好，却可能在真实扫描场景中失效？从域偏移、类别语义与评估协议出发梳理研究问题。 阅读全文 #点云 #领域泛化"':
+    - /url: "#post/point-dg"
+    - text: 科研笔记 2026.12.18 · 示例文章
+    - heading "三维点云域泛化：从问题出发" [level=3]
+    - paragraph: 为什么模型在合成点云上学得很好，却可能在真实扫描场景中失效？从域偏移、类别语义与评估协议出发梳理研究问题。
+    - text: "阅读全文 #点云 #领域泛化"
+  - 'link "科研笔记 2026.12.18 · 示例文章 理解 RWKV 中的 Key 与特征聚合 从序列建模到三维视觉，理解 Key 在加权聚合中的作用，并思考跨域约束应当保留什么信息。 阅读全文 #RWKV #特征表示"':
+    - /url: "#post/rwkv-key"
+    - text: 科研笔记 2026.12.18 · 示例文章
+    - heading "理解 RWKV 中的 Key 与特征聚合" [level=3]
+    - paragraph: 从序列建模到三维视觉，理解 Key 在加权聚合中的作用，并思考跨域约束应当保留什么信息。
+    - text: "阅读全文 #RWKV #特征表示"
+  - 'link "技术学习 2026.12.18 · 示例文章 LoRA 聚合中的一个矩阵问题 联邦微调中，分别平均低秩因子与先计算参数增量再平均并不总是等价。 阅读全文 #LoRA #联邦学习"':
+    - /url: "#post/lora"
+    - text: 技术学习 2026.12.18 · 示例文章
+    - heading "LoRA 聚合中的一个矩阵问题" [level=3]
+    - paragraph: 联邦微调中，分别平均低秩因子与先计算参数增量再平均并不总是等价。
+    - text: "阅读全文 #LoRA #联邦学习"
+  - 'link "日常思考 2026.12.18 · 示例文章 如何真正读懂一篇科研论文 不止理解论文做了什么，也要追问为什么这样做，以及实验究竟能够说明什么。 阅读全文 #科研方法 #阅读"':
+    - /url: "#post/reading"
+    - text: 日常思考 2026.12.18 · 示例文章
+    - heading "如何真正读懂一篇科研论文" [level=3]
+    - paragraph: 不止理解论文做了什么，也要追问为什么这样做，以及实验究竟能够说明什么。
+    - text: "阅读全文 #科研方法 #阅读"
+  - text: © 2026 知行札记 生活、热爱与奇思妙想。
+- dialog "我的壁纸":
+  - heading "我的壁纸" [level=2]
+  - button "关闭": ×
+  - button "漫画手账"
+  - checkbox "漫画手账 加入轮播" [checked]
+  - text: 加入轮播
+  - button "樱花物语 ✓" [pressed]
+  - checkbox "樱花物语 加入轮播" [checked]
+  - text: 加入轮播
+  - button "夏日海岸"
+  - checkbox "夏日海岸 加入轮播" [checked]
+  - text: 加入轮播
+  - button "深夜小屋"
+  - checkbox "深夜小屋 加入轮播" [checked]
+  - text: 加入轮播
+  - button "彩纸-合成.png"
+  - checkbox "彩纸-合成.png 加入轮播" [checked]
+  - text: 加入轮播
+  - button "移除 彩纸-合成.png": 移除
+  - button "上一张"
+  - button "下一张"
+  - text: ＋ 上传壁纸
+  - button "上传自定义壁纸"
+  - checkbox "自动轮播"
+  - text: 自动轮播 间隔
+  - combobox "间隔":
+    - option "10 秒"
+    - option "30 秒" [selected]
+    - option "1 分钟"
+    - option "5 分钟"
+  - status: 当前壁纸：樱花物语
+  - paragraph: 点击壁纸即可切换，勾选想加入幻灯片的图片，也可上传多张自己喜欢的图片。你的自定义壁纸和播放设置仅保存在当前浏览器。
+✖ wall sync: non-selected delete with unchanged preferences, stable focus and object URLs (11609.463722ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13638.130871
+
+✖ failing tests:
+
+test at tests/wall-sync.browser-cases.cjs:83:3
+✖ wall sync: non-selected delete with unchanged preferences, stable focus and object URLs (11609.463722ms)
+  locator.focus: Timeout 1000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('button', { name: '樱花物语', exact: true })[22m
+
+      at TestContext.<anonymous> (<workspace>/debug15/tests/wall-sync.browser-cases.cjs:88:26) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '樱花物语', exact: true })" ]
+  }

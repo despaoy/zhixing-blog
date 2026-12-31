@@ -1,0 +1,406 @@
+[
+  {
+    "checkout": "baseline15",
+    "width": 320,
+    "cold": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "fileBytes": 10917
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200,
+        "fileBytes": 51349
+      },
+      {
+        "method": "GET",
+        "path": "/article-backup.js",
+        "status": 200,
+        "fileBytes": 9074
+      },
+      {
+        "method": "GET",
+        "path": "/article-studio.js",
+        "status": 200,
+        "fileBytes": 16937
+      },
+      {
+        "method": "GET",
+        "path": "/manga.css",
+        "status": 200,
+        "fileBytes": 18671
+      },
+      {
+        "method": "GET",
+        "path": "/note-render.css",
+        "status": 200,
+        "fileBytes": 3044
+      },
+      {
+        "method": "GET",
+        "path": "/note-render.js",
+        "status": 200,
+        "fileBytes": 10222
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/katex.min.js",
+        "status": 200,
+        "fileBytes": 273280
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/markdown-it.min.js",
+        "status": 200,
+        "fileBytes": 105632
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/prism-notes.min.js",
+        "status": 200,
+        "fileBytes": 15346
+      },
+      {
+        "method": "GET",
+        "path": "/wall.js",
+        "status": 200,
+        "fileBytes": 18001
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/manga.webp",
+        "status": 200,
+        "fileBytes": 462960
+      }
+    ],
+    "coldBytes": 995433,
+    "afterOpening": [
+      {
+        "method": "GET",
+        "path": "/wallpapers/sakura.webp",
+        "status": 200,
+        "fileBytes": 457882
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/summer.webp",
+        "status": 200,
+        "fileBytes": 454970
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/night.webp",
+        "status": 200,
+        "fileBytes": 325454
+      }
+    ],
+    "nonGET": 0,
+    "external": 0
+  },
+  {
+    "checkout": "baseline15",
+    "width": 1280,
+    "cold": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "fileBytes": 10917
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200,
+        "fileBytes": 51349
+      },
+      {
+        "method": "GET",
+        "path": "/article-backup.js",
+        "status": 200,
+        "fileBytes": 9074
+      },
+      {
+        "method": "GET",
+        "path": "/article-studio.js",
+        "status": 200,
+        "fileBytes": 16937
+      },
+      {
+        "method": "GET",
+        "path": "/manga.css",
+        "status": 200,
+        "fileBytes": 18671
+      },
+      {
+        "method": "GET",
+        "path": "/note-render.css",
+        "status": 200,
+        "fileBytes": 3044
+      },
+      {
+        "method": "GET",
+        "path": "/note-render.js",
+        "status": 200,
+        "fileBytes": 10222
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/katex.min.js",
+        "status": 200,
+        "fileBytes": 273280
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/markdown-it.min.js",
+        "status": 200,
+        "fileBytes": 105632
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/prism-notes.min.js",
+        "status": 200,
+        "fileBytes": 15346
+      },
+      {
+        "method": "GET",
+        "path": "/wall.js",
+        "status": 200,
+        "fileBytes": 18001
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/manga.webp",
+        "status": 200,
+        "fileBytes": 462960
+      }
+    ],
+    "coldBytes": 995433,
+    "afterOpening": [
+      {
+        "method": "GET",
+        "path": "/wallpapers/sakura.webp",
+        "status": 200,
+        "fileBytes": 457882
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/summer.webp",
+        "status": 200,
+        "fileBytes": 454970
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/night.webp",
+        "status": 200,
+        "fileBytes": 325454
+      }
+    ],
+    "nonGET": 0,
+    "external": 0
+  },
+  {
+    "checkout": "zhixing-blog",
+    "width": 320,
+    "cold": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "fileBytes": 10917
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200,
+        "fileBytes": 51349
+      },
+      {
+        "method": "GET",
+        "path": "/article-backup.js",
+        "status": 200,
+        "fileBytes": 9074
+      },
+      {
+        "method": "GET",
+        "path": "/article-studio.js",
+        "status": 200,
+        "fileBytes": 16937
+      },
+      {
+        "method": "GET",
+        "path": "/manga.css",
+        "status": 200,
+        "fileBytes": 18671
+      },
+      {
+        "method": "GET",
+        "path": "/note-render.css",
+        "status": 200,
+        "fileBytes": 3044
+      },
+      {
+        "method": "GET",
+        "path": "/note-render.js",
+        "status": 200,
+        "fileBytes": 10222
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/katex.min.js",
+        "status": 200,
+        "fileBytes": 273280
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/markdown-it.min.js",
+        "status": 200,
+        "fileBytes": 105632
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/prism-notes.min.js",
+        "status": 200,
+        "fileBytes": 15346
+      },
+      {
+        "method": "GET",
+        "path": "/wall.js",
+        "status": 200,
+        "fileBytes": 21736
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/manga.webp",
+        "status": 200,
+        "fileBytes": 462960
+      }
+    ],
+    "coldBytes": 999168,
+    "afterOpening": [
+      {
+        "method": "GET",
+        "path": "/wallpapers/sakura.webp",
+        "status": 200,
+        "fileBytes": 457882
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/summer.webp",
+        "status": 200,
+        "fileBytes": 454970
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/night.webp",
+        "status": 200,
+        "fileBytes": 325454
+      }
+    ],
+    "nonGET": 0,
+    "external": 0
+  },
+  {
+    "checkout": "zhixing-blog",
+    "width": 1280,
+    "cold": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "fileBytes": 10917
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200,
+        "fileBytes": 51349
+      },
+      {
+        "method": "GET",
+        "path": "/article-backup.js",
+        "status": 200,
+        "fileBytes": 9074
+      },
+      {
+        "method": "GET",
+        "path": "/article-studio.js",
+        "status": 200,
+        "fileBytes": 16937
+      },
+      {
+        "method": "GET",
+        "path": "/manga.css",
+        "status": 200,
+        "fileBytes": 18671
+      },
+      {
+        "method": "GET",
+        "path": "/note-render.css",
+        "status": 200,
+        "fileBytes": 3044
+      },
+      {
+        "method": "GET",
+        "path": "/note-render.js",
+        "status": 200,
+        "fileBytes": 10222
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/katex.min.js",
+        "status": 200,
+        "fileBytes": 273280
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/markdown-it.min.js",
+        "status": 200,
+        "fileBytes": 105632
+      },
+      {
+        "method": "GET",
+        "path": "/vendor/prism-notes.min.js",
+        "status": 200,
+        "fileBytes": 15346
+      },
+      {
+        "method": "GET",
+        "path": "/wall.js",
+        "status": 200,
+        "fileBytes": 21736
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/manga.webp",
+        "status": 200,
+        "fileBytes": 462960
+      }
+    ],
+    "coldBytes": 999168,
+    "afterOpening": [
+      {
+        "method": "GET",
+        "path": "/wallpapers/sakura.webp",
+        "status": 200,
+        "fileBytes": 457882
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/summer.webp",
+        "status": 200,
+        "fileBytes": 454970
+      },
+      {
+        "method": "GET",
+        "path": "/wallpapers/night.webp",
+        "status": 200,
+        "fileBytes": 325454
+      }
+    ],
+    "nonGET": 0,
+    "external": 0
+  }
+]

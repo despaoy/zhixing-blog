@@ -1,0 +1,82 @@
+✔ wall sync: newly uploaded and removed selection in two tabs, 320px (45206.685565ms)
+ℹ {"width":320,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":24,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":45,"external":0,"nonGET":0}
+✔ wall sync: newly uploaded and removed selection in two tabs, 1280px (36742.875614ms)
+ℹ {"width":1280,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":24,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":45,"external":0,"nonGET":0}
+✖ wall sync: non-selected delete with unchanged preferences, stable focus and object URLs (50907.375835ms)
+✔ wall sync: no BroadcastChannel, reopening reconciles an unchanged selection (18564.697608ms)
+✖ wall sync: preferences quota after committed delete preserves stale preference until explicit default (59582.996238ms)
+✖ wall sync: transaction abort preserves existing image and retry; failed scan is not empty (4953.874069ms)
+✖ wall sync: startup without IndexedDB falls back without rewriting, manual default recovers (35869.086854ms)
+✔ wall sync: remote deletion during a delayed decode cannot revive the removed URL (13284.079522ms)
+✖ wall sync: overlapping upload and delete notifications converge without duplicate cards (15534.12649ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292121.04619
+
+✖ failing tests:
+
+test at tests/wall-sync.browser-cases.cjs:83:3
+✖ wall sync: non-selected delete with unchanged preferences, stable focus and object URLs (50907.375835ms)
+  locator.focus: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('button', { name: '樱花物语', exact: true })[22m
+
+      at TestContext.<anonymous> (<workspace>/zhixing-blog/tests/wall-sync.browser-cases.cjs:86:51) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '樱花物语', exact: true })" ]
+  }
+
+test at tests/wall-sync.browser-cases.cjs:99:3
+✖ wall sync: preferences quota after committed delete preserves stale preference until explicit default (59582.996238ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('button', { name: '漫画手账', exact: true })[22m
+
+      at TestContext.<anonymous> (<workspace>/zhixing-blog/tests/wall-sync.browser-cases.cjs:108:25) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '漫画手账', exact: true })" ]
+  }
+
+test at tests/wall-sync.browser-cases.cjs:112:3
+✖ wall sync: transaction abort preserves existing image and retry; failed scan is not empty (4953.874069ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (<workspace>/zhixing-blog/tests/wall-sync.browser-cases.cjs:126:50)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/wall-sync.browser-cases.cjs:132:3
+✖ wall sync: startup without IndexedDB falls back without rewriting, manual default recovers (35869.086854ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('button', { name: '漫画手账', exact: true })[22m
+
+      at TestContext.<anonymous> (<workspace>/zhixing-blog/tests/wall-sync.browser-cases.cjs:139:25) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '漫画手账', exact: true })" ]
+  }
+
+test at tests/wall-sync.browser-cases.cjs:155:3
+✖ wall sync: overlapping upload and delete notifications converge without duplicate cards (15534.12649ms)
+  locator.waitFor: Timeout 5000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('button', { name: 'B-合成.png', exact: true }) to be visible[22m
+
+      at TestContext.<anonymous> (<workspace>/zhixing-blog/tests/wall-sync.browser-cases.cjs:159:63) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: 'B-合成.png', exact: true }) to be visible" ]
+  }

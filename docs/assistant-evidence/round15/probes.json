@@ -1,0 +1,651 @@
+{
+  "browser": "Chromium Headless Shell 151.0.7922.34",
+  "transport": "same-origin loopback HTTP, two pages in an isolated context, 3x3 synthetic canvas PNG only",
+  "stages": {
+    "opened": "B opens after A upload/select; B reloads only if missing before proceeding",
+    "returned": "after B switches/selects/removes, return to A",
+    "reopened": "A closes/reopens dialog",
+    "clicked": "A clicks stale card only if present",
+    "reloaded": "A refreshes and reopens"
+  },
+  "baseline": [
+    {
+      "width": 320,
+      "opened": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "其他页面的壁纸暂未载入，刷新后可查看；旧选择仍保留。",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "custom-75d7cf47-647c-4336-8fb5-1c39f164e832",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "returned": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ],
+          [
+            "synthetic.png",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "reopened": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ],
+          [
+            "synthetic.png",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "clicked": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "这张壁纸已在其他页面移除，未改变已保存的选择。",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "reloaded": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "requests": {
+        "builtinPaths": [
+          "/wallpapers/manga.webp",
+          "/wallpapers/sakura.webp",
+          "/wallpapers/summer.webp",
+          "/wallpapers/night.webp"
+        ],
+        "nonGet": [],
+        "external": []
+      }
+    },
+    {
+      "width": 1280,
+      "opened": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "其他页面的壁纸暂未载入，刷新后可查看；旧选择仍保留。",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "custom-e454f64c-0f46-47e5-abcf-7c4660195f8a",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "returned": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ],
+          [
+            "synthetic.png",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "reopened": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ],
+          [
+            "synthetic.png",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "clicked": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "这张壁纸已在其他页面移除，未改变已保存的选择。",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "reloaded": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:44591/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "requests": {
+        "builtinPaths": [
+          "/wallpapers/manga.webp",
+          "/wallpapers/sakura.webp",
+          "/wallpapers/summer.webp",
+          "/wallpapers/night.webp"
+        ],
+        "nonGet": [],
+        "external": []
+      }
+    }
+  ],
+  "initialCandidate": [
+    {
+      "width": 320,
+      "opened": {
+        "items": [
+          [
+            "漫画手账",
+            "false"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ],
+          [
+            "synthetic.png",
+            "true"
+          ]
+        ],
+        "status": "当前壁纸：synthetic.png",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"blob\")",
+        "saved": {
+          "id": "custom-75afd0d0-b93c-4797-9ddf-ef497295521e",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "returned": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:45037/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "reopened": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:45037/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "clicked": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:45037/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "reloaded": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:45037/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "requests": {
+        "builtinPaths": [
+          "/wallpapers/manga.webp",
+          "/wallpapers/sakura.webp",
+          "/wallpapers/summer.webp",
+          "/wallpapers/night.webp"
+        ],
+        "nonGet": [],
+        "external": []
+      }
+    },
+    {
+      "width": 1280,
+      "opened": {
+        "items": [
+          [
+            "漫画手账",
+            "false"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ],
+          [
+            "synthetic.png",
+            "true"
+          ]
+        ],
+        "status": "当前壁纸：synthetic.png",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"blob\")",
+        "saved": {
+          "id": "custom-9f429d1e-cb6b-488b-a438-965a38584b91",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "returned": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:45037/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "reopened": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:45037/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "clicked": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:45037/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "reloaded": {
+        "items": [
+          [
+            "漫画手账",
+            "true"
+          ],
+          [
+            "樱花物语",
+            "false"
+          ],
+          [
+            "夏日海岸",
+            "false"
+          ],
+          [
+            "深夜小屋",
+            "false"
+          ]
+        ],
+        "status": "当前壁纸：漫画手账",
+        "css": "linear-gradient(color(srgb 1 0.980392 0.941177 / 0.66), color(srgb 1 0.980392 0.941176 / 0.81)), url(\"http://127.0.0.1:45037/wallpapers/manga.webp\")",
+        "saved": {
+          "id": "manga",
+          "auto": false,
+          "interval": 30,
+          "excluded": []
+        }
+      },
+      "requests": {
+        "builtinPaths": [
+          "/wallpapers/manga.webp",
+          "/wallpapers/sakura.webp",
+          "/wallpapers/summer.webp",
+          "/wallpapers/night.webp"
+        ],
+        "nonGet": [],
+        "external": []
+      }
+    }
+  ]
+}
