@@ -376,3 +376,59 @@ test('concurrent deletion cannot expand the preview-approved import set', async 
   assert.match(await importStatus(a).textContent(), /新增 1 篇，重复 0 篇，冲突 0 篇，因并发删除跳过 2 篇/);
   assert.deepEqual(JSON.parse(await read(a)), [note('local-new')]);
 });
+
+async function exportFromManager(page) {
+  await go(page, '#write');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: '导出全部笔记' }).click();
+  return JSON.parse(fs.readFileSync(await (await download).path(), 'utf8'));
+}
+
+for (const [scenario, importedCategory, changeTo, cancel] of [
+  ['custom body-only', '读书摘录', null, false],
+  ['preset body-only', '生活日常', null, false],
+  ['explicit change', '读书摘录', '技术学习', false],
+  ['cancel after changing both fields', '读书摘录', '动漫游戏', true],
+  ['literal text and surrounding whitespace', '  绘本 <摘录> & "短评"\r\n ', null, false],
+  ['empty category', '', null, false],
+]) {
+  test('imported category round-trip: ' + scenario, async t => {
+    const { page: source } = await isolated(t);
+    await go(source, '#write');
+    assert.equal(await source.locator('#category').inputValue(), '科研笔记');
+    await edit(source, '合成测试笔记');
+    await submit(source);
+    await saved(source);
+    const [exported] = await exportFromManager(source);
+    const incoming = { ...exported, id: 'local-round2', category: importedCategory };
+    assert.notEqual(incoming.id, exported.id);
+
+    const { page } = await isolated(t);
+    await go(page, '#write');
+    assert.equal(await read(page), null);
+    assert.match(await selectBackup(page, jsonBackup([incoming]), true), /新增 1 篇/);
+    await page.getByRole('link', { name: incoming.title }).click();
+    await page.getByRole('link', { name: '编辑笔记' }).click();
+    const category = page.getByLabel('分类', { exact: true });
+    const initialSelection = await category.inputValue();
+    if (changeTo !== null) await category.selectOption({ value: changeTo });
+    const newBody = '合成测试：已修改正文';
+    await page.getByLabel('正文', { exact: true }).fill(newBody);
+    if (cancel) {
+      await page.getByRole('link', { name: '取消' }).click();
+      await page.waitForURL('**/#articles');
+    } else {
+      await submit(page);
+      await saved(page);
+    }
+    await page.reload();
+    const result = await exportFromManager(page);
+    // Check the actual download first: a broken editor must reach save and export.
+    assert.deepEqual(result.map(({ id, category, body }) => ({ id, category, body })), [{
+      id: incoming.id, category: cancel ? importedCategory : (changeTo ?? importedCategory),
+      body: cancel ? incoming.body : newBody,
+    }]);
+    if (cancel) assert.deepEqual(result, [incoming]);
+    assert.equal(initialSelection, importedCategory);
+  });
+}

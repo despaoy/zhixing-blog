@@ -235,7 +235,17 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
  const p=existing||{};
- el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category">${categories.slice(1,-1).map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><textarea id="body" required placeholder="写下你的思考…">${esc(p.body)}</textarea><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">笔记仅保存在当前浏览器。保存后可在文章列表阅读、编辑或导出，不会同步到其他设备或公开发布。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><textarea id="body" required placeholder="写下你的思考…">${esc(p.body)}</textarea><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" href="#articles">取消</a></div></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ const categoryField=document.getElementById("category");
+ const choices=categories.slice(1,-1);
+ if(existing&&!choices.includes(p.category))choices.push(p.category);
+ for(const c of choices){
+  // An imported category is data, including spaces or markup-like text.
+  const option=document.createElement("option");
+  option.value=c;option.textContent=c.trim()?c:"（空白分类）";
+  categoryField.append(option);
+ }
+ if(existing)categoryField.value=p.category;
  const form=document.getElementById("editor");
  const submit=form.querySelector("button[type=submit]");
  activeEditor={note:p,form};
@@ -246,7 +256,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   if(submit.disabled)return;
   const v=k=>document.getElementById(k).value.trim();
   if(!v("title")||!v("body")){if(reloadDrafts())showDraftNotice("请输入标题和正文，笔记未保存。");return}
-  const fields={title:v("title"),category:v("category"),summary:v("summary")||v("body").slice(0,90),body:v("body"),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
+  const fields={title:v("title"),category:categoryField.value,summary:v("summary")||v("body").slice(0,90),body:v("body"),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
   let savedId;
   // Prevent new keystrokes or another submit while a cross-tab lock is pending.
   const controls=[submit,...["title","category","summary","tags","body"].map(k=>document.getElementById(k))];
