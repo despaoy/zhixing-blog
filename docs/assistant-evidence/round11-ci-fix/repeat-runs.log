@@ -1,0 +1,560 @@
+### old-natural-1.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (3052.599076ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3525.072243
+
+### old-natural-2.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (3148.472936ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3828.917065
+
+### old-natural-3.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2373.862462ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2935.399366
+
+### old-natural-4.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2520.268103ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3088.470342
+
+### old-natural-5.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1581.858645ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2295.55807
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1581.858645ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<temporary-checkout>/tests/note-fallback.browser-cases.cjs:63:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### old-natural-6.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1246.569073ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1912.547041
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1246.569073ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<temporary-checkout>/tests/note-fallback.browser-cases.cjs:63:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### old-natural-7.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1221.008866ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1720.98646
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1221.008866ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<temporary-checkout>/tests/note-fallback.browser-cases.cjs:63:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### old-natural-8.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1265.866391ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1761.443154
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1265.866391ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<temporary-checkout>/tests/note-fallback.browser-cases.cjs:63:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### old-natural-9.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2454.775539ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2957.561389
+
+### old-natural-10.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1302.074482ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2010.636068
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1302.074482ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<temporary-checkout>/tests/note-fallback.browser-cases.cjs:63:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### old-delayed-1.log
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"B","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"A","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1745.092568ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2398.987339
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1745.092568ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<temporary-checkout>/tests/note-fallback.browser-cases.cjs:63:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### old-delayed-2.log
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"A","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"B","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1568.907197ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2268.310999
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1568.907197ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<temporary-checkout>/tests/note-fallback.browser-cases.cjs:63:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### old-delayed-3.log
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"A","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"B","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1931.289525ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2518.955546
+
+✖ failing tests:
+
+test at tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1931.289525ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<temporary-checkout>/tests/note-fallback.browser-cases.cjs:63:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### frozen-natural-1.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (3197.465391ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3772.770181
+
+### frozen-natural-2.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (3008.068851ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3574.882066
+
+### frozen-natural-3.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2880.982426ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3417.558116
+
+### frozen-natural-4.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2782.623193ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3286.660373
+
+### frozen-natural-5.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2566.240941ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3227.641277
+
+### frozen-natural-6.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2644.974802ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3345.072713
+
+### frozen-natural-7.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2685.977978ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3277.032301
+
+### frozen-natural-8.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2505.569834ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3114.632975
+
+### frozen-natural-9.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2431.066457ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3100.143174
+
+### frozen-natural-10.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2795.322503ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3365.802953
+
+### frozen-natural-11.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2728.361638ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3387.728006
+
+### frozen-natural-12.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2301.346827ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2741.86275
+
+### frozen-natural-13.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2363.510754ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2810.707279
+
+### frozen-natural-14.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (2227.71766ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2886.129663
+
+### frozen-natural-15.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (3357.527752ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3881.376477
+
+### frozen-delayed-1.log
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"A","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"B","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"A","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"after yield","body":"B","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"已提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"已提交版本","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"请保留未提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"请保留未提交版本","status":"未保存，输入仍保留。请查看上方提示后重试。","disabled":[]}
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (4020.288785ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4583.375304
+
+### frozen-delayed-2.log
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"B","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"A","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"B","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"after yield","body":"A","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"已提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"已提交版本","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"请保留未提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"请保留未提交版本","status":"未保存，输入仍保留。请查看上方提示后重试。","disabled":[]}
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (4459.754692ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4995.871338
+
+### frozen-delayed-3.log
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"B","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"A","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"B","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"after yield","body":"A","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"已提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"已提交版本","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"请保留未提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"请保留未提交版本","status":"未保存，输入仍保留。请查看上方提示后重试。","disabled":[]}
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (4463.740102ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5034.200375
+
+### frozen-delayed-4.log
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"B","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"A","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"B","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"after yield","body":"A","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"已提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"已提交版本","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"请保留未提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"请保留未提交版本","status":"未保存，输入仍保留。请查看上方提示后重试。","disabled":[]}
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (4797.829441ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5649.090779
+
+### frozen-delayed-5.log
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"B","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"A","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"B","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"after yield","body":"A","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"已提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"已提交版本","status":"本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。","disabled":[]}
+EVIDENCE:{"phase":"yield: delaying one timer 450ms","body":"请保留未提交版本","status":"正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。","disabled":["title","category","summary","tags","body","submit"]}
+EVIDENCE:{"phase":"after yield","body":"请保留未提交版本","status":"未保存，输入仍保留。请查看上方提示后重试。","disabled":[]}
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (4637.892836ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5669.926658

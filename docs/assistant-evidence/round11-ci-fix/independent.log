@@ -1,0 +1,203 @@
+### baseline-pending.log
+after both click promises: [
+  [
+    1,
+    true,
+    '正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。',
+    'A'
+  ],
+  [
+    1,
+    true,
+    '正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。',
+    'B'
+  ]
+]
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1774.975245ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2622.776819
+
+✖ failing tests:
+
+test at <review>/controlled/tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1774.975245ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (<review>/controlled/tests/note-fallback.browser-cases.cjs:77:45)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### ordinary-1.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (4230.462585ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5171.929223
+
+### ordinary-2.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (3203.161302ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4035.011682
+
+### ordinary-3.log
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (3732.036998ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4653.868584
+
+### trace-pass.log
+after confirmed click [ 1, true, '正在保存' ]
+after confirmed click [ 1, true, '正在保存' ]
+after confirmed click [ 1, true, '正在保存' ]
+after confirmed click [ 1, true, '正在保存' ]
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (5286.879379ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5840.503986
+
+### stuck.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1681.421056ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2390.493486
+
+✖ failing tests:
+
+test at <review>/frozen-stuck/tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1681.421056ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at submitFresh (<review>/frozen-stuck/tests/note-fallback.browser-cases.cjs:66:11)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Promise.all (index 1)
+      at async TestContext.<anonymous> (<review>/frozen-stuck/tests/note-fallback.browser-cases.cjs:71:3)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### textloss.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1891.203534ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2417.263002
+
+✖ failing tests:
+
+test at <review>/frozen-textloss/tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (1891.203534ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '' !== 'B'
+
+      at submitFresh (<review>/frozen-textloss/tests/note-fallback.browser-cases.cjs:65:70)
+      at async Promise.all (index 1)
+      at async TestContext.<anonymous> (<review>/frozen-textloss/tests/note-fallback.browser-cases.cjs:71:3)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'B',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### badbase.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (8887.15704ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9529.294914
+
+✖ failing tests:
+
+test at <review>/frozen-badbase/tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (8887.15704ms)
+  page.waitForFunction: Timeout 5000ms exceeded.
+      at status (<review>/frozen-badbase/tests/note-fallback.browser-cases.cjs:28:11)
+      at submitFresh (<review>/frozen-badbase/tests/note-fallback.browser-cases.cjs:64:45)
+      at async TestContext.<anonymous> (<review>/frozen-badbase/tests/note-fallback.browser-cases.cjs:89:3) {
+    name: 'TimeoutError',
+    log: []
+  }
+
+### neverterminal.log
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (7034.438892ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8057.772576
+
+✖ failing tests:
+
+test at <review>/frozen-neverterminal/tests/note-fallback.browser-cases.cjs:58:2
+✖ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (7034.438892ms)
+  page.waitForFunction: Timeout 5000ms exceeded.
+      at status (<review>/frozen-neverterminal/tests/note-fallback.browser-cases.cjs:28:11)
+      at submitFresh (<review>/frozen-neverterminal/tests/note-fallback.browser-cases.cjs:64:45)
+      at async TestContext.<anonymous> (<review>/frozen-neverterminal/tests/note-fallback.browser-cases.cjs:71:3) {
+    name: 'TimeoutError',
+    log: []
+  }
