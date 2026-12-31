@@ -138,16 +138,45 @@ module.exports=({test,isolated,go,read,selectBackup})=>{
       if(article)await page.locator('#returnToDraft').click();
       // First observe the source view, then clear it: no old status or markup may remain.
       await field.focus();await paste(page,field,whole.source);
+      // Check the actual textarea after native paste, separately from what proof displays.
+      await page.waitForFunction(([sel,s])=>document.querySelector(sel).value===s,[sel,whole.source]);
       if(article)await page.locator('#articlePreview').click();
       await page.locator(target+'.source-only').waitFor();exact(await page.locator(target).textContent(),whole.source);
       if(article)await page.locator('#returnToDraft').click();
       await field.press('Control+a');await field.press('Backspace');
+      await page.waitForFunction(sel=>document.querySelector(sel).value==='',sel);
       if(article)await page.locator('#articlePreview').click();
       await page.locator(target).filter({hasText:article?'尚未撰写正文':'输入正文后'}).waitFor();
       assert.equal(await page.locator(target+'.source-only').count(),0);
       const status=page.locator('.render-status:has(+ '+target+')');
       assert.equal(await status.count(),1);assert.equal(await status.isVisible(),false);assert.equal(await status.textContent(),'');
     }
+  });
+
+  test('budget proof close: a late native close event cannot take the keyboard away from the editor',async t=>{
+    const {page,context}=await isolated(t);await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(page.url()).origin});
+    await go(page,'#compose');
+    const field=page.locator('#articleSource'), opener=page.locator('#articlePreview');
+    await field.fill('初稿'); await opener.click();
+    // Deterministically arrange the interleaving observed in a rapid return:
+    // a real button click closes the dialog synchronously, then the author
+    // refocuses the field before Chromium dispatches its queued native close.
+    await page.evaluate(()=>{
+      const dialog=document.querySelector('#articleProof'), source=document.querySelector('#articleSource');
+      window.nativeCloseSeen=false;
+      dialog.addEventListener('close',e=>{window.nativeCloseSeen=e.isTrusted;},{once:true});
+      document.querySelector('#returnToDraft').addEventListener('click',()=>{
+        source.focus({preventScroll:true});source.select();
+      },{once:true});
+    });
+    await page.locator('#returnToDraft').click();await page.waitForFunction(()=>window.nativeCloseSeen);
+    assert.equal(await field.evaluate(e=>document.activeElement===e),true,'refocused textarea must still receive keyboard input after close');
+    await page.evaluate(s=>navigator.clipboard.writeText(s),whole.source);
+    await page.keyboard.press('Control+v'); // no helper refocus, native paste must reach the actual active element
+    await page.waitForFunction(s=>document.querySelector('#articleSource').value===s,whole.source);
+    await opener.click();
+    assert.equal(await page.locator(articleBody+'.source-only').isVisible(),true);
+    exact(await page.locator(articleBody).textContent(),whole.source);
   });
 
   test('budget backups: actual UTF-8 downloads into an empty profile keep both over-budget bodies in their own stores',async t=>{

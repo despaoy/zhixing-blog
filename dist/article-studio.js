@@ -183,7 +183,14 @@
       byId("returnToDraft").focus();
     };
     byId("returnToDraft").onclick = () => dialog.close();
-    dialog.onclose = () => { if (live()) preview.focus({preventScroll:true}); };
+    dialog.onclose = () => {
+      // Native close normally restores focus before its queued close event.
+      // Do not steal it back if the author already returned to a field.
+      const active = document.activeElement;
+      if (live() && !dialog.open && (!active || active === document.body || dialog.contains(active))) {
+        preview.focus({preventScroll:true});
+      }
+    };
     // Preview is an inert-background dialog, not a URL, a save, or a published article.
     byId("articleCancel").onclick = event => {
       if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
