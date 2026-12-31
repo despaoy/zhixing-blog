@@ -119,15 +119,31 @@ module.exports = ({test,assert,getBrowser,getOrigin,note}) => {
   test('article markdown: a real download does not cancel or apply an article JSON import preview',async t=>{
     const f=await setup(t,320),{p,initial,denied}=f;
     await p.getByRole('link').filter({hasText:'蓝组乙稿'}).click();
+    // Hash navigation can finish updating the URL before the app mounts the
+    // editor. Both the old list and the new editor contain #articleImport;
+    // file selection must belong to this exact draft, not the departed list.
+    await p.waitForURL(/#compose\/pub-blue$/);
+    const editor=p.locator('.studio-page:has(#articleForm)');
+    await editor.locator('#articleSource').waitFor();
+    assert.equal(await editor.locator('#articleSummary').inputValue(),'蓝组乙稿');
+    assert.equal(await editor.locator('#articleSource').inputValue(),normalized(research));
     const incoming=article('green','待确认导入的另一篇','绿组');
     const file={format:'zhixing.article-drafts',version:1,articles:[incoming]};
-    await p.locator('#articleImport').setInputFiles({name:'green.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))});
-    const counts=p.locator('#articleBackupStatus');await counts.filter({hasText:'预计新增 1 篇'}).waitFor();
+    await editor.locator('#articleImport').setInputFiles({name:'green.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))});
+    const counts=editor.locator('#articleBackupStatus');
+    try{await counts.filter({hasText:'预计新增 1 篇'}).waitFor();}
+    catch(e){
+      t.diagnostic(JSON.stringify(await p.evaluate(()=>({hash:location.hash,editor:!!document.querySelector('#articleForm'),
+        status:document.querySelector('#articleBackupStatus')?.textContent,error:document.querySelector('#articleBackupError')?.textContent,
+        controlsHidden:document.querySelector('#articleImportControls')?.hidden}))));
+      throw e;
+    }
     const before=await counts.innerText();
     await exported(t,f,research,title+'.md','while JSON import preview pending');
     assert.equal(await counts.innerText(),before);
-    assert.ok(await p.locator('#articleImportApply').isVisible());assert.deepEqual(await stored(p),initial);
-    await p.locator('#articleImportApply').click();await counts.filter({hasText:'导入完成'}).waitFor();
+    const apply=editor.locator('#articleImportApply');
+    assert.ok(await apply.isVisible());assert.deepEqual(await stored(p),initial);
+    await apply.click();await counts.filter({hasText:'导入完成'}).waitFor();
     const after=await stored(p);assert.deepEqual(JSON.parse(after[0]).articles,[incoming,...db]);
     assert.equal(after[1],initial[1]);assert.deepEqual(denied,[]);
   });
