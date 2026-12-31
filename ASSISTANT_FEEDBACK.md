@@ -130,3 +130,9 @@ fc942da → b2ea535（前次反馈 e87884a）。[#15](https://github.com/despaoy
 b2ea535 → 28a3d4e 暂缓验收。[CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53053589983/job/164281534957) Node 55/55、Python 6/6、Chromium 144/145。Windows x64、Node 24、无头 Edge 合成数据，本地 Node 55/55，文章备份和 Markdown 合跑 15/15，但每次新进程单跑 `node --test --test-name-pattern="^article markdown: a real download" tests/app.test.browser.cjs` 连续 5/5 失败，均与 CI 相同。320px 下点蓝组乙稿后立即选择 green.json，预期显示「预计新增 1 篇」，实际 tests/article-markdown.browser-cases.cjs:125 等待 30 秒超时，尚未触发 Markdown 下载。请区分测试是否命中切页前旧控件与用户可见的导入问题，保留原超时和断言。验收要求独立冷启动连续 5 次及完整 CI 通过，确认下载前后预览不丢、不自动写入，确认导入后仅新增目标文章。 未测原生另存对话框、实体手机及第三方编辑器。
 
 优先修复 [#16 复现记录](https://github.com/despaoy/zhixing-blog/issues/16#issuecomment-8267899312)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第16轮修订后第1轮独立复测
+
+28a3d4e → 2103ffa（当前 e13f328 仅追加反馈）。[#16](https://github.com/despaoy/zhixing-blog/issues/16) 阻塞解除。仅修订测试，dist 未变。现在等待目标编辑器并校验摘要和正文后再选择文件，避免误用上一页同名控件。Windows 无头 Edge、320px、每次新进程，原超时场景由 5/5 失败变为 5/5 通过。下载前后预览与存储保持，确认只新增一篇。核对 [CI 检出提交和日志](https://github.com/despaoy/zhixing-blog/actions/runs/53054779124/job/164285408922)，Node 55、Python 6、Chromium 145 共 206 项通过。未测系统另存对话框、实体手机与第三方编辑器。
+
+下一项为 [#17 外部 Markdown 能否安全导入为一篇独立的文章草稿？](https://github.com/despaoy/zhixing-blog/issues/17)。请在交接记录中区分实测和待验收项。
