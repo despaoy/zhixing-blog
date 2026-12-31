@@ -97,7 +97,6 @@ class BlogSmoke(unittest.TestCase):
     def test_initial_image_requests_and_wallpaper_focus(self):
         images = []
         self.page.on('request', lambda req: images.append(req.url.rsplit('/', 1)[-1]) if req.url.endswith('.webp') else None)
-        self.page.clock.install()
         self.open()
         self.page.wait_for_timeout(500)
         self.assertEqual(set(images), {'manga.webp'})
@@ -112,11 +111,11 @@ class BlogSmoke(unittest.TestCase):
         sky.click()
         expect(sky).to_have_attribute('aria-pressed', 'true')
         sky.focus()
-        self.page.clock.run_for(11000)
+        self.page.wait_for_timeout(11000)  # one full real minimum rotation period
         expect(sky).to_have_attribute('aria-pressed', 'true')
         expect(sky).to_be_focused()
         self.page.locator('#wallClose').click()
-        self.page.clock.run_for(11000)
+        self.page.wait_for_function("JSON.parse(localStorage.getItem('zx-wall-state')).id === 'summer'", timeout=15000)
         self.page.locator('#wallSettings').click()
         expect(self.page.locator('.wall-option').filter(has_text='夏日海岸')).to_have_attribute('aria-pressed', 'true')
 
@@ -125,7 +124,7 @@ class BlogSmoke(unittest.TestCase):
         self.page.locator('#wallSettings').click()
         self.page.locator('#wallUpload').set_input_files(str(DIST / 'wallpapers' / 'sakura.webp'))
         expect(self.page.locator('.wall-item').filter(has_text='sakura.webp')).to_be_visible()
-        self.assertTrue(self.page.locator('.wall-item').filter(has_text='sakura.webp').locator('.wall-option').get_attribute('aria-pressed') == 'true')
+        expect(self.page.locator('.wall-item').filter(has_text='sakura.webp').locator('.wall-option')).to_have_attribute('aria-pressed', 'true')
         self.page.reload()
         self.page.locator('#wallSettings').click()
         custom = self.page.locator('.wall-item').filter(has_text='sakura.webp')
