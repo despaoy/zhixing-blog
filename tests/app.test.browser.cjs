@@ -216,7 +216,7 @@ async function selectBackup(page, buffer, acceptDialog) {
   };
   page.once('dialog', handle);
   try {
-    await importInput(page).setInputFiles({ name: '知行札记-本地笔记.json', mimeType: 'application/json', buffer });
+    await importInput(page).setInputFiles(typeof buffer === 'string' ? buffer : { name: '知行札记-本地笔记.json', mimeType: 'application/json', buffer });
     await page.locator('#draftImport:not([disabled])').waitFor({ timeout: 5000 });
     return prompt;
   } finally {
@@ -272,7 +272,7 @@ test('invalid files, corrupt storage and cancellation never overwrite data', asy
   await edit(page, '保留编辑框');
   for (const buffer of [
     Buffer.from('{broken'), jsonBackup([note('local-new'), null]), jsonBackup([note('local-dup'), note('local-dup')]),
-    jsonBackup([note('point-dg')]), Buffer.alloc(5*1024*1024+1, 32),
+    jsonBackup([note('point-dg')]), Buffer.from([0xff]),
   ]) {
     assert.equal(await selectBackup(page, buffer, false), undefined);
     assert.match(await importStatus(page).textContent(), /导入失败/);
@@ -848,3 +848,5 @@ require('./article-backup.browser-cases.cjs')({ test, assert, isolated, go, note
 
 require('./entry-scope.browser-cases.cjs')({ test, assert, isolated });
 require('./studio-search.browser-cases.cjs')({test,assert,isolated,go,note});
+
+require('./note-backup-size.browser-cases.cjs')({test,assert,isolated,go,note,read,seed,selectBackup,importStatus});

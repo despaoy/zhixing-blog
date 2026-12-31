@@ -106,6 +106,7 @@ function session(storage, initialHash = '', locks) {
     },
     importStatus() { return dom('draftImportStatus').textContent; },
     importDisabled() { return dom('draftImport').disabled; },
+    exportNotes() { dom('export').click(); },
     prompts,
     content() { return dom('content').innerHTML; },
     crumb() { return dom('crumb').textContent; },
@@ -312,7 +313,7 @@ test('invalid backup or oversized file rejects the entire import before confirma
     new Blob(['{broken']), backup({notes: []}), backup([note('local-b'), null]),
     backup([note('local-b'), note('local-b')]), backup([note('point-dg')]),
     backup([{...note('local-b'), tags:[3]}]), new Blob([malformedUtf8]), new Blob([]),
-    { size: 5*1024*1024+1, arrayBuffer() { oversizedRead = true; throw Error('oversized'); } },
+    { size: 32*1024*1024+1, arrayBuffer() { oversizedRead = true; throw Error('oversized'); } },
   ]) {
     await tab.importFile(file);
     assert.match(tab.importStatus(), /导入失败/);
@@ -415,4 +416,33 @@ test('previewed existing IDs cannot be resurrected by a concurrent deletion', as
   assert.match(tab.importStatus(), /重新选择备份确认/);
   assert.equal(storage.getItem(key), '[]');
   assert.equal(storage.writes, 1, 'only the simulated concurrent deletion wrote data');
+});
+
+
+test('export guard preserves raw data when a nonstandard source exceeds the import ceiling or cannot be serialized', async () => {
+  // The in-memory store deliberately has no browser quota; these are exceptional recovery paths.
+  const deep='{"v":'.repeat(9000)+'null'+'}'.repeat(9000);
+  const canonical=JSON.stringify([note('local-recovery')]);
+  for(const extra of ['"'+ '测'.repeat(Math.ceil(32*1024*1024/3))+'"',deep]){
+    const raw=canonical.slice(0,-2)+', "extension": '+extra+'} ]';
+    const storage=memoryStorage(raw),tab=session(storage,'#write');
+    tab.exportNotes();
+    assert.equal(tab.downloads.length,0,'no partial or unreadable ordinary backup');
+    assert.equal(storage.writes,0);assert.equal(storage.getItem(key),raw);
+    assert.ok(tab.notice('原笔记未改动'));
+    tab.button('下载原始笔记数据').click();
+    assert.equal(await tab.downloads[0].text(),raw,'original raw backup rather than normalized content');
+  }
+});
+
+test('compact export of a valid legacy extension remains a complete portable array even when indentation would exceed the cap', async () => {
+  let field=Array(50000).fill(null);
+  for(let i=0;i<350;i++)field=[field];
+  // Even the indent before these 50,000 leaf values alone exceeds 32 MiB in the old pretty format.
+  assert.ok(50000*350*2>32*1024*1024);
+  const raw=JSON.stringify([{...note('local-indent'),field}]),tab=session(memoryStorage(raw),'#write');
+  tab.exportNotes();
+  assert.equal(tab.downloads.length,1);assert.equal(tab.downloads[0].size,Buffer.byteLength(raw));
+  const restored=memoryStorage();await session(restored,'#write').importFile(tab.downloads[0]);
+  assert.equal(restored.getItem(key),raw);
 });

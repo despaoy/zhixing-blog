@@ -10,7 +10,10 @@ const categories=["全部","科研笔记","技术学习","生活日常","动漫�
 const el=document.getElementById("content"), crumb=document.getElementById("crumb");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const DRAFT_KEY="zx-drafts";
-const MAX_DRAFT_IMPORT_BYTES=5*1024*1024;
+// Storage holds a compact UTF-16 string; downloaded JSON is measured in UTF-8 bytes.
+// Keep one file budget for both directions. Legacy indented arrays still import.
+const NOTE_BACKUP_MIB=32;
+const MAX_NOTE_BACKUP_BYTES=NOTE_BACKUP_MIB*1024*1024;
 let drafts=[],draftLoadFailed=false,activeEditor=null,category="全部",query="";
 
 // Keep malformed or unreadable storage untouched. Sample articles remain
@@ -27,8 +30,8 @@ draftRecovery.textContent="下载原始笔记数据";
 draftRecovery.hidden=true;
 draftNotice.append(draftNoticeText," ",draftRecovery);
 el.before(draftNotice);
-function downloadData(text,name,type="application/json"){
- const url=URL.createObjectURL(new Blob([text],{type}));
+function downloadData(data,name,type="application/json"){
+ const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));
  const a=document.createElement("a");
  a.href=url;a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -58,12 +61,11 @@ function readDrafts(){
  if(raw===null)return {notes:[]};
  try{
   const notes=JSON.parse(raw);
-  if(validDrafts(notes))return {notes};
+  if(validDrafts(notes))return {notes,stored:raw};
  }catch{}
  return {error:"无法读取本地笔记：数据格式异常。为避免覆盖原始内容，已暂停笔记写入；请先下载原始数据。",raw};
 }
-function reloadDrafts(){
- const snapshot=readDrafts();
+function reloadDrafts(snapshot=readDrafts()){
  drafts=snapshot.notes||[];
  draftLoadFailed=!!snapshot.error;
  showDraftNotice(snapshot.error,snapshot.raw);
@@ -139,8 +141,8 @@ function setupDraftImport(){
   const report=message=>{if(stillOpen())status.textContent=message;else showDraftNotice(message)};
   let completed=false;
   try{
-   if(!file.size||file.size>MAX_DRAFT_IMPORT_BYTES){
-    report("导入失败：请选择有效的 JSON 文件，单个文件不超过 5 MB。");return;
+   if(!file.size||file.size>MAX_NOTE_BACKUP_BYTES){
+    report(`导入失败：请选择非空 UTF-8 JSON 文件，单个文件不超过 ${NOTE_BACKUP_MIB} MiB。未修改现有笔记。`);return;
    }
    report("正在读取本地备份…");
    let incoming;
@@ -208,7 +210,18 @@ function renderDraftManager(){
   };
  });
  document.getElementById("export")?.addEventListener("click",()=>{
-  if(reloadDrafts())downloadData(JSON.stringify(drafts,null,2),"知行札记-本地笔记.json");
+  const snapshot=readDrafts();
+  if(!reloadDrafts(snapshot)){renderDraftManager();return}
+  try{
+   // Do not pretty-print: indentation in nested legacy fields can dwarf the
+   // stored JSON. Never slice records, tags, unknown fields or source text.
+   const json=JSON.stringify(drafts),file=new Blob([json],{type:"application/json"});
+   if(file.size>MAX_NOTE_BACKUP_BYTES){
+    showDraftNotice(`未生成普通备份：完整文件超过 ${NOTE_BACKUP_MIB} MiB 的导入上限。原笔记未改动，可下载完整原始数据在本机另存；不要清理当前浏览器。`,snapshot.stored);
+   }else downloadData(file,"知行札记-本地笔记.json");
+  }catch{
+   showDraftNotice("未能生成笔记备份。原笔记未改动；请另存原始数据，不要清理当前浏览器。",snapshot.stored);
+  }
   renderDraftManager();
  });
 }
@@ -365,7 +378,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
  const p=existing||{};
- el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
  const choices=categories.slice(1,-1);
  if(existing&&!choices.includes(p.category))choices.push(p.category);
