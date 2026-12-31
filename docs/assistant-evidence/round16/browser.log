@@ -1,0 +1,184 @@
+✔ independent concurrent and stale-tab saves preserve both notes (7926.63231ms)
+✔ same-note edit conflicts keep the unsaved form and prior version (6158.77766ms)
+✔ malformed storage is untouched and original bytes are downloadable (4034.857857ms)
+✔ bad record shapes never break the sample site (5950.446193ms)
+✔ write failure retains editor text and previous data (2827.972424ms)
+✔ invalid hash routes fall back without a page error (1606.596973ms)
+✔ delete in note management preserves another open editor (2569.982847ms)
+✔ existing notes can be read, edited, refreshed, searched and exported (4007.064513ms)
+✔ pending cross-tab lock temporarily disables editor inputs, then saves (2250.188495ms)
+✔ actual export JSON round-trips to a fresh browser and preserves an open form (5157.553473ms)
+✔ real import preview and result distinguish new, duplicate and conflict (2578.924754ms)
+✔ invalid files, corrupt storage and cancellation never overwrite data (4354.748482ms)
+✔ real quota failure during import preserves storage and draft, then allows retry (3291.219877ms)
+✔ after actual cross-tab lock wait, import recomputes conflicts and preserves latest data (4073.478932ms)
+✔ concurrent deletion cannot expand the preview-approved import set (3825.1906ms)
+✔ imported category round-trip: custom body-only (6748.065059ms)
+✔ imported category round-trip: preset body-only (6027.760281ms)
+✔ imported category round-trip: explicit change (5954.676842ms)
+✔ imported category round-trip: cancel after changing both fields (6579.944572ms)
+✔ imported category round-trip: literal text and surrounding whitespace (5351.22279ms)
+✔ imported category round-trip: empty category (5113.536384ms)
+✔ same synthetic Chinese Markdown, MathML and highlighted Python survive a real edit, export and import (4925.402401ms)
+✔ imported note renders inert markup and makes no media or third-party requests (2232.451274ms)
+✔ missing renderer and old plain text stay readable, editable and exportable (3669.569153ms)
+✔ 320px reading and live preview scroll long display formulas and code locally (1801.005545ms)
+✔ a long repeated mixed note remains complete and exportable when the render budget is exhausted (3107.706197ms)
+✔ journal list, keyboard focus and article history at 320px (2874.873704ms)
+✔ journal list, keyboard focus and article history at 1280px (3987.686476ms)
+✔ reduced motion, rapid final route, same-editor DOM and explicit discard (2953.192845ms)
+✔ returning to an old edit history entry does not revive a changed or deleted note (6023.399223ms)
+✔ an intermediate hash skipped during rapid browsing is not claimed as the return entry (1627.943768ms)
+✔ a directly opened article has a usable list fallback after a reload (1734.677555ms)
+✔ real queued save is withdrawn by explicit cancel, leaving the exact stored bytes intact (3881.887352ms)
+✔ leaving an enqueued new draft cancels the old writer but history retains the unsaved text for one retry (3934.074758ms)
+✔ rapid return to the same article URL creates a fresh entry, not a false link to its old origin (2312.516141ms)
+✔ immediate Back after explicit cancel remounts an existing note from storage (2069.142116ms)
+✔ delayed cancel departure delivered after Back cannot revive discarded input (2065.136464ms)
+✔ studio boundaries: only private notebook contains private notes; article draft is local, persisted, and absent from public lists (6647.542119ms)
+✔ studio preview is read-only and keyboard return preserves unsaved Markdown, LaTeX and code at 320px (3014.379929ms)
+✔ studio explicit cancel discards unsaved new/existing draft edits without changing either saved dataset (3360.786611ms)
+✔ studio blocked article writes and corrupt data preserve private notes and original article bytes (6029.389647ms)
+✔ studio concurrent new drafts stay distinct; stale same-draft edits are refused without overwriting either dataset (4387.451946ms)
+✔ studio cancel while another tab holds the write lock cannot later create the abandoned draft (3604.186845ms)
+✔ studio metadata-only save retains original CRLF and same-editor A to B to A saves retain the final selected source (4816.986928ms)
+✔ studio rapid explicit cancel and immediate history back cannot resurrect unsaved new or existing article content (3115.696793ms)
+✔ article backup: actual JSON download transfers only draft source to an empty separate profile, edits persist (7483.600381ms)
+✔ article backup: duplicate and same-ID conflict import does not even normalize local storage bytes (1701.472219ms)
+✔ article backup: incorrect file, encoding, duplicate IDs, mixed schemas or damaged target produce actionable no-write errors (2852.111986ms)
+✔ article backup: real storage quota failure is atomic, preserves typed editor and private bytes, retry works after freeing test space (7372.768393ms)
+✔ article backup: rechecks actual Web Lock state; concurrent conflict, duplicate, deleted and unrelated rows stay safe (3454.345754ms)
+✔ article backup: cancelling or leaving a queued restore never writes; rapid back and real editor input survive (3551.010869ms)
+✔ article backup: returning from studio retains unsaved fields against original revision after another tab changes or deletes article (3468.538434ms)
+✔ article backup: missing Web Locks refuses restore and preserves previewed file and unsaved input (1442.148674ms)
+✔ entry scope: native file save, reload, download and manual restore at other entry (8044.844739ms)
+✔ entry scope: file without Web Locks refuses save and restore, saved drafts still export (4228.375608ms)
+✔ entry scope: native http save, reload, download and manual restore at other entry (7077.5944ms)
+✔ entry scope: http without Web Locks refuses save and restore, saved drafts still export (3812.477963ms)
+✔ studio search: local title/category/summary/body, exact IDs and full backup despite filters (2342.489385ms)
+✔ studio search: distinct literal, blank and custom categories; reset after no matches (1824.586169ms)
+✔ studio search: edit the matching duplicate by ID; explicit return, Back and a fresh list (3100.559133ms)
+✔ studio search: live cross-tab category removal, addition, stable focus and corrupt-store recovery (3393.552257ms)
+✔ studio search: separate fields, Unicode folding, and refreshed contents with unchanged ID/revision (2307.75308ms)
+✔ studio search: 320px keyboard-only filter, open and reset with import preview intact (2014.161099ms)
+✔ private backup size: actual saved Chinese array restores intact into a fresh profile; article and private stores stay separate (11112.271103ms)
+ℹ Synthetic private store: 1800544 UTF-16 code units; actual UTF-8 download: 5400628 bytes.
+✔ private backup size: valid legacy JSON at old and new byte edges; oversized file rejected before read (7059.330515ms)
+✔ private backup size: actual target quota prevents the whole merge, then the identical file can be retried (7578.226597ms)
+ℹ Synthetic filler reached 5242449 UTF-16 code units before merge; retry file: 5400462 bytes.
+✔ private notes without locks: single-page opt-in, cancellation, TXT rescue and stored JSON export (6714.163749ms)
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (6877.302725ms)
+✔ private notes without locks: large backup preview overlaps edit, preserves file, form and restored data (9340.038368ms)
+✔ editor exit: note new dirty reload (2416.701811ms)
+✔ editor exit: note new dirty close (2885.473645ms)
+✔ editor exit: note new queued reload (3664.738437ms)
+✔ editor exit: note new queued close (3235.150603ms)
+✔ editor exit: note edit dirty reload (2174.998417ms)
+✔ editor exit: note edit dirty close (2490.329236ms)
+✔ editor exit: note edit queued reload (2630.13548ms)
+✔ editor exit: note edit queued close (2919.761145ms)
+✔ editor exit: article new dirty reload (1986.763777ms)
+✔ editor exit: article new dirty close (2760.962455ms)
+✔ editor exit: article new queued reload (3409.082069ms)
+✔ editor exit: article new queued close (3717.923459ms)
+✔ editor exit: article edit dirty reload (2513.753858ms)
+✔ editor exit: article edit dirty close (3192.594755ms)
+✔ editor exit: article edit queued reload (3075.581926ms)
+✔ editor exit: article edit queued close (3846.595064ms)
+✔ editor exit: unchanged pending note reload (2803.301538ms)
+✔ editor exit: unchanged pending note close (2981.964429ms)
+✔ editor exit: unchanged pending article reload (3104.062772ms)
+✔ editor exit: unchanged pending article close (2371.396427ms)
+✔ editor exit: native document Back after explicit leave note new dirty (3795.655311ms)
+✔ editor exit: native document Back after explicit leave note new queued (4615.168616ms)
+✔ editor exit: native document Back after explicit leave note edit dirty (3250.077553ms)
+✔ editor exit: native document Back after explicit leave note edit queued (4186.995249ms)
+✔ editor exit: native document Back after explicit leave article new dirty (3674.394276ms)
+✔ editor exit: native document Back after explicit leave article new queued (3651.397325ms)
+✔ editor exit: native document Back after explicit leave article edit dirty (3222.855629ms)
+✔ editor exit: native document Back after explicit leave article edit queued (3696.142113ms)
+✔ editor exit: queued note unlock during stay, explicit retry only (3501.302629ms)
+✔ editor exit: clean, reverted, explicitly cancelled and saved note new (5818.156647ms)
+✔ editor exit: clean, reverted, explicitly cancelled and saved note edit (5348.41515ms)
+✔ editor exit: queued article unlock during stay, explicit retry only (3597.264697ms)
+✔ editor exit: clean, reverted, explicitly cancelled and saved article new (5201.283663ms)
+✔ editor exit: clean, reverted, explicitly cancelled and saved article edit (5007.38584ms)
+✔ editor exit: no-lock article failure remains protected; accepted close did not save (2108.418073ms)
+✔ editor exit: single-page note, clean submission and last local copy after observed overwrite (4251.188972ms)
+✔ parked editor: note new reload (3922.028566ms)
+✔ parked editor: note new close (4385.786695ms)
+✔ parked editor: note existing reload (3502.439293ms)
+✔ parked editor: note existing close (3672.892769ms)
+✔ parked editor: article new reload (3362.205242ms)
+✔ parked editor: article new close (3714.34677ms)
+✔ parked editor: article existing reload (3256.04448ms)
+✔ parked editor: article existing close (3833.950113ms)
+✔ parked editor: no false warning after revert, cancel or save 私人笔记 (5315.160644ms)
+✔ parked editor: two new visits with identical hashes and rapid traversal 私人笔记 (5009.760307ms)
+✔ parked editor: no false warning after revert, cancel or save 文章草稿 (5060.322911ms)
+✔ parked editor: two new visits with identical hashes and rapid traversal 文章草稿 (4838.248669ms)
+✔ parked editor: unrelated page and fresh list have no reminder or exit dialog (4125.610626ms)
+✔ parked editor: legacy archive storage redraw after forward branch replacement, left=false (3894.944763ms)
+✔ parked editor: legacy archive storage redraw after forward branch replacement, left=true (4634.378591ms)
+✔ parked editor: a burst of real anchor clicks must not guess Back, legacy=false (2547.478913ms)
+✔ parked editor: a burst of real anchor clicks must not guess Back, legacy=true (3501.718235ms)
+✔ parked editor: verified direct-list Back without Navigation API (3341.905969ms)
+✔ budget matrix: three real surfaces at 320px, including recovery and local scroll (90001.405376ms)
+ℹ {"name":"阈值以下","units":131071,"formulas":127,"codeSize":11999,"mode":"rich"}
+ℹ {"name":"恰好到线","units":131072,"formulas":128,"codeSize":12000,"mode":"rich"}
+ℹ {"name":"整篇原文","units":131073,"formulas":128,"codeSize":12000,"mode":"whole"}
+ℹ {"name":"只退局部","units":131072,"formulas":129,"codeSize":12001,"mode":"partial"}
+ℹ {"name":"恰好到线","units":131072,"formulas":128,"codeSize":12000,"mode":"rich"}
+✔ budget long formula: an oversized single TeX remains complete at 320px and does not consume the next formula slot (2119.647085ms)
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (6489.407944ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (3162.38729ms)
+✔ budget backups: actual UTF-8 downloads into an empty profile keep both over-budget bodies in their own stores (24614.456541ms)
+ℹ body UTF-16 units: 131073; UTF-8 body bytes: 387687; both restored, re-exported files byte-identical
+✔ wall sync: newly uploaded and removed selection in two tabs, 320px (6662.109356ms)
+ℹ {"width":320,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":24,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":45,"external":0,"nonGET":0}
+✔ wall sync: newly uploaded and removed selection in two tabs, 1280px (7966.015122ms)
+ℹ {"width":1280,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":24,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":45,"external":0,"nonGET":0}
+✔ wall sync: non-selected delete with unchanged preferences, stable focus and object URLs (4642.88043ms)
+✔ wall sync: no BroadcastChannel, reopening reconciles an unchanged selection (4793.895326ms)
+✔ wall sync: preferences quota after committed delete preserves stale preference until explicit default (6289.450435ms)
+✔ wall sync: transaction abort preserves existing image and retry; failed scan is not empty (5819.047576ms)
+✔ wall sync: startup without IndexedDB falls back without rewriting, manual default recovers (5459.502193ms)
+✔ wall sync: delayed settings and invalidation cannot supersede a newer explicit click (5469.281912ms)
+✔ wall sync: remote deletion during a delayed decode cannot revive the removed URL (4729.644785ms)
+✔ wall sync: overlapping upload and delete notifications converge without duplicate cards (4469.181149ms)
+✔ article markdown: exact current manuscript and same-title isolation at 1280px (4151.726563ms)
+ℹ {"stage":"first same-title record","filename":"前景：椅背与采样.md","bytes":28,"sha256":"531315a2dec0e6c4c6246853341094933df6349b8458949fbcb8ae52e26e8c70"}
+ℹ {"stage":"same title, mixed saved separators","filename":"前景：椅背与采样.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"only title changed, original separators","filename":"论文-甲-乙-.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"current edits, terminal blank lines","filename":"论文-甲-乙-.md","bytes":232,"sha256":"2c19bc5fa84301fc8f688c36594edc66ff59aab0dab9f2994e5389e289b59012"}
+✔ article markdown: exact current manuscript and same-title isolation at 320px (3265.040372ms)
+ℹ {"stage":"first same-title record","filename":"前景：椅背与采样.md","bytes":28,"sha256":"531315a2dec0e6c4c6246853341094933df6349b8458949fbcb8ae52e26e8c70"}
+ℹ {"stage":"same title, mixed saved separators","filename":"前景：椅背与采样.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"only title changed, original separators","filename":"论文-甲-乙-.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"current edits, terminal blank lines","filename":"论文-甲-乙-.md","bytes":232,"sha256":"2c19bc5fa84301fc8f688c36594edc66ff59aab0dab9f2994e5389e289b59012"}
+✔ article markdown: new, unsaved, Windows-safe filenames; no write lock needed (4709.976315ms)
+ℹ {"stage":"filename","filename":"无标题草稿.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"无标题草稿.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"_CON.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"_aux .结果.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"_lPt².txt.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"_CONOUT$.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"课题-汇总.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"after refused save","filename":"文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+✔ article markdown: another tab changes the opened draft; download keeps this edit and the conflict warning (4439.0373ms)
+ℹ {"stage":"stale editor","filename":"前景：椅背与采样.md","bytes":25,"sha256":"84a380ed17d9a209c8a52892e466404d59edcd0d15cecd8ab37d17e4c1a31398"}
+✔ article markdown: do not silently replace malformed UTF-16 on UTF-8 export (3247.215919ms)
+ℹ {"stage":"valid current field","filename":"前景：椅背与采样.md","bytes":9,"sha256":"f34f0ffc92485a004e16a905856fb8cc4036d195ec638f02273f88906a13a05b"}
+✔ article markdown: empty draft reports no download; nonempty whitespace is exact source (1748.819729ms)
+ℹ {"stage":"whitespace only","filename":"无标题草稿.md","bytes":6,"sha256":"19c6a981f658f73a4418183c94a09d30f05dbc284dbf876e47a811b8c0b47337"}
+✔ article markdown: a real download does not cancel or apply an article JSON import preview (1638.032402ms)
+ℹ {"stage":"while JSON import preview pending","filename":"前景：椅背与采样.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ tests 145
+ℹ suites 0
+ℹ pass 145
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 702191.634219
