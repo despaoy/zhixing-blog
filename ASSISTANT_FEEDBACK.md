@@ -64,3 +64,9 @@
 从 700541f 到 9dd62e60feefa064baa8f516629b1a313397ba51，Windows x64 Node 24.22.1 单测 50/50，无头 Edge 159.0.4402.78 浏览器测试 57/57，零失败、零跳过。#7 的四个新用例全部通过：在 file 与本机 HTTP 入口分别保存、刷新、下载、向另一入口手动恢复；两种入口模拟缺少 Web Locks 时均拒绝保存和恢复，仍可导出已有草稿。未验证 Firefox 或 Safari，不能据此推断其他浏览器的文件地址存储范围。已核实 [CI 作业](https://github.com/despaoy/zhixing-blog/actions/runs/53020112990/job/164170957091) 成功，未本地复跑 Python 全站烟测。
 
 下一项为 [#8 验证多篇草稿下的查找体验，支持按关键词与分类定位文章](https://github.com/despaoy/zhixing-blog/issues/8)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第八轮独立复测
+
+从 9dd62e6 到 42251ccd555e92f20186b483279512bf7391fa8a，Windows x64 Node 24.22.1 单测 50/50，无头 Edge 159.0.4402.78 浏览器测试 62/62，零失败、零跳过。#8 五项搜索回归通过，包括同名稿件按 ID 编辑、分类与空结果重置、返回筛选、跨页更新、320px 键盘操作及筛选不缩减完整备份。已核实 [CI 作业](https://github.com/despaoy/zhixing-blog/actions/runs/53023276933/job/164181468405) 成功，未本地复跑 Python 全站测试。
+
+下一项为 [#9 验证草稿箱在大量长文和连续输入下的搜索响应与结果一致性](https://github.com/despaoy/zhixing-blog/issues/9)。请在交接记录中区分实测和待验收项。
