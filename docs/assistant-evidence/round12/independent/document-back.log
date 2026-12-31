@@ -1,0 +1,300 @@
+## devbfcache
+
+browser 151.0.7922.34 <tested-dist>
+backcache note dirty {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#write',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+FAIL note/new/dirty/native cross-doc back Expected values to be strictly equal:
+
+' UNSAVED-12' !== ''
+
+backcache note pending {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#write',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+FAIL note/new/pending/native cross-doc back Expected values to be strictly equal:
+
+' UNSAVED-12' !== ''
+
+backcache note dirty {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#write/local-old',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+FAIL note/edit/dirty/native cross-doc back Expected values to be strictly equal:
++ actual - expected
+
++ '老笔记 UNSAVED-12'
+- '老笔记'
+      ^
+
+backcache note pending {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#write/local-old',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+FAIL note/edit/pending/native cross-doc back Expected values to be strictly equal:
++ actual - expected
+
++ '老笔记 UNSAVED-12'
+- '老笔记'
+      ^
+
+backcache article dirty {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#compose',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+FAIL article/new/dirty/native cross-doc back Expected values to be strictly equal:
+
+' UNSAVED-12' !== ''
+
+backcache article pending {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#compose',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+FAIL article/new/pending/native cross-doc back Expected values to be strictly equal:
+
+' UNSAVED-12' !== ''
+
+backcache article dirty {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#compose/pub-old',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+FAIL article/edit/dirty/native cross-doc back Expected values to be strictly equal:
++ actual - expected
+
++ '老文章 UNSAVED-12'
+- '老文章'
+      ^
+
+backcache article pending {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#compose/pub-old',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+FAIL article/edit/pending/native cross-doc back Expected values to be strictly equal:
++ actual - expected
+
++ '老文章 UNSAVED-12'
+- '老文章'
+      ^
+
+{
+  "total": 8,
+  "fail": [
+    {
+      "name": "note/new/dirty/native cross-doc back",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n' UNSAVED-12' !== ''\n"
+    },
+    {
+      "name": "note/new/pending/native cross-doc back",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n' UNSAVED-12' !== ''\n"
+    },
+    {
+      "name": "note/edit/dirty/native cross-doc back",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '老笔记 UNSAVED-12'\n- '老笔记'\n      ^\n"
+    },
+    {
+      "name": "note/edit/pending/native cross-doc back",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '老笔记 UNSAVED-12'\n- '老笔记'\n      ^\n"
+    },
+    {
+      "name": "article/new/dirty/native cross-doc back",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n' UNSAVED-12' !== ''\n"
+    },
+    {
+      "name": "article/new/pending/native cross-doc back",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n' UNSAVED-12' !== ''\n"
+    },
+    {
+      "name": "article/edit/dirty/native cross-doc back",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '老文章 UNSAVED-12'\n- '老文章'\n      ^\n"
+    },
+    {
+      "name": "article/edit/pending/native cross-doc back",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '老文章 UNSAVED-12'\n- '老文章'\n      ^\n"
+    }
+  ]
+}
+
+## autooff
+
+browser 151.0.7922.34 <tested-dist>
+backcache note dirty {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#write',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+PASS note/new/dirty/native cross-doc back
+backcache note pending {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#write',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+PASS note/new/pending/native cross-doc back
+backcache note dirty {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#write/local-old',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+PASS note/edit/dirty/native cross-doc back
+backcache note pending {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#write/local-old',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+PASS note/edit/pending/native cross-doc back
+backcache article dirty {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#compose',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+PASS article/new/dirty/native cross-doc back
+backcache article pending {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#compose',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+PASS article/new/pending/native cross-doc back
+backcache article dirty {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#compose/pub-old',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+PASS article/edit/dirty/native cross-doc back
+backcache article pending {
+  sameDoc: undefined,
+  persisted: undefined,
+  reasons: {
+    src: null,
+    id: null,
+    url: 'http://loopback/#compose/pub-old',
+    name: null,
+    reasons: [ [Object] ],
+    children: []
+  }
+}
+PASS article/edit/pending/native cross-doc back
+{
+  "total": 8,
+  "fail": []
+}

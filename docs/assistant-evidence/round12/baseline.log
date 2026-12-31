@@ -1,0 +1,17 @@
+Chromium 151.0.7922.34 1.62.1
+note new dirty reload native dialogs=0; input lost; stores unchanged
+note new dirty close native dialogs=0; input lost; stores unchanged
+note new queued reload native dialogs=0; input lost; stores unchanged
+note new queued close native dialogs=0; input lost; stores unchanged
+note edit dirty reload native dialogs=0; input lost; stores unchanged
+note edit dirty close native dialogs=0; input lost; stores unchanged
+note edit queued reload native dialogs=0; input lost; stores unchanged
+note edit queued close native dialogs=0; input lost; stores unchanged
+article new dirty reload native dialogs=0; input lost; stores unchanged
+article new dirty close native dialogs=0; input lost; stores unchanged
+article new queued reload native dialogs=0; input lost; stores unchanged
+article new queued close native dialogs=0; input lost; stores unchanged
+article edit dirty reload native dialogs=0; input lost; stores unchanged
+article edit dirty close native dialogs=0; input lost; stores unchanged
+article edit queued reload native dialogs=0; input lost; stores unchanged
+article edit queued close native dialogs=0; input lost; stores unchanged

@@ -1,0 +1,28 @@
+✖ editor exit: native document Back after explicit leave note new dirty (2245.005823ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2929.754444
+
+✖ failing tests:
+
+test at tests/editor-exit.browser-cases.cjs:88:3
+✖ editor exit: native document Back after explicit leave note new dirty (2245.005823ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '未提交的标题' !== ''
+
+      at TestContext.<anonymous> (tests/editor-exit.browser-cases.cjs:98:11)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '未提交的标题',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

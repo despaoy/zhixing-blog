@@ -1,0 +1,31 @@
+## baseline
+
+browser 151.0.7922.34 <tested-dist>
+PASS note/new/dirty/reload
+PASS note/new/dirty/close
+PASS note/edit/dirty/reload
+PASS note/edit/dirty/close
+PASS article/new/dirty/reload
+PASS article/new/dirty/close
+PASS article/edit/dirty/reload
+PASS article/edit/dirty/close
+{
+  "total": 8,
+  "fail": []
+}
+
+## basepending
+
+browser 151.0.7922.34 <tested-dist>
+PASS note/new/pending/reload
+PASS note/new/pending/close
+PASS note/edit/pending/reload
+PASS note/edit/pending/close
+PASS article/new/pending/reload
+PASS article/new/pending/close
+PASS article/edit/pending/reload
+PASS article/edit/pending/close
+{
+  "total": 8,
+  "fail": []
+}

@@ -1,0 +1,200 @@
+## devrace
+
+browser 151.0.7922.34 <tested-dist>
+race note reload go held while shown {
+  held: [
+    {
+      clientId: '<ephemeral>',
+      mode: 'exclusive',
+      name: 'zx-drafts'
+    }
+  ],
+  pending: []
+} store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+FAIL note/pending-released-during-native-dialog/reload/go Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '[{"id":"local-old","title":"未存 r12","category":"生活日常","summary":"S","body":"老笔记 UNSAVED-12","tags":["旧"],"date":"2027-01-01","local":true}]',
+-   '[{"id":"local-old","title":"基线 N","category":"生活日常","summary":"S","body":"老笔记","tags":["旧"],"date":"2026-12-18","local":true}]',
+    '{"version":1,"articles":[{"id":"pub-old","title":"基线 A","category":"生活日常","summary":"S","body":"老文章","updated":"2026-12-18T00:00:00.000Z","revision":1}]}'
+  ]
+
+race note reload stay held while shown {
+  held: [
+    {
+      clientId: '<ephemeral>',
+      mode: 'exclusive',
+      name: 'zx-drafts'
+    }
+  ],
+  pending: []
+} store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: false,
+  err: 'TimeoutError: page.reload: Timeout 4000ms exceeded.\n' +
+    'Call log:\n' +
+    '\x1B[2m  - waiting for navigation until "load"\x1B[22m\n',
+  doneDialog: undefined
+}
+PASS note/pending-released-during-native-dialog/reload/stay
+race note close go held while shown {
+  held: [
+    {
+      clientId: '<ephemeral>',
+      mode: 'exclusive',
+      name: 'zx-drafts'
+    }
+  ],
+  pending: []
+} store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: true,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+FAIL note/pending-released-during-native-dialog/close/go Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '[{"id":"local-old","title":"未存 r12","category":"生活日常","summary":"S","body":"老笔记 UNSAVED-12","tags":["旧"],"date":"2027-01-01","local":true}]',
+-   '[{"id":"local-old","title":"基线 N","category":"生活日常","summary":"S","body":"老笔记","tags":["旧"],"date":"2026-12-18","local":true}]',
+    '{"version":1,"articles":[{"id":"pub-old","title":"基线 A","category":"生活日常","summary":"S","body":"老文章","updated":"2026-12-18T00:00:00.000Z","revision":1}]}'
+  ]
+
+race note close stay held while shown {
+  held: [
+    {
+      clientId: '<ephemeral>',
+      mode: 'exclusive',
+      name: 'zx-drafts'
+    }
+  ],
+  pending: []
+} store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: false,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS note/pending-released-during-native-dialog/close/stay
+race article reload go held while shown {
+  held: [
+    {
+      clientId: '<ephemeral>',
+      mode: 'exclusive',
+      name: 'zx-article-drafts-v1'
+    }
+  ],
+  pending: []
+} store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+FAIL article/pending-released-during-native-dialog/reload/go Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    '[{"id":"local-old","title":"基线 N","category":"生活日常","summary":"S","body":"老笔记","tags":["旧"],"date":"2026-12-18","local":true}]',
++   '{"version":1,"articles":[{"id":"pub-old","title":"未存 r12","category":"生活日常","summary":"S","body":"老文章 UNSAVED-12","updated":"2026-12-31T20:38:30.381Z","revision":2}]}'
+-   '{"version":1,"articles":[{"id":"pub-old","title":"基线 A","category":"生活日常","summary":"S","body":"老文章","updated":"2026-12-18T00:00:00.000Z","revision":1}]}'
+  ]
+
+race article reload stay held while shown {
+  held: [
+    {
+      clientId: '<ephemeral>',
+      mode: 'exclusive',
+      name: 'zx-article-drafts-v1'
+    }
+  ],
+  pending: []
+} store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: false,
+  err: 'TimeoutError: page.reload: Timeout 4000ms exceeded.\n' +
+    'Call log:\n' +
+    '\x1B[2m  - waiting for navigation until "load"\x1B[22m\n',
+  doneDialog: undefined
+}
+PASS article/pending-released-during-native-dialog/reload/stay
+race article close go held while shown {
+  held: [
+    {
+      clientId: '<ephemeral>',
+      mode: 'exclusive',
+      name: 'zx-article-drafts-v1'
+    }
+  ],
+  pending: []
+} store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: true,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+FAIL article/pending-released-during-native-dialog/close/go Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    '[{"id":"local-old","title":"基线 N","category":"生活日常","summary":"S","body":"老笔记","tags":["旧"],"date":"2026-12-18","local":true}]',
++   '{"version":1,"articles":[{"id":"pub-old","title":"未存 r12","category":"生活日常","summary":"S","body":"老文章 UNSAVED-12","updated":"2026-12-31T20:38:37.430Z","revision":2}]}'
+-   '{"version":1,"articles":[{"id":"pub-old","title":"基线 A","category":"生活日常","summary":"S","body":"老文章","updated":"2026-12-18T00:00:00.000Z","revision":1}]}'
+  ]
+
+race article close stay held while shown {
+  held: [
+    {
+      clientId: '<ephemeral>',
+      mode: 'exclusive',
+      name: 'zx-article-drafts-v1'
+    }
+  ],
+  pending: []
+} store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: false,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS article/pending-released-during-native-dialog/close/stay
+{
+  "total": 8,
+  "fail": [
+    {
+      "name": "note/pending-released-during-native-dialog/reload/go",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '[{\"id\":\"local-old\",\"title\":\"未存 r12\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老笔记 UNSAVED-12\",\"tags\":[\"旧\"],\"date\":\"2027-01-01\",\"local\":true}]',\n-   '[{\"id\":\"local-old\",\"title\":\"基线 N\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老笔记\",\"tags\":[\"旧\"],\"date\":\"2026-12-18\",\"local\":true}]',\n    '{\"version\":1,\"articles\":[{\"id\":\"pub-old\",\"title\":\"基线 A\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老文章\",\"updated\":\"2026-12-18T00:00:00.000Z\",\"revision\":1}]}'\n  ]\n"
+    },
+    {
+      "name": "note/pending-released-during-native-dialog/close/go",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '[{\"id\":\"local-old\",\"title\":\"未存 r12\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老笔记 UNSAVED-12\",\"tags\":[\"旧\"],\"date\":\"2027-01-01\",\"local\":true}]',\n-   '[{\"id\":\"local-old\",\"title\":\"基线 N\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老笔记\",\"tags\":[\"旧\"],\"date\":\"2026-12-18\",\"local\":true}]',\n    '{\"version\":1,\"articles\":[{\"id\":\"pub-old\",\"title\":\"基线 A\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老文章\",\"updated\":\"2026-12-18T00:00:00.000Z\",\"revision\":1}]}'\n  ]\n"
+    },
+    {
+      "name": "article/pending-released-during-native-dialog/reload/go",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    '[{\"id\":\"local-old\",\"title\":\"基线 N\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老笔记\",\"tags\":[\"旧\"],\"date\":\"2026-12-18\",\"local\":true}]',\n+   '{\"version\":1,\"articles\":[{\"id\":\"pub-old\",\"title\":\"未存 r12\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老文章 UNSAVED-12\",\"updated\":\"2026-12-31T20:38:30.381Z\",\"revision\":2}]}'\n-   '{\"version\":1,\"articles\":[{\"id\":\"pub-old\",\"title\":\"基线 A\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老文章\",\"updated\":\"2026-12-18T00:00:00.000Z\",\"revision\":1}]}'\n  ]\n"
+    },
+    {
+      "name": "article/pending-released-during-native-dialog/close/go",
+      "ok": false,
+      "err": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    '[{\"id\":\"local-old\",\"title\":\"基线 N\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老笔记\",\"tags\":[\"旧\"],\"date\":\"2026-12-18\",\"local\":true}]',\n+   '{\"version\":1,\"articles\":[{\"id\":\"pub-old\",\"title\":\"未存 r12\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老文章 UNSAVED-12\",\"updated\":\"2026-12-31T20:38:37.430Z\",\"revision\":2}]}'\n-   '{\"version\":1,\"articles\":[{\"id\":\"pub-old\",\"title\":\"基线 A\",\"category\":\"生活日常\",\"summary\":\"S\",\"body\":\"老文章\",\"updated\":\"2026-12-18T00:00:00.000Z\",\"revision\":1}]}'\n  ]\n"
+    }
+  ]
+}

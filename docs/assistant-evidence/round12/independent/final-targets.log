@@ -1,0 +1,136 @@
+## finalpending
+browser 151.0.7922.34 <tested-dist>
+PASS note/new/pending/reload/leave
+PASS note/new/pending/reload/stay
+PASS note/new/pending/close/leave
+PASS note/new/pending/close/stay
+PASS note/edit/pending/reload/leave
+PASS note/edit/pending/reload/stay
+PASS note/edit/pending/close/leave
+PASS note/edit/pending/close/stay
+PASS article/new/pending/reload/leave
+PASS article/new/pending/reload/stay
+PASS article/new/pending/close/leave
+PASS article/new/pending/close/stay
+PASS article/edit/pending/reload/leave
+PASS article/edit/pending/reload/stay
+PASS article/edit/pending/close/leave
+PASS article/edit/pending/close/stay
+{
+  "total": 16,
+  "fail": []
+}
+
+## finalrace
+browser 151.0.7922.34 <tested-dist>
+race note reload go held while shown { held: [], pending: [] } store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS note/pending-released-during-native-dialog/reload/go
+race note reload stay held while shown { held: [], pending: [] } store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: false,
+  err: 'TimeoutError: page.reload: Timeout 1350ms exceeded.\n' +
+    'Call log:\n' +
+    '\x1B[2m  - waiting for navigation until "load"\x1B[22m\n',
+  doneDialog: undefined
+}
+PASS note/pending-released-during-native-dialog/reload/stay
+race note close go held while shown { held: [], pending: [] } store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: true,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS note/pending-released-during-native-dialog/close/go
+race note close stay held while shown { held: [], pending: [] } store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: false,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS note/pending-released-during-native-dialog/close/stay
+race article reload go held while shown { held: [], pending: [] } store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS article/pending-released-during-native-dialog/reload/go
+race article reload stay held while shown { held: [], pending: [] } store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: false,
+  err: 'TimeoutError: page.reload: Timeout 1350ms exceeded.\n' +
+    'Call log:\n' +
+    '\x1B[2m  - waiting for navigation until "load"\x1B[22m\n',
+  doneDialog: undefined
+}
+PASS article/pending-released-during-native-dialog/reload/stay
+race article close go held while shown { held: [], pending: [] } store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: true,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS article/pending-released-during-native-dialog/close/go
+race article close stay held while shown { held: [], pending: [] } store changed before answer false {
+  seen: [ 'beforeunload' ],
+  closed: false,
+  changed: false,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS article/pending-released-during-native-dialog/close/stay
+{
+  "total": 8,
+  "fail": []
+}
+
+## finalunchanged
+browser 151.0.7922.34 <tested-dist>
+unchanged note reload {
+  seen: [],
+  closed: false,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS note/same values queued, zero writes/reload
+unchanged note close {
+  seen: [],
+  closed: true,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS note/same values queued, zero writes/close
+unchanged article reload {
+  seen: [],
+  closed: false,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS article/same values queued, zero writes/reload
+unchanged article close {
+  seen: [],
+  closed: true,
+  changed: true,
+  err: undefined,
+  doneDialog: undefined
+}
+PASS article/same values queued, zero writes/close
+{
+  "total": 4,
+  "fail": []
+}
