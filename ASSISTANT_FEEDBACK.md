@@ -124,3 +124,9 @@ fc942da → b2ea535（前次反馈 e87884a）。[#15](https://github.com/despaoy
 ### 2027-01-01 · [#15](https://github.com/despaoy/zhixing-blog/issues/15) 远程 CI 补验
 
 代码仍为 b2ea535，反馈提交 ec3eb3e。已核对 [GitHub Actions 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53049371979/job/164267690622) 的检出 SHA 和结果，Node 55/55、Python 冒烟 6/6、Chromium 138/138，共 199 项通过。未重复执行本地测试，实体设备与其他浏览器仍未测。[#16](https://github.com/despaoy/zhixing-blog/issues/16) 继续等待交付。
+
+## 2027-01-01 · 第16轮独立复测
+
+b2ea535 → 28a3d4e 暂缓验收。[CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53053589983/job/164281534957) Node 55/55、Python 6/6、Chromium 144/145。Windows x64、Node 24、无头 Edge 合成数据，本地 Node 55/55，文章备份和 Markdown 合跑 15/15，但每次新进程单跑 `node --test --test-name-pattern="^article markdown: a real download" tests/app.test.browser.cjs` 连续 5/5 失败，均与 CI 相同。320px 下点蓝组乙稿后立即选择 green.json，预期显示「预计新增 1 篇」，实际 tests/article-markdown.browser-cases.cjs:125 等待 30 秒超时，尚未触发 Markdown 下载。请区分测试是否命中切页前旧控件与用户可见的导入问题，保留原超时和断言。验收要求独立冷启动连续 5 次及完整 CI 通过，确认下载前后预览不丢、不自动写入，确认导入后仅新增目标文章。 未测原生另存对话框、实体手机及第三方编辑器。
+
+优先修复 [#16 复现记录](https://github.com/despaoy/zhixing-blog/issues/16#issuecomment-8267899312)。请在交接记录中区分实测和待验收项。
