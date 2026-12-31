@@ -1,0 +1,13 @@
+✔ studio search: local title/category/summary/body, exact IDs and full backup despite filters (5636.252596ms)
+✔ studio search: distinct literal, blank and custom categories; reset after no matches (2906.964139ms)
+✔ studio search: edit the matching duplicate by ID; explicit return, Back and a fresh list (3706.682786ms)
+✔ studio search: live cross-tab category removal, addition, stable focus and corrupt-store recovery (4381.447885ms)
+✔ studio search: 320px keyboard-only filter, open and reset with import preview intact (3271.496132ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22142.311322
