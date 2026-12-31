@@ -89,3 +89,7 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .studio-proof::backdrop{background:#19132f99}
 .proof-toolbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.65rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}
 .studio-proof .reading-sheet{margin:0;width:100%;max-width:none;border:0;box-shadow:none;border-radius:0}
+
+.article-backup{margin-block-start:2rem;border-block-start:1px solid var(--line);min-width:0}
+.article-backup input[type="file"]{display:block;max-width:100%;margin:.45rem 0}
+.article-backup .studio-actions{margin-block:.65rem}

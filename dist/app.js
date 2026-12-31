@@ -148,7 +148,7 @@ function setupDraftImport(){
     incoming=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()));
     if(!validDrafts(incoming))throw Error("invalid notes");
    }catch{
-    if(stillOpen())report("导入失败：备份不是有效的笔记 JSON 数组，或包含无效笔记、重复 ID。未修改现有笔记。");
+    if(stillOpen())report("导入失败：备份不是有效的笔记 JSON 数组，或包含无效笔记、重复 ID。文章草稿文件请到「文章草稿」导入。未修改现有笔记。");
     return;
    }
    if(!stillOpen())return;
@@ -345,7 +345,7 @@ else if(page==="post"){let p=initial.find(x=>x.id===id)||drafts.find(x=>x.id===i
 else if(page==="projects"){el.innerHTML=`<section class="page"><h2>项目与研究</h2><p class="muted">持续记录研究过程、技术方案与复现心得。</p><div class="project-grid"><div class="project"><span class="tag">三维视觉</span><h3>PointVRWKV</h3><p>以 RWKV 为基础，探索三维点云分类中的跨域泛化与特征表示。</p><a href="#post/point-dg">阅读研究笔记</a></div><div class="project"><span class="tag">参数高效微调</span><h3>联邦 LoRA 微调</h3><p>关注低秩适配、联邦聚合和通信效率之间的关系。</p><a href="#post/lora">阅读技术笔记</a></div></div></section>`}
 else if(page==="archive"||page==="notearchive"){el.innerHTML=archivePage(isNotebook(page)?drafts:initial,isNotebook(page))}
 else if(page==="studio"||page==="compose"){
- studioController=globalThis.ZXArticleStudio.mount({el,page,id,visit:view,esc,showNoteBody});
+ studioController=globalThis.ZXArticleStudio.mount({el,page,id,visit:view,esc,showNoteBody,downloadData});
 }
 else if(page==="about"){el.innerHTML=`<section class="page"><h2>关于知行札记</h2><p>这里是一个属于自己的小天地，记录科研探索、技术学习、动漫游戏与生活中的小事。</p><h3>关注方向</h3><p>三维视觉、机器学习、域泛化、深度学习架构和参数高效微调。</p><h3>关于文章</h3><p>网站目前提供了一些示例文章，以便展示博客的阅读体验。真实的个人经历、成果和联系方式可以后续补充。</p><h3>笔记管理</h3><p>「私人笔记」用于记录和备份。准备给读者看的内容，请到「文章草稿」另建一篇；两者都仅保存在本机，预览不等于发布。</p></section>`}
 else if(page==="write"){const existing=drafts.find(x=>x.id===id);
@@ -353,7 +353,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
  const p=existing||{};
- el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件不超过 5 MB。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
  const choices=categories.slice(1,-1);
  if(existing&&!choices.includes(p.category))choices.push(p.category);

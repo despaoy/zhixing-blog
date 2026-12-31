@@ -3,7 +3,7 @@
   "use strict";
   const KEY = "zx-article-drafts-v1";
   const EMPTY = () => ({ version: 1, articles: [] });
-  const idPattern = /^pub-[a-z0-9-]+$/;
+  const backup = globalThis.ZXArticleBackup;
   const fail = text => { throw Error(text); };
   const corrupt = "草稿库格式异常，未写入或替换原数据。";
   const conflict = "这篇文章草稿已在其他标签页修改或删除。你的输入还在；请先复制，再打开最新草稿。";
@@ -14,21 +14,22 @@
     if (raw === null) return EMPTY();
     let db;
     try { db = JSON.parse(raw); } catch { fail(corrupt); }
-    if (!db || db.version !== 1 || !Array.isArray(db.articles)) fail(corrupt);
-    const ids = new Set();
-    for (const a of db.articles) {
-      if (!a || !["id","title","category","summary","body","updated"].every(k => typeof a[k] === "string") ||
-        !idPattern.test(a.id) || !Number.isSafeInteger(a.revision) || a.revision < 1 || ids.has(a.id)) fail(corrupt);
-      ids.add(a.id);
-    }
+    if (!db || db.version !== 1 || !backup.validArticles(db.articles)) fail(corrupt);
     return db;
   }
-  function same(a,b) { return a && b && JSON.stringify(a) === JSON.stringify(b); }
-  async function save(base, fields, live) {
-    // An ordinary localStorage read + set is not an atomic compare-and-swap
-    // across tabs. Fail closed if the browser cannot serialize writers.
+  // Editor optimistic concurrency covers the entire stored record (including
+  // future extension fields); portable backup equality uses only its seven keys.
+  const same = (a,b) => a && b && JSON.stringify(a) === JSON.stringify(b);
+  function locked(operation) {
     if (!navigator.locks?.request) fail("当前环境无法安全锁定跨标签写入。请使用支持 Web Locks 的浏览器，在本机 localhost 或安全上下文中打开。输入仍保留，可继续预览。");
-    return navigator.locks.request(KEY, () => {
+    return navigator.locks.request(KEY,operation);
+  }
+  function write(db) {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch { fail("本地存储不可写或空间不足。输入仍保留，可以复制后重试。"); }
+  }
+  async function save(base, fields, live) {
+    return locked(() => {
       if (!live()) return null;
       const db = readStore();
       if (base && !same(db.articles.find(a => a.id === base.id), base)) fail(conflict);
@@ -38,21 +39,21 @@
       } while (db.articles.some(a => a.id === id));
       const article = { ...base, id, ...fields, revision: (base?.revision || 0) + 1, updated: new Date().toISOString() };
       if (!Number.isSafeInteger(article.revision)) fail(corrupt);
-      try {
-        localStorage.setItem(KEY, JSON.stringify({ ...db, articles: [article, ...db.articles.filter(a => a.id !== id)] }));
-      } catch { fail("文章草稿未保存：本地存储不可写或空间不足。输入仍保留，可以复制后重试。"); }
+      write({ ...db, articles: [article, ...db.articles.filter(a => a.id !== id)] });
       return article;
     });
   }
   const byId = id => document.getElementById(id);
-  function mount({ el, page, id, visit, esc, showNoteBody }) {
+  function mount({ el, page, id, visit, esc, showNoteBody, downloadData }) {
     const goStudio = '<a class="back" href="#studio">← 返回文章草稿箱</a>';
     const note = "只在当前浏览器保存。草稿不会出现在首页、文章目录或归档，也不会上传。";
+    const expectedHash = location.hash;
+    const bind = options => backup.bind({readStore,locked,write,downloadData,...options});
     if (page === "studio") {
       el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
         <p class="muted">${note} 这里是为读者准备文章的地方；私人笔记不会自动带入。</p>
         <div class="studio-actions"><a class="primary" href="#compose">＋ 新建文章草稿</a><a class="smallbutton" href="#notebook">查看私人笔记</a></div>
-        <h3>待编辑的草稿</h3><div id="articleDraftList" aria-live="polite"></div></section>`;
+        <h3>待编辑的草稿</h3><div id="articleDraftList" aria-live="polite"></div>${backup.markup}</section>`;
       const refresh = () => {
         const target = byId("articleDraftList");
         if (!target) return;
@@ -64,11 +65,19 @@
         } catch (e) { target.setAttribute("role","alert"); target.textContent = e.message; }
       };
       refresh();
+      bind({live:() => location.hash === expectedHash, dirty:() => false, refresh});
       return { refresh };
     }
     let base = null, initialError = "";
     try { const db = readStore(); base = db.articles.find(a => a.id === id) || null; }
     catch (e) { initialError = e.message; }
+    // A dirty history visit keeps its ORIGINAL base. A different or missing
+    // stored revision must not erase the input or make a stale save look safe.
+    const suspended = visit.articleInput;
+    delete visit.articleInput;
+    if (suspended?.base && suspended.base.id === id && !same(base,suspended.base)) {
+      base = suspended.base; initialError ||= conflict;
+    }
     if (id && !base) {
       el.innerHTML = `${goStudio}<section class="page"><h2>无法打开这篇文章草稿</h2><p role="alert">${esc(initialError || "这份草稿不存在于当前浏览器。")}</p></section>`;
       return {};
@@ -83,7 +92,7 @@
       <div class="editor-buttons"><button type="submit" class="primary" id="articleSave">保存文章草稿</button>
       <button type="button" class="smallbutton" id="articlePreview">预览阅读效果</button>
       <a class="smallbutton" id="articleCancel" href="#studio">取消编辑</a></div>
-      <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form></section>
+      <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form>${backup.markup}</section>
       <dialog id="articleProof" class="studio-proof" aria-labelledby="proofLabel"><div class="proof-toolbar"><b id="proofLabel">阅读预览 · 仅本机</b><button type="button" class="smallbutton" id="returnToDraft" autofocus>← 返回编辑</button></div>
       <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>`;
     const fields = { title: byId("articleTitle"), category: byId("articleCategory"), summary: byId("articleSummary"), body: byId("articleSource") };
@@ -93,9 +102,10 @@
     let origText = fields.body.value;
     // Preserve an existing draft's original CRLF on metadata-only edits, as in the notebook.
     const source = () => base && fields.body.value === origText ? base.body : fields.body.value;
-    if (visit.articleInput && (!base || same(base,visit.articleInput.base))) fill(visit.articleInput.fields);
-    delete visit.articleInput;
-    const expectedHash = location.hash, form = byId("articleForm"), preview = byId("articlePreview"), dialog = byId("articleProof");
+    let clean = values();
+    const dirty = () => Object.entries(fields).some(([k,node]) => node.value !== clean[k]);
+    if (suspended) fill(suspended.fields);
+    const form = byId("articleForm"), preview = byId("articlePreview"), dialog = byId("articleProof");
     const submit = byId("articleSave"), status = byId("studioStatus"), error = byId("studioError");
     const report = msg => { error.textContent = msg; };
     let disposed = false, pending = false;
@@ -130,7 +140,7 @@
           disposed = true; delete visit.articleInput;
           location.replace("#compose/" + saved.id);
         } else {
-          base = saved; origText = fields.body.value; fields.title.value = saved.title; status.textContent = "文章草稿已保存到当前浏览器，未发布。";
+          base = saved; origText = fields.body.value; fields.title.value = saved.title; clean = values(); status.textContent = "文章草稿已保存到当前浏览器，未发布。";
         }
       } catch (err) {
         if (live()) { status.textContent = ""; report(err.message || "保存失败，输入仍保留。"); }
@@ -138,20 +148,22 @@
     };
     status.textContent = base ? "当前为已保存的本机草稿。修改后请再次保存。" : "新建草稿尚未保存。";
     if (initialError) report(initialError);
+    const refresh = () => {
+      try {
+        const current = readStore();
+        report(base && !same(base,current.articles.find(a=>a.id===base.id)) ? conflict : "");
+      } catch (e) { report(e.message); }
+    };
+    bind({live,dirty,refresh});
     return {
       keepLive: () => !disposed,
       snapshot() {
         if (disposed) return undefined;
-        const fields = values();
+        const snapshot = dirty() ? {base,fields:values()} : undefined;
         disposed = true; // a queued write belongs to this mount only
-        return { base, fields };
+        return snapshot;
       },
-      refresh() {
-        try {
-          const current = readStore();
-          report(base && !same(base,current.articles.find(a=>a.id===base.id)) ? conflict : "");
-        } catch (e) { report(e.message); }
-      }
+      refresh
     };
   }
   globalThis.ZXArticleStudio = Object.freeze({ KEY, mount });

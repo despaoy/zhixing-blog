@@ -16,6 +16,7 @@ jobs:
       - name: Check JavaScript and run unit regressions
         run: |
           node --check dist/app.js
+          node --check dist/article-backup.js
           node --check dist/article-studio.js
           node --check dist/wall.js
           node --test tests/*.test.cjs
