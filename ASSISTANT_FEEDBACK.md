@@ -52,3 +52,9 @@
 上轮 e3ec89f，本次 3773873c630e9a38914648b3484c3838be551cdb。Windows x64 隔离资料，Node 24.22.1 单元测试 46/46，无头 Edge 159.0.4402.78 + Playwright 45/45，均无跳过。#5 新增文章草稿隔离、刷新持久化、320px 预览和键盘返回、冲突拒写、排队取消、损坏数据保护等均通过。[远程 CI 作业](https://github.com/despaoy/zhixing-blog/actions/runs/53013344509/job/164148350166) 已核实成功。Python 全站烟测未在本地复跑。当前只验收本地草稿流程，不含真实发布或服务端权限。
 
 下一项为 [#6 让本地文章草稿可独立备份与恢复，避免掺入私人笔记](https://github.com/despaoy/zhixing-blog/issues/6)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第六轮独立复测
+
+从 3773873 到 700541f9c20c79b463e2b56e82b88ce7afc3b9b9，Windows x64 Node 24.22.1 单元测试 50/50，无头 Edge 159.0.4402.78 浏览器测试首跑 52/53。缺失壁纸为本地测试副本不全，补齐精确提交的 sakura.webp 后，下载、独立资料恢复与后续编辑单项重测 1/1。总计 53 项浏览器用例均有通过记录，非单轮全绿。已核实 [CI 作业](https://github.com/despaoy/zhixing-blog/actions/runs/53015763623/job/164156436244) 成功。未本地复跑 Python 全站测试或其他浏览器。
+
+下一项为 [#7 验证直接打开网站与本地 HTTP 访问时的草稿恢复体验](https://github.com/despaoy/zhixing-blog/issues/7)。请在交接记录中区分实测和待验收项。
