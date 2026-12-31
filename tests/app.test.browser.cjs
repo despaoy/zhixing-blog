@@ -851,3 +851,5 @@ require('./studio-search.browser-cases.cjs')({test,assert,isolated,go,note});
 
 require('./note-backup-size.browser-cases.cjs')({test,assert,isolated,go,note,read,seed,selectBackup,importStatus});
 require('./note-fallback.browser-cases.cjs')({test,assert,isolated,go,note,read,seed,selectBackup});
+
+require("./editor-exit.browser-cases.cjs")({test,assert,isolated,go,note});

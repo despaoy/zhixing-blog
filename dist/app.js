@@ -120,7 +120,8 @@ async function changeDrafts(update,attempt,singlePage){
   return true;
  };
  try{
-  if(!unlocked)return await navigator.locks.request(DRAFT_KEY,apply);
+  if(!unlocked)return await (attempt?.controller?
+   navigator.locks.request(DRAFT_KEY,{signal:attempt.controller.signal},apply):navigator.locks.request(DRAFT_KEY,apply));
   // A native confirm can leave this task's localStorage view behind other
   // renderers. Let queued storage updates run before re-reading. This is a
   // best-effort refresh, NOT a synchronization primitive or durability proof.
@@ -283,6 +284,39 @@ function showNoteBody(target,source){
   target.classList.toggle("source-only",true);
  }
 }
+// A different tab can release its lock WHILE the native dialog is open. On a
+// leave attempt, withdraw only the queued write; keep the input for "stay".
+// Only pagehide confirms that the document actually left.
+function guardEditorExit(form,atRisk,withdraw,discard){
+ let armed=false;
+ function warn(event){
+  if(!atRisk())return;
+  withdraw();
+  // Saving an unchanged existing form can queue, too. After withdrawal there
+  // is nothing to lose; do not ask the browser to show a confirmation.
+  if(atRisk()){event.preventDefault();event.returnValue=true}
+ }
+ function departed(event){
+  if(!atRisk())return;
+  discard();stop();
+  // A cached DOM can come back without a fresh script run. A confirmed exit
+  // must return to stored/empty fields, not our discarded DOM or queued save.
+  if(event.persisted)window.addEventListener("pageshow",()=>route(true),{once:true});
+ }
+ function sync(){
+  const needed=!!atRisk();
+  if(needed===armed)return;
+  if(needed){window.addEventListener("beforeunload",warn);window.addEventListener("pagehide",departed);armed=true}
+  else stop();
+ }
+ function stop(){
+  if(!armed)return;
+  window.removeEventListener("beforeunload",warn);window.removeEventListener("pagehide",departed);armed=false;
+ }
+ form.addEventListener("input",sync);form.addEventListener("change",sync);
+ sync();
+ return {sync,stop};
+}
 // Per-history-entry reading positions live only in this tab. History receives an
 // opaque token, never notes, form content, filters or titles. New visits start fresh.
 const visitCache=new Map();
@@ -401,7 +435,7 @@ else if(page==="post"){let p=initial.find(x=>x.id===id)||drafts.find(x=>x.id===i
 else if(page==="projects"){el.innerHTML=`<section class="page"><h2>项目与研究</h2><p class="muted">持续记录研究过程、技术方案与复现心得。</p><div class="project-grid"><div class="project"><span class="tag">三维视觉</span><h3>PointVRWKV</h3><p>以 RWKV 为基础，探索三维点云分类中的跨域泛化与特征表示。</p><a href="#post/point-dg">阅读研究笔记</a></div><div class="project"><span class="tag">参数高效微调</span><h3>联邦 LoRA 微调</h3><p>关注低秩适配、联邦聚合和通信效率之间的关系。</p><a href="#post/lora">阅读技术笔记</a></div></div></section>`}
 else if(page==="archive"||page==="notearchive"){el.innerHTML=archivePage(isNotebook(page)?drafts:initial,isNotebook(page))}
 else if(page==="studio"||page==="compose"){
- studioController=globalThis.ZXArticleStudio.mount({el,page,id,visit:view,esc,showNoteBody,downloadData});
+ studioController=globalThis.ZXArticleStudio.mount({el,page,id,visit:view,esc,showNoteBody,downloadData,guardEditorExit});
 }
 else if(page==="about"){el.innerHTML=`<section class="page"><h2>关于知行札记</h2><p>这里是一个属于自己的小天地，记录科研探索、技术学习、动漫游戏与生活中的小事。</p><h3>关注方向</h3><p>三维视觉、机器学习、域泛化、深度学习架构和参数高效微调。</p><h3>关于文章</h3><p>网站目前提供了一些示例文章，以便展示博客的阅读体验。真实的个人经历、成果和联系方式可以后续补充。</p><h3>笔记管理</h3><p>「私人笔记」用于记录和备份。准备给读者看的内容，请到「文章草稿」另建一篇；两者都仅保存在本机，预览不等于发布。</p></section>`}
 else if(page==="write"){const existing=drafts.find(x=>x.id===id);
@@ -410,7 +444,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  }else{
  let p=existing||{};
  const singlePage=!hasDraftLock();
- el.innerHTML=`<section class="page editor"><h2 id="noteHeading">${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。</div>${singlePage?`<div class="notice" id="singlePageWarning"><strong>私人笔记 · 单页写入模式</strong><p>${draftSinglePage}</p><p>${draftRecoveryHelp}</p></div>`:""}<form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button>${singlePage?'<button class="smallbutton" type="button" id="keepNoteInput">另存当前输入（TXT）</button>':""}<a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p>${singlePage?'<a id="checkNote" target="_blank" rel="noopener" hidden>在新页核对已保存的版本</a>':""}</form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。按 ID 仅新增，不含壁纸，也不会上传。${singlePage?"单页模式：恢复期间其他页面请勿写入。":""}</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2 id="noteHeading">${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。保存完成前刷新或关闭可能丢失输入，手机上不一定会提醒。</div>${singlePage?`<div class="notice" id="singlePageWarning"><strong>私人笔记 · 单页写入模式</strong><p>${draftSinglePage}</p><p>${draftRecoveryHelp}</p></div>`:""}<form id="editor" autocomplete="off"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button>${singlePage?'<button class="smallbutton" type="button" id="keepNoteInput">另存当前输入（TXT）</button>':""}<a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p>${singlePage?'<a id="checkNote" target="_blank" rel="noopener" hidden>在新页核对已保存的版本</a>':""}</form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。按 ID 仅新增，不含壁纸，也不会上传。${singlePage?"单页模式：恢复期间其他页面请勿写入。":""}</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
  const choices=categories.slice(1,-1);
  if(existing&&!choices.includes(p.category))choices.push(p.category);
@@ -446,12 +480,22 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  if(suspended&&(!p.id?!suspended.base.id:(!draftLoadFailed&&sameDraft(p,suspended.base)))){
   fieldIds.forEach((k,i)=>{document.getElementById(k).value=suspended.values[i]});
  }
- let disposed=false,pendingSave=null;
+ let disposed=false,pendingSave=null,submittedInSinglePage=false;
+ const form=document.getElementById("editor");
+ const exit=guardEditorExit(form,()=>!disposed&&!pendingSave?.committed&&(
+  !!pendingSave||fieldNodes.some((node,i)=>node.value!==originalFields[i])||
+  // A previously submitted single-page copy may be the last copy after a
+  // competing write. Arm only on an observed conflict, not every clean save.
+  (submittedInSinglePage&&(draftLoadFailed||!sameDraft(drafts.find(d=>d.id===p.id),p)))
+ ),()=>pendingSave?.withdraw(),discard);
+ function discard(){
+  disposed=true;delete editorVisit.unsaved;
+  if(pendingSave&&!pendingSave.committed){pendingSave.cancelled=true;pendingSave.controller?.abort()}
+ }
  document.getElementById("cancelEdit").onclick=e=>{
   if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   if(pendingSave?.committed){e.preventDefault();return} // saved; do not imply undo
-  if(pendingSave)pendingSave.cancelled=true;
-  disposed=true;delete editorVisit.unsaved;
+  discard();exit.stop();
    // A return can precede delivery of any hashchange. Discard the displayed
    // input now as well as the history snapshot; no storage mutation is needed.
    fieldNodes.forEach((node,i)=>{node.value=originalFields[i]});
@@ -460,11 +504,11 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  let previewTimer;
  bodyField.oninput=()=>{clearTimeout(previewTimer);previewTimer=setTimeout(updatePreview,100)};
  updatePreview();
- const form=document.getElementById("editor");
  const submit=form.querySelector("button[type=submit]");
- activeEditor={note:p,form,keepLive:()=>!disposed&&!pendingSave?.committed,snapshot(){
+ activeEditor={note:p,form,syncExit:exit.sync,keepLive:()=>!disposed&&!pendingSave?.committed,snapshot(){
+  exit.stop();
   if(disposed||pendingSave?.committed)return;
-  if(pendingSave)pendingSave.cancelled=true; // leaving while waiting; no later write
+  if(pendingSave){pendingSave.cancelled=true;pendingSave.controller?.abort()} // no later write
 
   const values=readFields();
   return values.some((value,i)=>value!==originalFields[i])?{values,base:p}:undefined;
@@ -485,20 +529,28 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   const controls=[submit,...["title","category","summary","tags","body"].map(k=>document.getElementById(k))];
   controls.forEach(control=>control.disabled=true);
   submit.textContent="正在保存…";
-  document.getElementById("saveStatus").textContent="正在保存。如果正在等待其他标签页，离开会撤回尚未写入的保存，可用浏览器后退继续编辑；点「取消」则丢弃未提交的更改。";
-  pendingSave={cancelled:false,committed:false};
+  document.getElementById("saveStatus").textContent="正在保存。若正在等待其他标签页，站内切换后可用后退继续编辑；确认刷新或关闭会丢弃尚未写入的更改。";
+  const attempt=pendingSave={cancelled:false,committed:false,
+   controller:!singlePage&&typeof AbortController==="function"?new AbortController():null,
+   withdraw(){
+    attempt.cancelled=true;pendingSave=null;attempt.controller?.abort();
+    controls.forEach(control=>control.disabled=false);submit.textContent="保存本地笔记";
+    document.getElementById("saveStatus").textContent="已撤回排队的保存。若留在本页，输入仍在；请再次点击保存。";
+    exit.sync();
+   }
+  };exit.sync();
   const saved=await changeDrafts(current=>{
    if(p.id&&!sameDraft(current.find(x=>x.id===p.id),p))return {error:draftConflict};
    written={...p,id:p.id||newDraftId(current),...fields};
    return {notes:[written,...current.filter(x=>x.id!==written.id)]};
-  },pendingSave,singlePage);
-  if(document.getElementById("editor")!==form)return;
+  },attempt,singlePage);
+  if(pendingSave!==attempt||document.getElementById("editor")!==form)return;
   if(saved&&singlePage){
    // Keep the actual inputs in this tab even if another tab replaces storage.
    // The next edit must compare against this exact intended version and ID.
    p=written;activeEditor.note=p;initialBody=bodyField.value;
    originalFields.splice(0,originalFields.length,...readFields());
-   pendingSave=null;delete editorVisit.unsaved;
+   pendingSave=null;submittedInSinglePage=true;delete editorVisit.unsaved;exit.sync();
    const editHash="#write/"+encodeURIComponent(p.id);
    if(location.hash!==editHash&&historyAPI){
     try{historyAPI.replaceState(historyAPI.state,"",editHash);editorVisit.hash=editHash}catch{}
@@ -507,8 +559,8 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
    document.getElementById("saveStatus").textContent="本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。";
    const check=document.getElementById("checkNote");check.href="#post/"+encodeURIComponent(p.id);check.hidden=false;
    submit.textContent="保存本地笔记";controls.forEach(control=>control.disabled=false);renderDraftManager();
-  }else if(saved){disposed=true;delete editorVisit.unsaved;category="全部";query="";location.hash="post/"+encodeURIComponent(written.id)}
-  else{pendingSave=null;submit.textContent="保存本地笔记";document.getElementById("saveStatus").textContent="未保存，输入仍保留。请查看上方提示后重试。";controls.forEach(control=>control.disabled=false);renderDraftManager()}
+  }else if(saved){disposed=true;exit.stop();delete editorVisit.unsaved;category="全部";query="";location.hash="post/"+encodeURIComponent(written.id)}
+  else{pendingSave=null;exit.sync();submit.textContent="保存本地笔记";document.getElementById("saveStatus").textContent="未保存，输入仍保留。请查看上方提示后重试。";controls.forEach(control=>control.disabled=false);renderDraftManager()}
  };
  }}
 
@@ -534,6 +586,7 @@ window.addEventListener("storage",event=>{
   return;
  }
  if(reloadDrafts()&&activeEditor.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note))showDraftNotice(draftChanged);
+ activeEditor.syncExit();
  // Refresh the management rows, never the user's open editor.
  renderDraftManager();
 });

@@ -20,15 +20,15 @@
   // Editor optimistic concurrency covers the entire stored record (including
   // future extension fields); portable backup equality uses only its seven keys.
   const same = (a,b) => a && b && JSON.stringify(a) === JSON.stringify(b);
-  function locked(operation) {
+  function locked(operation,signal) {
     if (!navigator.locks?.request) fail("当前入口缺少 Web Locks，无法安全写入。请先复制未保存的文字，不要关闭编辑页。仍可读取的已保存草稿，可在原入口另开草稿箱导出。按 README 启动本机服务后，用支持 Web Locks 的浏览器打开 http://127.0.0.1:8000，再手动导入备份。");
-    return navigator.locks.request(KEY,operation);
+    return signal ? navigator.locks.request(KEY,{signal},operation) : navigator.locks.request(KEY,operation);
   }
   function write(db) {
     try { localStorage.setItem(KEY, JSON.stringify(db)); }
     catch { fail("本地存储不可写或空间不足。输入仍保留，可以复制后重试。"); }
   }
-  async function save(base, fields, live) {
+  async function save(base, fields, live, attempt) {
     return locked(() => {
       if (!live()) return null;
       const db = readStore();
@@ -40,11 +40,12 @@
       const article = { ...base, id, ...fields, revision: (base?.revision || 0) + 1, updated: new Date().toISOString() };
       if (!Number.isSafeInteger(article.revision)) fail(corrupt);
       write({ ...db, articles: [article, ...db.articles.filter(a => a.id !== id)] });
+      attempt.committed = true; // write is final even before the lock promise settles
       return article;
-    });
+    },attempt.controller?.signal);
   }
   const byId = id => document.getElementById(id);
-  function mount({ el, page, id, visit, esc, showNoteBody, downloadData }) {
+  function mount({ el, page, id, visit, esc, showNoteBody, downloadData, guardEditorExit }) {
     const goStudio = '<a class="back" href="#studio">← 返回文章草稿箱</a>';
     const note = "草稿只存本机，不会出现在首页、文章目录或归档，也不会上传。";
     // Describe only this entry. Never probe another origin or expose a local file path.
@@ -136,8 +137,8 @@
       return {};
     }
     el.innerHTML = `${goStudio}<section class="page editor studio-page"><div class="folio-label">MANUSCRIPT · 本机</div>
-      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 点击「保存文章草稿」后，刷新也能继续编辑。</p>${scopeHelp}
-      <form id="articleForm"><label for="articleTitle">文章标题</label><input id="articleTitle" maxlength="100" required>
+      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 保存完成后，刷新可继续编辑。保存前关闭或刷新可能丢失输入，手机上不一定会提醒。</p>${scopeHelp}
+      <form id="articleForm" autocomplete="off"><label for="articleTitle">文章标题</label><input id="articleTitle" maxlength="100" required>
       <label for="articleCategory">分类</label><input id="articleCategory" maxlength="100" placeholder="例如：生活随笔（可选）">
       <label for="articleSummary">摘要</label><input id="articleSummary" maxlength="200" placeholder="一句话概括（可选）">
       <label for="articleSource">文章正文</label><p id="studioHelp" class="note-help">支持 Markdown、LaTeX 公式和代码块；预览使用文章阅读页的排版。</p>
@@ -161,7 +162,16 @@
     const form = byId("articleForm"), preview = byId("articlePreview"), dialog = byId("articleProof");
     const submit = byId("articleSave"), status = byId("studioStatus"), error = byId("studioError");
     const report = msg => { error.textContent = msg; };
-    let disposed = false, pending = false;
+    let disposed = false, pending = null;
+    function discard() {
+      disposed = true; delete visit.articleInput;
+      if (pending && !pending.committed) pending.controller?.abort();
+    }
+    const exit = guardEditorExit(form, () => !disposed && !pending?.committed && (!!pending || dirty()), () => {
+      if (!pending) return;
+      const attempt = pending; pending = null; attempt.controller?.abort();
+      disable(false); status.textContent = "已撤回排队的保存。若留在本页，输入仍在；请再次点击保存。"; exit.sync();
+    }, discard);
     const live = () => !disposed && form.isConnected && location.hash === expectedHash;
     const disable = value => { for (const f of [...Object.values(fields), submit, preview]) f.disabled = value; };
     preview.onclick = () => {
@@ -177,7 +187,7 @@
     // Preview is an inert-background dialog, not a URL, a save, or a published article.
     byId("articleCancel").onclick = event => {
       if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
-        disposed = true; delete visit.articleInput; fill(base);
+        discard(); exit.stop(); fill(base);
       }
     };
     form.onsubmit = async e => {
@@ -185,20 +195,22 @@
       if (pending || disposed) return;
       const data = values(); data.title = data.title.trim(); data.body = source();
       if (!data.title || !data.body.trim()) { report("请填写文章标题和正文。"); return; }
-      report(""); status.textContent = "正在保存文章草稿…"; pending = true; disable(true);
+      const attempt = pending = {committed:false,controller:typeof AbortController==="function"?new AbortController():null};
+      const current = () => pending === attempt && live();
+      report(""); status.textContent = "正在保存文章草稿…"; disable(true); exit.sync();
       try {
-        const saved = await save(base,data,live);
-        if (!saved || !live()) return;
+        const saved = await save(base,data,current,attempt);
+        if (!saved || !current()) return;
         if (!base) {
-          disposed = true; delete visit.articleInput;
+          discard(); exit.stop();
           visit.savedRoute = "#compose/" + saved.id;
           location.replace(visit.savedRoute);
         } else {
           base = saved; origText = fields.body.value; fields.title.value = saved.title; clean = values(); status.textContent = "文章草稿已保存到当前入口，未发布。";
         }
       } catch (err) {
-        if (live()) { status.textContent = ""; report(err.message || "保存失败，输入仍保留。"); }
-      } finally { if (live()) { pending = false; disable(false); } }
+        if (current()) { status.textContent = ""; report(err.message || "保存失败，输入仍保留。"); }
+      } finally { if (current()) { pending = null; disable(false); exit.sync(); } }
     };
     status.textContent = base ? "当前为已保存的本机草稿。修改后请再次保存。" : "新建草稿尚未保存。";
     if (initialError) report(initialError);
@@ -212,9 +224,10 @@
     return {
       keepLive: () => !disposed,
       snapshot() {
-        if (disposed) return undefined;
+        exit.stop();
+        if (disposed || pending?.committed) return undefined;
         const snapshot = dirty() ? {base,fields:values()} : undefined;
-        disposed = true; // a queued write belongs to this mount only
+        discard(); // a queued write belongs to this mount only
         return snapshot;
       },
       refresh

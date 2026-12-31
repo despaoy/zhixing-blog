@@ -77,7 +77,7 @@ function session(storage, initialHash = '', locks) {
   Object.defineProperty(location, 'hash', { get: () => hash, set: v => { hash = v.startsWith('#') ? v : '#' + v; } });
   const context = vm.createContext({
     document: doc, localStorage: storage, location, navigator: { locks }, crypto: globalThis.crypto,
-    window: { scrollTo() {}, addEventListener(name, fn) { listeners[name] = fn; } },
+    window: { scrollTo() {}, removeEventListener(name, fn) { if (listeners[name] === fn) delete listeners[name]; }, addEventListener(name, fn) { listeners[name] = fn; } },
     alert: () => {}, confirm: message => { prompts.push(message); return onConfirm(message); },
     Blob, TextDecoder, URL: { createObjectURL(blob) { const id = 'blob:' + ++nextUrl; downloads.blobs.set(id, blob); return id; }, revokeObjectURL() {} },
     setTimeout: fn => fn(),
