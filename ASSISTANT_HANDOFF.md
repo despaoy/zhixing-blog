@@ -139,3 +139,11 @@
 - 完整首次126/127，草稿二次粘贴等待超时。独立真实原生事件捕获：close 迟到，作者已经重新聚焦 textarea，旧 onclose 将焦点拉回按钮，导致可信Ctrl+A/V或清空按键投错。旧独立自然10轮3次失败，16轮另一自然复跑1次；不当作实际用户概率。[焦点补修 ddd9bab](https://github.com/despaoy/zhixing-blog/commit/ddd9babc90f1d2752acd8973064144ec12d35d6c) 仅失焦时兜底，不抢已聚焦字段；普通返回/Esc/Enter、快速重开仍正常。受控交错真实close+CtrlV检查；最终重复16/16、独立另13/13。
 - [证据 2c9abc6](https://github.com/despaoy/zhixing-blog/commit/2c9abc61c400e6a5badd693a426b838797d89ac6)：精确最终55单元+128真实Chromium（本轮+5）+6 Python=189/189，零失败/跳过。独立三入口14/14、12次320px触屏模式状态、6变体单列，长式局部滚动。两类超限科研长文真实 UTF8 JSON 下载/独立资料和本机端口人工恢复后再次导出逐字节一致；正文131073单元/387687字节一组，跨端口另399482/399264字节JSON。无外连、不读取真实笔记、不发布；旧错误、修复前后实证及独立脚本均留存。Astra/ultra真实开发+独立评审。
 - [复跑说明](docs/assistant-evidence/round14/README.md)：`node --test --test-name-pattern='^budget ' tests/app.test.browser.cjs`（5项），`node --test tests/*.test.cjs`及完整浏览器、Python smoke；仅 Linux Chromium151/窄视口触屏模拟，未代表实际 Windows Edge、Safari/Firefox、手机、读屏器或低端设备时延。精确远程CI另补报。仅协作分支，未部署。
+
+## 2027-01-01 · 第十五轮：自定义壁纸的同源跨标签更新（#15）
+
+- 纳入用户基线 `e87884a082e5665ecdd22f21e8dec9e7929620ad`：上轮 Windows Node55/55、Edge126/126，剪贴板2条因不改桌面剪贴板未本地跑、CI全过；Python未本地复跑。三个渲染预算和双库保真原生确认。
+- [Issue #15](https://github.com/despaoy/zhixing-blog/issues/15)：原版 A上传选图，B设置仍4内置须刷新；B删除后 A回默认但残留失效卡。普通流程未见IDB复活。独立受控延迟真实decode续体，删除完成/IDB已空/偏好为默认之后，B仍重画可解码旧内存图；非重新写进数据库。
+- [产品与回归 73808f7](https://github.com/despaoy/zhixing-blog/commit/73808f7b2a2d63b8fdf83647c83907866d707249)：现有IDB键/新Blob同事务对账，保留原URL/焦点、删除先安全切背景再撤销URL；成功增删发同源无内容通知，打开/恢复/设置事件复查。无通知能力时重开/切回，不承诺闲置页即时同步。失败读取保留库、旧偏好；删除已提交而偏好写失败时不复活，显式点漫画手账恢复默认。迟到恢复和本地选择版本校验。无数据格式或原资源上限变更。
+- [证据 517d7f4](https://github.com/despaoy/zhixing-blog/commit/517d7f4bdd9eb212f73064c3a40555789397fc78)：最终4语法、55单元+6 Python+138真实Chromium（新增10）=199/199，无失败跳过。两位真实Astra/ultra；独立两宽度主流程2/2 + 十边界10/10，合并探针重跑10/10，315回环HTTP全GET200，无外部/上传/非GET。320/1280开发各45同源GET；原新冷12/页，默认462960B，静态文件旧995433→999168B(+3735 wall.js)，首次设置均加3内置。两个非空合成正文库与正式分开备份不变。测试驱动AX ✓定位/事件闸门红灯、修订和原版关键红灯均留档；非产品错误，未降低断言。
+- [复跑](docs/assistant-evidence/round15/README.md)，`node --test --test-name-pattern='^wall sync:' tests/app.test.browser.cjs`。真Chromium151同源/合成隔离；受控失败注入、解码顺序、禁BC、可见性模拟不等于真实设备。Windows Edge、Safari/Firefox、实体移动、系统后台未验；全量本机863.728s受资源影响、非性能或CI时长。精确CI另补，仅协作未部署。
