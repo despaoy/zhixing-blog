@@ -1,0 +1,43 @@
+{
+  "browser": "151.0.7922.34",
+  "sizes": {
+    "320": {
+      "doc": 320,
+      "viewport": 320,
+      "dialog": {
+        "x": 8,
+        "y": 22.203125,
+        "width": 304,
+        "height": 695.59375,
+        "top": 22.203125,
+        "right": 312,
+        "bottom": 717.796875,
+        "left": 8
+      },
+      "focus": "returnToDraft",
+      "article": "把微光写进观测簿",
+      "returnFocus": "articlePreview"
+    },
+    "1280": {
+      "doc": 1280,
+      "viewport": 1280,
+      "dialog": {
+        "x": 205,
+        "y": 73.15625,
+        "width": 870,
+        "height": 753.6875,
+        "top": 73.15625,
+        "right": 1075,
+        "bottom": 826.84375,
+        "left": 205
+      },
+      "focus": "returnToDraft",
+      "article": "把微光写进观测簿",
+      "returnFocus": "articlePreview"
+    }
+  },
+  "directFileOpen": [
+    "离线本机验证",
+    "合成文本"
+  ]
+}

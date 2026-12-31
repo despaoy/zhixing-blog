@@ -1,0 +1,62 @@
+[
+  {
+    "file": "1280-edit.webp",
+    "size": [
+      1280,
+      900
+    ],
+    "source_png_sha256": "d3654e8dab54fa5085daad7e2d9b8b03f3b67310c0d5a01a19e60218733428a3",
+    "webp_sha256": "97595aa23c955a73c3b676dbe05c43919609855d70fe6a6b9be946f5450983e3",
+    "bytes": 110378
+  },
+  {
+    "file": "1280-proof.webp",
+    "size": [
+      1280,
+      900
+    ],
+    "source_png_sha256": "3c7ed0a679a71f2c6b193e909ef26ffdd4d29f23148fdecdb10725521981f42f",
+    "webp_sha256": "b04c4a37239a7b2b221d50705349bcdd63787c30328292db29bd65d3414ac9a5",
+    "bytes": 60694
+  },
+  {
+    "file": "1280-studio.webp",
+    "size": [
+      1280,
+      900
+    ],
+    "source_png_sha256": "c51c9759d6acb7807677e0b0b39471d4dd465127867a48ba53090f09d2db2cf2",
+    "webp_sha256": "58f4724bb61167a473c8c6cc80f5f6988970e18e674a9129cedfcc9df62c884a",
+    "bytes": 109406
+  },
+  {
+    "file": "320-edit.webp",
+    "size": [
+      320,
+      740
+    ],
+    "source_png_sha256": "fac8589768b22c9a612642343f39791ed46e9bae9e029f7ed6f641308ed5323d",
+    "webp_sha256": "4c507c7178e6c4ccdc1c557de42834dff98eda5b14d441cfb2c4b96c942a3671",
+    "bytes": 31082
+  },
+  {
+    "file": "320-proof.webp",
+    "size": [
+      320,
+      740
+    ],
+    "source_png_sha256": "a2474a7624c03165a7bba3c4a2c119492f80e37ddf4a39af882c5396a2c34711",
+    "webp_sha256": "5806f38cb48e01b7965843db41359d63551b73ff4aa3975d3de226c90d235435",
+    "bytes": 23354
+  },
+  {
+    "file": "320-studio.webp",
+    "size": [
+      320,
+      740
+    ],
+    "source_png_sha256": "217fe2ee26da052c39d2ff9d197d59397adbfd4a63339759413d33b4cf43e95b",
+    "webp_sha256": "fa76a39ef704c66a242cd665d566d03505de2271f34ddca1e0faaa4e91c736fe",
+    "bytes": 35438
+  }
+]

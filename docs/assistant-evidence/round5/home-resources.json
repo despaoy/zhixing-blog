@@ -1,0 +1,100 @@
+{
+  "before": {
+    "requests": 10,
+    "responseBytes": 948769,
+    "wallpapers": 1,
+    "resources": [
+      [
+        "/",
+        10725
+      ],
+      [
+        "/manga.css",
+        16895
+      ],
+      [
+        "/note-render.css",
+        2995
+      ],
+      [
+        "/vendor/markdown-it.min.js",
+        105632
+      ],
+      [
+        "/vendor/katex.min.js",
+        273280
+      ],
+      [
+        "/vendor/prism-notes.min.js",
+        15346
+      ],
+      [
+        "/note-render.js",
+        9273
+      ],
+      [
+        "/app.js",
+        33662
+      ],
+      [
+        "/wall.js",
+        18001
+      ],
+      [
+        "/wallpapers/manga.webp",
+        462960
+      ]
+    ]
+  },
+  "after": {
+    "requests": 11,
+    "responseBytes": 963746,
+    "wallpapers": 1,
+    "resources": [
+      [
+        "/",
+        10875
+      ],
+      [
+        "/manga.css",
+        18088
+      ],
+      [
+        "/note-render.css",
+        2995
+      ],
+      [
+        "/vendor/markdown-it.min.js",
+        105632
+      ],
+      [
+        "/vendor/katex.min.js",
+        273280
+      ],
+      [
+        "/vendor/prism-notes.min.js",
+        15346
+      ],
+      [
+        "/note-render.js",
+        9273
+      ],
+      [
+        "/article-studio.js",
+        10672
+      ],
+      [
+        "/app.js",
+        36624
+      ],
+      [
+        "/wall.js",
+        18001
+      ],
+      [
+        "/wallpapers/manga.webp",
+        462960
+      ]
+    ]
+  }
+}
