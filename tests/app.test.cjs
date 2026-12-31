@@ -278,7 +278,7 @@ test('legacy JSON export restores into empty storage without losing active edits
   assert.deepEqual(stored(storage), saved);
   assert.match(tab.prompts[0], /新增 2 篇，重复 0 篇，冲突 0 篇/);
   assert.match(tab.prompts[0], /不含壁纸，也不会上传/);
-  assert.match(tab.importStatus(), /导入完成：新增 2 篇/);
+  assert.match(tab.importStatus(), /本页已提交导入：新增 2 篇/);
   assert.equal(tab.field('title'), '正在编辑');
   assert.equal(tab.field('body'), '正文 正在编辑');
   assert.equal(tab.hash(), '#write');
@@ -445,4 +445,26 @@ test('compact export of a valid legacy extension remains a complete portable arr
   assert.equal(tab.downloads.length,1);assert.equal(tab.downloads[0].size,Buffer.byteLength(raw));
   const restored=memoryStorage();await session(restored,'#write').importFile(tab.downloads[0]);
   assert.equal(restored.getItem(key),raw);
+});
+
+test('without locks: observable change during serialization aborts before replacing the whole collection',async()=>{
+  // Controlled memory-only model. Stand in for another writer AFTER the
+  // operation's first read, BEFORE the final comparison. Not a browser trial.
+  const original=note('local-a'),other=note('local-other');
+  const raw=JSON.stringify([original]),next=JSON.stringify([other,original]),db=memoryStorage(raw);
+  let armed=false,reads=0;
+  const port={setItem:(...args)=>db.setItem(...args),getItem(k){
+    if(armed&&k===key&&++reads===2)db.setItem(k,next);
+    return db.getItem(k);
+  }};
+  const a=session(port,'#write');a.edit('保留输入');armed=true;await a.submit();
+  assert.equal(db.getItem(key),next);assert.equal(db.writes,1,'only the modeled other tab wrote');
+  assert.ok(a.notice('本次没有写入'));assert.equal(a.field('body'),'正文 保留输入');assert.equal(a.hash(),'#write');
+});
+
+test('without locks: a missing write lock after rendering does not silently bypass consent',async()=>{
+  const lock={request(_name,op){return op();}},db=memoryStorage();
+  const a=session(db,'#write',lock);a.edit('请勿静默降级');delete lock.request;await a.submit();
+  assert.equal(db.getItem(key),null);assert.equal(db.writes,0);assert.equal(a.prompts.length,0);
+  assert.ok(a.notice('当前无法取得写锁'));assert.equal(a.field('body'),'正文 请勿静默降级');
 });

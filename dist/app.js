@@ -73,6 +73,13 @@ function reloadDrafts(snapshot=readDrafts()){
 }
 function sameDraft(a,b){return !!a&&!!b&&JSON.stringify(a)===JSON.stringify(b)}
 const draftConflict="这篇笔记已在其他页面修改或删除，本次操作未执行。请先复制尚未保存的内容，再打开最新笔记。";
+function hasDraftLock(){try{return typeof navigator.locks?.request==="function"}catch{return false}}
+const draftSinglePage="当前入口缺少 Web Locks，只适合一个页面写私人笔记。即使是不同笔记，同时保存、删除或恢复备份也可能互相覆盖。";
+const draftRecoveryHelp="请先复制或另存各页未保存的文字，再让其他页停止写入。下方「导出全部笔记」只备份当前已保存的版本。";
+const draftChanged="这篇笔记已在其他页面修改或删除。当前编辑框仍保留本页内容；请先复制或另存，再打开最新版本。";
+function confirmDraftAction(question,singlePage){
+ return confirm(!singlePage?question:draftSinglePage+"\n"+draftRecoveryHelp+"\n\n"+question+" 仅在已确认只有本页写入时继续。");
+}
 function newDraftId(current){
  const base="local-"+(globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2));
  let id=base,n=0;
@@ -83,16 +90,29 @@ function newDraftId(current){
 // stale page snapshot. Without Web Locks, the synchronous fresh-read fallback
 // protects sequential changes; truly simultaneous old-browser writes are
 // not guaranteed atomic by localStorage.
-async function changeDrafts(update,attempt){
+async function changeDrafts(update,attempt,singlePage){
+ const unlocked=!hasDraftLock();
+ if(unlocked&&!singlePage){
+  showDraftNotice("此入口当前无法取得写锁，本次没有写入。请先复制当前输入，再重新打开编辑页核对写入模式。");return false;
+ }
  const apply=()=>{
   // This check is inside the lock. An abandoned queued form may not mutate
   // storage or replace the current page's error/notice with an old result.
   if(attempt?.cancelled)return false;
-  if(!reloadDrafts())return false;
+  const before=readDrafts();
+  if(!reloadDrafts(before))return false;
   const result=update(drafts);
   if(result.error){showDraftNotice(result.error);return false}
   // A duplicate-only import is a no-op, including the stored raw JSON.
-  try{if(result.notes!==drafts)localStorage.setItem(DRAFT_KEY,JSON.stringify(result.notes))}
+  try{if(result.notes!==drafts){
+   const raw=JSON.stringify(result.notes);
+   // Catch changes already visible during a large serialization. This is not
+   // compare-and-swap: a different tab can still write AFTER this last read.
+   if(unlocked&&localStorage.getItem(DRAFT_KEY)!==(before.stored??null)){
+    showDraftNotice("其他页面刚改动了笔记，本次没有写入。请复制或另存当前输入，停止其他页写入后再重试。");return false;
+   }
+   localStorage.setItem(DRAFT_KEY,raw);
+  }}
   catch{showDraftNotice("本地存储不可用或空间不足，笔记未保存。请保留当前内容后重试。");return false}
   drafts=result.notes;
   if(attempt)attempt.committed=true; // the synchronous write is already final
@@ -100,7 +120,12 @@ async function changeDrafts(update,attempt){
   return true;
  };
  try{
-  return navigator.locks?.request?await navigator.locks.request(DRAFT_KEY,apply):apply();
+  if(!unlocked)return await navigator.locks.request(DRAFT_KEY,apply);
+  // A native confirm can leave this task's localStorage view behind other
+  // renderers. Let queued storage updates run before re-reading. This is a
+  // best-effort refresh, NOT a synchronization primitive or durability proof.
+  await new Promise(resolve=>setTimeout(resolve,0));
+  return apply();
  }catch{if(!attempt?.cancelled)showDraftNotice("无法取得笔记存储权限，笔记未保存。请稍后重试。");return false}
 }
 // The legacy export is a plain array of notes. IDs define identity; differing
@@ -157,25 +182,27 @@ function setupDraftImport(){
    if(!reloadDrafts()){
     report("导入失败：无法安全读取现有笔记，原始数据未被修改。");return;
    }
-   const preview=planDraftImport(drafts,incoming);
-   if(!confirm(`备份中共 ${incoming.length} 篇笔记，预计${importCounts(preview)}。\n重复及同 ID 的冲突笔记均跳过，不清空、不覆盖。仅在当前浏览器导入笔记，不含壁纸，也不会上传。\n仅新增本次预览为新增的笔记，保存时重新检查；其他页面后来删除的笔记不会意外恢复，实际新增数不超过预计。确定导入？`)){
+   const preview=planDraftImport(drafts,incoming),singlePage=!hasDraftLock();
+   if(!confirmDraftAction(`备份中共 ${incoming.length} 篇笔记，预计${importCounts(preview)}。\n按本页读取的版本跳过重复及同 ID 的冲突笔记，不主动覆盖。仅在当前浏览器导入笔记，不含壁纸，也不会上传。\n仅新增本次预览为新增的笔记，保存时重新检查；预览时存在的 ID 不会转为新增，实际新增数不超过预计。确定导入？`,singlePage)){
     report("已取消导入，未修改现有笔记。");return;
    }
    let applied;
    const updated=await changeDrafts(current=>{
     applied=planDraftImport(current,incoming,preview.addedIds);
     return {notes:applied.notes};
-   });
+   },null,singlePage);
    completed=updated;
    if(!updated){
     if(stillOpen())report("导入失败：未修改现有笔记，请查看提示后重试。");
     // Retain the storage error (and its original-data download) on navigation.
    }else{
     const changed=importCounts(applied)!==importCounts(preview);
-    report(`导入完成：${importCounts(applied)}。重复和冲突的笔记均已跳过，现有笔记未被覆盖。${changed?" 已按最新数据重新统计。":""}${applied.skipped?" 若要恢复因并发删除跳过的笔记，请重新选择备份确认。":""}`);
+    const result=!singlePage?`导入完成：${importCounts(applied)}。重复和冲突的笔记均已跳过，现有笔记未被覆盖。`:
+     `本页已提交导入：${importCounts(applied)}。这是本页处理时的统计；若其他页同时写入，最终内容可能不同。请保留原备份，在只读页核对结果。`;
+    report(`${result}${changed?" 已按最新数据重新统计。":""}${applied.skipped?" 若要恢复因并发删除跳过的笔记，请重新选择备份确认。":""}`);
    }
    if(stillOpen()){
-    if(!draftLoadFailed&&activeEditor?.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note)&&updated)showDraftNotice(draftConflict);
+    if(!draftLoadFailed&&activeEditor?.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note)&&updated)showDraftNotice(draftChanged);
     renderDraftManager();
    }else if(updated){
     // Another route may have been opened during the confirmed import.
@@ -198,14 +225,18 @@ function renderDraftManager(){
  document.querySelectorAll("[data-delete]").forEach(b=>{
   const shown=drafts.find(d=>d.id===b.dataset.delete);
   b.onclick=async()=>{
-   if(!shown||b.disabled||!confirm("确定删除这篇本地笔记？"))return;
+   const singlePage=!hasDraftLock();
+   if(!shown||b.disabled||!confirmDraftAction("确定删除这篇本地笔记？",singlePage))return;
    b.disabled=true;
    const removed=await changeDrafts(current=>{
     if(!sameDraft(current.find(d=>d.id===shown.id),shown))return {error:draftConflict};
     return {notes:current.filter(d=>d.id!==shown.id)};
-   });
+   },null,singlePage);
    if(document.getElementById("draftManager")!==manager)return;
-   if(removed&&activeEditor?.note.id===shown.id)location.hash="write";
+   if(removed&&singlePage){
+    document.getElementById("saveStatus").textContent="本页已提交删除。若有其他页同时写入，最终结果可能不同；当前编辑框的文字仍可复制或另存。";
+    renderDraftManager();
+   }else if(removed&&activeEditor?.note.id===shown.id)location.hash="write";
    else renderDraftManager();
   };
  });
@@ -377,8 +408,9 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  if(id&&!existing){
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
- const p=existing||{};
- el.innerHTML=`<section class="page editor"><h2>${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。</div><form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button><a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p></form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。仅新增不存在的笔记，不覆盖或清空现有笔记，不含壁纸，也不会上传。</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ let p=existing||{};
+ const singlePage=!hasDraftLock();
+ el.innerHTML=`<section class="page editor"><h2 id="noteHeading">${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。</div>${singlePage?`<div class="notice" id="singlePageWarning"><strong>私人笔记 · 单页写入模式</strong><p>${draftSinglePage}</p><p>${draftRecoveryHelp}</p></div>`:""}<form id="editor"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button>${singlePage?'<button class="smallbutton" type="button" id="keepNoteInput">另存当前输入（TXT）</button>':""}<a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p>${singlePage?'<a id="checkNote" target="_blank" rel="noopener" hidden>在新页核对已保存的版本</a>':""}</form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。按 ID 仅新增，不含壁纸，也不会上传。${singlePage?"单页模式：恢复期间其他页面请勿写入。":""}</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
  const choices=categories.slice(1,-1);
  if(existing&&!choices.includes(p.category))choices.push(p.category);
@@ -392,8 +424,12 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  const bodyField=document.getElementById("body"),preview=document.getElementById("bodyPreview");
  bodyField.value=p.body??"";
  // Textareas normalize CRLF/CR to LF. Preserve original bytes on a metadata-only save.
- const initialBody=bodyField.value;
- const sourceBody=()=>existing&&bodyField.value===initialBody?p.body:bodyField.value;
+ let initialBody=bodyField.value;
+ const sourceBody=()=>p.id&&bodyField.value===initialBody?p.body:bodyField.value;
+ if(singlePage)document.getElementById("keepNoteInput").onclick=()=>{
+  const value=id=>document.getElementById(id).value;
+  downloadData(`标题：${value("title")}\n分类：${categoryField.value}\n摘要：${value("summary")}\n标签：${value("tags")}\n\n${sourceBody()}`,"知行札记-当前输入.txt","text/plain;charset=utf-8");
+ };
  const updatePreview=()=>{
   if(bodyField.value)showNoteBody(preview,sourceBody());
   else{preview.classList.toggle("source-only",false);preview.textContent="输入正文后，这里会显示阅读效果。"}
@@ -407,7 +443,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  // A new visit, a save, an explicit cancel, or a changed/deleted base never does.
  const suspended=editorVisit.unsaved;
  delete editorVisit.unsaved;
- if(suspended&&(!p.id||(!draftLoadFailed&&sameDraft(p,suspended.base)))){
+ if(suspended&&(!p.id?!suspended.base.id:(!draftLoadFailed&&sameDraft(p,suspended.base)))){
   fieldIds.forEach((k,i)=>{document.getElementById(k).value=suspended.values[i]});
  }
  let disposed=false,pendingSave=null;
@@ -441,7 +477,10 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   const v=k=>document.getElementById(k).value.trim();
   if(!v("title")||!v("body")){if(reloadDrafts())showDraftNotice("请输入标题和正文，笔记未保存。");return}
   const fields={title:v("title"),category:categoryField.value,summary:v("summary")||v("body").slice(0,90),body:sourceBody(),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
-  let savedId;
+  if(singlePage&&!confirmDraftAction("要保存这篇私人笔记吗？",singlePage)){
+   document.getElementById("saveStatus").textContent="已取消保存，没有写入。当前输入仍可复制或另存。";return;
+  }
+  let written;
   // Prevent new keystrokes or another submit while a cross-tab lock is pending.
   const controls=[submit,...["title","category","summary","tags","body"].map(k=>document.getElementById(k))];
   controls.forEach(control=>control.disabled=true);
@@ -450,12 +489,25 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   pendingSave={cancelled:false,committed:false};
   const saved=await changeDrafts(current=>{
    if(p.id&&!sameDraft(current.find(x=>x.id===p.id),p))return {error:draftConflict};
-   savedId=p.id||newDraftId(current);
-   const d={...p,id:savedId,...fields};
-   return {notes:[d,...current.filter(x=>x.id!==savedId)]};
-  },pendingSave);
+   written={...p,id:p.id||newDraftId(current),...fields};
+   return {notes:[written,...current.filter(x=>x.id!==written.id)]};
+  },pendingSave,singlePage);
   if(document.getElementById("editor")!==form)return;
-  if(saved){disposed=true;delete editorVisit.unsaved;category="全部";query="";location.hash="post/"+encodeURIComponent(savedId)}
+  if(saved&&singlePage){
+   // Keep the actual inputs in this tab even if another tab replaces storage.
+   // The next edit must compare against this exact intended version and ID.
+   p=written;activeEditor.note=p;initialBody=bodyField.value;
+   originalFields.splice(0,originalFields.length,...readFields());
+   pendingSave=null;delete editorVisit.unsaved;
+   const editHash="#write/"+encodeURIComponent(p.id);
+   if(location.hash!==editHash&&historyAPI){
+    try{historyAPI.replaceState(historyAPI.state,"",editHash);editorVisit.hash=editHash}catch{}
+   }
+   document.getElementById("noteHeading").textContent="编辑笔记";
+   document.getElementById("saveStatus").textContent="本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。";
+   const check=document.getElementById("checkNote");check.href="#post/"+encodeURIComponent(p.id);check.hidden=false;
+   submit.textContent="保存本地笔记";controls.forEach(control=>control.disabled=false);renderDraftManager();
+  }else if(saved){disposed=true;delete editorVisit.unsaved;category="全部";query="";location.hash="post/"+encodeURIComponent(written.id)}
   else{pendingSave=null;submit.textContent="保存本地笔记";document.getElementById("saveStatus").textContent="未保存，输入仍保留。请查看上方提示后重试。";controls.forEach(control=>control.disabled=false);renderDraftManager()}
  };
  }}
@@ -481,7 +533,7 @@ window.addEventListener("storage",event=>{
   else route(true);
   return;
  }
- if(reloadDrafts()&&activeEditor.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note))showDraftNotice(draftConflict);
+ if(reloadDrafts()&&activeEditor.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note))showDraftNotice(draftChanged);
  // Refresh the management rows, never the user's open editor.
  renderDraftManager();
 });
