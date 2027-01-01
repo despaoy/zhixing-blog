@@ -313,7 +313,15 @@
     updateGrid();
   }
 
+  // The reader's temporary pause never persists an "auto" or wallpaper change.
+  // A decode started before entry must not save even if the reader exits again
+  // before that decode completes. Manual/other-tab changes remain authoritative.
+  let appearanceEpoch = 0;
+  const quietReader = () => document.documentElement.hasAttribute("data-quiet-reader");
+  document.addEventListener("zx-reader-appearance", () => { ++appearanceEpoch; restart(); });
   async function selectWall(id, source = "manual") {
+    const epoch = appearanceEpoch;
+    if (source === "auto" && quietReader()) return false;
     const w = allWalls().find(x => x.id === id);
     if (!w || removing.has(id)) return false;
     // Invalidation can finish while a newer explicit click is decoding. Apply
@@ -344,7 +352,7 @@
         }
       }
       if (source === "restore" && id !== state.id) return false;
-      if (source === "auto" && (dialog.open || document.hidden || !state.auto)) return false;
+      if (source === "auto" && (epoch !== appearanceEpoch || quietReader() || dialog.open || document.hidden || !state.auto)) return false;
       if (source !== "restore") {
         const accepted = persist(current => {
           // The timer may have started before another tab changed its prefs.
@@ -389,7 +397,7 @@
     timer = null;
     // If a previously selected custom image could not be read, keep the
     // fallback on screen without silently replacing its saved ID.
-    if (!initialized || !state.auto || dialog.open || document.hidden || activeWall.id !== state.id) return;
+    if (!initialized || !state.auto || quietReader() || dialog.open || document.hidden || activeWall.id !== state.id) return;
     const available = participants().filter(w => !failed.has(w.id) && !removing.has(w.id));
     if (!available.some(w => w.id !== activeWall.id)) return;
     timer = setTimeout(async () => {

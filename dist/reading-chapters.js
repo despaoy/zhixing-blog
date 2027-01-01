@@ -260,5 +260,30 @@
       const h=byKey.get(key);return h ? ()=>land(h) : null;
     };
   }
-  globalThis.ZXChapters = Object.freeze({mount,mountCodeCopy});
+  // The mounted reader owns this presentation, not the saved wallpaper, theme,
+  // or visit history. Keep the exact sheet, scrollport and text metrics alive.
+  function setAppearance(quiet) {
+    const root=document.documentElement;
+    if(root.hasAttribute("data-quiet-reader")===quiet)return;
+    root.toggleAttribute("data-quiet-reader",quiet);
+    document.dispatchEvent(new Event("zx-reader-appearance"));
+  }
+  function mountAppearance(body) {
+    let bar=body.parentElement.querySelector(".chapter-nav");
+    if(!bar){
+      // Headingless notes and the full-source fallback still have a way out.
+      bar=document.createElement("div");bar.className="reader-appearance";
+      (body.previousElementSibling?.classList.contains("render-status")?body.previousElementSibling:body).before(bar);
+    }
+    const button=document.createElement("button");button.type="button";button.className="reader-toggle";
+    button.textContent="专注阅读";button.title="暂时收起壁纸和装饰";
+    button.onclick=()=>{
+      const quiet=!document.documentElement.hasAttribute("data-quiet-reader");
+      setAppearance(quiet);
+      button.textContent=quiet?"恢复外观":"专注阅读";
+      button.title=quiet?"退出专注阅读，恢复壁纸和装饰":"暂时收起壁纸和装饰";
+    };
+    bar.append(button);
+  }
+  globalThis.ZXChapters = Object.freeze({mount,mountCodeCopy,mountAppearance,resetAppearance:()=>setAppearance(false)});
 })();

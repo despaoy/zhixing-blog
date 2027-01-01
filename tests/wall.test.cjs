@@ -21,10 +21,10 @@ function fixture(options = {}) {
   const dbRows = options.sharedRows || new Map((options.rows || []).map(r => [r.id, r]));
   const storage = options.sharedStorage || new Map([[KEY, options.saved ?? initial()]]);
   const elements = new Map(), timers = new Map(), listeners = new Map(), style = new Map();
-  let timerCounter = 0, objectCounter = 0, idCounter = 0;
+  let timerCounter = 0, objectCounter = 0, idCounter = 0, quiet = false;
   const document = {
     hidden: false, activeElement: null,
-    documentElement: {style: {setProperty: (k, v) => style.set(k, v)}},
+    documentElement: {hasAttribute: k => k === "data-quiet-reader" && quiet, style: {setProperty: (k, v) => style.set(k, v)}},
     getElementById: id => elements.get(id),
     createElement: tag => new Element(tag),
     addEventListener: (event, fn) => listeners.set(event, fn)
@@ -70,7 +70,7 @@ function fixture(options = {}) {
   class Image extends Element {
     set src(v) { this._src = v; requests.push({url: v, loading: this.loading}); }
     get src() { return this._src; }
-    decode() { return options.failImage?.(this.src) ? Promise.reject(new Error("decode failed")) : Promise.resolve(); }
+    decode() { if (options.decodeImage) return options.decodeImage(this.src); return options.failImage?.(this.src) ? Promise.reject(new Error("decode failed")) : Promise.resolve(); }
   }
   for (const id of [
     "wallDialog", "wallGrid", "wallStatus", "wallAuto", "wallInterval", "wallUpload",
@@ -178,6 +178,7 @@ function fixture(options = {}) {
       await t.fn();
       await flush();
     },
+    appearance(value) { quiet = value; listeners.get("zx-reader-appearance")?.(); },
     async storageChanged() { listeners.get("storage")?.({key: KEY}); await flush(); },
     async visibility(hidden) { document.hidden = hidden; listeners.get("visibilitychange")?.(); await flush(); },
     async upload(files) { await el("wallUpload").onchange({target: {files, value: ""}}); await flush(); },
@@ -417,4 +418,28 @@ test("a stale tab cannot save a custom ID that another tab deleted", async () =>
   assert.equal(b.saved().id, "manga");
   assert.equal(b.grid().length, 4);
   assert.match(b.status(), /已在其他页面移除/);
+});
+
+test("quiet reader pauses without changing preferences; other tabs retain ownership of explicit choices", async () => {
+  const sharedStorage=new Map([[KEY,initial()]]),f=fixture({sharedStorage});await flush();
+  const saved=f.raw(),requests=f.requests.length;
+  f.appearance(true);assert.equal(f.timers.size,0);await f.tick();
+  assert.equal(f.raw(),saved);assert.equal(f.writes.length,0);assert.equal(f.requests.length,requests);
+  const other=initial({id:"night",interval:60,excluded:["sakura"]});
+  sharedStorage.set(KEY,other);await f.storageChanged();
+  assert.equal(f.timers.size,0);assert.equal(f.raw(),other);assert.equal(f.writes.length,0);
+  f.appearance(false);assert.equal(f.timers.size,1);assert.equal([...f.timers.values()][0].ms,60000);
+  assert.match(f.style(),/night/);assert.equal(f.raw(),other);assert.equal(f.writes.length,0);
+  await f.tick();assert.equal(f.saved().id,"manga");assert.equal(f.writes.length,1);
+});
+
+for(const rapidExit of [false,true])test("quiet reader invalidates auto decode already in flight; rapid exit "+rapidExit, async () => {
+  let release;const f=fixture({decodeImage:src=>src.includes("/sakura.")?new Promise(done=>{release=done}):Promise.resolve()});
+  await flush();const saved=f.raw(),first=f.style();
+  const rotating=f.tick();await flush();assert.equal(typeof release,"function");
+  const attempts=f.requests.length;f.appearance(true);if(rapidExit)f.appearance(false);release();
+  await rotating;assert.equal(f.raw(),saved);assert.equal(f.writes.length,0);assert.equal(f.style(),first);
+  assert.equal(f.requests.length,attempts);assert.equal(f.timers.size,rapidExit?1:0);
+  if(!rapidExit)f.appearance(false);assert.equal(f.timers.size,1);
+  await f.tick();assert.equal(f.saved().id,"sakura");assert.equal(f.writes.length,1);
 });
