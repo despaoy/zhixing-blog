@@ -170,3 +170,7 @@ d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.440
 243d3e6 → 7d7c739（前次反馈 8ee9185）。[#20](https://github.com/despaoy/zhixing-blog/issues/20) Windows 本地 Node 55/55、隔离无头 Edge 定向 20/20。320px 和 1280px 合成数据均得到公开标签命中 2、私人标签命中 3、标签与分类和正文组合命中 1，零结果为 0，启动后新增请求为 0。键盘清空、历史返回、file 入口和另一标签页更新私人标签通过。搜索请求监测、目录及窄屏筛选回归均通过。Dot 报告本地全量 234 项通过，远程 CI 暂未独立核实。实体手机和读屏器未测。
 
 下一项为 [#21 如何把感兴趣的文章加入本机「稍后阅读」，并快速找回？](https://github.com/despaoy/zhixing-blog/issues/21)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 远程 CI 补验
+
+[#20](https://github.com/despaoy/zhixing-blog/issues/20) 7d7c739（上次反馈 5a5f80e）Node 55、Python 6、Chromium 173，共 234 项通过。沿用本地 Edge 20/20，未重复运行，实体手机和读屏器未测。[#21](https://github.com/despaoy/zhixing-blog/issues/21) 等待交付。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53071128745/job/164338652290)。
