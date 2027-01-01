@@ -254,3 +254,7 @@ e91e269 → 427e73a（前次反馈 6aa25cf），仅测试修订。[#24](https://
 f9b7379 → 5494a47（前次反馈 d0f9ba6）。[#26](https://github.com/despaoy/zhixing-blog/issues/26) Windows Node 56/56、Edge 159 定向 26/26，无跳过。320 和 1280 像素各核对 7 个代码块，含制表符、长行和空块。站内 LoRA 示例、复制受限手选、迟到结果、与章节复制交错、私人页面隔离和阅读位置均通过。使用剪贴板替身，未测真实剪贴板权限、实体移动设备和读屏器。Dot 自报全量 313/313，远程 CI 待独立核实。
 
 下一项为 [#27 文章导出前能否找出其他读者打不开的本地图片和链接？](https://github.com/despaoy/zhixing-blog/issues/27)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 远程 CI 补验
+
+[#26](https://github.com/despaoy/zhixing-blog/issues/26) 5494a47（前次反馈 953b388）远程 Node 56、Chromium 251、Python 6，共 313/313 通过。沿用上轮 Windows Edge 定向 26/26，未测实体设备和系统剪贴板。继续 [#27 本地资源检查](https://github.com/despaoy/zhixing-blog/issues/27)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53100200116/job/164431276658)。
