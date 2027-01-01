@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: reading type: character, TOC return, overflow and controls at 320 light
+ok 1 - reading type: character, TOC return, overflow and controls at 320 light
+  ---
+  duration_ms: 9578.123365
+  type: 'test'
+  ...
+# {"width":320,"dark":false,"before":{"gap":9.53125,"y":8471,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"large":{"gap":59.453125,"y":17814,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"returned":{"gap":59.453125,"y":17814,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"closed":{"gap":9.53125,"y":8471,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"requests":0,"appearanceStoreAccess":0}
+# Subtest: reading type: character, TOC return, overflow and controls at 320 dark
+ok 2 - reading type: character, TOC return, overflow and controls at 320 dark
+  ---
+  duration_ms: 6598.247486
+  type: 'test'
+  ...
+# {"width":320,"dark":true,"before":{"gap":9.53125,"y":8471,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"large":{"gap":59.453125,"y":17814,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"returned":{"gap":59.453125,"y":17814,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"closed":{"gap":9.53125,"y":8471,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"requests":0,"appearanceStoreAccess":0}
+# Subtest: reading type: character, TOC return, overflow and controls at 1280 light
+ok 3 - reading type: character, TOC return, overflow and controls at 1280 light
+  ---
+  duration_ms: 7281.9761
+  type: 'test'
+  ...
+# {"width":1280,"dark":false,"before":{"gap":9.984375,"y":3574,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"large":{"gap":59.796875,"y":7019,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"returned":{"gap":59.796875,"y":7019,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"closed":{"gap":9.984375,"y":3574,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"requests":0,"appearanceStoreAccess":0}
+# Subtest: reading type: character, TOC return, overflow and controls at 1280 dark
+ok 4 - reading type: character, TOC return, overflow and controls at 1280 dark
+  ---
+  duration_ms: 5911.048125
+  type: 'test'
+  ...
+# {"width":1280,"dark":true,"before":{"gap":9.984375,"y":3574,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"large":{"gap":59.796875,"y":7019,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"returned":{"gap":59.796875,"y":7019,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"closed":{"gap":9.984375,"y":3574,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"requests":0,"appearanceStoreAccess":0}
+# Subtest: reading type: full-source fallback, first/last view and route isolation
+ok 5 - reading type: full-source fallback, first/last view and route isolation
+  ---
+  duration_ms: 5179.956566
+  type: 'test'
+  ...
+# Subtest: reading type: first visible paragraph and sticky keyboard copy target
+ok 6 - reading type: first visible paragraph and sticky keyboard copy target
+  ---
+  duration_ms: 8384.792551
+  type: 'test'
+  ...
+# {"before":682.609375,"after":682.734375,"keyboardHit":true}
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44790.203343

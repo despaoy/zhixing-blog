@@ -1,0 +1,67 @@
+OWNER BASELINE 222a1c92d36483515735cc14529fbf991868f580
+Targeted actual-UI check: absent typography control. Intentional RED.
+
+✖ reading type: character, TOC return, overflow and controls at 320 light (5322.098421ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9872.772261
+
+✖ failing tests:
+
+test at tests/reading-type.browser-cases.cjs:41:63
+✖ reading type: character, TOC return, overflow and controls at 320 light (5322.098421ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (tests/reading-type.browser-cases.cjs:45:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+FIRST CANDIDATE 222c97563054c91aec67933f2658ffd46e03e9d1
+Opening typography at the first visible paragraph, NOT sticky. Intentional RED.
+
+TAP version 13
+# Subtest: reading type: first visible paragraph and sticky keyboard copy target
+not ok 1 - reading type: first visible paragraph and sticky keyboard copy target
+  ---
+  duration_ms: 6505.724545
+  type: 'test'
+  location: 'tests/reading-type.browser-cases.cjs:107:2'
+  failureType: 'testCodeFailure'
+  error: '{"before":682.609375,"after":791.734375}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (tests/reading-type.browser-cases.cjs:119:34)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8359.82449
+
+ADDITIONAL FIRST-CANDIDATE OBSERVATION (geometry, NOT a passing acceptance)
+At 320px and after opening typography, Tab from reset to the code copy control.
+copy.rect.top=20.328125, copy.rect.bottom=60.328125, bar.bottom=170.625; copy was active, elementFromPoint(copy centre) returned NAV instead.

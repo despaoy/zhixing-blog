@@ -1,0 +1,50 @@
+[
+  {
+    "mutation": "forget visible first paragraph",
+    "case": "header",
+    "detected": true,
+    "reason": "reading character covered, outside viewport, or page overflow open controls at natural article entry ({'top': 767, 'h': 17, 'bar': 687, 'inReading': False, 'hit': False, 'wide': 0, 'y': 0, 'offset': 4},)"
+  },
+  {
+    "mutation": "leave hidden keyboard destination",
+    "case": "focus-320",
+    "detected": true,
+    "reason": "Shift+Tab preserved invisible focus ({'top': 14.84375, 'bar': 170.625, 'hit': False, 'focused': False}, {'top': 14.84375, 'bar': 170.625, 'hit': False, 'focused': True})"
+  },
+  {
+    "mutation": "chapter raw-pixel replay",
+    "case": "toc-320",
+    "detected": true,
+    "reason": "reading character covered, outside viewport, or page overflow chapter return ({'top': 14905, 'h': 25, 'bar': 86, 'inReading': False, 'hit': False, 'wide': 0, 'y': 13046, 'offset': 989},)"
+  },
+  {
+    "mutation": "discard active characters",
+    "case": "fallback",
+    "detected": true,
+    "reason": "reading character covered, outside viewport, or page overflow fallback changed position ({'top': 150240.5, 'h': 25, 'bar': 45, 'inReading': False, 'hit': False, 'wide': 0, 'y': 255960, 'offset': 102400},)"
+  },
+  {
+    "mutation": "persist typography",
+    "case": "routes",
+    "detected": true,
+    "reason": "changed URL/history/storage/wall/theme ()"
+  },
+  {
+    "mutation": "duplicate post panel",
+    "case": "matrix-320-False",
+    "detected": true,
+    "reason": "duplicate typography chrome ()"
+  },
+  {
+    "mutation": "no change to actual type size",
+    "case": "matrix-320-False",
+    "detected": true,
+    "reason": "controls did not change actual text metrics ([16, 31.2, 'rgb(53, 45, 71)'], [('size', 'End', [16, 31.2, 'rgb(53, 45, 71)'], 230.3, 16268), ('line', 'End', [16, 36, 'rgb(53, 45, 71)'], 252.7, 19014), ('size', 'Home', [16, 36, 'rgb(53, 45, 71)'], 252.7, 19014), ('line', 'Home', [16, 24.8, 'rgb(53, 45, 71)'], 207.6, 13530), ('size', 'End', [16, 24.8, 'rgb(53, 45, 71)'], 207.6, 13530), ('line', 'End', [16, 36, 'rgb(53, 45, 71)'], 252.7, 19014)])"
+  },
+  {
+    "mutation": "overflow long formula and code",
+    "case": "blocks-320",
+    "detected": true,
+    "reason": "long expression did not scroll locally ({'w': 261, 's': 3354, 'x': 0, 'page': 5397, 'hit': True},)"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "git": "222a1c92d36483515735cc14529fbf991868f580",
+  "files": {
+    "app.js": "4a36bbca98d040c8f25b9a067e22c155cd23563ffb50f1b3a0087f5607114112",
+    "reading-chapters.js": "0e67e7b7527fbe0dccd761144a1fc477f79b29d1dd1bfcd3dd1d2f07c785e703",
+    "note-render.css": "2bbe2c3aaa24ef066f484a859188d991b3e289782f14da0fff9bd95c71b976ea",
+    "manga.css": "83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed"
+  },
+  "code_observations": [
+    "mountAppearance creates one 专注阅读 button (no per-reader text-size, line-spacing or reset).",
+    "Chapter return records scrollTop and focus only; no reflow-aware reading position."
+  ]
+}

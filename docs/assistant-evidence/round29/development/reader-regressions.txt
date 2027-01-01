@@ -1,0 +1,44 @@
+✔ reading chapters: imported unsaved proof, keyboard jumps and parked editor at 320 (4009.716609ms)
+ℹ {"width":320,"before":660,"afterLatestReturn":2719,"firstJump":12751}
+✔ reading chapters: reader list/back/forward and same-named target identity at 320 (1790.457682ms)
+ℹ {"width":320,"before":660,"afterLatestReturn":2956,"firstJump":12988}
+✔ reading chapters: imported unsaved proof, keyboard jumps and parked editor at 1280 (4161.273668ms)
+ℹ {"width":1280,"before":660,"afterLatestReturn":1317,"firstJump":5514}
+✔ reading chapters: reader list/back/forward and same-named target identity at 1280 (2249.18178ms)
+ℹ {"width":1280,"before":660,"afterLatestReturn":1528,"firstJump":5725}
+✔ reading chapters: no stale outline in short, empty, and over-budget source-only proofs (6546.447349ms)
+✔ reading chapters: tiny source boundaries and last heading under a wrapped toolbar (2547.869795ms)
+✔ reading chapters: keyboard browsing a near-bottom index does not overwrite its opening position (2485.061682ms)
+ℹ {"y":0,"browsingY":78,"returnY":0}
+✔ reading chapters: dense document pages bounded, search and jump to final ordinal (3821.850221ms)
+✔ chapter citations: actual public UI, cold entry, refresh and per-visit progress at 320 (9172.61528ms)
+ℹ {"width":320,"entry":{"gap":7.6,"y":9577},"reload":{"gap":7.6,"y":9577},"readY":9815,"yA":9917,"yB":14289}
+✔ chapter citations: actual public UI, cold entry, refresh and per-visit progress at 1280 (13021.280658ms)
+ℹ {"width":1280,"entry":{"gap":7.3,"y":3921},"reload":{"gap":7.3,"y":3921},"readY":4159,"yA":4261,"yB":5806}
+✔ chapter citations: published point-dg card to second chapter without a catalogue fixture (2357.719991ms)
+✔ chapter citations: same-name insert, reorder, edit, delete and identical-pair ambiguity (32035.081483ms)
+✔ chapter citations: denied, unavailable or unconfirmed copies give an operative manual selection (29859.887947ms)
+✔ chapter citations: overlapping native attempts cannot confirm the wrong manual field (9957.939074ms)
+✔ chapter citations: section URLs never resolve private notebook records or expose draft-only text (8186.638147ms)
+✔ chapter citations: malformed or missing section stays on the public article, even in source fallback (12635.858415ms)
+✔ chapter citations: MathML and literal-TeX readers resolve the same real Markdown heading/source (7626.958575ms)
+✔ chapter citations: nested distribution retains public path only, without current query or credentials (3282.87993ms)
+✔ chapter citations: file preview offers only a portable fragment, never its local path (2137.396431ms)
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light (8469.778128ms)
+ℹ {"width":320,"theme":"light","before":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark (7807.514774ms)
+ℹ {"width":320,"theme":"dark","before":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 light (5983.950936ms)
+ℹ {"width":1280,"theme":"light","before":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 dark (5807.196541ms)
+ℹ {"width":1280,"theme":"dark","before":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: headingless and route teardown (3016.761788ms)
+✔ reading appearance: source fallback and route teardown (4566.126759ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195141.423168
