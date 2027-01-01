@@ -126,3 +126,13 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 
 /* Long manuscript titles and IDs must not widen the 320px rescue view. */
 #articleLegacyPick{display:block;width:100%;min-width:0;max-width:100%}
+
+/* Source review: stacked sides and explicit labels also work without color. */
+.article-diff .diff-sheet{padding:.75rem 1rem 1rem;min-width:0;overflow-wrap:anywhere}
+.article-diff .diff-sheet>p{margin:.35rem 0 .75rem}
+#articleDiffAuthority{border-left:3px solid var(--accent);padding:.4rem .7rem;background:var(--soft)}
+#articleDiffRows{padding-left:1.8rem}
+#articleDiffRows li{margin:.7rem 0;padding:.5rem;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+#articleDiffRows pre{margin:.15rem 0 .4rem;min-height:1em;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;unicode-bidi:plaintext}
+#articleDiffRows small{color:var(--muted)}
+#articleDiffPager{scroll-margin-top:5rem}

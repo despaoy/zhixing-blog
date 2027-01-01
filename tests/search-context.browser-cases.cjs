@@ -44,7 +44,7 @@ module.exports=({test,assert,getBrowser,getOrigin,go,note,read})=>{
    // (including any separate CSS/background request), not an arbitrary delay.
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
    const scripts=['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters',
-    'draft-store','article-backup','article-markdown-import','article-reference-check','article-studio','excerpt-export','app','wall'];
+    'draft-store','article-backup','article-markdown-import','article-reference-check','article-compare','article-studio','excerpt-export','app','wall'];
    const assets=new Map([['/','document'],['/manga.css','stylesheet'],['/note-render.css','stylesheet'],
     ...scripts.map(s=>['/'+s+'.js','script']),['/wallpapers/manga.webp','image'],[wallPath,'image']]);
    for(const r of journal){

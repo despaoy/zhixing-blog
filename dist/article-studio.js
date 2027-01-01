@@ -288,6 +288,7 @@
       el.innerHTML = `${goStudio}<section class="page"><h2>无法打开这篇文章草稿</h2><p role="alert">${esc(initialError || "这个入口找不到这份草稿。")}</p>${scopeHelp}${recovery}</section>`;
       showRecovery(articleSnapshot); return {};
     }
+    const compareModule=globalThis.ZXArticleCompare;
     el.innerHTML = `${goStudio}<section class="page editor studio-page"><div class="folio-label">MANUSCRIPT · 本机</div>
       <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 保存完成后，刷新可继续编辑。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。关闭或刷新可能丢失输入，手机上不一定会提醒。</p>${scopeHelp}
       <form id="articleForm" autocomplete="off"><label for="articleTitle">文章标题</label><input id="articleTitle" maxlength="100" required>
@@ -297,13 +298,14 @@
       <textarea id="articleSource" required aria-describedby="studioHelp"></textarea>
       <div class="editor-buttons"><button type="submit" class="primary" id="articleSave">保存文章草稿</button>
       <button type="button" class="smallbutton" id="articlePreview">预览阅读效果</button>
+      ${compareModule?.trigger ?? '<span class="note-help">修改对照未加载；仍可编辑和导出。</span>'}
       <button type="button" class="smallbutton" id="articleMarkdown" aria-describedby="markdownHelp">导出当前正文（Markdown）</button>
       <a class="smallbutton" id="articleCancel" href="#studio">取消编辑</a></div>
       <p id="markdownHelp" class="note-help">.md 只含当前编辑框的正文，包括尚未保存的修改；不写入草稿箱。标题用作文件名，同名稿请分别另存。</p>
       ${globalThis.ZXArticleRefCheck?.markup ?? '<p class="note-help">引用检查器未加载；仍可编辑与导出。</p>'}
       <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form>${recovery}${backup.markup}</section>
       <dialog id="articleProof" class="studio-proof" aria-labelledby="proofLabel"><div class="proof-toolbar"><b id="proofLabel">阅读预览 · 仅本机</b><button type="button" class="smallbutton" id="returnToDraft" autofocus>← 返回编辑</button></div>
-      <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>`;
+      <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>${compareModule?.markup ?? ""}`;
     showRecovery(articleSnapshot);
     const fields = { title: byId("articleTitle"), category: byId("articleCategory"), summary: byId("articleSummary"), body: byId("articleSource") };
     const fill = values => Object.entries(fields).forEach(([k,f]) => { f.value = values?.[k] ?? ""; });
@@ -312,6 +314,8 @@
     let origText = fields.body.value;
     // Preserve an existing draft's original CRLF on metadata-only edits, as in the notebook.
     const source = () => base && fields.body.value === origText ? base.body : fields.body.value;
+    // Compare exactly the same candidate fields that an explicit save would use.
+    const candidate = () => ({...values(),title:fields.title.value.trim(),body:source()});
     let clean = values();
     const dirty = () => Object.entries(fields).some(([k,node]) => node.value !== clean[k]);
     if (suspended) fill(suspended.fields);
@@ -331,7 +335,8 @@
     const live = () => !disposed && form.isConnected && location.hash === expectedHash;
     const markdown = byId("articleMarkdown"), check = byId("articleCheckRefs");
     globalThis.ZXArticleRefCheck?.bind(fields.body, () => live() && !pending);
-    const disable = value => { for (const f of [...Object.values(fields), submit, preview, markdown, check]) if(f) f.disabled = value; };
+    const comparison=compareModule?.bind({fields,base:()=>base,candidate,canOpen:()=>live()&&!pending,verify:verifyComparison,restored:suspended?.position});
+    const disable = value => { for (const f of [...Object.values(fields), submit, preview, markdown, check, byId("articleCompare")]) if(f) f.disabled = value; };
     markdown.onclick = () => {
       if (!live() || pending) return;
       const body = source(); // never search by title or reread a possibly newer revision
@@ -371,7 +376,7 @@
     form.onsubmit = async e => {
       e.preventDefault();
       if (pending || disposed) return;
-      const data = values(); data.title = data.title.trim(); data.body = source();
+      const data = candidate();
       if (!data.title || !data.body.trim()) { report("请填写文章标题和正文。"); return; }
       const attempt = pending = {committed:false,controller:typeof AbortController==="function"?new AbortController():null};
       const current = () => pending === attempt && live();
@@ -392,14 +397,33 @@
     };
     status.textContent = base ? "当前为已保存的本机草稿。修改后请再次保存。" : "新建草稿尚未保存。";
     if (initialError) report(initialError);
-    let epoch = 0;
-    const refresh = async () => {
-      const ticket = ++epoch, snapshot = await load();
-      if (!live() || ticket !== epoch) return;
-      showRecovery(snapshot);
-      if (snapshot.error) report(snapshot.error);
-      else if (base && !same(base,snapshot.db.articles.find(a=>a.id===base.id))) report(conflict);
+    let epoch = 0, checkEpoch = 0;
+    function comparisonState(db,row,stale,message) {
+      if(!db)return {readable:false,message:message || unavailable};
+      if(!base)return {readable:true,message:"新稿尚无已保存基准，以下与空白新稿对照。"};
+      if(stale)return {readable:true,message:"基准已变化："+(row?"其他页面已修改原稿。":"原稿已从本机库删除。")+"以下仅与本页载入的旧稿对照，不是库中最新版。未覆盖原稿，当前输入仍保留。"};
+      return {readable:true,message:"已核对本机库：载入的原稿（版本 "+base.revision+"）在核对时仍一致。保存时会再次核验。"};
+    }
+    async function verifyComparison() {
+      const ticket=++checkEpoch;let db,reason;
+      try{db=await readStore();}catch(e){reason=e.message;}
+      if(!live()||ticket!==checkEpoch)return;
+      applyObservation(db,reason);
+    }
+    function applyObservation(db,reason) {
+      const row=base && db?.articles.find(a=>a.id===base.id);
+      const stale=!!(db && base && !same(row,base));
+      comparison?.checked(comparisonState(db,row,stale,reason));
+      if(!db)report(reason || unavailable);
+      else if(stale)report(conflict);
       else if ([conflict,corrupt].includes(error.textContent) || error.textContent.startsWith(unavailable)) report("");
+    }
+    const refresh = async () => {
+      // A newer compare-only read must not cancel unrelated recovery controls.
+      const ticket=++epoch, check=++checkEpoch, snapshot=await load();
+      if (!live() || ticket !== epoch) return;
+      if(check===checkEpoch)applyObservation(snapshot.db,snapshot.error);
+      showRecovery(snapshot);
     };
     refreshAfterChange=refresh;
     bind({live,dirty,refresh});
@@ -408,7 +432,7 @@
       snapshot() {
         exit.stop();
         if (disposed || pending?.committed) return undefined;
-        const snapshot = dirty() ? {base,fields:values()} : undefined;
+        const snapshot = dirty() ? {base,fields:values(),position:comparison?.position()} : undefined;
         discard(); // a queued write belongs to this mount only
         return snapshot;
       },
