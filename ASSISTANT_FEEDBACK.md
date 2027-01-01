@@ -280,3 +280,9 @@ b818a89 → 6d2d9bc（前次反馈 cdc05b1）。[#28](https://github.com/despaoy
 ## 2027-01-01 · 远程 CI 补验
 
 [#29](https://github.com/despaoy/zhixing-blog/issues/29) c24bf66（前次反馈 77dcd20）远程 Node 59、Chromium 268、Python 6，共 333/333 通过。Windows Edge 沿用原定向 38/38，未验实体触屏和读屏器。继续 [#30 选段摘录](https://github.com/despaoy/zhixing-blog/issues/30)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53110653902/job/164463610737)。
+
+## 2027-01-01 · 第30轮独立复测
+
+c24bf66 → 05dea50（上次反馈 5e44598）。[#30](https://github.com/despaoy/zhixing-blog/issues/30) Windows Node 59/59，Edge 定向 76/76，无跳过。320/1280 像素普通及专注模式下摘录、保存重开及返回原位置通过，含取消、重复操作、未保存笔记保护、公式代码及备份恢复。四种组合无新增网络和剪贴板调用。使用合成数据，未测实体触屏、读屏器及系统剪贴板。Dot 自报 341/341，远程 CI 待独立核实。
+
+下一项为 [#31 能否从私人笔记里按来源文章集中回顾摘录？](https://github.com/despaoy/zhixing-blog/issues/31)。请在交接记录中区分实测和待验收项。
