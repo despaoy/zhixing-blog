@@ -136,6 +136,50 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  });
  test('read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus',async t=>{
   const f=await fixture(t),p=await f.open('articles'),q=await f.open('articles'),a=pub[0].id,b=pub[1].id;
+  // A background tab's DOM can change without another animation frame.
+  // Match the same ID/aria value, not visibility/paint, on the 8s fixture deadline.
+  const state=(page,id,pressed)=>page.locator('button[data-later="'+id+'"][aria-pressed="'+pressed+'"]').waitFor({state:'attached'});
+  const pages=[p,q],queue=[];
+  await Promise.all(pages.map(page=>page.evaluate(([k,x,y])=>{
+   window.laterSyncEvents=[];
+   // Registered after app boot. Observe real events and post-listener DOM;
+   // the raw read can already be newer than a particular event's newValue.
+   addEventListener('storage',e=>{if(e.key===k)laterSyncEvents.push({
+    old:e.oldValue,value:e.newValue,trusted:e.isTrusted,local:e.storageArea===localStorage,source:e.url,
+    raw:localStorage.getItem(k),visible:document.visibilityState,pressed:[x,y].map(id=>document.querySelector('button[data-later="'+id+'"]')?.getAttribute('aria-pressed'))
+   })});
+  },[key,a,b])));
+  const snapshots=()=>Promise.all(pages.map(page=>page.evaluate(([k,x,y])=>({
+   raw:localStorage.getItem(k),visible:document.visibilityState,focused:document.hasFocus(),
+   pressed:[x,y].map(id=>document.querySelector('button[data-later="'+id+'"]')?.getAttribute('aria-pressed')),
+   writes:laterTestWrites.slice(),events:laterSyncEvents.slice()
+  }),[key,a,b])));
+  // Check BOTH raw stores and all four buttons, plus exact successful writes
+  // and their trusted peer events. Neither a late self-refresh nor a correct
+  // final raw value alone can substitute for cross-document notification.
+  async function checkStage(before,wanted,writeCount){
+   const fresh=await t.waitFor(async()=>{
+    const now=await snapshots(),delta=now.map((v,i)=>v.writes.slice(before[i].writes.length));
+    const ev=now.map((v,i)=>v.events.slice(before[i].events.length));
+    for(const v of now){
+     assert.deepEqual(JSON.parse(v.raw).sort(),wanted);
+     assert.deepEqual(v.pressed,[a,b].map(id=>String(wanted.includes(id))));
+    }
+    assert.equal(delta.flat().length,writeCount,'one real write per changed intent, no writes for a no-op');
+    for(let i=0;i<2;i++){
+     assert.deepEqual(ev[i].map(e=>[e.trusted,e.local,e.source,e.value]),delta[1-i].map(w=>[true,true,pages[1-i].url(),w[2]??null]));
+     for(const w of delta[i])assert.deepEqual(w.slice(0,2),['setItem',key]);
+    }
+    // In a two-add transaction, event.oldValue is null for the first
+    // write and the first writer's exact bytes for the second (either order).
+    const transitions=ev.flat().map(e=>[e.old,e.value]);
+    let raw=before[0].raw;assert.equal(raw,before[1].raw);
+    for(let i=0;i<writeCount;i++){const n=transitions.findIndex(v=>v[0]===raw);assert.notEqual(n,-1);raw=transitions.splice(n,1)[0][1]}
+    assert.deepEqual(transitions,[]);assert.equal(raw,now[0].raw);assert.equal(raw,now[1].raw);
+    return now;
+   },{timeout:8000,interval:40});
+   return fresh;
+  }
   async function gate(){
    await p.evaluate(k=>new Promise(held=>{navigator.locks.request(k,()=>new Promise(done=>{window.unlockLater=done;held()}))}),key);
   }
@@ -143,17 +187,40 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    await gate();
    try{
     await Promise.all([button(p,x).click(),button(q,y).click()]);
-    await p.waitForFunction(async k=>(await navigator.locks.query()).pending.filter(l=>l.name===k).length===2,key);
+    // Await the *resolved* lock snapshot in Node. A Promise object, even
+    // one resolving false, is not proof of two genuine queued user intents.
+    const ix=queue.push(null)-1;
+    await t.waitFor(async()=>{
+     const s=await p.evaluate(async k=>{
+      const {held,pending}=await navigator.locks.query();
+      return [held,pending].map(rows=>rows.filter(l=>l.name===k).map(l=>({client:l.clientId,mode:l.mode})));
+     },key);
+     queue[ix]=s; // keep the last unresolved snapshot in the failure report
+     assert.equal(s[0].length,1);assert.equal(s[1].length,2);
+     assert.ok(s.flat().every(l=>l.mode==='exclusive'&&l.client));
+     assert.equal(new Set(s[1].map(l=>l.client)).size,2);
+     assert.ok(s[1].some(l=>l.client===s[0][0].client));
+    },{timeout:8000,interval:40});
    }finally{await p.evaluate(()=>window.unlockLater())}
   }
-  await queued(a,b);await state(p,b,true);await state(q,a,true);
-  assert.deepEqual(JSON.parse(await stored(p)).sort(),[a,b]);await queued(a,a);await state(q,a,false);await state(p,a,false);
-  assert.deepEqual(JSON.parse(await stored(q)),[b]);
-  await press(q,q.locator('[data-nav=later]'),'Enter');await focused(q,'#laterHeading');await link(q,b).focus();await focused(q,'#laterEntries a.post[href="#post/z21-b"]');
-  await button(p,a).click();await link(q,a).waitFor();await focused(q,'a.post[href="#post/z21-b"]');
-  await button(p,b).click();await link(q,b).waitFor({state:'detached'});
-  assert.ok(await q.evaluate(()=>!!document.activeElement.closest('#laterEntries,#laterHeading')));
-  await f.sameStores(q);f.quiet();
+  try{
+   const empty=await snapshots();
+   await queued(a,b);await state(p,b,true);await state(q,a,true);
+   assert.deepEqual(JSON.parse(await stored(p)).sort(),[a,b]);
+   const both=await checkStage(empty,[a,b],2);
+   await queued(a,a);await state(q,a,false);await state(p,a,false);
+   assert.deepEqual(JSON.parse(await stored(q)),[b]);
+   const one=await checkStage(both,[b],1);
+   await queued(a,a);const restored=await checkStage(one,[a,b],1); // same-ID add
+   await queued(a,a);await checkStage(restored,[b],1); // back to original shelf fixture
+   await press(q,q.locator('[data-nav=later]'),'Enter');await focused(q,'#laterHeading');await link(q,b).focus();await focused(q,'#laterEntries a.post[href="#post/z21-b"]');
+   await button(p,a).click();await link(q,a).waitFor();await focused(q,'a.post[href="#post/z21-b"]');
+   await button(p,b).click();await link(q,b).waitFor({state:'detached'});
+   assert.ok(await q.evaluate(()=>!!document.activeElement.closest('#laterEntries,#laterHeading')));
+   await f.sameStores(p);await f.sameStores(q);f.quiet();
+  }catch(error){
+   t.diagnostic(JSON.stringify({queue,locks:await p.evaluate(()=>navigator.locks.query()),pages:await snapshots()}));throw error;
+  }
  });
  for(const mode of ['malformed','wrong shape','read blocked','quota','no lock'])test('read later: '+mode+' protects stored bytes; public article remains readable',async t=>{
   const a=pub[0].id,b=pub[1].id,saved=mode==='malformed'?'[bad':mode==='wrong shape'?'{"unexpected":true}':JSON.stringify([b]);
