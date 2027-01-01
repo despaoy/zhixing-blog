@@ -14,7 +14,7 @@ const DRAFT_KEY="zx-drafts";
 // Keep one file budget for both directions. Legacy indented arrays still import.
 const NOTE_BACKUP_MIB=32;
 const MAX_NOTE_BACKUP_BYTES=NOTE_BACKUP_MIB*1024*1024;
-let drafts=[],draftLoadFailed=false,activeEditor=null,category="全部",query="";
+let drafts=[],draftLoadFailed=false,activeEditor=null,category="全部",query="",tag="";
 
 // Keep malformed or unreadable storage untouched. Sample articles remain
 // available, with a visible recovery action for the original stored value.
@@ -261,14 +261,14 @@ function renderDraftManager(){
 // explicitly private search and archive; publication drafts live in another store.
 const isNotebook=page=>page==="notebook"||page==="notearchive";
 const listPages=["home","articles","notebook"];
-const scopes={public:{category:"全部",query:""},private:{category:"全部",query:""}};
+const scopes={public:{category:"全部",query:"",tag:""},private:{category:"全部",query:"",tag:""}};
 let listScope="public",studioController=null;
 function archivePage(records,personal){
  const label=personal?"私人笔记归档":"文章归档";
  return `<section class="page"><h2>${label}</h2><p class="muted">${personal?'仅当前浏览器可见。 <a class="back" href="#notebook">返回私人笔记</a>':'按时间浏览博客中的文章。'}</p>${[...new Set(records.map(p=>p.date.slice(0,7)))].sort().reverse().map(m=>`<h3>${esc(m.replace("-"," 年 "))} 月</h3><div class="post-list">${records.filter(p=>p.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)).map((p,i)=>post(p,i)).join("")}</div>`).join("")}</section>`;
 }
 function formatDate(d){return d.replaceAll("-",".")}
-function post(p,i,bodyHit=false){return `<a class="post" href="#post/${encodeURIComponent(p.id)}"><div class="post-meta"><span class="entry-no" aria-hidden="true">Nº ${String(i+1).padStart(2,"0")}</span><span class="tag">${esc(p.category)}</span><span>${formatDate(esc(p.date))}</span><span>·</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h3>${esc(p.title)}</h3>${bodyHit?'<p class="body-hit"></p>':'<p>'+esc(p.summary)+'</p>'}<div class="post-footer"><span>阅读全文</span><span>${p.tags.map(t=>"#"+esc(t)).join("　")}</span></div></a>`}
+function post(p,i,bodyHit=false){return `<a class="post" href="#post/${encodeURIComponent(p.id)}"><div class="post-meta"><span class="entry-no" aria-hidden="true">Nº ${String(i+1).padStart(2,"0")}</span><span class="tag">${esc(p.category)}</span><span>${formatDate(esc(p.date))}</span><span>·</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h3>${esc(p.title)}</h3>${bodyHit?'<p class="body-hit"></p>':'<p>'+esc(p.summary)+'</p>'}<div class="post-footer"><span>阅读全文</span><span>${[...recordTags([p])].map(t=>"#"+esc(t)).join("　")}</span></div></a>`}
 // Records are replaced (never edited in place) on storage reload. Weak keys
 // keep the index local to the live catalogue/note, not persistent or global by ID.
 const searchIndexes=new WeakMap();
@@ -341,10 +341,42 @@ function appendBodyHit(node,p,entry,offset,length){
  mark.textContent=s.slice(start,stop);
  node.append((left?"…":"")+s.slice(left,start),mark,s.slice(stop,right)+(right<s.length?"…":""));
 }
+// Scope first, then filter. Neither the tag vocabulary nor hits consult the other
+// collection. Legacy tags stay exact (incl. case/spaces); blank labels aren't controls.
+const listRecords=()=>listScope==="private"?drafts:initial;
+function recordTags(records){
+ const tags=new Set();
+ for(const record of records)for(const label of record.tags)if(label.trim())tags.add(label);
+ return tags;
+}
+function refreshTagOptions(){
+ const select=document.getElementById("tagFilter"),options=recordTags(listRecords());
+ select.innerHTML="";
+ function append(value,text){
+  const option=document.createElement("option");option.value=value;option.textContent=text;select.append(option);
+ }
+ append("","全部标签");
+ for(const label of options)append(label,"#"+label);
+ // A cross-tab deletion must not silently broaden a user's active search.
+ if(tag&&!options.has(tag))append(tag,"已无记录：#"+tag);
+ select.value=tag;
+}
+function mountList(){
+ el.innerHTML=listPage(view.page==="home",isNotebook(view.page));
+ const search=document.getElementById("search"),select=document.getElementById("tagFilter");
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderList()});
+ search.value=query;search.oninput=()=>{query=search.value;renderList()};
+ refreshTagOptions();select.onchange=()=>{tag=select.value;renderList()};
+ document.getElementById("clearFilters").onclick=()=>{
+  category="全部";query="";tag="";search.value="";refreshTagOptions();renderList();search.focus();
+ };
+ renderList();
+}
 function renderList(){
  const target=document.getElementById("posts");if(!target)return;
  const needle=query.toLowerCase(),cards=[],hits=[];
- for(const p of (listScope==="private"?drafts:initial)){
+ for(const p of listRecords()){
+  if(tag&&!p.tags.includes(tag))continue;
   if(category!=="全部"&&!(category==="本地笔记"?p.local:p.category===category))continue;
   let bodyHit=false;
   if(needle){
@@ -355,7 +387,7 @@ function renderList(){
   }
   cards.push(post(p,cards.length,bodyHit));
  }
- target.innerHTML=cards.length?cards.join(""):'<div class="empty">没有找到匹配的文章，试试其他关键词。</div>';
+ target.innerHTML=cards.length?cards.join(""):'<div class="empty">没有找到匹配的'+(listScope==="private"?"笔记":"文章")+'。试试其他标签、分类或关键词，也可以清空筛选。</div>';
  // Snippet/source/query text is never parsed as HTML or Markdown.
  if(hits.length)target.querySelectorAll(".body-hit").forEach((node,i)=>{
   const {p,entry,offset}=hits[i];appendBodyHit(node,p,entry,offset,needle.length);
@@ -365,7 +397,7 @@ function renderList(){
 }
 // Original sticker drawing, inline so the cover does not need another request.
 const nightScout=`<svg viewBox="0 0 136 112" aria-hidden="true" focusable="false" class="scout"><g stroke="#443451" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fdf4db" d="M32 21 31 5l18 12q15-5 33 1L99 5l-1 23q10 13 4 32-5 17-24 19l7 16-39 3 4-16Q21 80 21 57q-2-21 11-36Z"/><path fill="#eda3a9" stroke="none" d="m35 14 0 10 8-5Zm57 1-8 6 8 3Z"/><path fill="none" d="M37 45q5-6 10 0m15-3q4-6 9-1m-20 9q4 6 8-1"/><path fill="#ebaabc" stroke="none" d="M32 50q5-4 10 0-5 5-10 0Zm34-2q5-4 10 0-5 5-10 0Z"/><path fill="#849ebe" d="m36 72 52-7 2 8-20 5 16 12-10 6-16-15-18 2Z"/><path fill="#fac663" d="m112 25 2 5 6 1-5 4 1 5-5-3-5 2 1-6-4-3 6-1Z"/></g></svg>`;
-function listPage(home,personal=false){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${personal?"我的私人笔记":home?"最近文章":"全部文章"}</h2><span id="count"></span></div></div>${personal?'<p class="note-help">仅保存在当前浏览器，不进入文章目录、草稿箱或公开归档。</p><div class="studio-actions"><a class="primary" href="#write">写私人笔记</a><a class="smallbutton" href="#notearchive">私人归档</a></div>':""}<div class="filters"><div class="chips">${categories.slice(0,-1).map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><input class="search" id="search" type="search" placeholder="${personal?"搜索私人笔记":"搜索文章"}…" aria-label="${personal?"搜索私人笔记":"搜索文章"}"></div><div id="posts" class="post-list"></div></section>`}
+function listPage(home,personal=false){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${personal?"我的私人笔记":home?"最近文章":"全部文章"}</h2><span id="count" role="status" aria-atomic="true"></span></div></div>${personal?'<p class="note-help">仅保存在当前浏览器，不进入文章目录、草稿箱或公开归档。</p><div class="studio-actions"><a class="primary" href="#write">写私人笔记</a><a class="smallbutton" href="#notearchive">私人归档</a></div>':""}<div class="filters"><div class="chips">${categories.slice(0,-1).map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><div class="topic-filters"><label for="tagFilter">标签</label><select id="tagFilter"></select><input class="search" id="search" type="search" placeholder="${personal?"搜索私人笔记":"搜索文章"}…" aria-label="${personal?"搜索私人笔记":"搜索文章"}"><button type="button" class="smallbutton" id="clearFilters">清空筛选</button></div></div><div id="posts" class="post-list"></div></section>`}
 // Only the vetted local renderer may produce HTML. Missing assets or any
 // whole-note rendering error leave a visible text-only view, never a write.
 function showRenderStatus(target,text){
@@ -432,7 +464,23 @@ function guardEditorExit(form,atRisk,withdraw,discard){
 // Per-history-entry reading positions live only in this tab. History receives an
 // opaque token, never notes, form content, filters or titles. New visits start fresh.
 const visitCache=new Map();
-let view=null,sequence=0,openedCard=null;
+let view=null,sequence=0,openedCard=null,topicJump=null;
+// The actual button value is only in this document. Its destination is always
+// an unparameterized scoped list; it never writes a tag into the URL/history.
+function mountReadingTopics(record){
+ const target=document.getElementById("readingTopics"),labels=recordTags([record]);
+ if(!labels.size)return;
+ const hint=document.createElement("span");
+ hint.textContent=record.local?"查看全部同标签笔记：":"查看全部同标签文章：";target.append(hint);
+ for(const label of labels){
+  const b=document.createElement("button");b.type="button";b.className="topic-button";b.value=label;b.textContent="#"+label;
+  b.onclick=()=>{
+   const to=record.local?"#notebook":"#articles";
+   topicJump={from:view.key,to,tag:label};location.hash=to;
+  };
+  target.append(b);
+ }
+}
 window.addEventListener("click",e=>{
  const a=e.target?.closest?.('a[href^="#"]');
  openedCard=a&&view&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey?
@@ -451,7 +499,7 @@ function visitKey(){
 function rememberView(){
  if(!view)return;
  view.y=window.scrollY||0;
- if(listPages.includes(view.page)){view.category=category;view.query=query;scopes[listScope]={category,query}}
+ if(listPages.includes(view.page)){view.category=category;view.query=query;view.tag=tag;scopes[listScope]={category,query,tag}}
  studioController?.dispose?.();
  if(studioController?.snapshot)view.articleInput=studioController.snapshot();
  if(activeEditor)view.unsaved=activeEditor.snapshot();
@@ -557,7 +605,12 @@ function route(refresh=false){
  else reloadDrafts();
  if(listPages.includes(page)){
   listScope=isNotebook(page)?"private":"public";
-  ({category,query}=scopes[listScope]);
+  ({category,query,tag}=scopes[listScope]);
+  if(known){category=view.category??category;query=view.query??query;tag=view.tag??tag}
+  else if(topicJump&&topicJump.from===previous?.key&&topicJump.to===hash&&previous.page==="post"){
+   // A reader asks for ALL peers, not the subset hidden by an earlier query.
+   category="全部";query="";tag=topicJump.tag;view.topicOrigin=previous.key;view.sourceTag=tag;
+  }
  }
  // A repeated URL inside a burst is not proof of adjacency. Native indexes
  // verify it when available; older engines recognize a normal card activation.
@@ -573,7 +626,7 @@ function route(refresh=false){
   // A pointer click doesn't always focus links on every platform.
   previous.card="#post/"+encodeURIComponent(id??"");
  }
- if(known&&listPages.includes(page)){category=view.category??category;query=view.query??query}
+ topicJump=null;
  // Studio criteria stay in the tab's visit cache, never in URLs or history.state.
  const fromPrevious=adjacent&&(!refresh?.oldURL||eventHash(refresh.oldURL)===previous?.hash);
  if(!known&&page==="compose"){
@@ -598,9 +651,9 @@ function route(refresh=false){
   if(selected)a.setAttribute("aria-current",page==="post"?"location":"page");
   else a.removeAttribute("aria-current");
  });
-if(listPages.includes(page)){el.innerHTML=listPage(page==="home",isNotebook(page));document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderList()});let s=document.getElementById("search");s.value=query;s.oninput=()=>{query=s.value;renderList()};renderList()}
-else if(page==="post"){let p=initial.find(x=>x.id===id)||drafts.find(x=>x.id===id);el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="muted">${p.tags.map(t=>"#"+esc(t)).join("　")}</div></header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
-  showNoteBody(document.getElementById("articleBody"),p.body,true);
+if(listPages.includes(page)){mountList()}
+else if(page==="post"){let p=initial.find(x=>x.id===id)||drafts.find(x=>x.id===id);el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="reading-topics" id="readingTopics"></div></header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
+  mountReadingTopics(p);showNoteBody(document.getElementById("articleBody"),p.body,true);
   if(originView&&historyAPI)document.querySelectorAll("[data-return]").forEach(a=>a.onclick=e=>{
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    e.preventDefault();historyAPI.back();
@@ -734,7 +787,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
    document.getElementById("saveStatus").textContent="本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。";
    const check=document.getElementById("checkNote");check.href="#post/"+encodeURIComponent(p.id);check.hidden=false;
    submit.textContent="保存本地笔记";controls.forEach(control=>control.disabled=false);renderDraftManager();
-  }else if(saved){disposed=true;exit.stop();delete editorVisit.unsaved;category="全部";query="";location.hash="post/"+encodeURIComponent(written.id)}
+  }else if(saved){disposed=true;exit.stop();delete editorVisit.unsaved;category="全部";query="";tag="";location.hash="post/"+encodeURIComponent(written.id)}
   else{pendingSave=null;exit.sync();submit.textContent="保存本地笔记";document.getElementById("saveStatus").textContent="未保存，输入仍保留。请查看上方提示后重试。";controls.forEach(control=>control.disabled=false);renderDraftManager()}
  };
  }}
@@ -744,11 +797,17 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  const returnNotice=listReturnNotice(previous,neighbor,directClick);
  if(previous&&refresh!==true){
   const card=(known||page==="studio")&&view.card&&[...document.querySelectorAll(".post")].find(a=>a.getAttribute("href")===view.card);
-  const focusTarget=returnNotice||card||el.querySelector(".article-title, h2");
-  if(focusTarget){if(!card)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
+  const fromTopic=page==="post"&&previous.topicOrigin===view.key&&
+   [...document.querySelectorAll(".topic-button")].find(b=>b.value===previous.sourceTag);
+  const control=card||fromTopic||(view.topicOrigin&&document.getElementById("tagFilter"));
+  const focusTarget=returnNotice||control||el.querySelector(".article-title, h2");
+  if(focusTarget){if(!control)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
  }
  if(returnNotice&&previous!==view)returnNotice.scrollIntoView({block:"nearest"});
- else window.scrollTo(0,view.y);
+ else {
+  window.scrollTo(0,view.y);
+  if(!known&&view.topicOrigin)document.getElementById("tagFilter").scrollIntoView({block:"nearest"});
+ }
 }
 let theme="light";try{theme=localStorage.getItem("zx-theme")||"light"}catch{};function setTheme(t){theme=t;document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("zx-theme",t)}catch{}}setTheme(theme);document.getElementById("theme").onclick=()=>setTheme(theme==="dark"?"light":"dark");window.addEventListener("hashchange",route);
 // A traversal between two visited entries with the SAME hash fires popstate
@@ -764,7 +823,7 @@ window.addEventListener("storage",event=>{
  }
  if(event.key!==DRAFT_KEY&&event.key!==null)return;
  if(!activeEditor){
-  if(document.getElementById("posts")){reloadDrafts();renderList()}
+  if(document.getElementById("posts")){reloadDrafts();if(listScope==="private"){refreshTagOptions();renderList()}}
   else route(true);
   return;
  }

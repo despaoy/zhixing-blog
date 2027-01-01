@@ -107,3 +107,11 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .post .body-hit{overflow-wrap:anywhere;white-space:normal}
 .body-hit .hit-label{display:inline-block;color:var(--print);font-size:.82em;font-weight:700}
 .body-hit mark{color:var(--ink);background:var(--mint);text-decoration:underline;text-underline-offset:.14em}
+/* Tag vocabulary belongs to the current shelf. Keep even long imported labels
+   within the narrow paper sheet and offer ordinary tab/arrow-key controls. */
+.topic-filters,.reading-topics{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0;max-width:100%}
+.topic-filters label,.reading-topics>span{color:var(--pencil);font-size:14px}
+.topic-filters select,.topic-button{min-width:0;max-width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;font:inherit}
+.topic-filters select{width:10em;padding:5px;font-size:14px}
+.topic-button{padding:4px 9px;line-height:1.4;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.topic-button:hover{border-color:var(--ink);background:var(--soft)}

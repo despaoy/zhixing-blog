@@ -861,3 +861,4 @@ require('./article-markdown.browser-cases.cjs')({test,assert,getBrowser:()=>brow
 require('./article-markdown-import.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 require('./reading-chapters.browser-cases.cjs')({test,assert,isolated,go,note,read,seed});
 require('./search-context.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,go,note,read});
+require('./topic-filter.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
