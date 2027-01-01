@@ -115,3 +115,11 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .topic-filters select{width:10em;padding:5px;font-size:14px}
 .topic-button{padding:4px 9px;line-height:1.4;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .topic-button:hover{border-color:var(--ink);background:var(--soft)}
+
+/* The whole original card remains a link; its local bookmark is a sibling,
+   never a nested interactive element or an overlay over the reading link. */
+.public-post{display:flex;flex-direction:column;min-width:0;border:1px solid var(--rule);border-inline-start:5px solid var(--card-edge,var(--mint));border-radius:3px 12px 3px 3px;background:var(--surface);box-shadow:1px 2px 0 var(--rule)}
+.public-post:nth-child(3n+2){--card-edge:var(--tape)}.public-post:nth-child(3n){--card-edge:var(--print)}
+.public-post .post{flex:1;border:0!important;box-shadow:none}.public-post .post:hover{transform:none;background:var(--soft)}
+.public-post .later-toggle{align-self:flex-start;margin:0 0 12px 14px}.later-toggle[aria-pressed=true]{color:var(--ink);background:var(--mint)}
+.later-status:empty{margin:0}.later-status:not(:empty){padding-block:.4rem}

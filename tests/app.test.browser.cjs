@@ -622,6 +622,15 @@ for (const width of [320, 1280]) {
     await page.locator('article .back').click(); // the visible, in-page return action
     await page.waitForFunction(() => document.activeElement?.getAttribute('href') === '#post/entry-12');
     assert.equal(await page.evaluate(() => scrollY),originY);
+    // #21: the restored article link has one additional, independent
+    // keyboard stop for its own bookmark before the next article link.
+    await page.keyboard.press('Tab');
+    assert.deepEqual(await page.evaluate(() => ({
+      tag: document.activeElement.tagName,
+      id: document.activeElement.getAttribute('data-later'),
+      pressed: document.activeElement.getAttribute('aria-pressed'),
+      sibling: document.activeElement.previousElementSibling?.getAttribute('href')
+    })), {tag:'BUTTON',id:'entry-12',pressed:'false',sibling:'#post/entry-12'});
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '#post/entry-13');
   });
@@ -862,3 +871,5 @@ require('./article-markdown-import.browser-cases.cjs')({test,assert,getBrowser:(
 require('./reading-chapters.browser-cases.cjs')({test,assert,isolated,go,note,read,seed});
 require('./search-context.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,go,note,read});
 require('./topic-filter.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
+
+require('./read-later.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
