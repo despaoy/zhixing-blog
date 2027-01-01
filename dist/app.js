@@ -658,6 +658,7 @@ function mountList(){
  const search=document.getElementById("search"),select=document.getElementById("tagFilter");
  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderList()});
  search.value=query;search.oninput=()=>{query=search.value;renderList()};
+ if(view.page==="notebook")mountExcerptReview();
  refreshTagOptions();select.onchange=()=>{tag=select.value;renderList()};
  document.getElementById("clearFilters").onclick=()=>{
   category="全部";query="";tag="";search.value="";refreshTagOptions();renderList();search.focus();
@@ -689,7 +690,7 @@ function renderList(){
 }
 // Original sticker drawing, inline so the cover does not need another request.
 const nightScout=`<svg viewBox="0 0 136 112" aria-hidden="true" focusable="false" class="scout"><g stroke="#443451" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fdf4db" d="M32 21 31 5l18 12q15-5 33 1L99 5l-1 23q10 13 4 32-5 17-24 19l7 16-39 3 4-16Q21 80 21 57q-2-21 11-36Z"/><path fill="#eda3a9" stroke="none" d="m35 14 0 10 8-5Zm57 1-8 6 8 3Z"/><path fill="none" d="M37 45q5-6 10 0m15-3q4-6 9-1m-20 9q4 6 8-1"/><path fill="#ebaabc" stroke="none" d="M32 50q5-4 10 0-5 5-10 0Zm34-2q5-4 10 0-5 5-10 0Z"/><path fill="#849ebe" d="m36 72 52-7 2 8-20 5 16 12-10 6-16-15-18 2Z"/><path fill="#fac663" d="m112 25 2 5 6 1-5 4 1 5-5-3-5 2 1-6-4-3 6-1Z"/></g></svg>`;
-function listPage(home,personal=false){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${personal?"我的私人笔记":home?"最近文章":"全部文章"}</h2><span id="count" role="status" aria-atomic="true"></span></div></div>${personal?'<p class="note-help">仅保存在当前浏览器，不进入文章目录、草稿箱或公开归档。</p><div class="studio-actions"><a class="primary" href="#write">写私人笔记</a><a class="smallbutton" href="#notearchive">私人归档</a></div>':laterStatus}<div class="filters"><div class="chips">${categories.slice(0,-1).map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><div class="topic-filters"><label for="tagFilter">标签</label><select id="tagFilter"></select><input class="search" id="search" type="search" placeholder="${personal?"搜索私人笔记":"搜索文章"}…" aria-label="${personal?"搜索私人笔记":"搜索文章"}"><button type="button" class="smallbutton" id="clearFilters">清空筛选</button></div></div><div id="posts" class="post-list"></div></section>`}
+function listPage(home,personal=false){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${personal?"我的私人笔记":home?"最近文章":"全部文章"}</h2><span id="count" role="status" aria-atomic="true"></span></div></div>${personal?'<p class="note-help">仅保存在当前浏览器，不进入文章目录、草稿箱或公开归档。</p><div class="studio-actions"><a class="primary" href="#write">写私人笔记</a><a class="smallbutton" href="#notearchive">私人归档</a></div>'+excerptReviewMarkup:laterStatus}<div class="filters"><div class="chips">${categories.slice(0,-1).map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><div class="topic-filters"><label for="tagFilter">标签</label><select id="tagFilter"></select><input class="search" id="search" type="search" placeholder="${personal?"搜索私人笔记":"搜索文章"}…" aria-label="${personal?"搜索私人笔记":"搜索文章"}"><button type="button" class="smallbutton" id="clearFilters">清空筛选</button></div></div><div id="posts" class="post-list"></div></section>`}
 // Only the vetted local renderer may produce HTML. Missing assets or any
 // whole-note rendering error leave a visible text-only view, never a write.
 function showRenderStatus(target,text){
@@ -766,15 +767,111 @@ function literalExcerpt(record){
  return x?.v===1 && ["articleId","title","text"].every(k=>typeof x[k]==="string"&&x[k].length>0&&x[k].length<=MAX_NOTE_BACKUP_BYTES)
    && !Array.isArray(x)?x:null;
 }
+// A quote with readable text but incomplete provenance is still useful. Never
+// interpret a future schema or guess its source from title, URL or note ID.
+function reviewExcerpt(note){
+ const x=note?.excerpt;
+ if(!x||Array.isArray(x)||typeof x!=="object"||typeof x.text!=="string"||!x.text)return null;
+ return {text:x.text,title:typeof x.title==="string"?x.title:"",source:literalExcerpt(note)?.articleId??null};
+}
+const excerptReviewMarkup=`<details id="excerptReview" class="excerpt-review"><summary>按来源回顾摘录</summary>
+ <p class="note-help">按摘录时保存的文章标识归组，不受下方笔记筛选影响。这里只回顾，不修改笔记。</p>
+ <label for="excerptSource">来源文章</label><select id="excerptSource"></select>
+ <p id="excerptGroupStatus" role="status" aria-atomic="true"></p><div id="excerptSourceInfo"></div><div id="excerptPages" hidden><label for="excerptPage">摘录分页</label><select id="excerptPage"></select></div><div id="excerptReviewRows"></div></details>`;
+function mountExcerptReview(){
+ const box=document.getElementById("excerptReview"),pick=document.getElementById("excerptSource");
+ const status=document.getElementById("excerptGroupStatus"),info=document.getElementById("excerptSourceInfo"),rows=document.getElementById("excerptReviewRows");
+ const visit=view,make=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+ const pages=document.getElementById("excerptPages"),pagePick=document.getElementById("excerptPage"),pageSize=12;
+ let groups=[];
+ const live=()=>box.isConnected&&view===visit&&view.page==="notebook"&&location.hash===visit.hash;
+ function show(){
+  const group=groups.find(g=>g.key===visit.reviewKey);
+  const wasLink=info.contains(document.activeElement);
+  info.replaceChildren();rows.replaceChildren();
+  const nPages=Math.ceil((group?.notes.length||0)/pageSize);
+  const page=Math.min(visit.reviewPage||0,Math.max(0,nPages-1));
+  visit.reviewPage=page;pages.hidden=nPages<=1;pagePick.replaceChildren();
+  if(nPages>1){
+   for(let i=0;i<nPages;i++)pagePick.add(new Option("第 "+(i+1)+" 页",String(i)));
+   pagePick.value=String(page);
+  }
+  status.textContent=draftLoadFailed?"暂时无法读取私人笔记。":group?`共 ${group.notes.length} 条摘录`:visit.reviewKey?"该来源已无可回顾的摘录。":groups.length?"请选择一篇来源文章。":"还没有可回顾的摘录。";
+  if(group){
+   if(group.article){
+    const link=make("a","阅读原文："+group.article.title);
+    link.id="excerptOriginal";link.href="#post/"+encodeURIComponent(group.article.id);info.append(link);
+   }else info.textContent="来源无法核对，已保留摘录原文；不会跳转到其他文章。";
+   const fragment=document.createDocumentFragment();
+   for(const {note,x} of group.notes.slice(page*pageSize,(page+1)*pageSize)){
+    const row=make("section","","excerpt-review-row");
+    row.append(make("h4",note.title||"未命名笔记"),make("p",note.date+" · 摘录时篇名："+(x.title||"未记录"),"note-help"));
+    const content=host=>host.append(make("b","原文摘录"),make("blockquote",x.text),
+     make("b","我的想法"),make("p",note.body||"尚未填写想法。","excerpt-thought"));
+    if(x.text.length+note.body.length<=32768)content(row);
+    else {
+     const full=make("details","","excerpt-full"),body=make("div","");
+     full.append(make("summary","长摘录：展开全文与想法"),body);row.append(full);
+     full.ontoggle=()=>{if(!live()||!full.isConnected)return;if(full.open){if(!body.hasChildNodes())content(body)}else body.replaceChildren()};
+    }
+    fragment.append(row);
+   }
+   rows.append(fragment);
+  }
+  if(wasLink)(document.getElementById("excerptOriginal")||pick).focus({preventScroll:true});
+ }
+ function refresh(){
+  if(!live()||!box.open)return;
+  const map=new Map();
+  // Long imported labels must not fill a native menu. Original titles/text
+  // remain intact in the private row; menu ordinals also distinguish duplicates.
+  const short=s=>s.length<=80?s:s.slice(0,48)+"…"+s.slice(-24);
+  for(const note of drafts){
+   const x=reviewExcerpt(note);if(!x)continue;
+   // Keep even title-identical unverified entries separate when the saved
+   // source key itself is missing; note identity is not an article identifier.
+   const key=x.source===null?"note:"+note.id:"source:"+x.source;
+   if(!map.has(key)){
+    const article=x.source!==null?publicArticles.get(x.source):null;
+    const label=article?short(article.title)+" · "+short(article.id):x.source!==null?short(x.title||"未记录篇名")+" · "+short(x.source)+"（来源待核对）":
+      short(x.title||"未记录篇名")+" · 来源不完整（单条笔记："+short(note.title||"未命名")+"）";
+    map.set(key,{key,article,label,notes:[]});
+   }
+   map.get(key).notes.push({note,x});
+  }
+  groups=[...map.values()];
+  pick.replaceChildren(new Option("选择来源文章",""));
+  for(const [i,g] of groups.entries())pick.add(new Option((i+1)+". "+g.label+" · "+g.notes.length+" 条",String(i)));
+  const chosen=groups.findIndex(g=>g.key===visit.reviewKey);
+  if(chosen>=0)pick.value=String(chosen);
+  else if(visit.reviewKey){pick.add(new Option("原先选择的来源（已无摘录）","missing"));pick.value="missing"}
+  show();
+ }
+ pick.onchange=()=>{
+  if(!live()||!box.open)return;
+  if(pick.value==="missing")return;
+  visit.reviewPage=0;visit.reviewKey=(pick.value!==""&&groups[Number(pick.value)]?.key)||null;show();
+ };
+ pagePick.onchange=()=>{if(live()&&box.open&&!pages.hidden){visit.reviewPage=Number(pagePick.value);show()}};
+ box.ontoggle=()=>{
+  if(!live())return;
+  visit.reviewOpen=box.open;
+  if(box.open)refresh();
+  else {groups=[];pick.replaceChildren();pages.hidden=true;pagePick.replaceChildren();rows.replaceChildren();info.replaceChildren();status.textContent=""}
+ };
+ box.refresh=refresh;
+ if(visit.reviewOpen){box.open=true;refresh()}
+}
 function mountExcerpt(before,x,goBack){
  if(!x)return;
  const box=document.createElement("aside"),label=document.createElement("strong"),q=document.createElement("blockquote"),source=document.createElement("div");
  box.className="note-excerpt";label.textContent="原文摘录";q.textContent=x.text;source.append("出处：");
- const article=publicArticles.get(x.articleId);
+ const article=publicArticles.get(x.source);
  if(article){
   const a=document.createElement("a");a.href="#post/"+encodeURIComponent(article.id);a.textContent=article.title;source.append(a);
+  if(x.title!==article.title)source.append("（摘录时篇名："+x.title+"）");
   if(goBack)a.onclick=e=>{if(e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&goBack())e.preventDefault()};
- }else source.append(x.title+"（原文已不在公开目录）");
+ }else source.append((x.title||"未记录篇名")+"（来源无法核对，原文已不在公开目录或来源记录不完整）");
  box.append(label,q,source);before.before(box);
 }
 // The only transfer is between this live public visit and one newly-created
@@ -1063,7 +1160,7 @@ else if(page==="later"){el.innerHTML=`<section class="list-wrap"><div class="sec
 else if(page==="post"){let p=publicArticles.get(id)||(readNotes&&drafts.find(x=>x.id===id));el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="reading-topics" id="readingTopics"></div>${p.local?"":laterButton(p)+laterStatus}</header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
   const body=document.getElementById("articleBody");
   mountReadingTopics(p);sectionTarget=showNoteBody(body,p.body,true,publicArticles.get(id));
-  if(p.local)mountExcerpt(body,literalExcerpt(p));
+  if(p.local)mountExcerpt(body,reviewExcerpt(p));
   readerControls=globalThis.ZXChapters?.mountAppearance?.(body,publicArticles.get(id)===p?text=>startExcerpt(p,text):null);
   if(originView&&historyAPI)document.querySelectorAll("[data-return]").forEach(a=>a.onclick=e=>{
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1102,7 +1199,7 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
  if(existing)categoryField.value=p.category;
  if(excerpt){
   const label=document.querySelector('label[for="body"]'),body=document.getElementById("body");
-  const sourceVisit=view;mountExcerpt(label,excerpt,travel?()=>returnExcerpt(sourceVisit):null);
+  const sourceVisit=view;mountExcerpt(label,reviewExcerpt(p),travel?()=>returnExcerpt(sourceVisit):null);
   label.textContent="我的想法（可选）";body.required=false;
   body.placeholder="补充你的想法，或只保留原文摘录…";
   if(!p.id)document.getElementById("title").value=excerpt.title.slice(0,splitPair(excerpt.title,100)?99:100);
@@ -1245,7 +1342,9 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   const returningToShelf=page==="later"&&previous.origin===view.key;
   const shelfCards=returningToShelf&&!card?document.querySelectorAll("#laterEntries a.post"):[];
   const near=shelfCards[Math.min(view.shelfIndex??0,shelfCards.length-1)];
-  const control=card||near||fromTopic||(view.topicOrigin&&document.getElementById("tagFilter"));
+  const original=page==="notebook"&&known&&view.reviewOpen&&previous.origin===view.key&&document.getElementById("excerptOriginal");
+  const reviewReturn=original&&original.getAttribute("href")===previous.hash?original:null;
+  const control=card||reviewReturn||near||fromTopic||(view.topicOrigin&&document.getElementById("tagFilter"));
   const focusTarget=returnNotice||control||el.querySelector(".article-title, h2");
   if(focusTarget){if(!control)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
   if(returningToShelf&&!card&&focusTarget)
@@ -1306,7 +1405,7 @@ async function refreshNotes(){
  if(!view.noteScoped){reloadDrafts(before);return}
  if(lastNoteSnapshot&&lastNoteSnapshot.raw===(before.stored??before.raw)&&lastNoteSnapshot.error===before.error&&lastNoteSnapshot.cleanup===noteStore.cleanupPending&&sameNotePair(lastNoteSnapshot.pair,before.pair))return;
  if(!activeEditor){
-  if(document.getElementById("posts")){reloadDrafts(before);if(listScope==="private"){refreshTagOptions();renderList()}}
+  if(document.getElementById("posts")){reloadDrafts(before);if(listScope==="private"){refreshTagOptions();renderList();document.getElementById("excerptReview")?.refresh()}}
   else if(view.page==="post"||view.page==="notearchive")route(true);
   else reloadDrafts(before);
   return;

@@ -1058,3 +1058,4 @@ require('./chapter-citations.browser-cases.cjs')({test,assert,getBrowser:()=>bro
 require('./code-copy.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 require('./article-reference-check.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 require('./reading-appearance.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
+require("./excerpt-review.browser-cases.cjs")({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note,selectBackup});

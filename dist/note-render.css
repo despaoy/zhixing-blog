@@ -133,3 +133,16 @@
 .note-excerpt a {text-decoration:underline;color:var(--accent)}
 
 .excerpt-feedback {position:fixed;inset:auto .75rem .5rem auto;z-index:3;border:1px solid var(--rule);border-radius:.5rem;padding:.4rem .8rem;background:var(--paper);color:var(--ink);pointer-events:none}
+/* The notebook owns this local view. Keep quoted Markdown and thoughts literal. */
+.excerpt-review {min-width:0;margin:1rem 0;padding:.65rem .85rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+.excerpt-review summary {font-weight:650;cursor:pointer}
+.excerpt-review summary:focus-visible {outline:3px solid #7aaaff;outline-offset:2px}
+.excerpt-review select {display:block;width:100%;min-width:0;max-width:36rem;border:1px solid var(--rule);border-radius:4px;padding:.4em;background:var(--paper);color:var(--ink)}
+.excerpt-review p,.excerpt-review h4 {margin:.45rem 0}
+#excerptGroupStatus,.excerpt-review-row>b {font-size:.87rem;color:var(--pencil)}
+#excerptSourceInfo a {color:var(--print);text-decoration:underline}
+.excerpt-review-row {min-width:0;margin-top:.85rem;border-top:1px dashed var(--rule);padding-top:.35rem}
+.excerpt-review-row blockquote,.excerpt-thought {white-space:pre-wrap;tab-size:4}
+.excerpt-review-row blockquote {margin:.25rem 0 .65rem;padding:.4rem .75rem;border-inline-start:3px solid var(--mint);background:color-mix(in srgb,var(--mint) 15%,var(--paper))}
+#excerptPages {margin-top:.65rem}
+.excerpt-full {margin:.35rem 0;color:var(--ink)}
