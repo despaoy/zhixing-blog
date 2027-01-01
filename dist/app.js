@@ -758,6 +758,71 @@ function guardEditorExit(form,atRisk,withdraw,discard){
 // opaque token, never notes, form content, filters or titles. New visits start fresh.
 const visitCache=new Map();
 let view=null,sequence=0,openedCard=null,topicJump=null;
+let readerControls=null,excerptTrip=null;
+// A private-note extension, never parsed as Markdown. Unrecognized imports
+// remain untouched and exportable; do not interpret unknown schemas as URLs.
+function literalExcerpt(record){
+ const x=record?.excerpt;
+ return x?.v===1 && ["articleId","title","text"].every(k=>typeof x[k]==="string"&&x[k].length>0&&x[k].length<=MAX_NOTE_BACKUP_BYTES)
+   && !Array.isArray(x)?x:null;
+}
+function mountExcerpt(before,x,goBack){
+ if(!x)return;
+ const box=document.createElement("aside"),label=document.createElement("strong"),q=document.createElement("blockquote"),source=document.createElement("div");
+ box.className="note-excerpt";label.textContent="原文摘录";q.textContent=x.text;source.append("出处：");
+ const article=publicArticles.get(x.articleId);
+ if(article){
+  const a=document.createElement("a");a.href="#post/"+encodeURIComponent(article.id);a.textContent=article.title;source.append(a);
+  if(goBack)a.onclick=e=>{if(e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&goBack())e.preventDefault()};
+ }else source.append(x.title+"（原文已不在公开目录）");
+ box.append(label,q,source);before.before(box);
+}
+// The only transfer is between this live public visit and one newly-created
+// #write entry. No excerpt, title, bookmark or thought enters browser history.
+function startExcerpt(article,text){
+ if(view?.hash!==(location.hash||"#home")||publicArticles.get(article.id)!==article||excerptTrip)return;
+ if(!historyAPI)return "当前浏览器无法保留原阅读位置，未创建笔记。";
+ const nav=window.navigation,entries=nav?.entries(),current=nav?.currentEntry?.index;
+ for(const v of visitCache.values()){
+  if(!v.unsaved&&!v.articleInput)continue;
+  // A new hash truncates the forward branch. Backward drafts stay reachable;
+  // without an entry index, do not guess which way preserves the draft.
+  const owner=entries?.find(e=>e.key===v.entryKey);
+  if(!entries || (owner && owner.index>current))
+   return "尚有未保存的编辑。请先用浏览器历史返回原编辑页，保存或明确取消，再来摘录；原输入未改动。";
+ }
+ // Keep the existing 64-visit bound without evicting the reader or a parked
+ // input to make room for this particular action.
+ if(visitCache.size>=64&&!Array.from(visitCache.values()).some(v=>v!==view&&!v.unsaved&&!v.articleInput))
+  return "标签页中有多处未保存的编辑。请先保存或取消其中一处，再来摘录。";
+ const excerpt={v:1,articleId:article.id,title:article.title,text};
+ if(!literalExcerpt({excerpt}))return "这段选区过大，未创建笔记。请缩短选区再试。";
+ view.excerptMark=readerControls.capture();
+ excerptTrip={from:view.key,excerpt};
+ location.hash="write";
+ excerptTrip.to=nav?.currentEntry?.key;
+ if(!excerptTrip.to){
+  const token=visitSession+"-"+(++sequence);
+  try{historyAPI.replaceState({...historyAPI.state,zxVisit:token},"");excerptTrip.token=token;}
+  catch{excerptTrip=null;} // Never attach selected content to an unverified visit.
+ }
+}
+function returnExcerpt(visit){
+ const origin=visitCache.get(visit.excerptOrigin);
+ if(visit!==view || visit.hash!==(location.hash||"#home"))return false;
+ const nav=window.navigation;
+ const unavailable=()=>{if(view===visit){
+  const status=document.getElementById("saveStatus");
+  if(status)status.textContent=(visit.excerptCommitted?"私人笔记已保存。":"")+"原阅读位置暂不可达；请用浏览器历史返回，不会另开一条历史分支。";
+ }};
+ if(!origin){unavailable();return true;}
+ if(nav && origin.entryKey){
+  if(nav.entries().some(e=>e.key===origin.entryKey&&e.sameDocument)){
+   nav.traverseTo(origin.entryKey).finished.catch(unavailable);
+  }else unavailable();
+ }else historyAPI.back(); // This new editor was opened directly from origin.
+ return true;
+}
 // The actual button value is only in this document. Its destination is always
 // an unparameterized scoped list; it never writes a tag into the URL/history.
 function mountReadingTopics(record){
@@ -784,7 +849,7 @@ const historyAPI=window.history;
 if(historyAPI&&"scrollRestoration" in historyAPI)historyAPI.scrollRestoration="manual";
 function visitKey(){
  const token=historyAPI?.state?.zxVisit;
- if(typeof token==="string"&&visitCache.has(token))return token;
+ if(typeof token==="string"&&(visitCache.has(token)||token===excerptTrip?.token))return token;
  const key=visitSession+"-"+(++sequence);
  try{historyAPI?.replaceState({...historyAPI.state,zxVisit:key},"")}catch{}
  return key;
@@ -850,8 +915,8 @@ function listReturnNotice(previous,neighbor,directClick){
 // A genuine document departure is not an in-page route. A BFCache return
 // must not resurrect any other parked visit after the user has left.
 window.addEventListener("pagehide",()=>{
- clearReturnNotice();
- for(const v of visitCache.values()){delete v.unsaved;delete v.articleInput;delete v.editReturns;delete v.shownReturn}
+ clearReturnNotice();excerptTrip=null;
+ for(const v of visitCache.values()){delete v.excerptOrigin;delete v.excerptCommitted;delete v.excerptMark;delete v.unsaved;delete v.articleInput;delete v.editReturns;delete v.shownReturn}
 });
 // Ignore obsolete hashchange events during fast switches. No transition callback
 // mounts, removes or disables a view. Storage refreshes do not navigate.
@@ -895,8 +960,14 @@ async function route(refresh=false){
  const previous=view;
  if(!detached){
   if(previous)delete previous.laterRestore;
+  if(readerControls&&previous?.excerptMark){
+   const returningEditor=visitCache.get(historyAPI?.state?.zxVisit);
+   if(returningEditor?.excerptOrigin===previous.key)previous.excerptMark=readerControls.capture();
+   else if(!excerptTrip)delete previous.excerptMark;
+  }
   clearReturnNotice();rememberView();
   detached={shelf:previous?.page==="later"?[...document.querySelectorAll("#laterEntries a.post")].map(a=>a.getAttribute("href")):[]};
+  readerControls?.dispose?.();readerControls=null;
   globalThis.ZXChapters?.resetAppearance?.();
   activeEditor=null;studioController=null;
   el.innerHTML='<p class="muted" role="status">正在打开…</p>';showDraftNotice();
@@ -921,11 +992,17 @@ async function route(refresh=false){
  const outgoing=detached;detached=null;
  const key=refresh===true&&view?view.key:visitKey();
  const known=visitCache.get(key);
+ const seedExcerpt=!known && page==="write" && !id && previous && excerptTrip?.from===previous.key &&
+    (excerptTrip.to?excerptTrip.to===navEntry:excerptTrip.token===key)?excerptTrip.excerpt:null;
+ excerptTrip=null;
  const incomingIndex=window.navigation?.currentEntry?.index;
  view=known||{key,hash,y:0,index:incomingIndex};
  view.entryKey=window.navigation?.currentEntry?.key;
  visitCache.set(key,view);
- if(visitCache.size>64)visitCache.delete(visitCache.keys().next().value);
+ if(visitCache.size>64){
+  const old=seedExcerpt?[...visitCache.values()].find(v=>v!==view&&v!==previous&&!v.unsaved&&!v.articleInput):null;
+  visitCache.delete(old?.key??visitCache.keys().next().value);
+ }
  activeEditor=null;
  studioController=null;
  view.page=page;view.noteScoped=readNotes;
@@ -986,7 +1063,8 @@ else if(page==="later"){el.innerHTML=`<section class="list-wrap"><div class="sec
 else if(page==="post"){let p=publicArticles.get(id)||(readNotes&&drafts.find(x=>x.id===id));el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="reading-topics" id="readingTopics"></div>${p.local?"":laterButton(p)+laterStatus}</header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
   const body=document.getElementById("articleBody");
   mountReadingTopics(p);sectionTarget=showNoteBody(body,p.body,true,publicArticles.get(id));
-  globalThis.ZXChapters?.mountAppearance?.(body);
+  if(p.local)mountExcerpt(body,literalExcerpt(p));
+  readerControls=globalThis.ZXChapters?.mountAppearance?.(body,publicArticles.get(id)===p?text=>startExcerpt(p,text):null);
   if(originView&&historyAPI)document.querySelectorAll("[data-return]").forEach(a=>a.onclick=e=>{
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    e.preventDefault();historyAPI.back();
@@ -1007,7 +1085,9 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
  if(id&&!existing){
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
- let p=existing||{};
+ if(seedExcerpt)view.excerptOrigin=previous.key;
+ let p=existing||parked?.base||(seedExcerpt?{excerpt:seedExcerpt}:{});
+ const excerpt=literalExcerpt(p),travel=!!(excerpt&&view.excerptOrigin);
  const singlePage=!hasWebLocks();
  el.innerHTML=`<section class="page editor"><h2 id="noteHeading">${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。刷新或关闭可能丢失输入，手机上不一定会提醒。</div>${singlePage?`<div class="notice" id="singlePageWarning"><strong>私人笔记 · 单页写入模式</strong><p>${draftSinglePage}</p><p>${draftRecoveryHelp}</p></div>`:""}<form id="editor" autocomplete="off"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button>${singlePage?'<button class="smallbutton" type="button" id="keepNoteInput">另存当前输入（TXT）</button>':""}<a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p>${singlePage?'<a id="checkNote" target="_blank" rel="noopener" hidden>在新页核对已保存的版本</a>':""}</form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div>${noteRecoveryMarkup}<label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。按 ID 仅新增，不含壁纸，也不会上传。升级前请先另存各旧页未保存的文字，再刷新所有旧页；此处无法找回从未保存、已被覆盖或已清除且无备份的内容。${singlePage?"单页模式：恢复期间其他页面请勿写入。":""}</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
@@ -1020,6 +1100,18 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   categoryField.append(option);
  }
  if(existing)categoryField.value=p.category;
+ if(excerpt){
+  const label=document.querySelector('label[for="body"]'),body=document.getElementById("body");
+  const sourceVisit=view;mountExcerpt(label,excerpt,travel?()=>returnExcerpt(sourceVisit):null);
+  label.textContent="我的想法（可选）";body.required=false;
+  body.placeholder="补充你的想法，或只保留原文摘录…";
+  if(!p.id)document.getElementById("title").value=excerpt.title.slice(0,splitPair(excerpt.title,100)?99:100);
+  if(travel){
+   const cancel=document.getElementById("cancelEdit");
+   cancel.textContent="取消并返回原文";cancel.href=visitCache.get(view.excerptOrigin)?.hash||"#articles";
+   document.getElementById("saveStatus").textContent="摘录尚未保存，仅在当前标签页。";
+  }
+ }
  const bodyField=document.getElementById("body"),preview=document.getElementById("bodyPreview");
  bodyField.value=p.body??"";
  // Textareas normalize CRLF/CR to LF. Preserve original bytes on a metadata-only save.
@@ -1027,7 +1119,8 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
  const sourceBody=()=>p.id&&bodyField.value===initialBody?p.body:bodyField.value;
  if(singlePage)document.getElementById("keepNoteInput").onclick=()=>{
   const value=id=>document.getElementById(id).value;
-  downloadData(`标题：${value("title")}\n分类：${categoryField.value}\n摘要：${value("summary")}\n标签：${value("tags")}\n\n${sourceBody()}`,"知行札记-当前输入.txt","text/plain;charset=utf-8");
+  const provenance=excerpt?"原文摘录："+excerpt.text+"\n出处："+excerpt.title+(publicArticles.has(excerpt.articleId)?"（#post/"+encodeURIComponent(excerpt.articleId)+"）":"")+"\n\n我的想法：\n":"";
+  downloadData(`标题：${value("title")}\n分类：${categoryField.value}\n摘要：${value("summary")}\n标签：${value("tags")}\n\n${provenance}${sourceBody()}`,"知行札记-当前输入.txt","text/plain;charset=utf-8");
  };
  const updatePreview=()=>{
   if(bodyField.value)showNoteBody(preview,sourceBody());
@@ -1049,7 +1142,7 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
  let disposed=false,pendingSave=null,submittedInSinglePage=false;
  const form=document.getElementById("editor");
  const exit=guardEditorExit(form,()=>!disposed&&!pendingSave?.committed&&(
-  !!pendingSave||fieldNodes.some((node,i)=>node.value!==originalFields[i])||
+  !!pendingSave||!!(excerpt&&!p.id)||fieldNodes.some((node,i)=>node.value!==originalFields[i])||
   // A previously submitted single-page copy may be the last copy after a
   // competing write. Arm only on an observed conflict, not every clean save.
   (submittedInSinglePage&&(draftLoadFailed||!sameDraft(drafts.find(d=>d.id===p.id),p)))
@@ -1066,6 +1159,7 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
    // input now as well as the history snapshot; no storage mutation is needed.
    fieldNodes.forEach((node,i)=>{node.value=originalFields[i]});
    clearTimeout(previewTimer);updatePreview();
+   if(travel){e.preventDefault();returnExcerpt(editorVisit);delete editorVisit.excerptOrigin}
  };
  let previewTimer;
  bodyField.oninput=()=>{clearTimeout(previewTimer);previewTimer=setTimeout(updatePreview,100)};
@@ -1078,7 +1172,7 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   // Native Back can remove a still-focused textarea, firing change after
   // exit.stop(). Dispose this mount so that event cannot re-arm its guard.
   discard();
-  return values.some((value,i)=>value!==originalFields[i])?{values,base:p}:undefined;
+  return ((excerpt&&!p.id)||values.some((value,i)=>value!==originalFields[i]))?{values,base:p}:undefined;
  }};
  renderDraftManager();
  setupDraftImport();
@@ -1086,8 +1180,8 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   e.preventDefault();
   if(submit.disabled||disposed||editorVisit!==view||location.hash!==editorVisit.hash)return;
   const v=k=>document.getElementById(k).value.trim();
-  if(!v("title")||!v("body")){if(!draftLoadFailed)showDraftNotice("请输入标题和正文，笔记未保存。");return}
-  const fields={title:v("title"),category:categoryField.value,summary:v("summary")||v("body").slice(0,90),body:sourceBody(),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
+  if(!v("title")||(!v("body")&&!excerpt)){if(!draftLoadFailed)showDraftNotice("请输入标题和正文，笔记未保存。");return}
+  const fields={title:v("title"),category:categoryField.value,summary:v("summary")||(v("body")||excerpt?.text||"").slice(0,90),body:sourceBody(),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
   if(singlePage&&!confirmDraftAction("要保存这篇私人笔记吗？",singlePage)){
    document.getElementById("saveStatus").textContent="已取消保存，没有写入。当前输入仍可复制或另存。";return;
   }
@@ -1123,10 +1217,16 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
     try{historyAPI.replaceState(historyAPI.state,"",editHash);editorVisit.hash=editHash}catch{}
    }
    document.getElementById("noteHeading").textContent="编辑笔记";
+   if(travel){editorVisit.excerptCommitted=true;document.getElementById("cancelEdit").textContent="放弃未保存修改并返回原文";}
    document.getElementById("saveStatus").textContent="本页已提交保存，当前输入仍可复制或另存。请在新页核对后再关闭本页。";
    const check=document.getElementById("checkNote");check.href="#post/"+encodeURIComponent(p.id);check.hidden=false;
    submit.textContent="保存本地笔记";controls.forEach(control=>control.disabled=false);renderDraftManager();
-  }else if(saved){disposed=true;exit.stop();delete editorVisit.unsaved;category="全部";query="";tag="";location.hash="post/"+encodeURIComponent(written.id)}
+  }else if(saved){disposed=true;exit.stop();delete editorVisit.unsaved;
+   if(travel)editorVisit.excerptCommitted=true;
+   if(travel&&returnExcerpt(editorVisit)){
+    const origin=visitCache.get(editorVisit.excerptOrigin);if(origin)origin.excerptSaved=true;delete editorVisit.excerptOrigin;
+   }else{category="全部";query="";tag="";location.hash="post/"+encodeURIComponent(written.id)}
+  }
   else{pendingSave=null;exit.sync();submit.textContent="保存本地笔记";document.getElementById("saveStatus").textContent="未保存，输入仍保留。请查看上方提示后重试。";controls.forEach(control=>control.disabled=false);renderDraftManager()}
  };
  }}
@@ -1170,6 +1270,20 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   window.scrollTo(0,view.y);
   if(page==="later"&&previous?.origin===view.key)document.activeElement?.scrollIntoView({block:"nearest"});
   if(!known&&view.topicOrigin)document.getElementById("tagFilter").scrollIntoView({block:"nearest"});
+ }
+ if(page==="post"&&readerControls&&view.excerptMark){
+  readerControls.restore(view.excerptMark);
+  if(previous?.excerptOrigin!==view.key)delete view.excerptMark;
+  if(view.excerptSaved){
+   const msg=document.querySelector(".excerpt-status");
+   // Keep the success acknowledgement in the live region without inserting
+   // a new line above the restored paragraph.
+   if(msg){
+    msg.classList.add("excerpt-feedback");msg.hidden=false;msg.textContent="私人笔记已保存，已回到原文。";
+    setTimeout(()=>{if(msg.isConnected&&msg.classList.contains("excerpt-feedback"))msg.hidden=true;},4200);
+   }
+   delete view.excerptSaved;
+  }
  }
  // Preserve the original storage-recovery notice, but make this diagnostic
  // independent of public rendering. Its late result must never redraw a

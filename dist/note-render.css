@@ -108,7 +108,7 @@
 
 /* Reader only: the default is deliberately the original stylesheet, including
    its paragraph, heading and code metrics. The editor/proof are unaffected. */
-.reader-type-toggle,.reader-type-panel :is(select,button) { border:1px solid var(--rule);border-radius:.45rem;background:var(--paper);
+.reader-excerpt,.reader-type-toggle,.reader-type-panel :is(select,button) { border:1px solid var(--rule);border-radius:.45rem;background:var(--paper);
   color:var(--ink);font:inherit;font-size:.88rem;line-height:1.75;padding:.25rem .5rem;cursor:pointer }
 .reader-type-toggle[aria-expanded=true] { border-color:var(--ink) }
 .reader-appearance { gap:.4rem }
@@ -126,3 +126,10 @@
 .reading-sheet[data-read-leading=loose] { --reader-leading:2.25;--reader-code-leading:1.9 }
 .reading-sheet[data-read-leading] :is(.article-body,.article-body p) { line-height:var(--reader-leading) }
 .reading-sheet[data-read-leading] .article-body pre { line-height:var(--reader-code-leading) }
+
+/* Private excerpts are literal text, including Markdown-looking syntax. */
+.note-excerpt {min-width:0;margin:1rem 0;padding:.5rem 1rem;border-inline-start:3px solid var(--accent);background:var(--soft);overflow-wrap:anywhere}
+.note-excerpt blockquote {margin:.45rem 0;white-space:pre-wrap;tab-size:4}
+.note-excerpt a {text-decoration:underline;color:var(--accent)}
+
+.excerpt-feedback {position:fixed;inset:auto .75rem .5rem auto;z-index:3;border:1px solid var(--rule);border-radius:.5rem;padding:.4rem .8rem;background:var(--paper);color:var(--ink);pointer-events:none}

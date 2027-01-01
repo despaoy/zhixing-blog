@@ -85,4 +85,5 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   assert.equal(await p.locator('html[data-quiet-reader],.reader-toggle').count(),0);
  });
  require('./reading-type.browser-cases.cjs')({test,assert,session,stores,state,paint,shot});
+ require('./reading-excerpts.browser-cases.cjs')({test,assert,session,stores,paint});
 };

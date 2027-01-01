@@ -323,7 +323,7 @@
     root.toggleAttribute("data-quiet-reader",quiet);
     document.dispatchEvent(new Event("zx-reader-appearance"));
   }
-  function mountAppearance(body) {
+  function mountAppearance(body, excerptAction) {
     let bar=body.parentElement.querySelector(".chapter-nav");
     if(!bar){
       // Headingless notes and the full-source fallback still have a way out.
@@ -389,8 +389,78 @@
         }
       });
     });
+    let dispose;
+    if(excerptAction){
+      const quote=document.createElement("button"),notice=document.createElement("p");
+      quote.type="button";quote.className="reader-excerpt";quote.textContent="摘录";
+      quote.setAttribute("aria-label","摘录到私人笔记");
+      quote.title="选中正文后摘录到私人笔记（Alt+Shift+N）";
+      quote.setAttribute("aria-keyshortcuts","Alt+Shift+N");
+      notice.className="note-help excerpt-status";notice.setAttribute("role","status");notice.hidden=true;
+      settings.before(quote);bar.after(notice);
+      function selected(){
+        const sel=window.getSelection();
+        if(!sel || sel.isCollapsed || sel.rangeCount!==1)return;
+        const range=sel.getRangeAt(0),owns=n=>body.contains(n)&&!(n.parentElement||n).closest?.(".code-tools,annotation,input,textarea,button");
+        if(!owns(range.startContainer)||!owns(range.endContainer))return;
+        // Native rendered selection (not Range.textContent or Markdown):
+        // paragraph breaks, partial tokens and code indentation are retained;
+        // hidden TeX annotations, control values and link URLs are not copied.
+        const text=sel.toString();
+        return text.trim()?text:undefined;
+      }
+      let pointer;
+      quote.onpointerdown=e=>{pointer=e.button===0?selected():undefined;};
+      quote.onpointercancel=()=>{pointer=undefined;};
+      quote.onmousedown=e=>{if(e.button===0)e.preventDefault();}; // don't collapse the reader's selection
+      function invoke(text){
+        if(!body.isConnected)return;
+        const hint=text?excerptAction(text):"请先在正文中选中要保留的文字，再点摘录；也可按 Alt+Shift+N。";
+        if(hint){notice.classList.remove("excerpt-feedback");notice.textContent=hint;notice.hidden=false;}
+      }
+      quote.onclick=e=>{const text=selected()||(e.detail>0?pointer:undefined);pointer=undefined;invoke(text);};
+      const shortcut=e=>{
+        if(!e.defaultPrevented && !e.repeat && e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code==="KeyN" &&
+           !document.querySelector("dialog[open]") && !e.target.closest?.("input,textarea,select,[contenteditable=true]")){
+          e.preventDefault();invoke(selected());
+        }
+      };
+      // Route disposal also removes the document-level shortcut, so private
+      // editors/previews cannot accidentally activate a detached public reader.
+      document.addEventListener("keydown",shortcut);
+      dispose=()=>document.removeEventListener("keydown",shortcut);
+    }
+    // A short trip to the private notebook is different from a fresh visit.
+    // Encode the sampled character as a child-index path + offset only. Live
+    // DOM ranges would refer to the old body after the router remounts it.
+    function pathOf(node){
+      const path=[];
+      while(node && node!==body){const parent=node.parentNode;if(!parent)return;path.push(Array.prototype.indexOf.call(parent.childNodes,node));node=parent;}
+      return node===body?path.reverse():undefined;
+    }
+    function capture(){
+      const m=readingMark(body,bar),r=m.point instanceof Range?m.point:null;
+      return {quiet:document.documentElement.hasAttribute("data-quiet-reader"),size:size.value,leading:leading.value,
+        panel:!panel.hidden,y:m.y,gap:m.gap,flow:m.flow,path:m.point&&pathOf(r?r.startContainer:m.point),at:r?.startOffset};
+    }
+    function restore(s){
+      setAppearance(s.quiet);button.textContent=s.quiet?"恢复外观":"专注阅读";
+      button.title=s.quiet?"退出专注阅读，恢复壁纸和装饰":"暂时收起壁纸和装饰";
+      size.value=s.size;leading.value=s.leading;panel.hidden=!s.panel;settings.setAttribute("aria-expanded",String(s.panel));
+      if(size.value)sheet.dataset.readSize=size.value;if(leading.value)sheet.dataset.readLeading=leading.value;
+      let point=s.path?.reduce((n,i)=>n?.childNodes[i],body);
+      if(typeof s.at==="number"){
+        if(point?.nodeType===Node.TEXT_NODE && s.at<point.length){
+          const r=new Range();r.setStart(point,s.at);r.setEnd(point,s.at+1);point=r;
+        }else point=null;
+      }
+      document.scrollingElement.scrollTop=s.y;
+      restoreReading({...s,point},bar);
+      bar.querySelector(".reader-excerpt")?.focus({preventScroll:true});
+    }
     size.onchange=leading.onchange=apply;
     panel.querySelector("button").onclick=()=>{size.value=leading.value="";apply();};
+    return {capture,restore,dispose};
   }
   globalThis.ZXChapters = Object.freeze({mount,mountCodeCopy,mountAppearance,resetAppearance:()=>setAppearance(false)});
 })();
