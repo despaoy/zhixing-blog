@@ -1,0 +1,47 @@
+{
+  "browser": "151.0.7922.34",
+  "exactPrivateBytesBefore": 254,
+  "publicWhilePrivateTransactionHeld": {
+    "hash": "#articles",
+    "heading": "全部文章",
+    "status": null,
+    "searchLabel": "搜索文章",
+    "count": "6 篇文章",
+    "excerptControls": 0,
+    "privateMarkers": false,
+    "readProbe": {
+      "began": 1,
+      "completed": 0
+    }
+  },
+  "loadingWhileStudioTransactionHeld": {
+    "hash": "#studio",
+    "heading": null,
+    "status": "正在打开…",
+    "searchLabel": null,
+    "count": null,
+    "excerptControls": 0,
+    "privateMarkers": false,
+    "readProbe": {
+      "began": 1,
+      "completed": 0
+    }
+  },
+  "studioCommitted": {
+    "hash": "#studio",
+    "heading": "文章草稿箱",
+    "status": null,
+    "searchLabel": null,
+    "count": null,
+    "excerptControls": 0,
+    "privateMarkers": false,
+    "readProbe": {
+      "began": 1,
+      "completed": 1
+    }
+  },
+  "noteBytesIdentical": true,
+  "articleDraftBytesIdentical": true,
+  "requestDelta": 0,
+  "pageErrors": []
+}

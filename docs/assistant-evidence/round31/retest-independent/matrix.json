@@ -1,0 +1,42 @@
+[
+  {
+    "variant": "original-unmodified",
+    "passed_expected_result": true,
+    "returncode": 0,
+    "test_file_sha256": "75f637e7c8ee89bc01662ec5e9af6215179c974d95676e01b05f4de081b63cd4",
+    "product_modified_for_negative_only": false,
+    "delay_ms": 0
+  },
+  {
+    "variant": "original-route-delay",
+    "passed_expected_result": true,
+    "returncode": 1,
+    "test_file_sha256": "75f637e7c8ee89bc01662ec5e9af6215179c974d95676e01b05f4de081b63cd4",
+    "product_modified_for_negative_only": false,
+    "delay_ms": 1000
+  },
+  {
+    "variant": "revised-unmodified",
+    "passed_expected_result": true,
+    "returncode": 0,
+    "test_file_sha256": "2dc9737b8745af5cf44dfebea16aee51663ab3e0903e29601ba0ce3b017a2071",
+    "product_modified_for_negative_only": false,
+    "delay_ms": 0
+  },
+  {
+    "variant": "revised-route-delay",
+    "passed_expected_result": true,
+    "returncode": 0,
+    "test_file_sha256": "2dc9737b8745af5cf44dfebea16aee51663ab3e0903e29601ba0ce3b017a2071",
+    "product_modified_for_negative_only": false,
+    "delay_ms": 1000
+  },
+  {
+    "variant": "revised-real-public-catalogue-privacy-violation",
+    "passed_expected_result": true,
+    "returncode": 1,
+    "test_file_sha256": "2dc9737b8745af5cf44dfebea16aee51663ab3e0903e29601ba0ce3b017a2071",
+    "product_modified_for_negative_only": true,
+    "delay_ms": 1000
+  }
+]

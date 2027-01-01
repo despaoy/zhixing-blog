@@ -1,0 +1,74 @@
+{"base":"89e14662a0b833d83439b41aa1d78cb6752b1e34","productAppSha256":"84f36625d428b7a92ebf38dd74dfca66e355754f2fd8c11f6c24c1bda31d908e","delayMs":3000,"method":"actual native hashchange deferred by test harness only","cases":2}
+
+exact-original exit 1
+✖ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (3277.093718ms)
+ℹ {"delayedRoutes":[{"target":"#articles","oldHeading":"我的私人笔记","oldSearch":"搜索私人笔记","oldCount":"0 篇笔记","trusted":true}]}
+✖ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (2271.476331ms)
+ℹ {"delayedRoutes":[{"target":"#articles","oldHeading":"我的私人笔记","oldSearch":"搜索私人笔记","oldCount":"0 篇笔记","trusted":true}]}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7075.816405
+
+✖ failing tests:
+
+test at tests/excerpt-review.browser-cases.cjs:56:32
+✖ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (3277.093718ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '0 篇笔记' !== '0 篇文章'
+
+      at TestContext.<anonymous> (/tmp/zx31-route-rehearsal-eYgV5F/tests/excerpt-review.browser-cases.cjs:79:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0 篇笔记',
+    expected: '0 篇文章',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/excerpt-review.browser-cases.cjs:56:32
+✖ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (2271.476331ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '0 篇笔记' !== '0 篇文章'
+
+      at TestContext.<anonymous> (/tmp/zx31-route-rehearsal-eYgV5F/tests/excerpt-review.browser-cases.cjs:79:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0 篇笔记',
+    expected: '0 篇文章',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+
+corrected exit 0
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (21057.18894ms)
+ℹ {"delayedRoutes":[{"target":"#articles","oldHeading":"我的私人笔记","oldSearch":"搜索私人笔记","oldCount":"0 篇笔记","trusted":true}]}
+ℹ {"delayedRoutes":[{"target":"#articles","oldHeading":"我的私人笔记","oldSearch":"搜索私人笔记","oldCount":"0 篇笔记","trusted":true},{"target":"#home","oldHeading":"全部文章","oldSearch":"搜索文章","oldCount":"0 篇文章","trusted":true},{"target":"#archive","oldHeading":"把喜欢的事，写进手账。","oldSearch":"搜索文章","oldCount":"0 篇文章","trusted":true},{"target":"#later","oldHeading":"文章归档","oldSearch":null,"oldCount":null,"trusted":true},{"target":"#studio","oldHeading":"稍后阅读","oldSearch":null,"oldCount":null,"trusted":true}]}
+ℹ {"width":320,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (19756.337973ms)
+ℹ {"delayedRoutes":[{"target":"#articles","oldHeading":"我的私人笔记","oldSearch":"搜索私人笔记","oldCount":"0 篇笔记","trusted":true}]}
+ℹ {"delayedRoutes":[{"target":"#articles","oldHeading":"我的私人笔记","oldSearch":"搜索私人笔记","oldCount":"0 篇笔记","trusted":true},{"target":"#home","oldHeading":"全部文章","oldSearch":"搜索文章","oldCount":"0 篇文章","trusted":true},{"target":"#archive","oldHeading":"把喜欢的事，写进手账。","oldSearch":"搜索文章","oldCount":"0 篇文章","trusted":true},{"target":"#later","oldHeading":"文章归档","oldSearch":null,"oldCount":null,"trusted":true},{"target":"#studio","oldHeading":"稍后阅读","oldSearch":null,"oldCount":null,"trusted":true}]}
+ℹ {"width":1280,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42289.505705
+
+
+Result: the exact old sequence failed both widths with the same old-notebook count; both corrected target-page waits passed with unchanged product.

@@ -1,0 +1,283 @@
+{
+  "app_sha256": "84f36625d428b7a92ebf38dd74dfca66e355754f2fd8c11f6c24c1bda31d908e",
+  "natural": [
+    {
+      "width": 320,
+      "iterations": [
+        {
+          "iteration": 0,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        },
+        {
+          "iteration": 1,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        },
+        {
+          "iteration": 2,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        },
+        {
+          "iteration": 3,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        },
+        {
+          "iteration": 4,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        }
+      ],
+      "natural_old_selector": 0,
+      "public_frames": 125,
+      "old-frame-before-mount": 5,
+      "mounted_private_frames": 0,
+      "notes_writes": 0,
+      "new_requests": 0
+    },
+    {
+      "width": 1280,
+      "iterations": [
+        {
+          "iteration": 0,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        },
+        {
+          "iteration": 1,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        },
+        {
+          "iteration": 2,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        },
+        {
+          "iteration": 3,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        },
+        {
+          "iteration": 4,
+          "generic_result": {
+            "event": "generic-search-filled",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "mounted_result": {
+            "event": "public-ready",
+            "hash": "#articles",
+            "scope": "全部文章",
+            "label": "搜索文章",
+            "count": "0 篇文章",
+            "priv": false,
+            "marker": false
+          },
+          "back_query": "not-matching"
+        }
+      ],
+      "natural_old_selector": 0,
+      "public_frames": 153,
+      "old-frame-before-mount": 5,
+      "mounted_private_frames": 0,
+      "notes_writes": 0,
+      "new_requests": 0
+    }
+  ],
+  "delayed": [
+    {
+      "width": 320,
+      "controlled_old_result": {
+        "event": "generic-fill-before-release",
+        "hash": "#articles",
+        "scope": "我的私人笔记",
+        "label": "搜索私人笔记",
+        "count": "0 篇笔记",
+        "priv": true,
+        "marker": true
+      },
+      "after_release_search": "0 篇文章",
+      "public_positive_search": 1,
+      "writes": 0,
+      "new_requests": 0
+    },
+    {
+      "width": 1280,
+      "controlled_old_result": {
+        "event": "generic-fill-before-release",
+        "hash": "#articles",
+        "scope": "我的私人笔记",
+        "label": "搜索私人笔记",
+        "count": "0 篇笔记",
+        "priv": true,
+        "marker": true
+      },
+      "after_release_search": "0 篇文章",
+      "public_positive_search": 1,
+      "writes": 0,
+      "new_requests": 0
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "pass": true
+}

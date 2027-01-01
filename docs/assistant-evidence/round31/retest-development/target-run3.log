@@ -1,0 +1,16 @@
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (6053.00248ms)
+ℹ {"width":320,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (4227.050027ms)
+ℹ {"width":1280,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+✔ excerpt review: unavailable, forged, incomplete, future versions retain literal quotes without a target (1390.582745ms)
+✔ excerpt review: two real selection saves, JSON export, fresh-profile import and reload (6084.695741ms)
+✔ excerpt review: large group pages and long texts are available in full on deliberate expansion (4043.179024ms)
+✔ excerpt review: live authority changes group membership without broadening to a namesake (3368.584183ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26170.996785

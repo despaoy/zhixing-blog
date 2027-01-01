@@ -1,0 +1,12 @@
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (3243.34228ms)
+ℹ {"width":320,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (2742.92815ms)
+ℹ {"width":1280,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7189.560052

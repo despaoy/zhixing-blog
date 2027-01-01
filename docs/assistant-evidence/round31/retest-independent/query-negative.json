@@ -1,0 +1,10 @@
+[
+  {
+    "variant": "revised-query-only-private-leak",
+    "passed_expected_result": true,
+    "returncode": 1,
+    "test_file_sha256": "2dc9737b8745af5cf44dfebea16aee51663ab3e0903e29601ba0ce3b017a2071",
+    "product_modified_for_negative_only": "query",
+    "delay_ms": 1000
+  }
+]

@@ -1,0 +1,46 @@
+✖ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (4309.123631ms)
+✖ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (3339.518825ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9589.149755
+
+✖ failing tests:
+
+test at ../../../../../tmp/round31-ci-ind-mmembj6o/tests/excerpt-review.browser-cases.cjs:60:32
+✖ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (4309.123631ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '17 篇文章' !== '8 篇文章'
+
+      at TestContext.<anonymous> (/tmp/round31-ci-ind-mmembj6o/tests/excerpt-review.browser-cases.cjs:84:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '17 篇文章',
+    expected: '8 篇文章',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../../../../tmp/round31-ci-ind-mmembj6o/tests/excerpt-review.browser-cases.cjs:60:32
+✖ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (3339.518825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '17 篇文章' !== '8 篇文章'
+
+      at TestContext.<anonymous> (/tmp/round31-ci-ind-mmembj6o/tests/excerpt-review.browser-cases.cjs:84:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '17 篇文章',
+    expected: '8 篇文章',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

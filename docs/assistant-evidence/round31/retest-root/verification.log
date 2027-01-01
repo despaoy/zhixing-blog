@@ -1,0 +1,69 @@
+Exact CI failure b9bcddb91896cc8c236f1915268a88bcdbfb9841; owner retest 475126c43ee4600b71d9c6c4942823e011341ad5 (only ASSISTANT_FEEDBACK.md)
+Rebased test-only commit e62606d2248f8e36b4fdf64e5210cf070a4212c7 tree f1cb8bd42a6c94abdaad336bd19957ac487d0094
+2dc9737b8745af5cf44dfebea16aee51663ab3e0903e29601ba0ce3b017a2071  tests/excerpt-review.browser-cases.cjs
+dist/app.js: OK
+dist/article-backup.js: OK
+dist/article-markdown-import.js: OK
+dist/article-reference-check.js: OK
+dist/article-studio.js: OK
+dist/draft-store.js: OK
+dist/index.html: OK
+dist/manga.css: OK
+dist/note-render.css: OK
+dist/note-render.js: OK
+dist/reading-chapters.js: OK
+dist/vendor/README.md: OK
+dist/vendor/katex.min.js: OK
+dist/vendor/licenses/entities.txt: OK
+dist/vendor/licenses/katex.txt: OK
+dist/vendor/licenses/linkify-it.txt: OK
+dist/vendor/licenses/markdown-it.txt: OK
+dist/vendor/licenses/mdurl.txt: OK
+dist/vendor/licenses/prismjs.txt: OK
+dist/vendor/licenses/punycode.js.txt: OK
+dist/vendor/licenses/uc.micro.txt: OK
+dist/vendor/markdown-it.min.js: OK
+dist/vendor/prism-notes.min.js: OK
+dist/wall.js: OK
+dist/wallpapers/manga.webp: OK
+dist/wallpapers/night.webp: OK
+dist/wallpapers/sakura.webp: OK
+dist/wallpapers/summer.webp: OK
+Independent evidence checks:
+README.md: OK
+navigation.py: OK
+matrix.py: OK
+navigation.json: OK
+matrix.json: OK
+query-negative.json: OK
+original-route-delay.log: OK
+original-unmodified.log: OK
+revised-query-only-private-leak.log: OK
+revised-real-public-catalogue-privacy-violation.log: OK
+revised-route-delay.log: OK
+revised-unmodified.log: OK
+Root archived retest, exact tested source corresponding to same production/test bytes:
+✔ quiet reader invalidates auto decode already in flight; rapid exit true (1.025986ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4231.282508
+
+----------------------------------------------------------------------
+Ran 6 tests in 37.165s
+
+OK
+Full browser run started; pending, no pass asserted.
+
+Only trailing whitespace in raw log lines removed for Git diff hygiene.
+delayed-route-rehearsal-final.log: 38e9f7370e1499a6051586e80f5d113234652eb8c4bf7bc899223a7b14a42ed1 -> 4572ca05f44c368beef2e5c0fa65e20b9484a083f9211305279a56321db6565c
+delayed-route-rehearsal.log: febe48e00d9b313f756bfea64fb9195497d9892d749b10a25566dcafd7b48c17 -> 11b21a8f181e6d5e27462f01cc5d9f034af24bfecd99c862ca246e931624c0e6
+revised-query-only-private-leak.log: 929187f6744deb26eeccaf74db41c171c46766c6a96ad8b1b936278f1786c8c0 -> 9aa776c85c0aa492656b5fac7ff4267f79b2a67b091942f1da96c20786710fe3
+original-route-delay.log: 461e64e4b508d2976351d7e4814fddaedc2a72501e5cb8a328c95cd163b77e2f -> 9454c6d9aee868fe4c1ca024fd9bd2690434df18ec6befc48af1e942f7a83d87
+revised-real-public-catalogue-privacy-violation.log: df69ebc71f3bade69a95c78fbe537a60671d1a121dbe1c1ceb78dacc08578843 -> dd6a6fc274486ca2e67c0eaf8e010d2d0fb34bb13f359d28074083c45ceef447
+Original independent manifest 4a25adc48331e0c7835af2ae8ed4bf2d521024a6d6b8d9497faa8f3ef85ab9ac
+Published independent manifest f644988d8946f993843c3c1b37afa6823f8fe3a4f3b2223b988e4be8b30c0da9
