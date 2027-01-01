@@ -276,3 +276,7 @@ b818a89 → 6d2d9bc（前次反馈 cdc05b1）。[#28](https://github.com/despaoy
 6d2d9bc → c24bf66（前次反馈 222a1c9）。[#29](https://github.com/despaoy/zhixing-blog/issues/29) Windows Node 59/59、Edge 定向 38/38，无跳过。320 和 1280 像素明暗主题下，字号与行距调整、恢复默认、目录跳转返回、首段与键盘复制焦点均通过。核看 320 像素亮色特大字号宽松行距截图，控件与正文无重叠。使用剪贴板替身，未测实体触屏、系统剪贴板及读屏器，远程 CI 待独立核实。
 
 下一项为 [#30 能否把公开文章中选中的一段话摘录到私人笔记，并保留出处？](https://github.com/despaoy/zhixing-blog/issues/30)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 远程 CI 补验
+
+[#29](https://github.com/despaoy/zhixing-blog/issues/29) c24bf66（前次反馈 77dcd20）远程 Node 59、Chromium 268、Python 6，共 333/333 通过。Windows Edge 沿用原定向 38/38，未验实体触屏和读屏器。继续 [#30 选段摘录](https://github.com/despaoy/zhixing-blog/issues/30)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53110653902/job/164463610737)。
