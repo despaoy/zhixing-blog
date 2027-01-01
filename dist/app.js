@@ -265,11 +265,104 @@ const scopes={public:{category:"全部",query:""},private:{category:"全部",que
 let listScope="public",studioController=null;
 function archivePage(records,personal){
  const label=personal?"私人笔记归档":"文章归档";
- return `<section class="page"><h2>${label}</h2><p class="muted">${personal?'仅当前浏览器可见。 <a class="back" href="#notebook">返回私人笔记</a>':'按时间浏览博客中的文章。'}</p>${[...new Set(records.map(p=>p.date.slice(0,7)))].sort().reverse().map(m=>`<h3>${esc(m.replace("-"," 年 "))} 月</h3><div class="post-list">${records.filter(p=>p.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)).map(post).join("")}</div>`).join("")}</section>`;
+ return `<section class="page"><h2>${label}</h2><p class="muted">${personal?'仅当前浏览器可见。 <a class="back" href="#notebook">返回私人笔记</a>':'按时间浏览博客中的文章。'}</p>${[...new Set(records.map(p=>p.date.slice(0,7)))].sort().reverse().map(m=>`<h3>${esc(m.replace("-"," 年 "))} 月</h3><div class="post-list">${records.filter(p=>p.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)).map((p,i)=>post(p,i)).join("")}</div>`).join("")}</section>`;
 }
 function formatDate(d){return d.replaceAll("-",".")}
-function post(p,i){return `<a class="post" href="#post/${encodeURIComponent(p.id)}"><div class="post-meta"><span class="entry-no" aria-hidden="true">Nº ${String(i+1).padStart(2,"0")}</span><span class="tag">${esc(p.category)}</span><span>${formatDate(esc(p.date))}</span><span>·</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="post-footer"><span>阅读全文</span><span>${p.tags.map(t=>"#"+esc(t)).join("　")}</span></div></a>`}
-function renderList(){const target=document.getElementById("posts");if(!target)return;const list=(listScope==="private"?drafts:initial).filter(p=>(category==="全部"||(category==="本地笔记"?p.local:p.category===category))&&[p.title,p.summary,p.category,...p.tags,p.body].join(" ").toLowerCase().includes(query.toLowerCase()));target.innerHTML=list.length?list.map(post).join(""):'<div class="empty">没有找到匹配的文章，试试其他关键词。</div>';document.getElementById("count").textContent=list.length+(listScope==="private"?" 篇笔记":" 篇文章");document.querySelectorAll(".chip").forEach(b=>{b.classList.toggle("active",b.textContent===category);b.setAttribute("aria-pressed",b.textContent===category)})}
+function post(p,i,bodyHit=false){return `<a class="post" href="#post/${encodeURIComponent(p.id)}"><div class="post-meta"><span class="entry-no" aria-hidden="true">Nº ${String(i+1).padStart(2,"0")}</span><span class="tag">${esc(p.category)}</span><span>${formatDate(esc(p.date))}</span><span>·</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h3>${esc(p.title)}</h3>${bodyHit?'<p class="body-hit"></p>':'<p>'+esc(p.summary)+'</p>'}<div class="post-footer"><span>阅读全文</span><span>${p.tags.map(t=>"#"+esc(t)).join("　")}</span></div></a>`}
+// Records are replaced (never edited in place) on storage reload. Weak keys
+// keep the index local to the live catalogue/note, not persistent or global by ID.
+const searchIndexes=new WeakMap();
+function searchIndex(p){
+ let entry=searchIndexes.get(p);
+ if(!entry){
+  // The old search joins these fields with literal spaces, without trimming.
+  // The space before body also separates any contextual lowercase mappings.
+  const prefix=[p.title,p.summary,p.category,...p.tags,""].join(" ").toLowerCase();
+  entry={text:prefix+p.body.toLowerCase(),bodyAt:prefix.length};
+  searchIndexes.set(p,entry);
+ }
+ return entry;
+}
+const splitPair=(s,i)=>i>0&&i<s.length&&/[\uD800-\uDBFF]/.test(s[i-1])&&/[\uDC00-\uDFFF]/.test(s[i]);
+// A folded offset isn't necessarily a source offset (İ → i + combining dot).
+// Only length-changing bodies need the sparse map; don't build a per-character
+// array or rescan a multi-MiB prefix for every new keystroke.
+function sourceOffset(s,entry,offset,roundUp){
+ if(s.length===entry.text.length-entry.bodyAt)return offset;
+ if(!entry.blocks){
+  const blocks=[[0,0]];
+  for(let i=0,fold=0;i<s.length;){
+   let stop=Math.min(s.length,i+1024);
+   if(splitPair(s,stop))stop++;
+   fold+=s.slice(i,stop).toLowerCase().length;
+   blocks.push([stop,fold]);i=stop;
+  }
+  entry.blocks=blocks;
+ }
+ const blocks=entry.blocks;
+ let lo=0,hi=blocks.length;
+ while(hi-lo>1){const m=Math.floor((hi+lo)/2);if(blocks[m][1]<=offset)lo=m;else hi=m}
+ let [raw,fold]=blocks[lo];
+ while(fold<offset){
+  const char=String.fromCodePoint(s.codePointAt(raw));
+  fold+=char.toLowerCase().length;
+  if(fold>offset&&!roundUp)break;
+  raw+=char.length;
+ }
+ return raw;
+}
+const graphemes=typeof globalThis.Intl?.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+function clipBoundary(s,entry,i,up){
+ if(i<=0||i>=s.length)return Math.max(0,Math.min(i,s.length));
+ // The common Chinese/ASCII case is always a grapheme boundary.
+ const plain=c=>c>=32&&c<=126||c>=0x4e00&&c<=0x9fff;
+ if(plain(s.charCodeAt(i-1))&&plain(s.charCodeAt(i)))return i;
+ if(graphemes){
+  const part=(entry.segments??=graphemes.segment(s)).containing(i);
+  return up&&part.index<i?part.index+part.segment.length:part.index;
+ }
+ return splitPair(s,i)?i+(up?1:-1):i; // older engines: never split a surrogate pair
+}
+function appendBodyHit(node,p,entry,offset,length){
+ const s=p.body,label=document.createElement("span");
+ label.className="hit-label";label.textContent="正文命中";node.append(label," ");
+ const start=clipBoundary(s,entry,sourceOffset(s,entry,offset,false),false);
+ // Only locate the leading portion of a very long query. The full literal has
+ // already matched; neither the query nor the rest of the body goes in the card.
+ const shown=Math.min(length,128);
+ const end=clipBoundary(s,entry,sourceOffset(s,entry,offset+shown,true),true);
+ const stop=clipBoundary(s,entry,Math.min(start+64,end),false);
+ if(stop===start){node.append("命中超长字符组合，请打开阅读全文。");return}
+ const clipped=stop<end||shown<length;
+ if(clipped)label.textContent="正文命中（仅显示关键词开头）";
+ const left=clipBoundary(s,entry,start-32,true);
+ const right=clipped?stop:clipBoundary(s,entry,stop+48,false);
+ const mark=document.createElement("mark");
+ mark.textContent=s.slice(start,stop);
+ node.append((left?"…":"")+s.slice(left,start),mark,s.slice(stop,right)+(right<s.length?"…":""));
+}
+function renderList(){
+ const target=document.getElementById("posts");if(!target)return;
+ const needle=query.toLowerCase(),cards=[],hits=[];
+ for(const p of (listScope==="private"?drafts:initial)){
+  if(category!=="全部"&&!(category==="本地笔记"?p.local:p.category===category))continue;
+  let bodyHit=false;
+  if(needle){
+   const entry=searchIndex(p),first=entry.text.indexOf(needle);
+   if(first<0)continue;
+   const at=first>=entry.bodyAt?first:entry.text.indexOf(needle,entry.bodyAt);
+   if(at>=0){bodyHit=true;hits.push({p,entry,offset:at-entry.bodyAt})}
+  }
+  cards.push(post(p,cards.length,bodyHit));
+ }
+ target.innerHTML=cards.length?cards.join(""):'<div class="empty">没有找到匹配的文章，试试其他关键词。</div>';
+ // Snippet/source/query text is never parsed as HTML or Markdown.
+ if(hits.length)target.querySelectorAll(".body-hit").forEach((node,i)=>{
+  const {p,entry,offset}=hits[i];appendBodyHit(node,p,entry,offset,needle.length);
+ });
+ document.getElementById("count").textContent=cards.length+(listScope==="private"?" 篇笔记":" 篇文章");
+ document.querySelectorAll(".chip").forEach(b=>{b.classList.toggle("active",b.textContent===category);b.setAttribute("aria-pressed",b.textContent===category)});
+}
 // Original sticker drawing, inline so the cover does not need another request.
 const nightScout=`<svg viewBox="0 0 136 112" aria-hidden="true" focusable="false" class="scout"><g stroke="#443451" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fdf4db" d="M32 21 31 5l18 12q15-5 33 1L99 5l-1 23q10 13 4 32-5 17-24 19l7 16-39 3 4-16Q21 80 21 57q-2-21 11-36Z"/><path fill="#eda3a9" stroke="none" d="m35 14 0 10 8-5Zm57 1-8 6 8 3Z"/><path fill="none" d="M37 45q5-6 10 0m15-3q4-6 9-1m-20 9q4 6 8-1"/><path fill="#ebaabc" stroke="none" d="M32 50q5-4 10 0-5 5-10 0Zm34-2q5-4 10 0-5 5-10 0Z"/><path fill="#849ebe" d="m36 72 52-7 2 8-20 5 16 12-10 6-16-15-18 2Z"/><path fill="#fac663" d="m112 25 2 5 6 1-5 4 1 5-5-3-5 2 1-6-4-3 6-1Z"/></g></svg>`;
 function listPage(home,personal=false){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${personal?"我的私人笔记":home?"最近文章":"全部文章"}</h2><span id="count"></span></div></div>${personal?'<p class="note-help">仅保存在当前浏览器，不进入文章目录、草稿箱或公开归档。</p><div class="studio-actions"><a class="primary" href="#write">写私人笔记</a><a class="smallbutton" href="#notearchive">私人归档</a></div>':""}<div class="filters"><div class="chips">${categories.slice(0,-1).map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><input class="search" id="search" type="search" placeholder="${personal?"搜索私人笔记":"搜索文章"}…" aria-label="${personal?"搜索私人笔记":"搜索文章"}"></div><div id="posts" class="post-list"></div></section>`}

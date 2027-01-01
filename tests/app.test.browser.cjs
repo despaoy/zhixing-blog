@@ -860,3 +860,4 @@ require('./wall-sync.browser-cases.cjs')({test,assert,getBrowser:()=>browser,get
 require('./article-markdown.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 require('./article-markdown-import.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 require('./reading-chapters.browser-cases.cjs')({test,assert,isolated,go,note,read,seed});
+require('./search-context.browser-cases.cjs')({test,assert,isolated,go,note,seed,read});

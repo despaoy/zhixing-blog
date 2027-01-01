@@ -102,3 +102,8 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .md-import textarea{font: .9rem/1.5 monospace;resize:vertical}
 .md-import #mdCancel{margin:.5rem 0}
 .md-import [hidden]{display:none}
+
+/* A literal source excerpt, not rendered Markdown. Let unbroken code wrap. */
+.post .body-hit{overflow-wrap:anywhere;white-space:normal}
+.body-hit .hit-label{display:inline-block;color:var(--print);font-size:.82em;font-weight:700}
+.body-hit mark{color:var(--ink);background:var(--mint);text-decoration:underline;text-underline-offset:.14em}
