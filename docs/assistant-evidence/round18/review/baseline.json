@@ -1,0 +1,100 @@
+{
+  "mode": "baseline",
+  "browser": "151.0.7922.34",
+  "viewportHeight": 740,
+  "sourceHash": "096cacf9bbf4c916112d7a1f274dd9a076fcd537d4c54f200d9b758bcfdf6e1d",
+  "sourceUnits": 3477,
+  "files": {
+    "app.js": "526ab2cb3e72710f9b2385e4d8972493e98456295e32b07c6eb630457dbca533",
+    "article-backup.js": "9e72594e0c7be385753f07f219a097f39f89b51c42d096dcd7e146daa70f5383",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-studio.js": "ccb641fb63109bcbb6e7b3de1269e29063f9ca06bb07b7e7a3889fb4ee648e10",
+    "index.html": "c5f1b2bf5f3f8978f8d98778d0b4f924b669bb023e587d2e9f1a807b70936906",
+    "manga.css": "13d6b11790d8d457ae03904c2939bbe72ea0651a1e3104c84cdaa50363068e1f",
+    "note-render.css": "a040c3882b4913af932cc56d5769191366fb6f847d2f8715f34ae781065ef064",
+    "note-render.js": "643da7688a377f733d1b9837ff3e6f6cf3fd6db9ca49cc46ceb9e1fec34b6ab5",
+    "wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f"
+  },
+  "results": [
+    {
+      "width": 320,
+      "proof": {
+        "levels": [
+          "H1",
+          "H2",
+          "H3",
+          "H2",
+          "H4",
+          "H5",
+          "H6"
+        ],
+        "ids": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "directoryControls": 0
+      },
+      "unsavedAndParkedPreserved": true,
+      "reader": {
+        "directoryControls": 0,
+        "ids": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "catalogReturn": true,
+      "nonlocalRequests": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "proof": {
+        "levels": [
+          "H1",
+          "H2",
+          "H3",
+          "H2",
+          "H4",
+          "H5",
+          "H6"
+        ],
+        "ids": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "directoryControls": 0
+      },
+      "unsavedAndParkedPreserved": true,
+      "reader": {
+        "directoryControls": 0,
+        "ids": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "catalogReturn": true,
+      "nonlocalRequests": [],
+      "pageErrors": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+✔ reading chapters: imported unsaved proof, keyboard jumps and parked editor at 320 (31207.841821ms)
+ℹ {"width":320,"before":660,"afterLatestReturn":2719,"firstJump":12751}
+✔ reading chapters: reader list/back/forward and same-named target identity at 320 (23034.329487ms)
+ℹ {"width":320,"before":660,"afterLatestReturn":2954,"firstJump":12986}
+✔ reading chapters: imported unsaved proof, keyboard jumps and parked editor at 1280 (29227.741644ms)
+ℹ {"width":1280,"before":660,"afterLatestReturn":1317,"firstJump":5514}
+✔ reading chapters: reader list/back/forward and same-named target identity at 1280 (20568.757535ms)
+ℹ {"width":1280,"before":660,"afterLatestReturn":1527,"firstJump":5723}
+✔ reading chapters: no stale outline in short, empty, and over-budget source-only proofs (23266.953139ms)
+✔ reading chapters: tiny source boundaries and last heading under a wrapped toolbar (11720.953737ms)
+✔ reading chapters: keyboard browsing a near-bottom index does not overwrite its opening position (7813.544894ms)
+ℹ {"y":0,"browsingY":76,"returnY":0}
+✔ reading chapters: dense document pages bounded, search and jump to final ordinal (20328.597551ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176145.025197

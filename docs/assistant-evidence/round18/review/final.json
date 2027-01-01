@@ -1,0 +1,241 @@
+{
+  "mode": "candidate",
+  "browser": "151.0.7922.34",
+  "viewportHeight": 740,
+  "sourceHash": "096cacf9bbf4c916112d7a1f274dd9a076fcd537d4c54f200d9b758bcfdf6e1d",
+  "sourceUnits": 3477,
+  "files": {
+    "app.js": "753f720ef442570b310a273ab13a353c2d8fd4ebe7d129d31157a9b1696d0a4c",
+    "article-backup.js": "9e72594e0c7be385753f07f219a097f39f89b51c42d096dcd7e146daa70f5383",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-studio.js": "535439e591be79b93779382a88d83259748e3c42b0e680cb2d05d23a324c9777",
+    "index.html": "4f62275bba2ec019293a04452ae4e3fd7c2039702df117639aff7143f3c76a3e",
+    "manga.css": "13d6b11790d8d457ae03904c2939bbe72ea0651a1e3104c84cdaa50363068e1f",
+    "note-render.css": "3a378b24f7d996ec77c025d7dfc83d0921dc6ef001f5f04c7dc47a42893d8950",
+    "note-render.js": "643da7688a377f733d1b9837ff3e6f6cf3fd6db9ca49cc46ceb9e1fec34b6ab5",
+    "reading-chapters.js": "81de0c1ab4b8401717a045cbfb1969b306b6624ffc380b02c879ade61fba87fd",
+    "wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f"
+  },
+  "results": [
+    {
+      "width": 320,
+      "proof": {
+        "rows": [
+          "1 · H1观察记录",
+          "2 · H2重复小节",
+          "3 · H3分析 trial_ID 与 $t^2$",
+          "4 · H2重复小节",
+          "5 · H4讨论 和 对照",
+          "6 · H5<samp>纯文字</samp>",
+          "7 · H6尾声"
+        ],
+        "reachableTabs": 1,
+        "paths": [
+          {
+            "ordinal": 4,
+            "focused": true,
+            "top": 122.875,
+            "bottom": 160.671875,
+            "barBottom": 114.515625,
+            "barHeight": 91.3125,
+            "visible": true,
+            "overflow": 0,
+            "open": false
+          },
+          {
+            "ordinal": 2,
+            "focused": true,
+            "top": 122.65625,
+            "bottom": 160.453125,
+            "barBottom": 114.515625,
+            "barHeight": 91.3125,
+            "visible": true,
+            "overflow": 0,
+            "open": false
+          }
+        ],
+        "preJump": 1100,
+        "returned": 1100
+      },
+      "editorReturnScroll": {
+        "before": 869,
+        "after": 869
+      },
+      "unsavedAndParkedPreserved": true,
+      "reader": {
+        "rows": [
+          "1 · H1观察记录",
+          "2 · H2重复小节",
+          "3 · H3分析 trial_ID 与 $t^2$",
+          "4 · H2重复小节",
+          "5 · H4讨论 和 对照",
+          "6 · H5<samp>纯文字</samp>",
+          "7 · H6尾声"
+        ],
+        "reachableTabs": 1,
+        "paths": [
+          {
+            "ordinal": 4,
+            "focused": true,
+            "top": 53.09375,
+            "bottom": 90.890625,
+            "barBottom": 45.21875,
+            "barHeight": 45.21875,
+            "visible": true,
+            "overflow": 0,
+            "open": false
+          },
+          {
+            "ordinal": 2,
+            "focused": true,
+            "top": 52.875,
+            "bottom": 90.671875,
+            "barBottom": 45.21875,
+            "barHeight": 45.21875,
+            "visible": true,
+            "overflow": 0,
+            "open": false
+          }
+        ],
+        "preJump": 1100,
+        "returned": 1100
+      },
+      "nativeHistoryReturn": {
+        "before": 1166,
+        "after": 1166
+      },
+      "catalogReturn": true,
+      "edgeOfViewportMenu": {
+        "from": 0,
+        "bottom": 513.765625,
+        "selecting": 111,
+        "dst": 6765,
+        "restored": 0
+      },
+      "dense": {
+        "total": 41,
+        "firstPage": 40,
+        "finalPage": 1,
+        "search": "第 41 节，2 级标题，最终对照"
+      },
+      "quiet": [
+        "short",
+        "headingless",
+        "budget"
+      ],
+      "stalePreviewCleared": true,
+      "nonlocalRequests": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "proof": {
+        "rows": [
+          "1 · H1观察记录",
+          "2 · H2重复小节",
+          "3 · H3分析 trial_ID 与 $t^2$",
+          "4 · H2重复小节",
+          "5 · H4讨论 和 对照",
+          "6 · H5<samp>纯文字</samp>",
+          "7 · H6尾声"
+        ],
+        "reachableTabs": 1,
+        "paths": [
+          {
+            "ordinal": 4,
+            "focused": true,
+            "top": 93.1875,
+            "bottom": 130.984375,
+            "barBottom": 85.484375,
+            "barHeight": 62.28125,
+            "visible": true,
+            "overflow": 0,
+            "open": false
+          },
+          {
+            "ordinal": 2,
+            "focused": true,
+            "top": 93.03125,
+            "bottom": 130.828125,
+            "barBottom": 85.484375,
+            "barHeight": 62.28125,
+            "visible": true,
+            "overflow": 0,
+            "open": false
+          }
+        ],
+        "preJump": 1100,
+        "returned": 1100
+      },
+      "editorReturnScroll": {
+        "before": 622,
+        "after": 622
+      },
+      "unsavedAndParkedPreserved": true,
+      "reader": {
+        "rows": [
+          "1 · H1观察记录",
+          "2 · H2重复小节",
+          "3 · H3分析 trial_ID 与 $t^2$",
+          "4 · H2重复小节",
+          "5 · H4讨论 和 对照",
+          "6 · H5<samp>纯文字</samp>",
+          "7 · H6尾声"
+        ],
+        "reachableTabs": 1,
+        "paths": [
+          {
+            "ordinal": 4,
+            "focused": true,
+            "top": 52.859375,
+            "bottom": 90.65625,
+            "barBottom": 45.21875,
+            "barHeight": 45.21875,
+            "visible": true,
+            "overflow": 0,
+            "open": false
+          },
+          {
+            "ordinal": 2,
+            "focused": true,
+            "top": 53.703125,
+            "bottom": 91.5,
+            "barBottom": 45.21875,
+            "barHeight": 45.21875,
+            "visible": true,
+            "overflow": 0,
+            "open": false
+          }
+        ],
+        "preJump": 1100,
+        "returned": 1100
+      },
+      "nativeHistoryReturn": {
+        "before": 888,
+        "after": 888
+      },
+      "catalogReturn": true,
+      "edgeOfViewportMenu": {
+        "from": 0,
+        "bottom": 510.109375,
+        "selecting": 335,
+        "dst": 4118,
+        "restored": 0
+      },
+      "dense": {
+        "total": 41,
+        "firstPage": 40,
+        "finalPage": 1,
+        "search": "第 41 节，2 级标题，最终对照"
+      },
+      "quiet": [
+        "short",
+        "headingless",
+        "budget"
+      ],
+      "stalePreviewCleared": true,
+      "nonlocalRequests": [],
+      "pageErrors": []
+    }
+  ]
+}

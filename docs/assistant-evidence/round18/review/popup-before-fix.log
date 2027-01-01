@@ -1,0 +1,24 @@
+{
+  w: 320,
+  h: 640,
+  first: { scroll: 0, bar: 519.5625 },
+  middle: 111,
+  dst: 6765,
+  retour: 111
+}
+{
+  w: 320,
+  h: 480,
+  first: { scroll: 0, bar: 519.5625 },
+  middle: 303,
+  dst: 6765,
+  retour: 303
+}
+{
+  w: 1280,
+  h: 600,
+  first: { scroll: 0, bar: 515.90625 },
+  middle: 335,
+  dst: 4118,
+  retour: 335
+}
