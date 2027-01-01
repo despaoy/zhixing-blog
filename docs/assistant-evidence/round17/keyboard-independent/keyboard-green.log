@@ -1,0 +1,19 @@
+NODE v24.24.0 CHROMIUM 151.0.7922.34 PW 1.62.1
+WIDTH 320 first Tab {"id":"studioQuery","tag":"INPUT","text":null,"href":null}
+TAB {"id":"studioCategory","tag":"SELECT","text":"全部分类（不限）\n分类：随记","href":null}
+TAB {"id":"studioReset","tag":"BUTTON","text":"清空筛选","href":null}
+TAB {"id":"studioCategory","tag":"SELECT","text":"全部分类（不限）\n分类：随记","href":null}
+TAB {"id":"studioReset","tag":"BUTTON","text":"清空筛选","href":null}
+TAB reach importer [{"id":"mdFile","tag":"INPUT","text":null,"href":null}]
+TAB {"id":"mdTitle","tag":"INPUT","text":null,"href":null}
+TAB {"id":"mdSource","tag":"TEXTAREA","text":null,"href":null}
+TAB {"id":"mdApply","tag":"BUTTON","text":"确认新增这篇草稿","href":null}
+TAB {"id":"mdCancel","tag":"BUTTON","text":"取消本次导入","href":null}
+page.waitForEvent: Timeout 5000ms exceeded while waiting for event "filechooser"
+=========================== logs ===========================
+waiting for event "filechooser"
+============================================================
+    at <probe>/keyboard-only.cjs:28:78 {
+  log: [],
+  name: 'TimeoutError'
+}

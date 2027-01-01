@@ -1,0 +1,6 @@
+✔ markdown import: local research file, inert preview and actual export/re-import at 1280px (10477.536718ms)
+ℹ {"width":1280,"bytes":384,"sha256":"b6f5e578bf90a801d60ea6c9379a91c3daf7755d1be462734cdcd7039d6346bc"}
+✔ markdown import: local research file, inert preview and actual export/re-import at 320px (7915.581258ms)
+ℹ {"width":320,"bytes":384,"sha256":"b6f5e578bf90a801d60ea6c9379a91c3daf7755d1be462734cdcd7039d6346bc"}
+✔ markdown import: encoding/length boundaries and recovery by selecting a different file (45195.353468ms)
+✔ markdown import: queued cancel, departure/Back and two same-title commits under the real lock (18598.12568ms)

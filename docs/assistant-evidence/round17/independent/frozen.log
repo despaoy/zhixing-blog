@@ -1,0 +1,18 @@
+NODE v24.24.0 CHROMIUM 151.0.7922.34 PW 1.62.1
+PASS 1 preview+cancel 1280 {"bytes":595,"sourceHash":"e73bb0e8ad8acfeb025846211b1f85c051ab9bd641208dd0298a755a327d2d8a","external":0}
+PASS 2 commit, duplicate-title + parked edit + rerender, full download before/after metadata-only save 1280 {"name":"同题中文 🦉.md","bytes":595,"sha256":"e73bb0e8ad8acfeb025846211b1f85c051ab9bd641208dd0298a755a327d2d8a"}
+PASS 3 preview+cancel 320 {"bytes":595,"sourceHash":"e73bb0e8ad8acfeb025846211b1f85c051ab9bd641208dd0298a755a327d2d8a","external":0}
+PASS 4 commit, duplicate-title + parked edit + rerender, full download before/after metadata-only save 320 {"name":"同题中文 🦉.md","bytes":595,"sha256":"e73bb0e8ad8acfeb025846211b1f85c051ab9bd641208dd0298a755a327d2d8a"}
+PASS 5 withdraw queued cancel {}
+PASS 6 withdraw queued away {}
+PASS 7 withdraw queued fastback {}
+PASS 8 write under lock preserves latest state {}
+PASS 9 no write for invalid.md {"error":"文件不是有效的 UTF-8。请在原编辑器中按正确编码打开，再另存为 UTF-8 Markdown。 未修改草稿。"}
+PASS 10 no write for utf16.md {"error":"文件不是有效的 UTF-8。请在原编辑器中按正确编码打开，再另存为 UTF-8 Markdown。 未修改草稿。"}
+PASS 11 no write for empty.md {"error":"文件为空。请写入正文并另存后重新选择。 未修改草稿。"}
+PASS 12 no write for oversize.md {"error":"文件超过 16 MiB。请保留原件，用文本编辑器拆成较小的 Markdown 文件再导入。 未修改草稿。"}
+PASS 13 byte boundary 16777215 {}
+PASS 14 byte boundary 16777216 {}
+PASS 15 real localStorage quota refusal and retry {"cap":5242268}
+PASS 16 failed closed without locks (controlled feature absence) {}
+COMPLETE 16

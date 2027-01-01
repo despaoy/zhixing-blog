@@ -1,0 +1,21 @@
+✔ studio search: 320px keyboard-only filter, open and reset with import preview intact (4601.032437ms)
+✔ markdown import: local research file, inert preview and actual export/re-import at 1280px (9992.070972ms)
+ℹ {"width":1280,"bytes":384,"sha256":"b6f5e578bf90a801d60ea6c9379a91c3daf7755d1be462734cdcd7039d6346bc"}
+✔ markdown import: local research file, inert preview and actual export/re-import at 320px (7772.597199ms)
+ℹ {"width":320,"bytes":384,"sha256":"b6f5e578bf90a801d60ea6c9379a91c3daf7755d1be462734cdcd7039d6346bc"}
+✔ markdown import: encoding/length boundaries and recovery by selecting a different file (25467.956703ms)
+✔ markdown import: late/read-error files cannot replace the preview or survive cancellation (4624.344326ms)
+✔ markdown import: queued cancel, departure/Back and two same-title commits under the real lock (7547.758803ms)
+✔ markdown import: native reload/leave withdraws queued import while another tab releases the lock (6087.237302ms)
+✔ markdown import: native reload/stay withdraws queued import while another tab releases the lock (4751.428556ms)
+✔ markdown import: native close/leave withdraws queued import while another tab releases the lock (2956.895841ms)
+✔ markdown import: native close/stay withdraws queued import while another tab releases the lock (3545.985785ms)
+✔ markdown import: blocked commit retains the preview; real quota failure can be retried without reselecting (11764.084987ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90885.942437

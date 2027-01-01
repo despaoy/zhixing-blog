@@ -1,0 +1,7 @@
+NODE v24.24.0 CHROMIUM 151.0.7922.34 PW 1.62.1
+MODAL reload leave rows [{"id":"pub-same-keep","title":"同题中文 🦉"}]
+MODAL reload stay rows [{"id":"pub-same-keep","title":"同题中文 🦉"}]
+STAY preserved exact source and filename, appended only after manual retry; original dirty editor recovered
+MODAL close leave rows [{"id":"pub-same-keep","title":"同题中文 🦉"}]
+MODAL close stay rows [{"id":"pub-same-keep","title":"同题中文 🦉"}]
+STAY preserved exact source and filename, appended only after manual retry; original dirty editor recovered

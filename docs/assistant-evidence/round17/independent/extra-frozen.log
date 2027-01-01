@@ -1,0 +1,8 @@
+NODE v24.24.0 CHROMIUM 151.0.7922.34 PW 1.62.1
+PASS replacing pending native read ignores first completion
+PASS cancel pending native read
+PASS controlled unreadable file; route remains usable
+PASS long filename on narrow viewport, blank title refused, real JSON export while .md preview open
+PASS rapid double click writes exactly one article, private reads/writes zero: [["read","zx-article-drafts-v1"],["write","zx-article-drafts-v1"],["read","zx-article-drafts-v1"]]
+PASS repeat import only on new explicit confirmation, unique IDs
+PASS parked private editor preserved, imported record never written to private library

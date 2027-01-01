@@ -1,0 +1,29 @@
+NODE v24.24.0 CHROMIUM 151.0.7922.34 PW 1.62.1
+WIDTH 320 first Tab {"id":"studioQuery","tag":"INPUT","text":null,"href":null}
+TAB {"id":"studioCategory","tag":"SELECT","text":"全部分类（不限）\n分类：随记","href":null}
+TAB {"id":"studioReset","tag":"BUTTON","text":"清空筛选","href":null}
+TAB {"id":"studioCategory","tag":"SELECT","text":"全部分类（不限）\n分类：随记","href":null}
+TAB {"id":"studioReset","tag":"BUTTON","text":"清空筛选","href":null}
+TAB reach importer [{"id":"mdFile","tag":"INPUT","text":null,"href":null}]
+TAB {"id":"mdTitle","tag":"INPUT","text":null,"href":null}
+TAB {"id":"mdSource","tag":"TEXTAREA","text":null,"href":null}
+TAB {"id":"mdApply","tag":"BUTTON","text":"确认新增这篇草稿","href":null}
+TAB {"id":"mdCancel","tag":"BUTTON","text":"取消本次导入","href":null}
+TAB {"id":"mdTitle","tag":"INPUT","text":null,"href":null}
+TAB {"id":"mdSource","tag":"TEXTAREA","text":null,"href":null}
+TAB {"id":"mdApply","tag":"BUTTON","text":"确认新增这篇草稿","href":null}
+PASS 320 preserved existing filter keyboard sequence; native filechooser Enter; keyboard title, source, cancel/Enter; keyboard confirm one, direct open; prior JSON preview untouched while on list; private and old rows unchanged e73bb0e8ad8acfeb025846211b1f85c051ab9bd641208dd0298a755a327d2d8a
+WIDTH 1280 first Tab {"id":"studioQuery","tag":"INPUT","text":null,"href":null}
+TAB {"id":"studioCategory","tag":"SELECT","text":"全部分类（不限）\n分类：随记","href":null}
+TAB {"id":"studioReset","tag":"BUTTON","text":"清空筛选","href":null}
+TAB {"id":"studioCategory","tag":"SELECT","text":"全部分类（不限）\n分类：随记","href":null}
+TAB {"id":"studioReset","tag":"BUTTON","text":"清空筛选","href":null}
+TAB reach importer [{"id":"mdFile","tag":"INPUT","text":null,"href":null}]
+TAB {"id":"mdTitle","tag":"INPUT","text":null,"href":null}
+TAB {"id":"mdSource","tag":"TEXTAREA","text":null,"href":null}
+TAB {"id":"mdApply","tag":"BUTTON","text":"确认新增这篇草稿","href":null}
+TAB {"id":"mdCancel","tag":"BUTTON","text":"取消本次导入","href":null}
+TAB {"id":"mdTitle","tag":"INPUT","text":null,"href":null}
+TAB {"id":"mdSource","tag":"TEXTAREA","text":null,"href":null}
+TAB {"id":"mdApply","tag":"BUTTON","text":"确认新增这篇草稿","href":null}
+PASS 1280 preserved existing filter keyboard sequence; native filechooser Enter; keyboard title, source, cancel/Enter; keyboard confirm one, direct open; prior JSON preview untouched while on list; private and old rows unchanged e73bb0e8ad8acfeb025846211b1f85c051ab9bd641208dd0298a755a327d2d8a
