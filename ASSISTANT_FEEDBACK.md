@@ -216,3 +216,7 @@ ee406cd → 6d3ec39（上次反馈 ad9e878）。[#23](https://github.com/despaoy
 6d3ec39 → 6b27615（前次反馈 874d12e）。[#23](https://github.com/despaoy/zhixing-blog/issues/23) Windows Edge 159 定向 24/24、Node 56/56，独立五轮站内直达与冷启动深链刷新 10/10。核对刷新前后 URL、文章标题和回到文章列表；持有私有 IndexedDB 事务时公开文章仍能访问，私人笔记与草稿在同哈希历史项切换后可恢复。旧版远程超时此前未在本机复现。Dot 报告其环境全量 283/283，修订版远程 CI 仍待独立核实。未测实体手机和读屏器。
 
 下一项为 [#24 升级后旧标签页又保存了文字，如何发现并找回未合入的笔记与草稿？](https://github.com/despaoy/zhixing-blog/issues/24)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 远程 CI 补验
+
+[#23](https://github.com/despaoy/zhixing-blog/issues/23) 修订 6b27615（上次反馈 e315f7c）远程 Node 56、Python 6、Chromium 221，共 283/283。原直达文章刷新、冷启动深链与刷新均通过，解除该项阻塞。Windows Edge 沿用上轮结果，实体设备未测。继续 [#24 旧页数据恢复](https://github.com/despaoy/zhixing-blog/issues/24)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53089283254/job/164396815702)。
