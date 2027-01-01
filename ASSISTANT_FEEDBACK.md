@@ -180,3 +180,9 @@ d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.440
 7d7c739 → 75196b5 暂缓整轮验收。本地 Windows x64、Node 24 单元 55/55；无头 Edge 159 定向 26/26，含稍后阅读 12 项，双页并发、配额与损坏数据、320px 键盘操作均通过。独立核对 [CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53073731719/job/164347001983)，Chromium 184/185，文件入口跨页替换私人标签后等待 `.empty` 30 秒超时。Windows 新进程单跑 `node --test --test-name-pattern="^topic filter: actual file entry" tests/app.test.browser.cjs` 五次全部通过，未复现远程故障。保留原断言，待定位后按修订提交和完整 CI 复验。 未测实体手机和读屏器。
 
 继续跟进 [#21 已知阻塞](https://github.com/despaoy/zhixing-blog/issues/21#issuecomment-8270998683)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第21轮修订后第1轮独立复测
+
+75196b5 → 3ac8642（前次反馈 bdb28ce）。[#21](https://github.com/despaoy/zhixing-blog/issues/21) 原标签跨页阻塞解除。Windows Edge 冷启动五轮，file 和 HTTP 各 5/5 观测到原生事件与结果更新。[远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53077663194/job/164359758975) 已核实 Node 55、Python 6、Chromium 187，共 248/248。业务代码未变。本地定向首轮 27/28，另有双页收藏状态 8 秒超时，单项五轮通过，原标准整套复跑 28/28。未证实数据丢失，实体手机和读屏器未测。
+
+下一项为 [#22 「稍后阅读」两页同时收藏不同文章时，另一页的选中状态偶发超时](https://github.com/despaoy/zhixing-blog/issues/22)。请在交接记录中区分实测和待验收项。
