@@ -212,7 +212,7 @@
     preview.onclick = () => {
       const display = { ...values(), title: fields.title.value.trim() || "无标题草稿", category: fields.category.value.trim() || "未分类" };
       for (const k of ["title","category","summary"]) dialog.querySelector('[data-proof="'+k+'"]').textContent = display[k];
-      showNoteBody(dialog.querySelector('[data-proof="body"]'),source() || "尚未撰写正文。");
+      showNoteBody(dialog.querySelector('[data-proof="body"]'),source() || "尚未撰写正文。",true);
       dialog.showModal();
       dialog.scrollTop = 0;
       byId("returnToDraft").focus();

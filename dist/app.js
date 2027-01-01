@@ -286,7 +286,7 @@ function showRenderStatus(target,text){
  if(status.textContent!==text)status.textContent=text;
  status.hidden=!text;
 }
-function showNoteBody(target,source){
+function showNoteBody(target,source,withChapters=false){
  const feedback={};
  let text;
  try{
@@ -297,8 +297,10 @@ function showNoteBody(target,source){
   target.textContent=source;
   target.classList.toggle("source-only",true);
   text=feedback.whole||"排版暂不可用，整篇显示纯文本原文，正文未截断。";
+  if(withChapters)text+=" 纯文本模式没有章节目录，可用浏览器的页内查找定位。";
  }
  showRenderStatus(target,text);
+ if(withChapters)globalThis.ZXChapters?.mount(target,source.length);
 }
 // A different tab can release its lock WHILE the native dialog is open. On a
 // leave attempt, withdraw only the queued write; keep the input for "stay".
@@ -505,7 +507,7 @@ function route(refresh=false){
  });
 if(listPages.includes(page)){el.innerHTML=listPage(page==="home",isNotebook(page));document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderList()});let s=document.getElementById("search");s.value=query;s.oninput=()=>{query=s.value;renderList()};renderList()}
 else if(page==="post"){let p=initial.find(x=>x.id===id)||drafts.find(x=>x.id===id);el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="muted">${p.tags.map(t=>"#"+esc(t)).join("　")}</div></header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
-  showNoteBody(document.getElementById("articleBody"),p.body);
+  showNoteBody(document.getElementById("articleBody"),p.body,true);
   if(originView&&historyAPI)document.querySelectorAll("[data-return]").forEach(a=>a.onclick=e=>{
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    e.preventDefault();historyAPI.back();
