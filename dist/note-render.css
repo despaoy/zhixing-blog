@@ -81,3 +81,11 @@
    Returning to the button also makes its full manual field available again. */
 .code-tools:not(:focus-within) .code-manual { display:none }
 .code-copy-status { user-select:none;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap }
+
+/* Compose-only preflight. Do not turn source/paths into anchors or media. */
+.article-ref-check{margin:18px 0;border-top:1px solid var(--line);padding-top:4px;min-width:0}
+.article-ref-check ol{padding-left:1.5em}
+.article-ref-check li{margin:12px 0;overflow-wrap:anywhere}
+.article-ref-check li bdi{display:block;font-family:monospace;white-space:pre-wrap}
+.article-ref-check li p{margin:0}
+.article-ref-check li button{margin:3px 6px 3px 0}

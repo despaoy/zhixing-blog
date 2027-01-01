@@ -123,11 +123,15 @@
     return true;
   }
 
-  function makeParser() {
+  function syntaxParser() {
     const md = new globalThis.markdownit({ html: false, linkify: false, typographer: false, breaks: true });
-    const esc = md.utils.escapeHtml;
     md.inline.ruler.before("escape", "note_math", inlineMath);
     md.block.ruler.after("fence", "note_math", displayMath, {alt:["paragraph","reference","blockquote","list"]});
+    return md;
+  }
+
+  function makeParser() {
+    const md = syntaxParser(), esc = md.utils.escapeHtml;
     // Only the public reader supplies this array. Bind real rendered headings
     // to the original source without parsing Markdown again or emitting IDs.
     md.renderer.rules.heading_open=(tokens,i,opts,env,self)=>{
@@ -195,6 +199,8 @@
   }
 
   globalThis.ZXNote = Object.freeze({
+    // A fresh local tokenizer, never the renderer or its URL policy.
+    syntaxParser,
     render(source, feedback = {}, headingStarts, codeBlocks) {
       if (source.length > MAX_RICH_BODY) {
         feedback.whole = `正文超过排版上限（${MAX_RICH_BODY} 个 UTF-16 单元），整篇显示纯文本原文，未截断。缩短后会重新尝试排版。`;
