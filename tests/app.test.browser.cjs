@@ -1061,3 +1061,4 @@ require('./reading-appearance.browser-cases.cjs')({test,assert,getBrowser:()=>br
 require("./excerpt-review.browser-cases.cjs")({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note,selectBackup});
 require("./excerpt-export.browser-cases.cjs")({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 require('./article-compare.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});
+require('./article-fork.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});
