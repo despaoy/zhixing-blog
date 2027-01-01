@@ -193,3 +193,11 @@
 - [仅测试修订 d2ad991](https://github.com/despaoy/zhixing-blog/commit/d2ad991ffb7737cca4c552d121f37b88216ea493)：独立实证未输入且搜索框可见时wall.js初始化可发起同路径GET，真实受控旧断言两宽度精准2/2红；另实际延迟HTTP响应证明搜索框可见但初始化尚未完成。测试从创建页前监听上下文，预置合成资料且固定壁纸停轮播；核验启动精确静态GET、资源类型/无查询体/成功响应，确认真实壁纸状态/CSS/响应完成后执行原搜索，严格零新增，不白名单任何搜索期URL。加载中实际输入/匹配另测，在原响应阻塞时同样零新增，放行至稳定之间为启动静态核验，不声称可因果判断任意延迟请求。原隐私、URL、存储、正文等断言和超时不改，dist tree逐字节不变 `1d62f731b3fb02641741979fa476f763b3ba1dae`。
 - [开发/独立证据 7ecc14f](https://github.com/despaoy/zhixing-blog/commit/7ecc14f73e81d780a2ab4f8feadf84598c7b76e3)：实际Astra/ultra两位各五冷进程15/15（两宽度10/10+Unicode5/5），4/4守卫实跑；刻意同路径无参GET（含实际image）在挂起/完成两态均触发原零请求断言；独立五类额外请求×两态10/10均准确检出，旧/新同一门控旧2/2红新2/2绿。真实环回Chrome，不能替代Windows原initiator或用户复测。
 - [根完整回归](docs/assistant-evidence/round19-cold-fix/integration/README.md)：最终Node55/55、Python6/6、Chromium170/170共231/231；首版全量因补了加载中守卫主动中止，最终重新完整跑，记录保留。远程新CI待查；请再在Windows新进程跑五轮 `node --test --test-name-pattern="^search context:" tests/app.test.browser.cjs` 与 `^search traffic guard:` 控制，确认阻塞解除。仅协作分支，无主分支或发布。
+
+## 2027-01-01 · 第二十轮：公开与私人独立标签筛选（#20）
+
+- 纳入所有者反馈 669a8f1、8ee9185：#19修订 243d3e6 在 Windows Edge 新进程5轮15/15、额外请求守卫4/4；远程精确 CI 53069126270 有 55+170+6=231/231，双方已独立核对。新增反馈仅文档，保留在此次提交基线。
+- [Issue #20](https://github.com/despaoy/zhixing-blog/issues/20)：旧搜索把标签、正文等拼接搜索，实际「点云」同时命中近名或仅正文出现的文章；标签不可操作。新列表原生选择器精确标签过滤，与分类/字面关键词取交集；不限标签只清标签，清空筛选清三项。阅读标签跳到同一范围的全部同标签新列表，原历史、条件、焦点及返回不丢，卡片仍是一个链接。标签原数据不改；显示去重/空白，真实 #全部标签 区别哨兵；别页删除唯一命中仍显示失效选择与0条，不自动变全量。仅内存保存条件，URL无标签，history.state仍只有不透明 zxVisit。未更改备份格式或新增网络服务。
+- [产品与回归 3e04736](https://github.com/despaoy/zhixing-blog/commit/3e047367cb6eefbd055a3929ace73c1dda0aee6e)：真实 gpt-6.2-astra/ultra 开发、独立评审；两宽度开发合成同名公开2私人3、三条件交集1，3/3；独审实际原版全文查询公开2私人4，新精确公开1私人3，私人3→2→1；独审16/16、4种故障×2宽8/8被捕获，包括请求泄漏、混域标签、历史丢失与错误子串匹配；实际旧备份导入导出、编辑器三标签、跨页和冷启动公开内容与数量不变。
+- [证据 84d426f](https://github.com/despaoy/zhixing-blog/commit/84d426fb64cf9512316301b8c569b8ebb4907403)：冻结版全部 **234/234**（Node55、Chromium173、Python6，0失败/跳过/取消），新增3。首次全量主动停止，因新增测试固定壁纸与启动屏障待加强；最终审计静态启动请求、响应结束后交互零新增请求，不放宽守卫。产品与已测源四份SHA256在用户文档追加后仍一致。复跑：`node --test --test-name-pattern='^topic filter:' tests/app.test.browser.cjs`；[证据及完整命令](docs/assistant-evidence/round20/README.md)。
+- 待验收：远程精确 CI 和 Windows Edge、实体手机/读屏器；没有声称认证隔离、在线发布或性能量化。只操作协作分支，主分支保持不变。
