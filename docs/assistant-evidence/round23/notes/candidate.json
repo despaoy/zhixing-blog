@@ -1,0 +1,90 @@
+{
+  "scope": "Linux native Chromium 151.0.7922.34 headless; synthetic fixture data, no Windows or device result",
+  "command": "CHROMIUM_PATH=... node --test --test-name-pattern='^notes transaction:|^private notes without locks:' tests/app.test.browser.cjs",
+  "sha256": {
+    "dist/app.js": "f8835af5e1efc6fb0d965e56918f0dd35e8e1241ad76a4d90f7d2ea2c6683d29",
+    "dist/draft-store.js": "088e7fdf3f10e4ecd61a40b7e8ec357284fe6826ece5ba427806f7da677da494",
+    "dist/index.html": "9e7a004288829b35fb057dff6e27d0421f79c58c24ef5bab1b55bbceb8650ce0",
+    "tests/notes-transaction.browser-cases.cjs": "7d060eb3a261ac454fbb9279469edb86f2595848ad8f6a61f4ac5354321af7fb",
+    "tests/note-fallback.browser-cases.cjs": "bf9d49f959daf4df65fde70a6da2f03045189f9a48cc07fd143129daed38ad06"
+  },
+  "pass": 15,
+  "fail": 0,
+  "cases": [
+    {
+      "case": "notes transaction: natural concurrent edit order A-B",
+      "passed": true,
+      "durationMs": 10305.797691
+    },
+    {
+      "case": "notes transaction: controlled stale cache edit order A-B",
+      "passed": true,
+      "durationMs": 8713.698322
+    },
+    {
+      "case": "notes transaction: controlled stale cache edit order B-A",
+      "passed": true,
+      "durationMs": 9185.002267
+    },
+    {
+      "case": "notes transaction: controlled stale cache same order A-B",
+      "passed": true,
+      "durationMs": 8055.698899
+    },
+    {
+      "case": "notes transaction: controlled stale cache same order B-A",
+      "passed": true,
+      "durationMs": 7377.673191
+    },
+    {
+      "case": "notes transaction: controlled stale cache import order A-B",
+      "passed": true,
+      "durationMs": 5854.514963
+    },
+    {
+      "case": "notes transaction: controlled stale cache import order B-A",
+      "passed": true,
+      "durationMs": 4535.080099
+    },
+    {
+      "case": "notes transaction: failed first migration leaves raw intact, clean retry retires exactly imported bytes",
+      "passed": true,
+      "durationMs": 2138.651637
+    },
+    {
+      "case": "notes transaction: retained different legacy recovery survives reopen; empty canonical store never resurrects it",
+      "passed": true,
+      "durationMs": 3959.19129
+    },
+    {
+      "case": "notes transaction: missing canonical record fails closed and exposes only labelled legacy raw recovery",
+      "passed": true,
+      "durationMs": 2061.852207
+    },
+    {
+      "case": "notes transaction: two individually valid payloads cannot grow the portable backup past 32 MiB",
+      "passed": true,
+      "durationMs": 10152.2186
+    },
+    {
+      "case": "notes transaction: malformed raw UTF-16 can be rescued without Unicode replacement",
+      "passed": true,
+      "durationMs": 2151.193467
+    },
+    {
+      "case": "private notes without locks: single-page opt-in, cancellation, TXT rescue and stored JSON export",
+      "passed": true,
+      "durationMs": 6792.85859
+    },
+    {
+      "case": "private notes without locks: simultaneous distinct submissions and stale same-note form recovery",
+      "passed": true,
+      "durationMs": 6564.911855
+    },
+    {
+      "case": "private notes without locks: large backup preview overlaps edit, preserves file, form and restored data",
+      "passed": true,
+      "durationMs": 9860.433937
+    }
+  ]
+}

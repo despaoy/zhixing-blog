@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "new/new",
+    "first": 0,
+    "rows": 2,
+    "revisions": [
+      1,
+      9
+    ],
+    "storedBodies": [
+      "未覆盖的源稿 1",
+      "旧稿\r\n二行"
+    ],
+    "traces": [
+      {
+        "grants": 1,
+        "cached": 0,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      },
+      {
+        "grants": 1,
+        "cached": 1,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      }
+    ]
+  },
+  {
+    "kind": "new/new",
+    "first": 1,
+    "rows": 2,
+    "revisions": [
+      1,
+      9
+    ],
+    "storedBodies": [
+      "未覆盖的源稿 0",
+      "旧稿\r\n二行"
+    ],
+    "traces": [
+      {
+        "grants": 1,
+        "cached": 1,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      },
+      {
+        "grants": 1,
+        "cached": 0,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      }
+    ]
+  },
+  {
+    "kind": "edit/edit",
+    "first": 0,
+    "rows": 1,
+    "revisions": [
+      10
+    ],
+    "storedBodies": [
+      "未覆盖的源稿 1"
+    ],
+    "traces": [
+      {
+        "grants": 1,
+        "cached": 0,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      },
+      {
+        "grants": 1,
+        "cached": 1,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      }
+    ]
+  },
+  {
+    "kind": "edit/edit",
+    "first": 1,
+    "rows": 1,
+    "revisions": [
+      10
+    ],
+    "storedBodies": [
+      "未覆盖的源稿 0"
+    ],
+    "traces": [
+      {
+        "grants": 1,
+        "cached": 1,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      },
+      {
+        "grants": 1,
+        "cached": 0,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      }
+    ]
+  },
+  {
+    "kind": "edit/import",
+    "first": 0,
+    "rows": 2,
+    "revisions": [
+      9,
+      9
+    ],
+    "storedBodies": [
+      "独立新增",
+      "旧稿\r\n二行"
+    ],
+    "traces": [
+      {
+        "grants": 1,
+        "cached": 0,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      },
+      {
+        "grants": 1,
+        "cached": 1,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      }
+    ]
+  },
+  {
+    "kind": "edit/import",
+    "first": 1,
+    "rows": 1,
+    "revisions": [
+      10
+    ],
+    "storedBodies": [
+      "未覆盖的源稿 0"
+    ],
+    "traces": [
+      {
+        "grants": 1,
+        "cached": 1,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      },
+      {
+        "grants": 1,
+        "cached": 0,
+        "sets": 1,
+        "commits": 0,
+        "puts": 0
+      }
+    ]
+  }
+]

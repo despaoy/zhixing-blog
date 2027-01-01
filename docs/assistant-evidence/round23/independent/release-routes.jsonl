@@ -1,0 +1,4 @@
+{"type":"notes","test":"route-delay","checks":{"oldStillMounted":true,"untouched":true,"dirtyRecovered":true},"pass":true}
+{"type":"notes","test":"commit-notice","beats":{"bc":["changed"],"storage":[],"focus":0},"checks":{"contentFree":true,"noStorageEvent":true,"noFocus":true,"noNetwork":true,"private":true},"pass":true}
+{"type":"articles","test":"route-delay","checks":{"oldStillMounted":true,"untouched":true,"dirtyRecovered":true},"pass":true}
+{"type":"articles","test":"commit-notice","beats":{"bc":["changed"],"storage":[],"focus":0},"checks":{"contentFree":true,"noStorageEvent":true,"noFocus":true,"noNetwork":true,"private":true},"pass":true}

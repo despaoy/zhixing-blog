@@ -1,0 +1,22 @@
+{
+  "baseline-notes": {
+    "passed": 6,
+    "total": 12
+  },
+  "release-notes": {
+    "passed": 12,
+    "total": 12
+  },
+  "faults-notes": 15,
+  "baseline-articles": {
+    "passed": 6,
+    "total": 12
+  },
+  "release-articles": {
+    "passed": 12,
+    "total": 12
+  },
+  "faults-articles": 15,
+  "route-notify": 4,
+  "mutants-detected": 7
+}

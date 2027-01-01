@@ -1,0 +1,54 @@
+{
+  "scope": "Synthetic note UI only. Loopback Linux headless Chromium 151.0.7922.34; Playwright 1.62.1; Node 24.24.0.",
+  "baseline": {
+    "commit": "ad9e87889af92df8cd8299418b0446e15c789783",
+    "appSha256": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+    "cases": [
+      {
+        "case": "notes transaction: natural concurrent edit order A-B",
+        "passed": true,
+        "durationMs": 14935.920365
+      },
+      {
+        "case": "notes transaction: controlled stale cache edit order A-B",
+        "passed": false,
+        "durationMs": 7272.13052
+      },
+      {
+        "case": "notes transaction: controlled stale cache edit order B-A",
+        "passed": false,
+        "durationMs": 7458.956713
+      },
+      {
+        "case": "notes transaction: controlled stale cache same order A-B",
+        "passed": false,
+        "durationMs": 7960.313052
+      },
+      {
+        "case": "notes transaction: controlled stale cache same order B-A",
+        "passed": false,
+        "durationMs": 8400.465539
+      },
+      {
+        "case": "notes transaction: controlled stale cache import order A-B",
+        "passed": false,
+        "durationMs": 5474.384509
+      },
+      {
+        "case": "notes transaction: controlled stale cache import order B-A",
+        "passed": false,
+        "durationMs": 5262.869915
+      }
+    ]
+  },
+  "negativeControl": {
+    "changed": "Temporary copy of candidate app.js with only the private note save stale-base check removed. Not shipped.",
+    "cases": [
+      {
+        "case": "notes transaction: controlled stale cache same order A-B",
+        "passed": false,
+        "durationMs": 10307.659431
+      }
+    ]
+  }
+}
