@@ -134,12 +134,18 @@
       if(!canOpen()||composing||dialog.open)return;
       caret=position();view={base:base(),now:candidate()};clear();
       authority.textContent="正在只读核对本机草稿库…";status.textContent="";
-      dialog.showModal();dialog.scrollTop=0;verify();
+      dialog.showModal();dialog.scrollTop=0;
+      // Pause only the automatic wallpaper; do not mutate its saved options.
+      document.dispatchEvent(new Event("zx-article-review"));
+      window.addEventListener("pagehide",dispose,{once:true});verify();
     };
-    function dismiss(){
+    function dispose(){dismiss(false);}
+    function dismiss(focus=true){
       if(!dialog.open)return;
-      dialog.close();clear();view=null;authority.textContent=status.textContent="";
-      if(canOpen()){if(caret)restore(caret,true);else button.focus({preventScroll:true});}
+      window.removeEventListener("pagehide",dispose);
+      dialog.close();document.dispatchEvent(new Event("zx-article-review"));
+      clear();view=null;authority.textContent=status.textContent="";
+      if(focus && canOpen()){if(caret)restore(caret,true);else button.focus({preventScroll:true});}
       caret=null;
     }
     id("articleDiffClose").onclick=dismiss;
@@ -150,7 +156,7 @@
       (control.disabled?(dir>0?prev:next):control).focus({preventScroll:true});
       pager.scrollIntoView({block:"nearest"});
     };
-    return {checked,position:()=>dialog.open?caret:position()};
+    return {checked,dispose,position:()=>dialog.open?caret:position()};
   }
   globalThis.ZXArticleCompare=Object.freeze({trigger,markup,bind,compare});
 })();

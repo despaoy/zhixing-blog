@@ -179,6 +179,7 @@ function fixture(options = {}) {
       await flush();
     },
     appearance(value) { quiet = value; listeners.get("zx-reader-appearance")?.(); },
+    review(value) { elements.set("articleDiffDialog",{open:value}); listeners.get("zx-article-review")?.(); },
     async storageChanged() { listeners.get("storage")?.({key: KEY}); await flush(); },
     async visibility(hidden) { document.hidden = hidden; listeners.get("visibilitychange")?.(); await flush(); },
     async upload(files) { await el("wallUpload").onchange({target: {files, value: ""}}); await flush(); },
@@ -441,5 +442,15 @@ for(const rapidExit of [false,true])test("quiet reader invalidates auto decode a
   await rotating;assert.equal(f.raw(),saved);assert.equal(f.writes.length,0);assert.equal(f.style(),first);
   assert.equal(f.requests.length,attempts);assert.equal(f.timers.size,rapidExit?1:0);
   if(!rapidExit)f.appearance(false);assert.equal(f.timers.size,1);
+  await f.tick();assert.equal(f.saved().id,"sakura");assert.equal(f.writes.length,1);
+});
+
+for(const rapidExit of [false,true])test("article source review invalidates a rotation already decoding; rapid exit "+rapidExit, async () => {
+  let release;const f=fixture({decodeImage:src=>src.includes("/sakura.")?new Promise(done=>{release=done;}):Promise.resolve()});
+  await flush();const saved=f.raw(),style=f.style(),rotation=f.tick();await flush();
+  const n=f.requests.length;assert.equal(typeof release,"function");f.review(true);if(rapidExit)f.review(false);release();await rotation;
+  assert.equal(f.raw(),saved);assert.deepEqual(f.writes,[]);assert.equal(f.style(),style);
+  assert.equal(f.requests.length,n);assert.equal(f.timers.size,rapidExit?1:0);
+  if(!rapidExit)f.review(false);
   await f.tick();assert.equal(f.saved().id,"sakura");assert.equal(f.writes.length,1);
 });

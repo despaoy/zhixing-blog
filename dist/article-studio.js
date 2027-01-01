@@ -322,9 +322,9 @@
     const form = byId("articleForm"), preview = byId("articlePreview"), dialog = byId("articleProof");
     const submit = byId("articleSave"), status = byId("studioStatus"), error = byId("studioError");
     const report = msg => { error.textContent = msg; };
-    let disposed = false, pending = null;
+    let disposed = false, pending = null, comparison;
     function discard() {
-      disposed = true; delete visit.articleInput;
+      disposed = true; delete visit.articleInput; comparison?.dispose();
       if (pending && !pending.committed) pending.controller?.abort();
     }
     const exit = guardEditorExit(form, () => !disposed && !pending?.committed && (!!pending || dirty()), () => {
@@ -335,7 +335,7 @@
     const live = () => !disposed && form.isConnected && location.hash === expectedHash;
     const markdown = byId("articleMarkdown"), check = byId("articleCheckRefs");
     globalThis.ZXArticleRefCheck?.bind(fields.body, () => live() && !pending);
-    const comparison=compareModule?.bind({fields,base:()=>base,candidate,canOpen:()=>live()&&!pending,verify:verifyComparison,restored:suspended?.position});
+    comparison=compareModule?.bind({fields,base:()=>base,candidate,canOpen:()=>live()&&!pending,verify:verifyComparison,restored:suspended?.position});
     const disable = value => { for (const f of [...Object.values(fields), submit, preview, markdown, check, byId("articleCompare")]) if(f) f.disabled = value; };
     markdown.onclick = () => {
       if (!live() || pending) return;

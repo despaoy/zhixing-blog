@@ -132,4 +132,22 @@ module.exports=({test,assert,getBrowser,getOrigin})=>{
     await p.locator('#articleCancel').click();await p.locator('#articleDraftList').waitFor();await holder.evaluate(k=>{diffUnlock();return navigator.locks.request(k,()=>{});},key);
     assert.equal(await p.locator('#articleDiffDialog').count(),0);assert.equal(await readRaw(holder,key),raw);
   });
+  test('article compare: default wallpaper timer stays quiet throughout review, resumes after close or route departure',async t=>{
+    const {p,requests}=await setup(t);
+    // Install the browser clock before this mount, leaving the real default
+    // slideshow enabled. Static decoding, localStorage and IDB remain real.
+    await p.clock.install();await p.reload();await p.locator('#articleSource').waitFor();
+    await p.evaluate(()=>document.fonts.ready);
+    const wall=()=>p.evaluate(()=>localStorage.getItem('zx-wall-state'));
+    const before=await wall();await open(p);const start=requests.length;
+    await p.clock.fastForward(31000);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
+    assert.deepEqual(requests.slice(start),[],'automatic wallpaper fetched during comparison');
+    assert.equal(await wall(),before,'automatic wallpaper selection persisted during comparison');
+    await close(p);const next=p.waitForRequest(q=>q.url().endsWith('/wallpapers/sakura.webp'));
+    await p.clock.fastForward(31000);await next;
+    await p.waitForFunction(()=>JSON.parse(localStorage.getItem('zx-wall-state')||'{}').id==='sakura');
+    await open(p);await p.evaluate(()=>location.hash='#archive');await p.locator('#articleForm').waitFor({state:'detached'});
+    const resumed=p.waitForRequest(q=>q.url().endsWith('/wallpapers/summer.webp'));
+    await p.clock.fastForward(31000);await resumed;
+  });
 };
