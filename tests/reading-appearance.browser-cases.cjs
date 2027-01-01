@@ -84,4 +84,5 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   await p.goto(origin+'/#post/missing');await p.getByRole('heading',{name:'文章不存在'}).waitFor();
   assert.equal(await p.locator('html[data-quiet-reader],.reader-toggle').count(),0);
  });
+ require('./reading-type.browser-cases.cjs')({test,assert,session,stores,state,paint,shot});
 };

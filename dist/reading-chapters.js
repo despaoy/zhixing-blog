@@ -108,6 +108,51 @@
     });
     return byKey;
   }
+  // A reading position is a live character (or a rendered block), never a
+  // saved excerpt or CSS selector. Sample only the visible page: a single
+  // paragraph or the plain-text fallback may span hundreds of screens.
+  function readingMark(body,bar) {
+    const mark={y:scrollY}, b=bar.getBoundingClientRect(), r=body.getBoundingClientRect();
+    if(b.top>1 || b.bottom<=0 || r.bottom<=b.bottom)return mark; // header / footer
+    const x=r.left+Math.min(40,r.width/3);
+    let block;
+    for(const step of [8,28,56,88]){
+      const y=Math.max(b.bottom+step,r.top+2);
+      if(y>=Math.min(r.bottom,innerHeight))break;
+      const hit=document.elementFromPoint(x,y);
+      if(!body.contains(hit))continue;
+      // Keep a display equation or a copy control as one object. No KaTeX
+      // annotations, generated labels or clipboard payloads enter the mark.
+      const box=hit.closest(".math-block,.math-inline,.code-tools");
+      if(box){block=box;break;}
+      let node,offset;
+      if(document.caretPositionFromPoint){
+        const caret=document.caretPositionFromPoint(x,y);node=caret?.offsetNode;offset=caret?.offset;
+      }else{
+        const caret=document.caretRangeFromPoint?.(x,y);node=caret?.startContainer;offset=caret?.startOffset;
+      }
+      if(node?.nodeType===Node.TEXT_NODE && node.length && body.contains(node)){
+        const range=document.createRange(),at=Math.min(offset,node.length-1);
+        range.setStart(node,at);range.setEnd(node,at+1);
+        const line=range.getBoundingClientRect();
+        if(line.height && line.bottom>=b.bottom && Math.abs(line.top-y)<65){
+          return {...mark,point:range,gap:line.top-b.height};
+        }
+      }
+      if(hit!==body)block??=hit;
+    }
+    return block?{...mark,point:block,gap:block.getBoundingClientRect().top-b.height}:mark;
+  }
+  function restoreReading(mark,bar) {
+    if(mark.point){
+      const top=mark.point.getBoundingClientRect().top;
+      document.scrollingElement.scrollTop+=top-bar.getBoundingClientRect().height-mark.gap;
+    }else document.scrollingElement.scrollTop=mark.y;
+  }
+  function layoutKey(body){
+    const sheet=body.parentElement.dataset;
+    return [sheet.readSize,sheet.readLeading,body.clientWidth].join("/");
+  }
   function mount(body, sourceLength, article, headingStarts) {
     const proof = body.closest("dialog"), toolbar = proof?.querySelector(".proof-toolbar");
     const host = toolbar || body.parentElement;
@@ -170,7 +215,8 @@
     let previous = null, fromBody = null, opening = null, start = 0, matches = headings;
     // Opening by pointer, Enter or Space runs the summary's native click
     // before the panel appears. Tabbing a long list can scroll its ancestors.
-    const origin = () => ({y:scroller.scrollTop, focus:fromBody});
+    const origin = () => ({y:scroller.scrollTop, focus:fromBody,
+      mark:!proof && readingMark(body,bar), layout:!proof && layoutKey(body)});
     summary.addEventListener("click", () => { opening = details.open ? null : origin(); });
     details.addEventListener("toggle", () => {
       if (!details.open) opening = null;
@@ -202,9 +248,10 @@
     }
     back.onclick = () => {
       if (!previous) return;
-      const {y,focus} = previous; previous = null;
+      const {y,focus,mark,layout} = previous; previous = null;
       details.open = false; back.hidden = true;
-      scroller.scrollTop = y;
+      if(mark && layout!==layoutKey(body))restoreReading(mark,bar);
+      else scroller.scrollTop = y;
       const r = focus?.getBoundingClientRect();
       const inView = r && r.bottom > bar.getBoundingClientRect().bottom &&
         r.top < (proof ? proof.getBoundingClientRect().bottom : innerHeight);
@@ -283,7 +330,43 @@
       button.textContent=quiet?"恢复外观":"专注阅读";
       button.title=quiet?"退出专注阅读，恢复壁纸和装饰":"暂时收起壁纸和装饰";
     };
-    bar.append(button);
+    const settings=document.createElement("button");
+    settings.type="button";settings.className="reader-type-toggle";settings.textContent="排版";
+    settings.setAttribute("aria-expanded","false");settings.setAttribute("aria-controls","readerTypePanel");
+    const panel=document.createElement("div");panel.id="readerTypePanel";panel.className="reader-type-panel";panel.hidden=true;
+    panel.innerHTML=`<label>字号<select><option value="small">小</option><option selected value="">标准</option><option value="large">大</option><option value="largest">特大</option></select></label>
+      <label>行距<select><option value="tight">紧凑</option><option selected value="">标准</option><option value="loose">宽松</option></select></label>
+      <button type="button">恢复默认</button>`;
+    bar.append(button,settings,panel);
+    const [size,leading]=panel.querySelectorAll("select"), sheet=body.parentElement;
+    // Reuse the very same character across successive edits; repeatedly
+    // sampling the new left edge of a wrapped line would gradually drift.
+    let mark,lastY,width;
+    function reflow(change){
+      if(!mark || Math.abs(scrollY-lastY)>1 || width!==body.clientWidth)mark=readingMark(body,bar);
+      change();restoreReading(mark,bar);lastY=scrollY;width=body.clientWidth;
+    }
+    function disclose(open){
+      if(open===!panel.hidden)return;
+      bar.querySelector("details")?.removeAttribute("open");
+      reflow(()=>{panel.hidden=!open;settings.setAttribute("aria-expanded",String(open));});
+    }
+    settings.onclick=()=>disclose(panel.hidden);
+    bar.querySelector("summary")?.addEventListener("click",()=>disclose(false),true);
+    bar.addEventListener("keydown",e=>{
+      if(e.key==="Escape" && !panel.hidden){
+        e.preventDefault();disclose(false);settings.focus({preventScroll:true});
+      }
+    });
+    function apply(){
+      reflow(()=>{
+        for(const [key,val] of [["readSize",size.value],["readLeading",leading.value]]){
+          if(val)sheet.dataset[key]=val;else delete sheet.dataset[key];
+        }
+      });
+    }
+    size.onchange=leading.onchange=apply;
+    panel.querySelector("button").onclick=()=>{size.value=leading.value="";apply();};
   }
   globalThis.ZXChapters = Object.freeze({mount,mountCodeCopy,mountAppearance,resetAppearance:()=>setAppearance(false)});
 })();
