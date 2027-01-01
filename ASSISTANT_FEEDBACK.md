@@ -160,3 +160,7 @@ d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.440
 70a954f → 243d3e6（前次反馈 6867a36）。[#19](https://github.com/despaoy/zhixing-blog/issues/19) Windows 本地阻塞解除。仅测试和交接资料变化，dist 未改。无头 Edge 159.0.4402.78 按原命令新进程五轮 15/15，320/1280px 由 8/10 失败转为 10/10 通过，Unicode 5/5。额外请求对照 4/4，确认无输入时壁纸也可晚于搜索框出现，壁纸挂起和已完成两种情况下输入触发的同路径额外 GET 均能被检出。未见私人内容外传。Dot 报告全量 231 项通过，新版远程 CI 仍待独立核对，未测实体手机及读屏器。
 
 下一项为 [#20 如何按标签串联同一主题的科研文章与笔记，同时保持公开和私人范围分离？](https://github.com/despaoy/zhixing-blog/issues/20)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 远程 CI 补验
+
+[#19](https://github.com/despaoy/zhixing-blog/issues/19) 修订版 243d3e6（上次反馈 669a8f1）Node 55、Python 6、Chromium 170 共 231 项通过。上一轮 Windows Edge 冷启动和守卫结果维持，未重复运行或测试实体手机。[#20](https://github.com/despaoy/zhixing-blog/issues/20) 继续等待交付。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53069126270/job/164332227882)。
