@@ -1,0 +1,221 @@
+✖ article fork: 320 remote save; exact new ID, reload, portable restore and isolated surfaces (40619.920951ms)
+ℹ {"width":320,"deleted":false,"newId":"pub-7a399892-7feb-4c07-9690-0dbb81cdf7eb","count":3,"backupCount":3,"copyRequests":0,"articleCommits":1}
+✖ article fork: 1280 removed source; exact new ID, reload, portable restore and isolated surfaces (18611.670235ms)
+ℹ {"width":1280,"deleted":true,"newId":"pub-valid-copy","count":2,"backupCount":2,"copyRequests":0,"articleCommits":1}
+✖ article fork: updated source changes again during review or while queued; only fresh explicit confirmation can add (10171.091097ms)
+✖ article fork: cancel in review/real lock queue and ignore repeated confirmation; preserve selection, allow unrelated changes (12970.182206ms)
+✖ article fork: no locks refuses atomically and preserves four fields and Markdown for retry (12976.839345ms)
+✖ article fork: quota refuses atomically and preserves four fields and Markdown for retry (10407.71642ms)
+ℹ native quota transaction: [{"complete":false,"error":"QuotaExceededError"}]
+✖ article fork: ID collision refuses atomically and preserves four fields and Markdown for retry (11911.756199ms)
+✖ article fork: no action on current/new/unreadable/oversize; incomplete comparison never authorizes a write (12624.554154ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136298.475435
+
+✖ failing tests:
+
+test at tests/article-fork.browser-cases.cjs:68:58
+✖ article fork: 320 remote save; exact new ID, reload, portable restore and isolated surfaces (40619.920951ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<WORKSPACE>/round34b/zhixing-blog/tests/article-fork.browser-cases.cjs:26:48)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async after (node:internal/test_runner/test:1372:9)
+      at async Test.run (node:internal/test_runner/test:1458:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.", "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document." ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/article-fork.browser-cases.cjs:68:58
+✖ article fork: 1280 removed source; exact new ID, reload, portable restore and isolated surfaces (18611.670235ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<WORKSPACE>/round34b/zhixing-blog/tests/article-fork.browser-cases.cjs:26:48)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async after (node:internal/test_runner/test:1372:9)
+      at async Test.run (node:internal/test_runner/test:1458:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.", "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document." ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/article-fork.browser-cases.cjs:96:3
+✖ article fork: updated source changes again during review or while queued; only fresh explicit confirmation can add (10171.091097ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<WORKSPACE>/round34b/zhixing-blog/tests/article-fork.browser-cases.cjs:26:48)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async after (node:internal/test_runner/test:1372:9)
+      at async Test.run (node:internal/test_runner/test:1458:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.", "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document." ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/article-fork.browser-cases.cjs:109:3
+✖ article fork: cancel in review/real lock queue and ignore repeated confirmation; preserve selection, allow unrelated changes (12970.182206ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<WORKSPACE>/round34b/zhixing-blog/tests/article-fork.browser-cases.cjs:26:48)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async after (node:internal/test_runner/test:1372:9)
+      at async Test.run (node:internal/test_runner/test:1458:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.", "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document." ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/article-fork.browser-cases.cjs:120:58
+✖ article fork: no locks refuses atomically and preserves four fields and Markdown for retry (12976.839345ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<WORKSPACE>/round34b/zhixing-blog/tests/article-fork.browser-cases.cjs:26:48)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async after (node:internal/test_runner/test:1372:9)
+      at async Test.run (node:internal/test_runner/test:1458:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.", "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document." ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/article-fork.browser-cases.cjs:120:58
+✖ article fork: quota refuses atomically and preserves four fields and Markdown for retry (10407.71642ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<WORKSPACE>/round34b/zhixing-blog/tests/article-fork.browser-cases.cjs:26:48)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async after (node:internal/test_runner/test:1372:9)
+      at async Test.run (node:internal/test_runner/test:1458:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.", "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document." ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/article-fork.browser-cases.cjs:120:58
+✖ article fork: ID collision refuses atomically and preserves four fields and Markdown for retry (11911.756199ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<WORKSPACE>/round34b/zhixing-blog/tests/article-fork.browser-cases.cjs:26:48)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async after (node:internal/test_runner/test:1372:9)
+      at async Test.run (node:internal/test_runner/test:1458:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.", "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document." ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/article-fork.browser-cases.cjs:145:3
+✖ article fork: no action on current/new/unreadable/oversize; incomplete comparison never authorizes a write (12624.554154ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+  +   "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<WORKSPACE>/round34b/zhixing-blog/tests/article-fork.browser-cases.cjs:26:48)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async after (node:internal/test_runner/test:1372:9)
+      at async Test.run (node:internal/test_runner/test:1458:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.", "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document." ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

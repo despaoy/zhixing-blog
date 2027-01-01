@@ -1,0 +1,105 @@
+{
+  "level": "actual private transaction update callback, deterministic in-memory authority and lock double; not Chromium or IDB",
+  "cases": [
+    {
+      "mutant": "absent-check",
+      "frozen": {
+        "check": "changed",
+        "puts": 0,
+        "gens": [],
+        "error": "原稿在本次核对后再次变化，未新增或改写任何草稿。请返回编辑，重新打开对照再决定。",
+        "unchanged": true,
+        "ids": [
+          "pub-original34",
+          "pub-twin34"
+        ],
+        "passed": true
+      },
+      "defective": {
+        "check": "changed",
+        "puts": 1,
+        "gens": [
+          "original34",
+          "twin34",
+          "free34"
+        ],
+        "error": null,
+        "unchanged": false,
+        "ids": [
+          "pub-free34",
+          "pub-original34",
+          "pub-twin34"
+        ],
+        "passed": false
+      },
+      "detected": true
+    },
+    {
+      "mutant": "weak-row-cas",
+      "frozen": {
+        "check": "changed",
+        "puts": 0,
+        "gens": [],
+        "error": "原稿在本次核对后再次变化，未新增或改写任何草稿。请返回编辑，重新打开对照再决定。",
+        "unchanged": true,
+        "ids": [
+          "pub-original34",
+          "pub-twin34"
+        ],
+        "passed": true
+      },
+      "defective": {
+        "check": "changed",
+        "puts": 1,
+        "gens": [
+          "original34",
+          "twin34",
+          "free34"
+        ],
+        "error": null,
+        "unchanged": false,
+        "ids": [
+          "pub-free34",
+          "pub-original34",
+          "pub-twin34"
+        ],
+        "passed": false
+      },
+      "detected": true
+    },
+    {
+      "mutant": "reuse-deleted",
+      "frozen": {
+        "check": "deleted",
+        "puts": 1,
+        "gens": [
+          "original34",
+          "twin34",
+          "free34"
+        ],
+        "error": null,
+        "unchanged": false,
+        "ids": [
+          "pub-free34",
+          "pub-twin34"
+        ],
+        "passed": true
+      },
+      "defective": {
+        "check": "deleted",
+        "puts": 1,
+        "gens": [
+          "original34"
+        ],
+        "error": null,
+        "unchanged": false,
+        "ids": [
+          "pub-original34",
+          "pub-twin34"
+        ],
+        "passed": false
+      },
+      "detected": true
+    }
+  ]
+}

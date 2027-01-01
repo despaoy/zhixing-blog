@@ -1,0 +1,135 @@
+{
+  "owner": {
+    "sha": "c3167ae70fdbfeacee6c836c13e70c892a16b339",
+    "tree": "2a332212fd787adc028cd2ba2dcb5a3acf159e28"
+  },
+  "candidate": {
+    "sha": "a94bb37bbe2ae5375ddb45167a515d42dad4a389",
+    "tree": "62e6d2742c61df7ef49098bfb74077fae6e0865a"
+  },
+  "browser": "Chromium 151.0.7922.34 / headless Linux",
+  "baseline": {
+    "version": "151.0.7922.34",
+    "events": [
+      {
+        "name": "baseline-remote-edit",
+        "ok": true,
+        "ms": 7714,
+        "obs": {
+          "authority": "基准已变化：其他页面已修改原稿。以下仅与本页载入的旧稿对照，不是库中最新版。未覆盖原稿，当前输入仍保留。",
+          "controls": [
+            "返回继续编辑"
+          ],
+          "version": "151.0.7922.34",
+          "retainedRows": 2,
+          "inputMD": "833930aba0a2cf3705402a9a3a18921b42ba43b9dbf8d619f3f942166e8749e1",
+          "authoritySHA": "9f3649aa86e52badafe10b36ac006ba26e4f82a04aae644b6f8e6feb88aa6b2e"
+        }
+      },
+      {
+        "name": "baseline-remote-delete",
+        "ok": true,
+        "ms": 5065,
+        "obs": {
+          "authority": "基准已变化：原稿已从本机库删除。以下仅与本页载入的旧稿对照，不是库中最新版。未覆盖原稿，当前输入仍保留。",
+          "controls": [
+            "返回继续编辑"
+          ],
+          "version": "151.0.7922.34",
+          "retainedRows": 1,
+          "inputMD": "833930aba0a2cf3705402a9a3a18921b42ba43b9dbf8d619f3f942166e8749e1",
+          "authoritySHA": "d323d526be3fafd47e345f3911c17c40dd04952ec4c248ca58f38280f7b28e64"
+        }
+      }
+    ]
+  },
+  "runs": [
+    {
+      "file": "core.json",
+      "scenarios": 14,
+      "pass": 13,
+      "failed": [
+        "edit-confirm-reopen-import-private-320"
+      ]
+    },
+    {
+      "file": "serial-repeat.json",
+      "scenarios": 2,
+      "pass": 2,
+      "failed": []
+    },
+    {
+      "file": "extra-run.json",
+      "scenarios": 9,
+      "pass": 8,
+      "failed": [
+        "real-quota-1B-cold-native-abort-and-retry"
+      ]
+    },
+    {
+      "file": "extra-retry.json",
+      "scenarios": 1,
+      "pass": 1,
+      "failed": []
+    }
+  ],
+  "latest_status": {
+    "edit-confirm-reopen-import-private-320": "passed [serial-repeat.json]",
+    "edit-confirm-reopen-import-private-1280": "passed [core.json]",
+    "delete-colliding-ids-surrogate-CRLF": "passed [serial-repeat.json]",
+    "repeated-confirm-queue": "passed [core.json]",
+    "queued-withdraw-escape": "passed [core.json]",
+    "queued-withdraw-button": "passed [core.json]",
+    "queued-withdraw-depart": "passed [core.json]",
+    "locked-cas-edit-to-edit": "passed [core.json]",
+    "locked-cas-edit-to-delete": "passed [core.json]",
+    "locked-cas-delete-to-restore": "passed [core.json]",
+    "locked-cas-edit-to-revert": "passed [core.json]",
+    "locked-cas-edit-to-extension": "passed [core.json]",
+    "readonly-initiated-legacy-no-web-locks": "passed [core.json]",
+    "unbounded-generator-negative-control": "passed [core.json]",
+    "same-title-320-actionability-receipt-and-clear-limits": "passed [extra-run.json]",
+    "native-put-success-close-before-commit": "passed [extra-run.json]",
+    "cancel-before-confirm-and-same-id-full-state": "passed [extra-run.json]",
+    "unrelated-row-and-collection-survive-queue": "passed [extra-run.json]",
+    "history-and-native-undo-restored": "passed [extra-run.json]",
+    "review-untouched-oversize-or-empty-never-saves": "passed [extra-run.json]",
+    "genuine-legacy-ad9e878-authority-and-cold-reopen": "passed [extra-run.json]",
+    "real-insecure-http-no-web-locks-with-download": "passed [extra-run.json]",
+    "real-quota-1B-cold-native-abort-and-retry": "passed [extra-retry.json]"
+  },
+  "latestPassed": 23,
+  "latestTotal": 23,
+  "negative": {
+    "absent-check": {
+      "source": "negative-absent-check.json",
+      "detected": false,
+      "firstError": "page.goto: Timeout 5000ms exceeded."
+    },
+    "copy-old-id": {
+      "source": "negative-copy-old-id.json",
+      "detected": false,
+      "firstError": "page.goto: Timeout 5000ms exceeded."
+    },
+    "normalize-body": {
+      "source": "negative-normalize-body.json",
+      "detected": false,
+      "firstError": "page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:37455/#about"
+    },
+    "reuse-deleted": {
+      "source": "negative-reuse-deleted.json",
+      "detected": false,
+      "firstError": "page.goto: Timeout 5000ms exceeded."
+    },
+    "uncancellable": {
+      "source": "negative-uncancellable.json",
+      "detected": true,
+      "firstError": "Expected one holder and 0 distinct pending clients; observed {\"held\":[\"183A47A5E950A6B8F60ED6A66E8F2AFD\"],\"pending\":[\"C09A5E81D1C247F788EEF7DBA116D0FD\"]}"
+    },
+    "weak-row-cas": {
+      "source": "negative-weak-row-cas.json",
+      "detected": false,
+      "firstError": "page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:43563/#about"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "version": "151.0.7922.34",
+  "dist": "../review-candidate/dist",
+  "events": [
+    {
+      "name": "same-title-320-actionability-receipt-and-clear-limits",
+      "ok": true,
+      "ms": 16783,
+      "obs": {
+        "sameTitleIds": [
+          "pub-2c7522c8-d3ae-44bc-a162-62bfd637e94b",
+          "pub-original34",
+          "pub-twin34"
+        ],
+        "layout": {
+          "width": 148,
+          "left": 25,
+          "overflow": 0,
+          "dialogOver": 0
+        },
+        "status": "已另存为独立新稿，现在打开的就是新增稿。本机编号：pub-2c7522c8-d3ae-44bc-a162-62bfd637e94b。原稿未改动；可按编号在草稿箱和 JSON 备份中核对。",
+        "newIdCannotOpenAsPublicArticle": true,
+        "allRequestsLocalStatic": true
+      }
+    },
+    {
+      "name": "native-put-success-close-before-commit",
+      "ok": true,
+      "ms": 15365,
+      "obs": {
+        "witness": [
+          {
+            "event": "put-success",
+            "modal": true,
+            "msg": "正在提交，待本机存储确认后将显示结果。"
+          },
+          {
+            "event": "commit"
+          }
+        ],
+        "newId": "pub-a693ad3a-8dfe-4457-b60a-c71d38c28cd7"
+      }
+    },
+    {
+      "name": "cancel-before-confirm-and-same-id-full-state",
+      "ok": true,
+      "ms": 12725,
+      "obs": {
+        "ordinaryCancelTx": 0,
+        "extensionOnlyUpdateInvalidated": true
+      }
+    },
+    {
+      "name": "unrelated-row-and-collection-survive-queue",
+      "ok": true,
+      "ms": 16184,
+      "obs": {
+        "count": 4,
+        "unrelatedRow": "pub-unrelated34",
+        "heldChangesPreserved": true
+      }
+    },
+    {
+      "name": "history-and-native-undo-restored",
+      "ok": true,
+      "ms": 10259,
+      "obs": {
+        "returnRoute": "#studio",
+        "forwardTo": "pub-fe4f0519-61c4-4f85-a4cc-74695735dfb5",
+        "oldIdStillEditable": "pub-original34",
+        "selection": [
+          3,
+          5,
+          "backward"
+        ]
+      }
+    },
+    {
+      "name": "review-untouched-oversize-or-empty-never-saves",
+      "ok": true,
+      "ms": 12392,
+      "obs": {
+        "overBudget": 131075,
+        "emptyTitleRejected": true
+      }
+    },
+    {
+      "name": "genuine-legacy-ad9e878-authority-and-cold-reopen",
+      "ok": true,
+      "ms": 25474,
+      "obs": {
+        "pinned": "ad9e878",
+        "updatedLegacyRow": "pub-original34",
+        "canonicalRN": 8,
+        "newId": "pub-331d200f-0a3d-49a9-811b-a37ebef72096",
+        "currentCount": 3,
+        "oldOnlyRetainedSeparately": true
+      }
+    },
+    {
+      "name": "real-insecure-http-no-web-locks-with-download",
+      "ok": true,
+      "ms": 16806,
+      "obs": {
+        "secureContext": false,
+        "navigatorLocks": "undefined (no shim)",
+        "readwriteTx": 0,
+        "downloadSHA": "833930aba0a2cf3705402a9a3a18921b42ba43b9dbf8d619f3f942166e8749e1",
+        "externalNetwork": false
+      }
+    },
+    {
+      "name": "real-quota-1B-cold-native-abort-and-retry",
+      "ok": false,
+      "ms": 29762,
+      "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:40635/#compose/pub-original34\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:40635/#compose/pub-original34\", waiting until \"load\"\u001b[22m\n\n    at <WORKSPACE>/round34b/review-evidence/extra.cjs:14:465\n    at async runTest (<WORKSPACE>/round34b/review-evidence/harness.cjs:31:64)\n    at async act (<WORKSPACE>/round34b/review-evidence/candidate.cjs:8:41)\n    at async module.exports (<WORKSPACE>/round34b/review-evidence/extra.cjs:13:2)\n    at async main (<WORKSPACE>/round34b/review-evidence/candidate.cjs:22:230)"
+    }
+  ]
+}

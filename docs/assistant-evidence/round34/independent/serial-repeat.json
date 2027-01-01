@@ -1,0 +1,43 @@
+{
+  "version": "151.0.7922.34",
+  "dist": "../review-candidate/dist",
+  "events": [
+    {
+      "name": "edit-confirm-reopen-import-private-320",
+      "ok": true,
+      "ms": 25186,
+      "obs": {
+        "width": 320,
+        "newId": "pub-de6b8708-da62-48a5-9296-da123703b82e",
+        "oldRevision": 8,
+        "addedRevision": 1,
+        "retained": 3,
+        "tx": [
+          {
+            "state": "commit",
+            "puts": 1,
+            "err": null
+          }
+        ],
+        "backupSHA": "07923294ee466f2f12dd1a5e9d6020350610ba334f968a1360e5f69c3bcf6cc9",
+        "privateSHA": "3edfa911016aef8d34caf3ba0df89a60a8d69f09073d1757a44cd5f75fc8f909",
+        "commitRequests": 0
+      }
+    },
+    {
+      "name": "delete-colliding-ids-surrogate-CRLF",
+      "ok": true,
+      "ms": 18688,
+      "obs": {
+        "id": "pub-free34",
+        "chosenSequence": [
+          "original34",
+          "twin34",
+          "free34"
+        ],
+        "eolBodySHA": "df6ab5ec7f401f3b45f2f941a1ef2252eadb6ce26f2824cd4ce13f72ea4e3792",
+        "backupSHA": "45062b2193f428dd2ab7ee1f6149410b0a06206ed73ae27fab581fef5b795234"
+      }
+    }
+  ]
+}

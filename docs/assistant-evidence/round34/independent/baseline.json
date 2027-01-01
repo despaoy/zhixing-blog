@@ -1,0 +1,35 @@
+{
+  "version": "151.0.7922.34",
+  "events": [
+    {
+      "name": "baseline-remote-edit",
+      "ok": true,
+      "ms": 7714,
+      "obs": {
+        "authority": "基准已变化：其他页面已修改原稿。以下仅与本页载入的旧稿对照，不是库中最新版。未覆盖原稿，当前输入仍保留。",
+        "controls": [
+          "返回继续编辑"
+        ],
+        "version": "151.0.7922.34",
+        "retainedRows": 2,
+        "inputMD": "833930aba0a2cf3705402a9a3a18921b42ba43b9dbf8d619f3f942166e8749e1",
+        "authoritySHA": "9f3649aa86e52badafe10b36ac006ba26e4f82a04aae644b6f8e6feb88aa6b2e"
+      }
+    },
+    {
+      "name": "baseline-remote-delete",
+      "ok": true,
+      "ms": 5065,
+      "obs": {
+        "authority": "基准已变化：原稿已从本机库删除。以下仅与本页载入的旧稿对照，不是库中最新版。未覆盖原稿，当前输入仍保留。",
+        "controls": [
+          "返回继续编辑"
+        ],
+        "version": "151.0.7922.34",
+        "retainedRows": 1,
+        "inputMD": "833930aba0a2cf3705402a9a3a18921b42ba43b9dbf8d619f3f942166e8749e1",
+        "authoritySHA": "d323d526be3fafd47e345f3911c17c40dd04952ec4c248ca58f38280f7b28e64"
+      }
+    }
+  ]
+}

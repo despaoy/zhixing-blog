@@ -1,0 +1,38 @@
+{
+  "version": "151.0.7922.34",
+  "dist": "../review-candidate/dist",
+  "networkObserver": "request guard",
+  "events": [
+    {
+      "name": "real-quota-1B-cold-native-abort-and-retry",
+      "ok": true,
+      "ms": 37725,
+      "obs": {
+        "profileReopened": true,
+        "source": "real legacy editor + pre-migration raw",
+        "legacySHA": "69805feb516f163ca4355b9d09b9039d66bda3057e51f160089c5378027fe17e",
+        "sourceBytes": 1867137,
+        "overrideQuotaBytes": 1,
+        "usageBefore": 1954,
+        "native": [
+          {
+            "kind": "upgrade",
+            "event": "start"
+          },
+          {
+            "kind": "upgrade",
+            "event": "abort",
+            "error": "QuotaExceededError"
+          },
+          {
+            "kind": "open",
+            "event": "error",
+            "error": "AbortError"
+          }
+        ],
+        "retryId": "pub-da00d882-cc72-407e-9dde-c3ab34801df0",
+        "after": 3
+      }
+    }
+  ]
+}

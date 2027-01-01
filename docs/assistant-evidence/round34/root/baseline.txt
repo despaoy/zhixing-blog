@@ -1,0 +1,7 @@
+Owner commit: c3167ae70fdbfeacee6c836c13e70c892a16b339
+Owner tree: 2a332212fd787adc028cd2ba2dcb5a3acf159e28
+Pinned pre-transaction dist tree: 425e7ba8e56df9effff46fe61270a35064c93de1
+Node v24.24.0; Chromium 151.0.7922.34 Linux
+Original archive: all dist/*.js node --check pass; unit 66/66 (log).
+Owner #33 reports Windows Node 66/66, Edge 67/67, exact remote 379/379; not this round's Windows results.
+Issue #34: explicit separate copy after stale base comparison; never overwrite/resurrect old ID. Root audit: ordinary saves compare whole stored row; store.change serializes actual IDB get/put; add-only save must reject old identity and validate the exact observed conflict inside lock/transaction. Backup envelope seven fields, max32MiB; no notebook/network access. Reuse existing lock, editor-exit, route and export behavior; do not change ordinary store semantics.

@@ -1,0 +1,44 @@
+{
+  "absent-check": {
+    "file": "article-studio.js",
+    "old": "if (review && (base || !same(db.articles.find(a => a.id === review.id) ?? null, review.row))) fail(changedAgain);",
+    "new": "/* mutation: no source CAS */",
+    "group": "^locked-cas-edit-to-extension$",
+    "sha256": "e4700fe1c9b2f135b9575a192d4466197ae4211082fa348af2be2d38885ae0a1"
+  },
+  "reuse-deleted": {
+    "file": "article-studio.js",
+    "old": "next !== review?.id && !db.articles.some",
+    "new": "!db.articles.some",
+    "group": "^delete-colliding-ids",
+    "sha256": "2619ad475b357ec32de1918d005503fba8ae115e718822d12ee1e9f46b594f68"
+  },
+  "copy-old-id": {
+    "file": "article-studio.js",
+    "old": "save(review ? null : base,data,current,attempt,review)",
+    "new": "save(base,data,current,attempt,undefined)",
+    "group": "^repeated-confirm",
+    "sha256": "48d619490c22f995447742593a5113ea8721988d8933e9414f1f8e013fe2a461"
+  },
+  "uncancellable": {
+    "file": "article-compare.js",
+    "old": "if(view?.review && withdraw()===false)",
+    "new": "if(false)",
+    "group": "^queued-withdraw-button$",
+    "sha256": "72cd67b3c90dfb744c7ee62693825d6d69f0700d1c81d95e8f0d14c0462fb852"
+  },
+  "normalize-body": {
+    "file": "article-studio.js",
+    "old": "const candidate = () => ({...values(),title:fields.title.value.trim(),body:source()});",
+    "new": "const candidate = () => ({...values(),title:fields.title.value.trim(),body:fields.body.value});",
+    "group": "^delete-colliding-ids",
+    "sha256": "bee95174913af43a2b94524617e52cdc0c51f7511430f795cc47db62d9293253"
+  },
+  "weak-row-cas": {
+    "file": "article-studio.js",
+    "old": "JSON.stringify(a) === JSON.stringify(b)",
+    "new": "a.revision === b.revision",
+    "group": "^locked-cas-edit-to-extension$",
+    "sha256": "df19d61fb611c0b99d928cd6228f78a1681a973574a9a671d0cdc9b6e03da0c7"
+  }
+}

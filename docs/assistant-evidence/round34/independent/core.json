@@ -1,0 +1,203 @@
+{
+  "version": "151.0.7922.34",
+  "dist": "../review-candidate/dist",
+  "events": [
+    {
+      "name": "edit-confirm-reopen-import-private-320",
+      "ok": false,
+      "ms": 6276,
+      "error": "page.goto: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:37723/#about\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:37723/#about\", waiting until \"load\"\u001b[22m\n\n    at env (<WORKSPACE>/round34b/review-evidence/harness.cjs:24:142)\n    at async withEnv (<WORKSPACE>/round34b/review-evidence/candidate.cjs:9:36)\n    at async runTest (<WORKSPACE>/round34b/review-evidence/harness.cjs:31:64)\n    at async act (<WORKSPACE>/round34b/review-evidence/candidate.cjs:8:41)\n    at async pack (<WORKSPACE>/round34b/review-evidence/candidate.cjs:14:30)\n    at async main (<WORKSPACE>/round34b/review-evidence/candidate.cjs:22:153)"
+    },
+    {
+      "name": "edit-confirm-reopen-import-private-1280",
+      "ok": true,
+      "ms": 38375,
+      "obs": {
+        "width": 1280,
+        "newId": "pub-87848b43-6812-4074-9653-617623a68cae",
+        "oldRevision": 8,
+        "addedRevision": 1,
+        "retained": 3,
+        "tx": [
+          {
+            "state": "commit",
+            "puts": 1,
+            "err": null
+          }
+        ],
+        "backupSHA": "8f8c284fb5bac5ccfd8332f4850eb262b120df4bbf8a31ebbf47274736badf14",
+        "privateSHA": "3edfa911016aef8d34caf3ba0df89a60a8d69f09073d1757a44cd5f75fc8f909",
+        "commitRequests": 0
+      }
+    },
+    {
+      "name": "delete-colliding-ids-surrogate-CRLF",
+      "ok": true,
+      "ms": 14070,
+      "obs": {
+        "id": "pub-free34",
+        "chosenSequence": null,
+        "eolBodySHA": "df6ab5ec7f401f3b45f2f941a1ef2252eadb6ce26f2824cd4ce13f72ea4e3792",
+        "backupSHA": "d20679403de0076190ccf7e759ee43f765746b4f6e13d2e4201c3d2f46832761"
+      }
+    },
+    {
+      "name": "repeated-confirm-queue",
+      "ok": true,
+      "ms": 10165,
+      "obs": {
+        "queue": 1,
+        "tx": [
+          {
+            "state": "commit",
+            "puts": 1,
+            "err": null
+          }
+        ],
+        "added": "pub-2d3cc9bb-d2dc-42b2-a7c8-107625636740"
+      }
+    },
+    {
+      "name": "queued-withdraw-escape",
+      "ok": true,
+      "ms": 11195,
+      "obs": {
+        "queued": 1,
+        "afterWithdraw": 0,
+        "tx": [],
+        "mdSHA": "833930aba0a2cf3705402a9a3a18921b42ba43b9dbf8d619f3f942166e8749e1"
+      }
+    },
+    {
+      "name": "queued-withdraw-button",
+      "ok": true,
+      "ms": 11170,
+      "obs": {
+        "queued": 1,
+        "afterWithdraw": 0,
+        "tx": [],
+        "mdSHA": "833930aba0a2cf3705402a9a3a18921b42ba43b9dbf8d619f3f942166e8749e1"
+      }
+    },
+    {
+      "name": "queued-withdraw-depart",
+      "ok": true,
+      "ms": 10529,
+      "obs": {
+        "queued": 1,
+        "afterWithdraw": 0,
+        "tx": [],
+        "mdSHA": "833930aba0a2cf3705402a9a3a18921b42ba43b9dbf8d619f3f942166e8749e1"
+      }
+    },
+    {
+      "name": "locked-cas-edit-to-edit",
+      "ok": true,
+      "ms": 13607,
+      "obs": {
+        "from": "edit",
+        "to": "edit",
+        "attemptTx": [
+          {
+            "state": "abort",
+            "puts": 0,
+            "err": null
+          }
+        ],
+        "recheck": "explicit-retry-new-row",
+        "rowsBeforeRetry": 2
+      }
+    },
+    {
+      "name": "locked-cas-edit-to-delete",
+      "ok": true,
+      "ms": 12950,
+      "obs": {
+        "from": "edit",
+        "to": "delete",
+        "attemptTx": [
+          {
+            "state": "abort",
+            "puts": 0,
+            "err": null
+          }
+        ],
+        "recheck": "explicit-retry-new-row",
+        "rowsBeforeRetry": 1
+      }
+    },
+    {
+      "name": "locked-cas-delete-to-restore",
+      "ok": true,
+      "ms": 12608,
+      "obs": {
+        "from": "delete",
+        "to": "restore",
+        "attemptTx": [
+          {
+            "state": "abort",
+            "puts": 0,
+            "err": null
+          }
+        ],
+        "recheck": "fresh-base-no-fork",
+        "rowsBeforeRetry": 2
+      }
+    },
+    {
+      "name": "locked-cas-edit-to-revert",
+      "ok": true,
+      "ms": 12910,
+      "obs": {
+        "from": "edit",
+        "to": "revert",
+        "attemptTx": [
+          {
+            "state": "abort",
+            "puts": 0,
+            "err": null
+          }
+        ],
+        "recheck": "fresh-base-no-fork",
+        "rowsBeforeRetry": 2
+      }
+    },
+    {
+      "name": "locked-cas-edit-to-extension",
+      "ok": true,
+      "ms": 8844,
+      "obs": {
+        "from": "edit",
+        "to": "extension",
+        "attemptTx": [
+          {
+            "state": "abort",
+            "puts": 0,
+            "err": null
+          }
+        ],
+        "recheck": "explicit-retry-new-row",
+        "rowsBeforeRetry": 2
+      }
+    },
+    {
+      "name": "readonly-initiated-legacy-no-web-locks",
+      "ok": true,
+      "ms": 8007,
+      "obs": {
+        "txWhileUnavailable": 0,
+        "restored": true
+      }
+    },
+    {
+      "name": "unbounded-generator-negative-control",
+      "ok": true,
+      "ms": 4959,
+      "obs": {
+        "generationAttempts": 16,
+        "unchanged": true
+      }
+    }
+  ]
+}

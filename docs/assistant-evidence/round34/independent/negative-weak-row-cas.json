@@ -1,0 +1,14 @@
+{
+  "version": "151.0.7922.34",
+  "dist": "../review-mutants/weak-row-cas/dist",
+  "networkObserver": "passive request events; localhost fixture only",
+  "events": [
+    {
+      "name": "locked-cas-edit-to-extension",
+      "ok": false,
+      "ms": 1736,
+      "error": "page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:43563/#about\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:43563/#about\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:43563/#about\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:43563/#about\", waiting until \"load\"\u001b[22m\n\n    at env (<WORKSPACE>/round34b/review-evidence/harness.cjs:24:142)\n    at async withEnv (<WORKSPACE>/round34b/review-evidence/candidate.cjs:9:36)\n    at async runTest (<WORKSPACE>/round34b/review-evidence/harness.cjs:31:64)\n    at async act (<WORKSPACE>/round34b/review-evidence/candidate.cjs:8:41)\n    at async pack (<WORKSPACE>/round34b/review-evidence/candidate.cjs:18:119)\n    at async main (<WORKSPACE>/round34b/review-evidence/candidate.cjs:22:229)"
+    }
+  ]
+}

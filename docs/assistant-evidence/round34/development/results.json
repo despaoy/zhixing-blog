@@ -1,0 +1,78 @@
+{
+  "baselineCommit": "c3167ae70fdbfeacee6c836c13e70c892a16b339",
+  "productCommit": "a94bb37bbe2ae5375ddb45167a515d42dad4a389",
+  "testsCommit": "f79f28f26308e938b4d5412b93d8aacbe3ef6cf4",
+  "coverage": {
+    "baseline": [
+      "remote-save",
+      "remote-delete"
+    ],
+    "unit": {
+      "passed": 66,
+      "skipped": 0
+    },
+    "registered": {
+      "passed": 8,
+      "skipped": 0,
+      "durationMs": 108165.17453
+    },
+    "caseNames": [
+      "article fork: 320 remote save; exact new ID, reload, portable restore and isolated surfaces",
+      "article fork: 1280 removed source; exact new ID, reload, portable restore and isolated surfaces",
+      "article fork: updated source changes again during review or while queued; only fresh explicit confirmation can add",
+      "article fork: cancel in review/real lock queue and ignore repeated confirmation; preserve selection, allow unrelated changes",
+      "article fork: no locks refuses atomically and preserves four fields and Markdown for retry",
+      "article fork: quota refuses atomically and preserves four fields and Markdown for retry",
+      "article fork: ID collision refuses atomically and preserves four fields and Markdown for retry",
+      "article fork: no action on current/new/unreadable/oversize; incomplete comparison never authorizes a write"
+    ],
+    "receipts": [
+      {
+        "width": 320,
+        "deleted": false,
+        "newId": "pub-206697d1-40f3-4d6b-8c8e-1b5e73178f06",
+        "count": 3,
+        "backupCount": 3,
+        "copyRequests": 0,
+        "articleCommits": 1
+      },
+      {
+        "width": 1280,
+        "deleted": true,
+        "newId": "pub-valid-copy",
+        "count": 2,
+        "backupCount": 2,
+        "copyRequests": 0,
+        "articleCommits": 1
+      }
+    ],
+    "nativeQuota": {
+      "complete": false,
+      "error": "QuotaExceededError"
+    }
+  },
+  "digests": {
+    "dist/article-compare.js": "c48e22d66b855b16f2f04e7ba0dc30457d11fd9c037e1f00a188985ec123cd90",
+    "dist/article-studio.js": "5e232b4f47bec2b12b878c3d146f5e588503dbb21539e7790215207b90197d5a",
+    "dist/manga.css": "6d2f152878787a3667e2b910624f9ad930da6d2e6b515cfce9c9451e2412bdb6",
+    "README.md": "dd2b215b6dac6c293daba78b0f1aab3f7db4a06e9724965342005087d7cba87c",
+    "tests/article-fork.browser-cases.cjs": "a6cc459360ae66873decb970a5425c8346b73a166ea697de9564e5429c728de7",
+    "tests/app.test.browser.cjs": "9aa98a2fdd6b24ed4a3267b1723050e729e90410ccacf065cfbcb27def94e35c"
+  },
+  "logs": {
+    "final.log": "a7fd95daba95168ea79a371339ff83b4faedcea44c6f961382b3351002e247a2",
+    "unit.log": "5500bd21b694da5a1c28d5fa1082d7d5b02013be64153c06013ca80d3caffa20",
+    "baseline-result.json": "7aa3b17cadddd3514616d022c20ce4a1b9c909b1d1c5a36b68945732973f8d23",
+    "baseline-check.cjs": "454a3756367fbaf04bdb6cb91d0a0610789420b03fa83566266f266beb56bbcb"
+  },
+  "notTested": [
+    "Windows Edge",
+    "physical touch or IME",
+    "screen reader",
+    "online deployment"
+  ],
+  "notes": [
+    "Baseline delete fixture uses a second renderer and a real IndexedDB commit. No delete action exists in the studio.",
+    "Initial pre-fix eight-test execution rejected by strict pageerror guard for about:blank test initialization; origin-scoped instrumentation fixed without relaxing assertions. Product unchanged."
+  ]
+}
