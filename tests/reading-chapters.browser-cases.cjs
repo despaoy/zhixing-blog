@@ -1,3 +1,4 @@
+const {readRaw} = require('./draft-idb-probe.cjs');
 'use strict';
 const artKey = 'zx-article-drafts-v1', privKey = 'zx-drafts';
 const prose = ('本次仅使用合成素材，分别记录两次采样时的方向、距离和读数。'.repeat(14)+'\n\n').repeat(3);
@@ -9,7 +10,7 @@ const manuscript = [
   '###### 重复小节',prose,'## 重复小节',prose
 ].join('\n\n');
 const historyState = p => p.evaluate(()=>[location.href,history.length,history.state]);
-const stores = p=>p.evaluate(([a,b])=>[localStorage.getItem(a),localStorage.getItem(b)],[artKey,privKey]);
+const stores = p=>Promise.all([readRaw(p,artKey),readRaw(p,privKey)]);
 const pos = (p,proof) => p.evaluate(d=>(d?document.querySelector('#articleProof'):document.scrollingElement).scrollTop,proof);
 const levels = [1,2,3,4,5,6,2];
 module.exports=({test,assert,isolated,go,note,read,seed})=>{

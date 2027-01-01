@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
+const {readRaw,writeRaw,setQuota,waitQueue}=require('./draft-idb-probe.cjs');
 const root = path.resolve(__dirname, '../dist');
 const key = 'zx-drafts';
 let server, origin, browser;
@@ -38,10 +39,15 @@ async function isolated(t) {
   return { context, page };
 }
 async function seed(page, raw) {
-  await page.evaluate(([key, raw]) => localStorage.setItem(key, raw), [key, raw]);
+  // This helper seeds an unmigrated v1 fixture, never a second live copy of
+  // an existing authority. Use writeRaw for a concurrent canonical replacement.
+  await page.evaluate(async ([key, raw]) => {
+    if((await indexedDB.databases()).some(db=>db.name===key+'-tx-v1'))throw Error('legacy seed after migration');
+    localStorage.setItem(key,raw);
+  }, [key, raw]);
   await page.reload();
 }
-const read = page => page.evaluate(key => localStorage.getItem(key), key);
+const read = page => readRaw(page,key);
 const go = (page, hash) => page.goto(origin + '/' + hash);
 async function edit(page, title) {
   await page.locator('#title').fill(title);
@@ -120,18 +126,13 @@ test('write failure retains editor text and previous data', async t => {
   const raw = JSON.stringify([note('local-1')]);
   await seed(page, raw);
   await go(page, '#write');
-  await page.evaluate(key => {
-    const original = Storage.prototype.setItem;
-    Storage.prototype.setItem = function (name, value) {
-      if (name === key) throw new DOMException('test quota', 'QuotaExceededError');
-      return original.call(this, name, value);
-    };
-  }, key);
+  const restoreQuota = await setQuota(page,1);
   await edit(page, '未保存的新笔记');
   await submit(page);
   await notice(page, '笔记未保存');
   assert.equal(await read(page), raw);
   assert.equal(await page.locator('#title').inputValue(), '未保存的新笔记');
+  await restoreQuota();
 });
 
 test('invalid hash routes fall back without a page error', async t => {
@@ -297,20 +298,14 @@ test('real quota failure during import preserves storage and draft, then allows 
   await seed(page, raw);
   await go(page, '#write');
   await edit(page, '未保存的内容');
-  await page.evaluate(key => {
-    window.originalSetItem = Storage.prototype.setItem;
-    Storage.prototype.setItem = function (name, value) {
-      if (name === key) throw new DOMException('test quota', 'QuotaExceededError');
-      return window.originalSetItem.call(this, name, value);
-    };
-  }, key);
+  const restoreQuota = await setQuota(page,1);
   const file = jsonBackup([note('local-new')]);
   await selectBackup(page, file, true);
   assert.match(await importStatus(page).textContent(), /导入失败/);
   await notice(page, '笔记未保存');
   assert.equal(await read(page), raw);
   assert.equal(await page.locator('#title').inputValue(), '未保存的内容');
-  await page.evaluate(() => { Storage.prototype.setItem = window.originalSetItem; });
+  await restoreQuota();
   await selectBackup(page, file, true);
   assert.deepEqual(JSON.parse(await read(page)).map(n => n.id), ['local-new','local-prev']);
 });
@@ -328,19 +323,17 @@ test('after actual cross-tab lock wait, import recomputes conflicts and preserve
       ready();
     }));
   }));
-  let preview;
-  a.once('dialog', dialog => { preview=dialog.message(); return dialog.accept(); });
+  const confirm=a.waitForEvent('dialog').then(async dialog=>{const text=dialog.message();await dialog.accept();return text});
   await importInput(a).setInputFiles({
     name:'backup.json',mimeType:'application/json',
     buffer:jsonBackup([note('local-concurrent','旧版备份'),note('local-new')]),
   });
   await a.locator('#draftImport[disabled]').waitFor();
-  assert.match(preview, /新增 2 篇，重复 0 篇，冲突 0 篇/);
+  assert.match(await confirm, /新增 2 篇，重复 0 篇，冲突 0 篇/);
+  await waitQueue(b,key,1);
   const latest = note('local-concurrent','另一页刚保存');
-  await b.evaluate(([key, data]) => {
-    localStorage.setItem(key, JSON.stringify(data));
-    window.releaseImportLock();
-  }, [key, [latest, note('local-unrelated'), existing]]);
+  await writeRaw(b,key,JSON.stringify([latest,note('local-unrelated'),existing]));
+  await b.evaluate(() => window.releaseImportLock());
   await a.locator('#draftImport:not([disabled])').waitFor();
   assert.match(await importStatus(a).textContent(), /新增 1 篇，重复 0 篇，冲突 1 篇/);
   assert.match(await importStatus(a).textContent(), /已按最新数据重新统计/);
@@ -360,18 +353,16 @@ test('concurrent deletion cannot expand the preview-approved import set', async 
       ready();
     }));
   }));
-  let preview;
-  a.once('dialog', dialog => { preview=dialog.message(); return dialog.accept(); });
+  const confirm=a.waitForEvent('dialog').then(async dialog=>{const text=dialog.message();await dialog.accept();return text});
   await importInput(a).setInputFiles({
     name:'backup.json', mimeType:'application/json',
     buffer:jsonBackup([existing[0], note('local-conflict','备份版本'),note('local-new')]),
   });
   await a.locator('#draftImport[disabled]').waitFor();
-  assert.match(preview, /新增 1 篇，重复 1 篇，冲突 1 篇/);
-  await b.evaluate(key => {
-    localStorage.setItem(key,'[]');
-    window.releaseDeletionLock();
-  }, key);
+  assert.match(await confirm, /新增 1 篇，重复 1 篇，冲突 1 篇/);
+  await waitQueue(b,key,1);
+  await writeRaw(b,key,'[]');
+  await b.evaluate(() => window.releaseDeletionLock());
   await a.locator('#draftImport:not([disabled])').waitFor();
   assert.match(await importStatus(a).textContent(), /新增 1 篇，重复 0 篇，冲突 0 篇，因并发删除跳过 2 篇/);
   assert.deepEqual(JSON.parse(await read(a)), [note('local-new')]);
@@ -678,15 +669,26 @@ test('returning to an old edit history entry does not revive a changed or delete
   const other=await context.newPage(); await go(other,'#write/local-history');
   await edit(other,'另一标签保存'); await submit(other); await saved(other);
   await page.goBack(); await page.locator('#title').waitFor();
-  assert.equal(await page.locator('#title').inputValue(),'另一标签保存');
+  assert.equal(await page.locator('#title').inputValue(),'尚未提交');
+  await notice(page,'已在其他页面修改或删除');
+  await submit(page);await page.locator('#editor button[type=submit]:not([disabled])').waitFor();
+  assert.equal(JSON.parse(await read(page))[0].title,'另一标签保存');
+  assert.equal(await page.locator('#body').inputValue(),'正文 尚未提交');
   await edit(page,'即将失效的输入');
   await page.locator('[data-nav=articles]').click();
   await go(other,'#write'); other.once('dialog', d=>d.accept());
   await other.locator('[data-delete="local-history"]').click();
   await other.locator('[data-delete="local-history"]').waitFor({state:'detached'});
-  await page.goBack(); await page.getByText('本地笔记不存在或暂时无法读取').waitFor();
-  assert.equal(await page.locator('#editor').count(),0);
+  await page.goBack();await page.locator('#title').waitFor();
+  assert.equal(await page.locator('#title').inputValue(),'即将失效的输入');
+  await notice(page,'已在其他页面修改或删除');
+  await submit(page);await page.locator('#editor button[type=submit]:not([disabled])').waitFor();
+  assert.equal(await page.locator('#body').inputValue(),'正文 即将失效的输入');
   assert.deepEqual(JSON.parse(await read(page)),[]);
+  const fresh=await context.newPage();await go(fresh,'#write/local-history');
+  await fresh.getByText('本地笔记不存在或暂时无法读取').waitFor();
+  assert.equal(await fresh.locator('#editor').count(),0);
+  assert.deepEqual(JSON.parse(await read(fresh)),[]);
 });
 
 test('an intermediate hash skipped during rapid browsing is not claimed as the return entry', async t=>{
@@ -723,7 +725,7 @@ async function releaseAndDrain(holder){
   await holder.evaluate(async key=>{window.releaseJournalLock();await navigator.locks.request(key,()=>{});},key);
 }
 async function waitForQueued(page){
-  await page.waitForFunction(async key=>(await navigator.locks.query()).pending.some(x=>x.name===key),key);
+  await waitQueue(page,key,1);
 }
 test('real queued save is withdrawn by explicit cancel, leaving the exact stored bytes intact',async t=>{
   const {context,page}=await isolated(t);
@@ -748,12 +750,13 @@ test('leaving an enqueued new draft cancels the old writer but history retains t
   // The original queued write would now fail. The departure revoked it, so
   // releasing the real lock must make zero attempts, not swallow a later failure.
   await page.evaluate(key=>{
-    const setItem=Storage.prototype.setItem;window.blockNoteWrite=true;window.noteWrites=0;
-    Storage.prototype.setItem=function(k,v){
-      if(k===key){window.noteWrites++;if(window.blockNoteWrite)throw new DOMException('synthetic quota','QuotaExceededError')}
-      return setItem.call(this,k,v);
+    const put=IDBObjectStore.prototype.put;window.noteWrites=0;
+    IDBObjectStore.prototype.put=function(...args){
+      if(this.transaction.db.name===key+'-tx-v1')window.noteWrites++;
+      return put.apply(this,args);
     };
   },key);
+  const restoreQuota=await setQuota(page,1);
   await releaseAndDrain(holder);
   assert.equal(await page.evaluate(()=>window.noteWrites),0);
   await page.goBack(); await page.locator('#body').waitFor();
@@ -765,7 +768,7 @@ test('leaving an enqueued new draft cancels the old writer but history retains t
   await page.goBack(); await page.locator('#body').waitFor();
   assert.equal(await page.locator('#body').inputValue(),'正文 排队手记');
   assert.equal(await read(page),null);
-  await page.evaluate(()=>{window.blockNoteWrite=false});
+  await restoreQuota();
   await submit(page); await saved(page);
   assert.deepEqual(JSON.parse(await read(page)).map(n=>n.title),['排队手记']);
 });
@@ -851,6 +854,67 @@ test('delayed cancel departure delivered after Back cannot revive discarded inpu
   assert.equal(await read(page),JSON.stringify([original]));
 });
 
+// A real held IDB readwrite transaction keeps the new route's readonly
+// transaction pending. Do not infer privacy from the DOM after it settles.
+for(const area of ['note list','note editor','article editor']){
+  test('scope change: '+area+' detached while public destination read is blocked',async t=>{
+    const {context,page:p}=await isolated(t),holder=await context.newPage();await holder.goto(origin);
+    const secret='ZX_PRIVATE_HOLD_23',base=note('local-hold23',secret);
+    await writeRaw(holder,key,JSON.stringify([base]));
+    const field=area==='note editor'?'#body':'#articleSource';
+    if(area==='note list'){
+      await go(p,'#notebook');await p.getByRole('heading',{name:secret,exact:true}).waitFor();
+    }else{
+      await go(p,area==='note editor'?'#write/local-hold23':'#compose');
+      await p.locator(field).fill(secret);await p.locator(field).focus();
+    }
+    await holder.evaluate(k=>new Promise((resolve,reject)=>{
+      const req=indexedDB.open(k+'-tx-v1',1);req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const db=req.result,tx=db.transaction('data','readwrite'),store=tx.objectStore('data');
+        window.holdState={cycles:0,released:false,ended:false};
+        tx.oncomplete=()=>{holdState.ended=true;db.close()};
+        tx.onabort=()=>{db.close();reject(tx.error)};
+        function keep(){const g=store.get('raw');g.onsuccess=()=>{
+          holdState.cycles++;resolve();if(!holdState.released)keep();
+        }}
+        keep();
+      };
+    }),key);
+    try{
+      await p.evaluate(k=>{
+        const original=IDBDatabase.prototype.transaction;window.routeGate={opened:false,finished:false};
+        IDBDatabase.prototype.transaction=function(...args){
+          const tx=original.apply(this,args);
+          if(location.hash==='#articles'&&this.name===k+'-tx-v1'&&tx.mode==='readonly'){
+            routeGate.opened=true;tx.addEventListener('complete',()=>{routeGate.finished=true});
+          }
+          return tx;
+        };
+      },key);
+      await p.locator('[data-nav=articles]').click();await p.waitForURL('**/#articles');
+      // A future public route that does not read private storage at all is
+      // also safe if it has already completed the public render.
+      await p.waitForFunction(()=>routeGate.opened||document.querySelector('#content h2')?.textContent==='全部文章');
+      const observation=await p.evaluate(secret=>({
+        privateVisible:document.querySelector('main').innerText.includes(secret)||
+          [...document.querySelectorAll('main input,main textarea')].some(e=>e.value.includes(secret)),
+        staleControls:document.querySelectorAll('#editor,#articleSave,a[href="#post/local-hold23"]').length,
+        ...routeGate
+      }),secret);
+      assert.equal(observation.privateVisible,false);assert.equal(observation.staleControls,0);
+      assert.equal(observation.finished,false,'held read must not have completed');
+      const held=await holder.evaluate(()=>({...holdState}));assert.ok(held.cycles>0&&!held.ended&&!held.released);
+    }finally{await holder.evaluate(()=>{holdState.released=true})}
+    await p.getByRole('heading',{name:'全部文章',exact:true}).waitFor();
+    assert.ok(!(await p.locator('main').innerText()).includes(secret));
+    await p.goBack();
+    if(area==='note list')await p.getByRole('heading',{name:secret,exact:true}).waitFor();
+    else assert.equal(await p.locator(field).inputValue(),secret,'private form restored only on return');
+    assert.equal(await read(p),JSON.stringify([base]));assert.equal(await readRaw(p,'zx-article-drafts-v1'),null);
+  });
+}
+
 require('./studio.browser-cases.cjs')({ test, assert, isolated, go, note, read, seed });
 
 require('./article-backup.browser-cases.cjs')({ test, assert, isolated, go, note, read, seed });
@@ -859,6 +923,8 @@ require('./entry-scope.browser-cases.cjs')({ test, assert, isolated });
 require('./studio-search.browser-cases.cjs')({test,assert,isolated,go,note});
 
 require('./note-backup-size.browser-cases.cjs')({test,assert,isolated,go,note,read,seed,selectBackup,importStatus});
+require('./articles-transaction.browser-cases.cjs')({test,assert,isolated,go});
+require('./notes-transaction.browser-cases.cjs')({test,assert,isolated,go,note});
 require('./note-fallback.browser-cases.cjs')({test,assert,isolated,go,note,read,seed,selectBackup});
 
 require("./editor-exit.browser-cases.cjs")({test,assert,isolated,go,note});

@@ -2,12 +2,13 @@
 // synthetic records. A second real page owns the lock and inspects both stores.
 'use strict';
 const fs = require('node:fs');
+const {readRaw,writeRaw,waitQueue}=require('./draft-idb-probe.cjs');
 module.exports = ({test,assert,isolated,go,note}) => {
  const keys=['zx-drafts','zx-article-drafts-v1'];
  const n={...note('local-exit','原笔记'),body:'笔记原文\r\n结尾'};
  const a={id:'pub-exit',title:'原文章',category:'分类',summary:'摘要',body:'文章原文\r\n结尾',revision:2,updated:'2026-12-31'};
  const initial=[JSON.stringify([n]),JSON.stringify({version:1,articles:[a]})];
- const stores=page=>page.evaluate(ks=>ks.map(k=>localStorage.getItem(k)),keys);
+ const stores=page=>Promise.all(keys.map(k=>readRaw(page,k)));
  async function setup(t,article,existing,noLock=false){
   const {context,page:observer}=await isolated(t);
   if(noLock)await context.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined}));
@@ -28,7 +29,7 @@ module.exports = ({test,assert,isolated,go,note}) => {
  }
  async function enqueue(f,article){
   await f.p.locator(f.submit).click();
-  await f.observer.waitForFunction(async k=>(await navigator.locks.query()).pending.some(l=>l.name===k),keys[+article]);
+  await waitQueue(f.observer,keys[+article],1);
  }
  async function unlock(f){
   await f.observer.evaluate(()=>window.releaseTestLock());
@@ -166,7 +167,7 @@ module.exports = ({test,assert,isolated,go,note}) => {
   await noPrompt(f.p,'reload');await f.p.locator(f.body).fill('本页最后一份');
   f.p.once('dialog',d=>d.accept());await f.p.locator(f.submit).click();
   await f.p.locator('#saveStatus').filter({hasText:'本页已提交保存'}).waitFor();
-  await f.observer.evaluate(([k,v])=>localStorage.setItem(k,v),[keys[0],initial[0]]);
+  await writeRaw(f.observer,keys[0],initial[0]);
   await f.p.getByRole('alert').filter({hasText:'已在其他页面修改或删除'}).waitFor();
   await attempt(f.p,'reload',true);
   const dl=f.p.waitForEvent('download');await f.p.locator('#keepNoteInput').click();

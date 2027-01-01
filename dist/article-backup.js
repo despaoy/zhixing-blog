@@ -24,6 +24,16 @@
   function encode(articles) {
     return JSON.stringify({format,version:1,articles:articles.map(project)});
   }
+  // IDB can outgrow the old localStorage quota. Every changed collection
+  // must still fit one portable restore file; never count UTF-16 as bytes.
+  // The cheap bound covers the envelope, keys, integer and worst-case JSON
+  // escape (six ASCII bytes per string code unit); it never rejects a write.
+  function fitsBackup(articles) {
+    let upper = 64 + articles.length*128;
+    for (const a of articles) for (const k of keys)
+      if (k !== "revision") upper += 6*a[k].length;
+    return upper <= maxBytes || new Blob([encode(articles)]).size <= maxBytes;
+  }
   function decode(text) {
     let doc;
     try { doc = JSON.parse(text); } catch { throw Error("不是有效的 JSON 文件。"); }
@@ -55,11 +65,11 @@
     <div class="studio-actions"><button type="button" class="smallbutton" id="articleExport">导出文章草稿（JSON）</button></div>
     <label for="articleImport">导入文章草稿备份（JSON）</label>
     <input id="articleImport" type="file" accept=".json,application/json" aria-describedby="articleImportHelp">
-    <p id="articleImportHelp" class="note-help">单文件最大 32 MiB。先预览，再确认仅新增。重复和同 ID 冲突均不覆盖，不清空、不上传或发布。</p>
+    <p id="articleImportHelp" class="note-help">单文件最大 32 MiB，保存后的整库 JSON 也须能一次导出和恢复。先预览，再确认仅新增。重复和同 ID 冲突均不覆盖，不清空、不上传或发布。</p>
     <p id="articleBackupStatus" role="status"></p><p id="articleBackupError" role="alert" class="studio-error"></p>
     <div id="articleImportControls" hidden><button type="button" class="primary" id="articleImportApply">确认仅新增</button>
     <button type="button" class="smallbutton" id="articleImportCancel">取消导入</button></div></section>`;
-  function bind({readStore,locked,write,live,dirty,refresh,downloadData}) {
+  function bind({readStore,changeStore,live,dirty,refresh,downloadData}) {
     const byId = id => document.getElementById(id);
     const fileInput = byId("articleImport"), exp = byId("articleExport");
     const controls = byId("articleImportControls"), apply = byId("articleImportApply");
@@ -71,19 +81,23 @@
       controls.hidden = true; fileInput.disabled = apply.disabled = cancel.disabled = exp.disabled = false;
       error.textContent = status.textContent = "";
     };
-    exp.onclick = () => {
+    exp.onclick = async () => {
       // Do not disrupt an existing import preview, including its counts.
       if (pending || fileInput.disabled) return;
       clear();
+      const turn = generation; exp.disabled = true;
       try {
         if (dirty()) throw Error("当前文章有未保存的输入。请先保存，再导出；本次未生成备份。");
-        const {articles} = readStore();
+        const {articles} = await readStore();
+        if (!here() || turn !== generation) return;
+        if (dirty()) throw Error("当前文章有未保存的输入。请先保存，再导出；本次未生成备份。");
         if (!articles.length) throw Error("当前入口没有已保存的文章草稿可导出。若刚换过入口，请回原文件或原网址导出。");
         const json = encode(articles);
         if (new Blob([json]).size > maxBytes) throw Error("文章草稿备份超过 32 MiB 的恢复上限，未生成不完整的备份。请另存源码。");
         downloadData(json,"知行札记-文章草稿-v1.json");
         status.textContent = `已发起下载：${articles.length} 篇已保存的文章草稿。请确认文件已保存在站点外，再清理资料。`;
-      } catch (e) { error.textContent = "导出失败：" + e.message; }
+      } catch (e) { if (here() && turn === generation) error.textContent = "导出失败：" + e.message; }
+      finally { if (here() && turn === generation) exp.disabled = false; }
     };
     fileInput.onchange = async () => {
       const file = fileInput.files?.[0]; fileInput.value = "";
@@ -112,7 +126,9 @@
         if (!here() || turn !== generation) return;
         try { text = new TextDecoder("utf-8",{fatal:true}).decode(bytes); } catch { throw Error("文件不是有效的 UTF-8 文本。"); }
         const articles = decode(text);
-        const preview = plan(readStore().articles,articles);
+        const target = await readStore();
+        if (!here() || turn !== generation) return;
+        const preview = plan(target.articles,articles);
         pending = {articles,approved:new Set(preview.add.map(a => a.id))};
         status.textContent = `备份共 ${articles.length} 篇，预计${counts(preview)}。确认后只添加本次预览为新增且届时仍不存在的文章草稿。`;
         controls.hidden = false;
@@ -129,14 +145,10 @@
       apply.disabled = fileInput.disabled = true;
       status.textContent = "正在核对最新草稿…";
       try {
-        const outcome = await locked(() => {
-          if (!here() || turn !== generation) return null;
-          const db = readStore(), p = plan(db.articles,articles,approved);
-          // No setItem on a duplicate/conflict-only import (keep raw bytes).
-          if (p.add.length) write({...db,articles:p.add.concat(db.articles)});
-          cancel.disabled = true; // The lock callback has already committed.
-          return p;
-        });
+        const outcome = await changeStore(() => here() && turn === generation, db => {
+          const p = plan(db.articles,articles,approved);
+          return {db:p.add.length ? {...db,articles:p.add.concat(db.articles)} : undefined,result:p};
+        },lifetime.signal,()=>{cancel.disabled=true});
         if (!outcome || !here() || turn !== generation) return;
         clear(); exp.disabled = false;
         status.textContent = "导入完成（按最新草稿核对）：" + counts(outcome) + "。未覆盖现有草稿。";
@@ -149,5 +161,5 @@
       }
     };
   }
-  globalThis.ZXArticleBackup = Object.freeze({markup,bind,validArticles,equal,encode,decode,plan});
+  globalThis.ZXArticleBackup = Object.freeze({markup,bind,validArticles,equal,encode,decode,plan,fitsBackup});
 })();

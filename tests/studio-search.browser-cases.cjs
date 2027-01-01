@@ -1,3 +1,4 @@
+const {readRaw,writeRaw} = require('./draft-idb-probe.cjs');
 // Issues #8–9: only synthetic manuscripts, loopback origin and an isolated profile.
 const fs = require('node:fs');
 module.exports = ({test,assert,isolated,go,note}) => {
@@ -24,7 +25,7 @@ module.exports = ({test,assert,isolated,go,note}) => {
     const {page,docs,raw,privateRaw}=await setup(t);
     const requests=[];page.on('request',r=>requests.push(r.url()));
     // Detect identical-byte rewrites too; comparing final storage alone would miss them.
-    await page.evaluate(()=>{window.filterWrites=[];for(const name of ['setItem','removeItem','clear']){const old=Storage.prototype[name];Storage.prototype[name]=function(...args){window.filterWrites.push(name);return old.apply(this,args);};}});
+    await page.evaluate(()=>{window.filterWrites=[];for(const name of ['setItem','removeItem','clear']){const old=Storage.prototype[name];Storage.prototype[name]=function(...args){window.filterWrites.push(name);return old.apply(this,args);};}const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...args){window.filterWrites.push('put');return put.apply(this,args)};});
     const initial=await ids(page);assert.deepEqual(initial,docs.map(a=>a.id));
     for(const [q,expected] of [['同名复盘',[3,4,6]],['另一期',[6]],['水獭',[3,4]],['  pInIoN ',[3,4]],['仅私人分界Eight',[]],['三维点云域泛化：从问题出发',[]]]){
       await query(page).fill(q);assert.deepEqual(await ids(page),expected.map(i=>docs[i].id));
@@ -63,7 +64,7 @@ module.exports = ({test,assert,isolated,go,note}) => {
     await page.getByRole('link',{name:'返回文章草稿箱'}).click();await rows(page).first().waitFor();
     assert.equal(await query(page).inputValue(),'pINion');assert.equal(await category(page).inputValue(),':技术');
     assert.deepEqual(await ids(page),[target.id]);assert.match(await rows(page).innerText(),/仅目标稿更新/);
-    const edited=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).articles,key);
+    const edited=JSON.parse(await readRaw(page,key)).articles;
     for(const d of docs.filter(d=>d.id!==target.id))assert.deepEqual(edited.find(a=>a.id===d.id),d);
     await rows(page).click();await page.locator('#articleTitle').waitFor();await page.goBack();
     await rows(page).first().waitFor();assert.deepEqual(await ids(page),[target.id]);
@@ -86,10 +87,10 @@ module.exports = ({test,assert,isolated,go,note}) => {
     assert.equal(await query(page).evaluate(e=>e===document.activeElement),true);
     assert.ok((await category(page).locator('option').allTextContents()).includes('分类：新专题'));
     await editor.fill(d.category);await save();await rows(page).first().waitFor();assert.deepEqual(await ids(page),[d.id]);
-    const good=await other.evaluate(k=>localStorage.getItem(k),key);await other.evaluate(k=>localStorage.setItem(k,'{broken'),key);
+    const good=await readRaw(other,key);await writeRaw(other,key,'{broken');
     await page.locator('#articleDraftList[role=alert]').waitFor();assert.equal(await rows(page).count(),0);
     await query(page).fill('合成');assert.match(await page.locator('#articleDraftList').innerText(),/异常/);
-    await other.evaluate(([k,v])=>localStorage.setItem(k,v),[key,good]);await rows(page).first().waitFor();
+    await writeRaw(other,key,good);await rows(page).first().waitFor();
     assert.deepEqual(await ids(page),[d.id]);assert.equal(await query(page).inputValue(),'合成');
   });
   test('studio search: separate fields, Unicode folding, and refreshed contents with unchanged ID/revision',async t=>{

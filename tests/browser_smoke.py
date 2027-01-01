@@ -45,6 +45,19 @@ class BlogSmoke(unittest.TestCase):
     def open(self, fragment=''):
         self.page.goto(self.url + fragment)
 
+    def note_record(self):
+        # Independent native probe: never create schema or migrate a legacy value.
+        return self.page.evaluate('''() => new Promise((resolve,reject)=>{
+            const open=indexedDB.open('zx-drafts-tx-v1',1);let absent=false;
+            open.onupgradeneeded=()=>{absent=true;open.transaction.abort()};
+            open.onblocked=()=>reject(Error('blocked note probe'));
+            open.onerror=()=>absent&&open.error.name==='AbortError'?resolve(null):reject(open.error);
+            open.onsuccess=()=>{const db=open.result,tx=db.transaction('data','readonly'),row=tx.objectStore('data').get('raw');
+              tx.oncomplete=()=>{db.close();resolve(row.result)};
+              tx.onabort=()=>{db.close();reject(tx.error)};
+            };
+        })''')
+
     def fill_note(self, page, title):
         page.locator('#title').fill(title)
         page.locator('#body').fill('隔离测试正文 '+title)
@@ -59,7 +72,7 @@ class BlogSmoke(unittest.TestCase):
         self.page.wait_for_url('**/#post/**')
         second.locator('#editor button[type=submit]').click()
         second.wait_for_url('**/#post/**')
-        raw = self.page.evaluate("localStorage.getItem('zx-drafts')")
+        raw = self.note_record()
         self.assertEqual({note['title'] for note in json.loads(raw)}, {'测试甲', '测试乙'})
         self.page.reload()
         expect(self.page.locator('.article-title')).to_be_visible()
@@ -69,10 +82,11 @@ class BlogSmoke(unittest.TestCase):
         self.page.evaluate("localStorage.setItem('zx-drafts', '{bad-json')")
         self.page.goto(self.url + '#write')
         self.page.reload()
-        if self.page.locator('#editor button[type=submit]').count() and self.page.locator('#editor button[type=submit]').is_enabled():
-            self.fill_note(self.page, '不得覆盖损坏值')
-            self.page.on('dialog', lambda d: d.accept())
-            self.page.locator('#editor button[type=submit]').click()
+        self.fill_note(self.page, '不得覆盖损坏值')
+        self.page.on('dialog', lambda d: d.accept())
+        self.page.locator('#editor button[type=submit]').click()
+        expect(self.page.get_by_role('alert').filter(has_text='无法读取本地笔记')).to_be_visible()
+        self.assertIsNone(self.note_record())
         self.assertEqual(self.page.evaluate("localStorage.getItem('zx-drafts')"), '{bad-json')
         self.page.goto(self.url + '#home')
         expect(self.page.locator('.hero')).to_be_visible()

@@ -1,3 +1,4 @@
+const {readRaw,writeRaw}=require('./draft-idb-probe.cjs');
 // #20: real route/controls + synthetic local records only. Capture request
 // starts before first navigation, including failures, instead of sampling fetch.
 const path=require('node:path');
@@ -33,14 +34,10 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   // The observer is installed before either document starts. It records the
   // actual browser event, never dispatches an event or reloads the app.
   await ctx.addInitScript(()=>{
-   window.topicStorageEvents=[];window.topicStorageBefore=[];
-   window.addEventListener('storage',event=>{
-    if(event.key==='zx-drafts'){
-     topicStorageBefore.push(document.querySelector('#tagFilter')?.value);
-     topicStorageEvents.push({trusted:event.isTrusted,shared:event.storageArea===localStorage,url:event.url,
-      old:event.oldValue,next:event.newValue});
-    }
-   });
+   window.topicChanges=[];
+   const channel=window.topicChannel=new BroadcastChannel('zx-drafts-tx-v1');
+   channel.onmessage=e=>topicChanges.push({trusted:e.isTrusted,data:e.data});
+
   });
   await ctx.route(url=>url.protocol!=='file:'&&url.origin!==origin,r=>r.abort());
   if(!local)await ctx.route(origin+'/app.js',async r=>{
@@ -76,7 +73,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    const assets=new Map([[start,'document'],[wallURL,'image']]);
    for(const name of ['manga.css','note-render.css'])assets.set(new URL(name,start).href,'stylesheet');
    for(const name of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters',
-    'article-backup','article-markdown-import','article-studio','app','wall'])assets.set(new URL(name+'.js',start).href,'script');
+    'draft-store','article-backup','article-markdown-import','article-studio','app','wall'])assets.set(new URL(name+'.js',start).href,'script');
    const boot=requests.slice(cut??0);
    for(const r of boot){
     assert.equal(r.method(),'GET');assert.equal(r.postData(),null);
@@ -164,8 +161,8 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   quiet();t.diagnostic(JSON.stringify({width,publicTagHits:2,privateTagHits:3,tagCategoryBodyHits:1,zeroHits:0,postStartupRequests:0}));
  });
  const changed=JSON.stringify(privateRows.slice(1));
- const storage=p=>p.evaluate(()=>localStorage.getItem('zx-drafts'));
- const events=p=>p.evaluate(()=>topicStorageEvents);
+ const storage=p=>readRaw(p,'zx-drafts');
+ const events=p=>p.evaluate(()=>topicChanges);
  const selectOnly=async p=>{
   const select=p.locator('#tagFilter');await select.selectOption(privateOnly);await select.focus();
   assert.deepEqual(await titles(p),['priv-20a']);await checkFocus(p,'#tagFilter');
@@ -199,109 +196,70 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   const {page:p,quiet}=await setup(t,'file',320,'notebook');
   const select=await selectOnly(p);
   await removeHere(p);await checkMissing(p,select,false);
-  assert.deepEqual(await events(p),[],'own writes do not fire a cross-document storage event');
+  await p.waitForFunction(()=>topicChanges.length>0);
+  assert.deepEqual(await events(p),[{trusted:true,data:'changed'}],'the independent channel hears a metadata-only commit');
   await clearAndPublic(p,select,'file');quiet();
   t.diagnostic(JSON.stringify({entry:'file',mutation:'real same-page delete',privateHitsBefore:1,privateHitsAfter:0,postStartupRequests:0}));
  });
- // File URL localStorage scopes are browser-defined (even with an opener).
- // Never retry for a shared scope or populate the second page with the first
- // page's notes. An actual shared-area event MUST drive the original UI
- // assertions; a genuinely isolated file area MUST preserve both stores.
- // Standard HTTP same-origin independent tabs unconditionally exercise the
- // full shared-area path, not a capability branch.
+ // Probe IDB sharing independently of legacy localStorage on file URLs. Do
+ // not seed a second file page. HTTP must exercise the shared-area path; no
+ // reload, focus switch or synthetic event may repair its live filtered view.
  for(const entry of ['file','http'])test('topic filter: '+(entry==='file'?'actual file entry and another tab (measured storage scope)':'same HTTP origin and independent tab')+' changing the private vocabulary',async t=>{
   const {ctx,page:p,quiet,ready,start}=await setup(t,entry,320,'notebook');
-  quiet();
+  // Establish a real canonical shelf in the first document only. The writer
+  // below removes an item via the production UI, not via this fixture probe.
+  await writeRaw(p,'zx-drafts',raw);await p.waitForFunction(()=>topicChanges.length===1);
+  assert.deepEqual(await events(p),[{trusted:true,data:'changed'}]);
+  await p.evaluate(()=>topicChanges.length=0);
   const other=await ctx.newPage();await other.goto(start+'#notebook');await ready(other);
   assert.equal(other.url(),start+'#notebook');assert.equal(await storage(p),raw);
   assert.equal(await other.evaluate(()=>localStorage.getItem('zx-wall-state')),JSON.stringify({id:'manga',auto:false}));
-  assert.deepEqual(await events(p),[],'second page startup did not write private notes');
+  assert.deepEqual(await events(p),[],'second document did not write notes on startup');
   const otherBefore=await storage(other);
-  // Only the first page received the synthetic notes. Matching bytes in
-  // this new document are evidence of sharing; null means no such store.
-  if(entry==='http')assert.equal(otherBefore,raw,'standard same-origin pages must share the original store');
-  else assert.ok(otherBefore===raw||otherBefore===null,'unexpected bytes in unseeded second file page');
-  await p.bringToFront();
-  const select=await selectOnly(p);
-  // Capture the app's UI after its already-registered storage handler, so
-  // even a late real event on the original focused list cannot hide a redraw
-  // failure behind our later navigation.
-  await p.evaluate(()=>{
-   window.topicRenderedEvents=[];
-   window.addEventListener('storage',event=>{
-    if(event.key==='zx-drafts'&&location.hash==='#notebook')topicRenderedEvents.push({
-     before:topicStorageBefore.at(-1),selection:document.querySelector('#tagFilter')?.value,
-     count:document.querySelector('#count')?.textContent,
-     missing:!!document.querySelector('#posts .empty'),
-     focus:document.activeElement?.id
-    });
-   });
-  });
-  const originalRendered={before:privateOnly,selection:privateOnly,count:'0 篇笔记',missing:true,focus:'tagFilter'};
+  if(entry==='http')assert.equal(otherBefore,raw);
+  else assert.ok(otherBefore===raw||otherBefore===null);
+  await p.bringToFront();const select=await selectOnly(p);
   if(otherBefore===raw){
    assert.deepEqual(await titles(other),privateRows.map(r=>r.title));
-   await other.evaluate(value=>localStorage.setItem('zx-drafts',value),changed);
-   if(entry==='http')await p.waitForFunction(()=>topicStorageEvents.length>0);
+   await other.evaluate(()=>location.hash='write');
+   const del=other.locator('[data-delete="priv-20a"]');await del.waitFor();
+   other.once('dialog',d=>d.accept());await del.evaluate(b=>b.click());await del.waitFor({state:'detached'});
+   assert.equal(await storage(other),changed);
+   if(entry==='http')await p.waitForFunction(()=>topicChanges.length>0);
    else{
-    // For file URLs only, this bounded predicate observes a browser
-    // capability; it is not the old UI wait and does not manufacture an event
-    // or assert anything about events after the observation window.
-    try{await p.waitForFunction(()=>topicStorageEvents.length>0,null,{timeout:1500})}
+    try{await p.waitForFunction(()=>topicChanges.length>0,null,{timeout:1500})}
     catch(error){if(error.name!=='TimeoutError')throw error}
    }
-   const seen=await p.evaluate(()=>({events:topicStorageEvents,stored:localStorage.getItem('zx-drafts')}));
-   if(seen.events.length){
-    assert.deepEqual(seen.events,[{trusted:true,shared:true,url:other.url(),old:raw,next:changed}]);
-    t.diagnostic('Native shared-area event observed before checking the rendered list ('+entry+').');
-    await checkMissing(p,select,true);
-    assert.deepEqual(await p.evaluate(()=>topicRenderedEvents),[originalRendered]);
-    assert.equal(await storage(other),changed);
-    await clearAndPublic(p,select,entry);quiet();
-    t.diagnostic(JSON.stringify({entry,scope:'shared-event',nativeEvents:1,privateHitsBefore:1,privateHitsAfter:0,postStartupRequests:0}));
-    return;
-   }
-   assert.equal(entry,'file','HTTP must deliver a native event');
-   if(seen.stored===changed){
-    // Shared bytes are observable, but no event was observed in the focused
-    // window. Verify explicit route read/Back; do NOT claim cross-tab redraw.
-    await p.locator('[data-nav=articles]').click();await p.getByRole('heading',{name:'全部文章',exact:true}).waitFor();
-    await p.goBack();await p.getByRole('heading',{name:'我的私人笔记',exact:true}).waitFor();
-    await checkMissing(p,select,false);assert.equal(await storage(other),changed);
-    await clearAndPublic(p,select,'file');
-    // Late native events while the original focused list was open must have
-    // rendered correctly as well; capture separately from route reload.
-    for(const observed of (await p.evaluate(()=>topicRenderedEvents)).filter(o=>o.before===privateOnly)){
-     assert.equal(observed.selection,privateOnly);assert.equal(observed.count,'0 篇笔记');assert.equal(observed.missing,true);
+   const seen=await events(p),now=await storage(p);
+   if(now===changed){
+    if(seen.length){
+     assert.deepEqual(seen,[{trusted:true,data:'changed'}]);
+     await checkMissing(p,select,true); // original focused list, before any traversal
+    }else{
+     assert.equal(entry,'file');
+     await p.locator('[data-nav=articles]').click();await p.getByRole('heading',{name:'全部文章',exact:true}).waitFor();
+     await p.goBack();await p.getByRole('heading',{name:'我的私人笔记',exact:true}).waitFor();
+     await checkMissing(p,select,false);
     }
-    quiet();
-    t.diagnostic(JSON.stringify({entry,scope:'shared-bytes-event-not-observed-in-window',observationMs:1500,
-     lateNativeEvents:(await events(p)).length,verifiedExplicitReturn:true,postStartupRequests:0}));
+    await clearAndPublic(p,select,entry);quiet();
+    t.diagnostic(JSON.stringify({entry,scope:seen.length?'shared-commit-notification':'shared-bytes-notification-not-observed',nativeEvents:seen.length,postStartupRequests:0}));
     return;
    }
-   assert.equal(seen.stored,raw,'unshared file writer must not overwrite reader bytes');
-   assert.equal(await storage(other),changed);
+   assert.equal(entry,'file');assert.equal(now,raw,'isolated authority remains intact');
   }else{
    assert.equal(entry,'file');assert.deepEqual(await titles(other),[]);
    assert.equal(await other.locator('#count').textContent(),'0 篇笔记');
   }
-  {
-   assert.equal(entry,'file');
-   const isolated=JSON.stringify([{...privateRows[1],id:'isolated-20',title:'隔离区合成样本',tags:['隔离标签']}]);
-   // Write a DIFFERENT synthetic record in the genuinely empty other area,
-   // not a copy of the first page's fixture; both directions stay separate.
-   await other.evaluate(value=>localStorage.setItem('zx-drafts',value),isolated);
-   await other.locator('[data-nav=home]').click();await other.getByRole('heading',{name:'最近文章',exact:true}).waitFor();
-   await other.locator('[data-nav=notebook]').click();await other.getByRole('heading',{name:'我的私人笔记',exact:true}).waitFor();
-   assert.deepEqual(await titles(other),['隔离区合成样本']);assert.equal(await storage(other),isolated);
-   await p.bringToFront();
-   assert.deepEqual(await titles(p),['priv-20a']);assert.equal(await select.inputValue(),privateOnly);
-   await checkFocus(p,'#tagFilter');assert.equal(await storage(p),raw);assert.deepEqual(await events(p),[]);
-   // Also actually delete from the original file page, proving a separate
-   // area is not incorrectly treated as the receiver of a remote delete.
-   await removeHere(p);await checkMissing(p,select,false);await clearAndPublic(p,select,'file');
-   assert.equal(await storage(other),isolated);assert.deepEqual(await titles(other),['隔离区合成样本']);
-   assert.deepEqual(await events(p),[]);assert.deepEqual(await events(other),[]);quiet();
-   t.diagnostic(JSON.stringify({entry,scope:'isolated',nativeEvents:0,writerPrivateCount:1,readerRetainedBeforeOwnDelete:true,bidirectionalNoMix:true,postStartupRequests:0}));
-  }
+  assert.equal(entry,'file');
+  const isolated=JSON.stringify([{...privateRows[1],id:'isolated-20',title:'隔离区合成样本',tags:['隔离标签']}]);
+  await writeRaw(other,'zx-drafts',isolated);
+  await other.evaluate(()=>location.hash='home');await other.getByRole('heading',{name:'最近文章',exact:true}).waitFor();
+  await other.evaluate(()=>location.hash='notebook');await other.getByRole('heading',{name:'我的私人笔记',exact:true}).waitFor();
+  assert.deepEqual(await titles(other),['隔离区合成样本']);assert.equal(await storage(other),isolated);
+  await p.bringToFront();assert.deepEqual(await titles(p),['priv-20a']);assert.equal(await select.inputValue(),privateOnly);
+  await checkFocus(p,'#tagFilter');assert.equal(await storage(p),raw);
+  await removeHere(p);await checkMissing(p,select,false);await clearAndPublic(p,select,'file');
+  assert.equal(await storage(other),isolated);assert.deepEqual(await titles(other),['隔离区合成样本']);quiet();
+  t.diagnostic(JSON.stringify({entry,scope:'isolated',bidirectionalNoMix:true,postStartupRequests:0}));
  });
 };

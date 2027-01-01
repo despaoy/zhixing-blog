@@ -5,10 +5,11 @@ const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
+const {readRaw}=require('./draft-idb-probe.cjs');
 module.exports = ({ test, assert, isolated }) => {
   const diskURL = pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href;
   const key = 'zx-article-drafts-v1', notes = 'zx-drafts';
-  const stored = (p, k) => p.evaluate(k => localStorage.getItem(k), k);
+  const stored = readRaw;
   const notice = (p, selector, words) => p.locator(selector).filter({ hasText: words }).waitFor();
   const visit = (p, entry, hash) => p.goto(entry + '#' + hash);
   const readArticle = async p => JSON.parse(await stored(p, key)).articles[0];

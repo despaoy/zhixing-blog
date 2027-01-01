@@ -1,6 +1,7 @@
 // Real same-origin tabs, synthetic canvas PNGs, no personal profile or network
 // services. Only failure injection and delayed decode below are simulated.
 'use strict';
+const {readRaw}=require('./draft-idb-probe.cjs');
 module.exports = ({test, assert, getBrowser, getOrigin}) => {
   const KEY = 'zx-wall-state', name = '彩纸-合成.png', manga = '漫画手账', sakura = '樱花物语';
   const keys = ['zx-drafts', 'zx-article-drafts-v1'];
@@ -16,7 +17,7 @@ module.exports = ({test, assert, getBrowser, getOrigin}) => {
   const gone = (p,n=name) => p.locator('.wall-option').filter({hasText:n}).waitFor({state:'detached', timeout:5000});
   const status = (p,re) => p.locator('#wallStatus').filter({hasText:re}).waitFor({timeout:5000});
   const raw = p => p.evaluate(k=>localStorage.getItem(k),KEY);
-  const otherStores = p => p.evaluate(ks=>ks.map(k=>localStorage.getItem(k)),keys);
+  const otherStores = p => Promise.all(keys.map(k=>readRaw(p,k)));
   const rows = p => p.evaluate(()=>new Promise((resolve,reject)=>{
     const req=indexedDB.open('zx-wallpapers',1); req.onerror=()=>reject(req.error);
     req.onsuccess=()=>{const db=req.result,t=db.transaction('images'),r=t.objectStore('images').getAll();

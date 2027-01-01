@@ -44,7 +44,7 @@ module.exports=({test,assert,getBrowser,getOrigin,go,note,read})=>{
    // (including any separate CSS/background request), not an arbitrary delay.
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
    const scripts=['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters',
-    'article-backup','article-markdown-import','article-studio','app','wall'];
+    'draft-store','article-backup','article-markdown-import','article-studio','app','wall'];
    const assets=new Map([['/','document'],['/manga.css','stylesheet'],['/note-render.css','stylesheet'],
     ...scripts.map(s=>['/'+s+'.js','script']),['/wallpapers/manga.webp','image'],[wallPath,'image']]);
    for(const r of journal){
@@ -68,6 +68,12 @@ module.exports=({test,assert,getBrowser,getOrigin,go,note,read})=>{
   await page.goto(origin+'/#articles');await page.getByRole('searchbox',{name:'搜索文章'}).waitFor();await ready();
   await page.evaluate(()=>{window.searchWrites=[];for(const name of ['setItem','removeItem','clear']){
    const original=Storage.prototype[name];Storage.prototype[name]=function(...args){window.searchWrites.push(name);return original.apply(this,args)};
+  }
+  for(const name of ['put','add','delete','clear']){
+   const original=IDBObjectStore.prototype[name];IDBObjectStore.prototype[name]=function(...args){
+    if(['zx-drafts-tx-v1','zx-article-drafts-v1-tx-v1'].includes(this.transaction.db.name))window.searchWrites.push('idb:'+name);
+    return original.apply(this,args);
+   };
   }});
   for(const [hash,doc,term,other,searchName] of [
    ['articles',pub,'公开轨迹','只在本机的轨迹','搜索文章'],['notebook',priv,'只在本机的轨迹','公开轨迹','搜索私人笔记']]){

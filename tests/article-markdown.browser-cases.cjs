@@ -1,3 +1,4 @@
+const {readRaw} = require('./draft-idb-probe.cjs');
 'use strict';
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const {createHash} = require('node:crypto');
@@ -9,7 +10,7 @@ const research = ' \r\n# 复核采样 🌱  \r\n\r\n' + String.raw`行内 $\alph
 const normalized = s => s.replace(/\r\n?/g,'\n');
 const article = (id, body, summary) => ({id:'pub-'+id,title,body,summary,category:'观测',revision:1,updated:'2026-12-30'});
 const db = [article('red','同名甲稿的唯一正文\n','红组甲稿'), article('blue',research,'蓝组乙稿')];
-const stored = page => page.evaluate(([a,n])=>[localStorage.getItem(a),localStorage.getItem(n)],[akey,nkey]);
+const stored = page => Promise.all([readRaw(page,akey),readRaw(page,nkey)]);
 const button = page => page.getByRole('button',{name:'导出当前正文（Markdown）',exact:true});
 
 module.exports = ({test,assert,getBrowser,getOrigin,note}) => {

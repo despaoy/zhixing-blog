@@ -2,6 +2,7 @@
 // Record every request from before page creation. Each *real* load has its own
 // warm-up window; never permit a second request in an interaction window.
 const path=require('node:path'),{pathToFileURL}=require('node:url');
+const {readRaw}=require('./draft-idb-probe.cjs');
 module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  const key='zx-read-later-v1',notes='zx-drafts',studio='zx-article-drafts-v1',same='两份同名札记';
  const tag='合成专题',search='纸上地图',wall=JSON.stringify({id:'manga',auto:false});
@@ -116,7 +117,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    await p.evaluate(()=>new Promise(d=>requestAnimationFrame(()=>requestAnimationFrame(d))));
    const allow=new Map([[start,'document'],[wallURL,'image']]);
    for(const css of ['manga','note-render'])allow.set(new URL(css+'.css',start).href,'stylesheet');
-   for(const js of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters','article-backup','article-markdown-import','article-studio','app','wall'])
+   for(const js of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters','draft-store','article-backup','article-markdown-import','article-studio','app','wall'])
     allow.set(new URL(js+'.js',start).href,'script');
    const requests=journal.slice(from);
    for(const r of requests){
@@ -135,7 +136,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    cursor=journal.length;
   }
   async function open(hash){const p=await ctx.newPage();await load(p,()=>p.goto(start+'#'+hash));return p}
-  async function sameStores(p){assert.deepEqual(await p.evaluate(([n,s])=>[localStorage.getItem(n),localStorage.getItem(s)],[notes,studio]),[privateRaw,draftRaw])}
+  async function sameStores(p){assert.deepEqual(await Promise.all([notes,studio].map(k=>readRaw(p,k))),[privateRaw,draftRaw]);assert.deepEqual(await p.evaluate(([n,s])=>[localStorage.getItem(n),localStorage.getItem(s)],[notes,studio]),[privateRaw,draftRaw])}
   const writes=p=>p.evaluate(()=>laterTestWrites);
   return {open,load,quiet,sameStores,writes,fileWrites,fileCommits};
  }

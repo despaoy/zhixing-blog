@@ -7,15 +7,36 @@
   const fail = text => { throw Error(text); };
   const corrupt = "草稿库格式异常，未写入或替换原数据。";
   const conflict = "这篇文章草稿已在其他标签页修改或删除。你的输入还在；请先复制，再打开最新草稿。";
-  function readStore() {
-    let raw;
-    try { raw = localStorage.getItem(KEY); }
-    catch { fail("无法读取本机文章草稿，未修改数据。"); }
+  const store = globalThis.ZXDraftStore.create(KEY);
+  const unavailable = "无法读取本机文章草稿，未修改数据。请保留输入，恢复存储访问后重试。";
+  const writeFailed = "未能读取或写入本机草稿，可能是存储暂不可用或空间不足。输入仍保留，可以复制后重试。";
+  // A null snapshot means a genuinely absent store, never a failed IDB read.
+  function parse(raw) {
     if (raw === null) return EMPTY();
     let db;
-    try { db = JSON.parse(raw); } catch { fail(corrupt); }
-    if (!db || db.version !== 1 || !backup.validArticles(db.articles)) fail(corrupt);
+    try { db = JSON.parse(raw); } catch {}
+    if (!db || db.version !== 1 || !backup.validArticles(db.articles))
+      throw Object.assign(Error(corrupt),{raw});
     return db;
+  }
+  async function readRaw() {
+    try { return await store.read(); } catch { fail(unavailable); }
+  }
+  async function readStore() { return parse(await readRaw()); }
+  async function load() {
+    try {
+      const raw = await readRaw(), db = parse(raw);
+      return backup.fitsBackup(db.articles) ? {db} : {db,raw,oversize:true};
+    }
+    catch(e) {
+      if (e.message === unavailable) {
+        // An explicit rescue copy may still exist. Never parse it here, display
+        // it as the current draft, or allow a write based on it.
+        let legacy = null; try { legacy = localStorage.getItem(KEY); } catch {}
+        if (legacy !== null) return {error:unavailable+" 可下载仍可读取的旧版副本；它可能不含最新修改。",raw:legacy,legacy:true};
+      }
+      return {error:e.message,raw:e.raw};
+    }
   }
   // Editor optimistic concurrency covers the entire stored record (including
   // future extension fields); portable backup equality uses only its seven keys.
@@ -24,14 +45,37 @@
     if (!navigator.locks?.request) fail("当前入口缺少 Web Locks，无法安全写入。请先复制未保存的文字或导出当前正文（Markdown），不要关闭编辑页。仍可读取的已保存草稿，可在原入口另开草稿箱导出 JSON。按 README 启动本机服务后，用支持 Web Locks 的浏览器打开 http://127.0.0.1:8000，再手动导入备份。");
     return signal ? navigator.locks.request(KEY,{signal},operation) : navigator.locks.request(KEY,operation);
   }
-  function write(db) {
-    try { localStorage.setItem(KEY, JSON.stringify(db)); }
-    catch { fail("本地存储不可写或空间不足。输入仍保留，可以复制后重试。"); }
-  }
-  async function save(base, fields, live, attempt) {
-    return locked(() => {
+  // update() and record validation run inside the very same IDB readwrite
+  // transaction. The legacy raw is input only if no canonical record exists.
+  function changeStore(live,update,signal,oncommit) {
+    return locked(async () => {
       if (!live()) return null;
-      const db = readStore();
+      let result = null, appError;
+      try {
+        await store.change(raw => {
+          if (!live()) return;
+          try {
+            const next = update(parse(raw)); result = next.result;
+            if (!next.db) return; // intentional no-op, including a duplicate-only import
+            if (!backup.fitsBackup(next.db.articles))
+              fail("整库文章草稿备份将超过 32 MiB，无法完整恢复，本次未写入。请保留原文件或另存当前正文，再缩短稿件重试。");
+            return JSON.stringify(next.db);
+          } catch (e) { appError = e; throw e; }
+        },{signal,oncommit:()=>{
+          oncommit?.();
+          const notice=document.getElementById("articleMigrationNotice");
+          if(notice && store.cleanupPending)notice.hidden=false;
+        }});
+      } catch(e) {
+        if (appError) throw appError;
+        if (signal?.aborted) throw e;
+        fail(writeFailed);
+      }
+      return result;
+    },signal);
+  }
+  function save(base,fields,live,attempt) {
+    return changeStore(live, db => {
       if (base && !same(db.articles.find(a => a.id === base.id), base)) fail(conflict);
       let id = base?.id;
       if (!id) do {
@@ -39,10 +83,8 @@
       } while (db.articles.some(a => a.id === id));
       const article = { ...base, id, ...fields, revision: (base?.revision || 0) + 1, updated: new Date().toISOString() };
       if (!Number.isSafeInteger(article.revision)) fail(corrupt);
-      write({ ...db, articles: [article, ...db.articles.filter(a => a.id !== id)] });
-      attempt.committed = true; // write is final even before the lock promise settles
-      return article;
-    },attempt.controller?.signal);
+      return {db:{ ...db, articles: [article, ...db.articles.filter(a => a.id !== id)] },result:article};
+    },attempt.controller?.signal,()=>{attempt.committed=true});
   }
   const byId = id => document.getElementById(id);
   function markdownFilename(title) {
@@ -61,7 +103,7 @@
     if (/^(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[1-9¹²³]) *(?:\.|$)/i.test(stem)) stem = "_" + stem;
     return stem + ".md";
   }
-  function mount({ el, page, id, visit, esc, showNoteBody, downloadData, guardEditorExit }) {
+  function mount({ el, page, id, visit, esc, showNoteBody, downloadData, guardEditorExit, articleSnapshot }) {
     const goStudio = '<a class="back" href="#studio">← 返回文章草稿箱</a>';
     const note = "草稿只存本机，不会出现在首页、文章目录或归档，也不会上传。";
     // Describe only this entry. Never probe another origin or expose a local file path.
@@ -69,7 +111,31 @@
     const scopeHelp = `<p id="articleScope" class="note-help">当前入口：<strong>${esc(entry)}</strong>。这里只显示当前浏览器资料在此入口可读取的草稿。</p>
       <details id="articleScopeHelp"><summary>换了入口，找不到原来的草稿？</summary><p>看不到原稿不代表它已删除。请在原浏览器资料中打开原文件或原网址，在「文章草稿」中导出文章草稿 JSON；再到新入口选择该文件，核对篇数后点「确认仅新增」。私人笔记须单独备份。</p></details>`;
     const expectedHash = location.hash;
-    const bind = options => backup.bind({readStore,locked,write,downloadData,...options});
+    const bind = options => backup.bind({readStore,changeStore,downloadData,...options});
+    // Distinguish raw recovery of the current source from an explicitly labeled
+    // old upgrade copy. Neither is a seven-field portable import.
+    const recovery = '<button type="button" id="articleRaw" class="smallbutton" hidden>下载原始文章草稿数据</button><p id="articleOversize" class="note-help" hidden>现有草稿超过 32 MiB 的整库 JSON 恢复上限。可下载原始数据用于保全（不是可直接导入的备份），再分别另存 Markdown 或缩短正文。</p><p id="articleMigrationNotice" class="note-help" role="status" hidden>新库已保存，但旧副本未能清理。请停止旧版标签页写入，导出当前文章草稿 JSON 后再清理浏览器资料。</p>';
+    function showRecovery(snapshot) {
+      const notice = byId("articleMigrationNotice"); if (notice) notice.hidden = !store.cleanupPending;
+      const oversize = byId("articleOversize"); if (oversize) oversize.hidden = !snapshot.oversize;
+      const button = byId("articleRaw"); if (!button) return;
+      button.hidden = typeof snapshot.raw !== "string";
+      button.textContent=snapshot.legacy?"下载升级前旧版文章草稿副本":"下载原始文章草稿数据";
+      const filename=snapshot.legacy?"知行札记-旧版文章草稿副本":"知行札记-原始文章草稿数据";
+      button.onclick = button.hidden ? null : () => {
+        // Blob([string]) silently changes an unpaired surrogate to U+FFFD.
+        // Normally offer a readable UTF-8 file; use explicit LE code units
+        // only for an ill-formed string so even damaged input is recoverable.
+        if (!/\p{Surrogate}/u.test(snapshot.raw)) {
+          downloadData(snapshot.raw,filename+".txt","text/plain"); return;
+        }
+        const bytes = new Uint8Array(snapshot.raw.length*2);
+        for(let i=0;i<snapshot.raw.length;i++){
+          const unit=snapshot.raw.charCodeAt(i); bytes[2*i]=unit & 255; bytes[2*i+1]=unit >>> 8;
+        }
+        downloadData(new Blob([bytes]),filename+".utf16le.bin","application/octet-stream");
+      };
+    }
     if (page === "studio") {
       const markdownImport = globalThis.ZXArticleMarkdownImport;
       el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
@@ -80,7 +146,7 @@
         <label>草稿分类<select id="studioCategory"></select></label>
         <button type="button" class="smallbutton" id="studioReset">清空筛选</button></div>
         <p class="note-help" role="status" id="studioCount"></p><div id="articleDraftList"></div>
-        ${markdownImport.markup}${backup.markup}</section>`;
+        ${recovery}${markdownImport.markup}${backup.markup}</section>`;
       const target = byId("articleDraftList"), count = byId("studioCount");
       const search = byId("studioQuery"), select = byId("studioCategory");
       const filters = visit.studioFilters ||= {query:"", category:null};
@@ -125,10 +191,14 @@
         if (focused) ([...target.children].find(a => a.getAttribute("href") === focused) || search).focus({preventScroll:true});
       }
       // Read only on mount, import or a real storage notification, never on each keystroke.
-      const refresh = () => {
-        try { articles = readStore().articles; readError = ""; }
-        catch (e) { articles = []; readError = e.message; }
-        categories(); render();
+      function paint(snapshot) {
+        articles = snapshot.db?.articles || []; readError = snapshot.error || "";
+        showRecovery(snapshot); categories(); render();
+      }
+      let epoch = 0;
+      const refresh = async () => {
+        const ticket = ++epoch, snapshot = await load();
+        if (ticket === epoch && target.isConnected && location.hash === expectedHash) paint(snapshot);
       };
       search.oninput = () => { filters.query = search.value; render(); };
       select.onchange = () => { filters.category = select.value ? select.value.slice(1) : null; categories(); render(); };
@@ -136,14 +206,12 @@
         filters.query = search.value = ""; filters.category = null;
         categories(); render(); search.focus();
       };
-      refresh();
+      paint(articleSnapshot);
       const live = () => location.hash === expectedHash;
       bind({live, dirty:() => false, refresh});
       return { refresh, dispose: markdownImport.bind({live,save,refresh}) };
     }
-    let base = null, initialError = "";
-    try { const db = readStore(); base = db.articles.find(a => a.id === id) || null; }
-    catch (e) { initialError = e.message; }
+    let base = articleSnapshot.db?.articles.find(a => a.id === id) || null, initialError = articleSnapshot.error || "";
     // A dirty history visit keeps its ORIGINAL base. A different or missing
     // stored revision must not erase the input or make a stale save look safe.
     const suspended = visit.articleInput;
@@ -152,8 +220,8 @@
       base = suspended.base; initialError ||= conflict;
     }
     if (id && !base) {
-      el.innerHTML = `${goStudio}<section class="page"><h2>无法打开这篇文章草稿</h2><p role="alert">${esc(initialError || "这个入口找不到这份草稿。")}</p>${scopeHelp}</section>`;
-      return {};
+      el.innerHTML = `${goStudio}<section class="page"><h2>无法打开这篇文章草稿</h2><p role="alert">${esc(initialError || "这个入口找不到这份草稿。")}</p>${scopeHelp}${recovery}</section>`;
+      showRecovery(articleSnapshot); return {};
     }
     el.innerHTML = `${goStudio}<section class="page editor studio-page"><div class="folio-label">MANUSCRIPT · 本机</div>
       <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 保存完成后，刷新可继续编辑。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。关闭或刷新可能丢失输入，手机上不一定会提醒。</p>${scopeHelp}
@@ -167,9 +235,10 @@
       <button type="button" class="smallbutton" id="articleMarkdown" aria-describedby="markdownHelp">导出当前正文（Markdown）</button>
       <a class="smallbutton" id="articleCancel" href="#studio">取消编辑</a></div>
       <p id="markdownHelp" class="note-help">.md 只含当前编辑框的正文，包括尚未保存的修改；不写入草稿箱。标题用作文件名，同名稿请分别另存。</p>
-      <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form>${backup.markup}</section>
+      <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form>${recovery}${backup.markup}</section>
       <dialog id="articleProof" class="studio-proof" aria-labelledby="proofLabel"><div class="proof-toolbar"><b id="proofLabel">阅读预览 · 仅本机</b><button type="button" class="smallbutton" id="returnToDraft" autofocus>← 返回编辑</button></div>
       <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>`;
+    showRecovery(articleSnapshot);
     const fields = { title: byId("articleTitle"), category: byId("articleCategory"), summary: byId("articleSummary"), body: byId("articleSource") };
     const fill = values => Object.entries(fields).forEach(([k,f]) => { f.value = values?.[k] ?? ""; });
     const values = () => Object.fromEntries(Object.entries(fields).map(([k,f]) => [k,f.value]));
@@ -256,11 +325,14 @@
     };
     status.textContent = base ? "当前为已保存的本机草稿。修改后请再次保存。" : "新建草稿尚未保存。";
     if (initialError) report(initialError);
-    const refresh = () => {
-      try {
-        const current = readStore();
-        report(base && !same(base,current.articles.find(a=>a.id===base.id)) ? conflict : "");
-      } catch (e) { report(e.message); }
+    let epoch = 0;
+    const refresh = async () => {
+      const ticket = ++epoch, snapshot = await load();
+      if (!live() || ticket !== epoch) return;
+      showRecovery(snapshot);
+      if (snapshot.error) report(snapshot.error);
+      else if (base && !same(base,snapshot.db.articles.find(a=>a.id===base.id))) report(conflict);
+      else if ([conflict,corrupt].includes(error.textContent) || error.textContent.startsWith(unavailable)) report("");
     };
     bind({live,dirty,refresh});
     return {
@@ -275,5 +347,5 @@
       refresh
     };
   }
-  globalThis.ZXArticleStudio = Object.freeze({ KEY, mount });
+  globalThis.ZXArticleStudio = Object.freeze({ KEY, mount, load, subscribe:store.subscribe });
 })();

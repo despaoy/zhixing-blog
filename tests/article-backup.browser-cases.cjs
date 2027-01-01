@@ -1,3 +1,4 @@
+const {readRaw,setQuota,waitQueue} = require('./draft-idb-probe.cjs');
 // Issue #6. Actual browser file download, separate profiles, storage quota,
 // Web Locks, IndexedDB, editing/history and public-reader entry points.
 const fs=require('node:fs');
@@ -7,7 +8,7 @@ module.exports=({test,assert,isolated,go,note,read,seed})=>{
   const a=id=>({id:'pub-'+id,title:'合成稿 '+id,category:' 手账・日常 ',summary:'摘要 🖋',body:'  \r\n# 小记\r\n\r\n- $x$\r\n\r\n```js\r\nconst x = 2;\r\n```\r\n ',revision:3,updated:'2026-01-01T12:00:00.000Z'});
   const file=articles=>JSON.stringify({format,version:1,articles});
   const input=async(p,bytes)=>p.locator('#articleImport').setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes)});
-  const raw=p=>p.evaluate(k=>localStorage.getItem(k),key);
+  const raw=p=>readRaw(p,key);
   const set=async(p,records,extra={})=>p.evaluate(([k,db])=>localStorage.setItem(k,JSON.stringify(db)),[key,{version:1,articles:records,...extra}]);
   const preview=(p,part)=>p.locator('#articleBackupStatus').filter({hasText:part}).waitFor();
   const error=(p,part)=>p.locator('#articleBackupError').filter({hasText:part}).waitFor();
@@ -21,8 +22,8 @@ module.exports=({test,assert,isolated,go,note,read,seed})=>{
     navigator.locks.request(k,()=>new Promise(done=>{window.releaseBackupTest=done;ready();}));
   }),key);
   const barrier=p=>p.evaluate(k=>navigator.locks.request(k,()=>{}),key);
-  const queued=p=>p.waitForFunction(async k=>(await navigator.locks.query()).pending.some(x=>x.name===k),key);
-  const waitSaved=async(p,r)=>{await p.locator('#articleSave').click();await p.waitForFunction(([k,r])=>JSON.parse(localStorage.getItem(k)).articles.some(x=>x.revision===r),[key,r]);};
+  const queued=p=>waitQueue(p,key,1);
+  const waitSaved=async(p,r)=>{await p.locator('#articleSave').click();await p.locator('#studioStatus').filter({hasText:'已保存到当前入口'}).waitFor();assert.ok(JSON.parse(await raw(p)).articles.some(x=>x.revision===r));};
   const download=async p=>{const event=p.waitForEvent('download');await p.locator('#articleExport').click();const d=await event;
     assert.equal(d.suggestedFilename(),'知行札记-文章草稿-v1.json');return fs.readFileSync(await d.path());};
   test('article backup: actual JSON download transfers only draft source to an empty separate profile, edits persist',async t=>{
@@ -90,13 +91,10 @@ module.exports=({test,assert,isolated,go,note,read,seed})=>{
     const original=a('quota-old'), incoming={...a('quota-new'),body:'合成'.repeat(16000)};await set(page,[original]);
     const before=await raw(page);await go(page,'#compose/'+original.id);
     await page.locator('#articleSource').fill('失败后仍在');await input(page,file([incoming]));await preview(page,'预计新增 1 篇');
-    const filled=await page.evaluate(()=>{let lo=0,hi=10*1024*1024;
-      while(hi-lo>1){const mid=Math.floor((lo+hi)/2);try{localStorage.setItem('zx-synthetic-fill','x'.repeat(mid));lo=mid;}
-        catch(e){if(e.name!=='QuotaExceededError')throw e;hi=mid;}}return lo;});
-    assert.ok(filled>100000);await page.locator('#articleImportApply').click();await error(page,'空间不足');
+    const restore=await setQuota(page,1);await page.locator('#articleImportApply').click();await error(page,'空间不足');
     assert.equal(await raw(page),before);assert.equal(await read(page),n);
     assert.equal(await page.locator('#articleSource').inputValue(),'失败后仍在');
-    await page.evaluate(()=>localStorage.removeItem('zx-synthetic-fill'));
+    await restore();
     await input(page,file([incoming]));await preview(page,'预计新增 1 篇');await apply(page,'导入完成');
     assert.deepEqual(JSON.parse(await raw(page)).articles,[incoming,original]);
     assert.equal(await page.locator('#articleSource').inputValue(),'失败后仍在');

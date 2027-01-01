@@ -1,12 +1,13 @@
 // Issue #10: real browser storage, a real download and independent profiles.
 // All fixtures are synthetic. Keep multi-MiB files local rather than base64-encoding over CDP.
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {readRaw,setQuota}=require('./draft-idb-probe.cjs');
 module.exports=({test,assert,isolated,go,note,read,seed,selectBackup,importStatus})=>{
   const MiB=1024*1024,articleKey='zx-article-drafts-v1';
   const article={id:'pub-isolated',title:'合成文章哨兵',category:'仅文章',summary:'',body:'不得出现在私人备份',revision:1,updated:'2026-01-01T12:00:00.000Z'};
   const articleStore=JSON.stringify({version:1,articles:[article]});
   const articleFile=JSON.stringify({format:'zhixing.article-drafts',version:1,articles:[article]});
-  const articleRaw=p=>p.evaluate(k=>localStorage.getItem(k),articleKey);
+  const articleRaw=p=>readRaw(p,articleKey);
   const seedArticle=p=>p.evaluate(([k,v])=>localStorage.setItem(k,v),[articleKey,articleStore]);
   const temp=t=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'zx-synthetic-notes-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));return path.join(dir,'notes.json');};
 
@@ -66,23 +67,16 @@ module.exports=({test,assert,isolated,go,note,read,seed,selectBackup,importStatu
     const {page}=await isolated(t),file=temp(t);
     const old=note('local-unchanged'),add=[note('local-small-first'),{...note('local-quota-large'),body:'测'.repeat(1800000)}];
     const before=JSON.stringify([old],null,2);await seed(page,before);await seedArticle(page);await go(page,'#write');
-    // Fill only a synthetic auxiliary key to the actual maximum this profile accepts.
-    // Unique key + binary search, no mocked quota or hard-coded browser allowance.
-    const occupied=await page.evaluate(()=>{
-      let lo=0,hi=1;const put=n=>{try{localStorage.setItem('test-quota-pad','x'.repeat(n));return true}catch(e){if(e.name==='QuotaExceededError')return false;throw e}};
-      while(hi<=16*1024*1024&&put(hi)){lo=hi;hi*=2}
-      if(hi>16*1024*1024)throw Error('Fixture expects <=16 Mi UTF-16 units of writable storage');
-      while(lo+1<hi){const mid=Math.floor((lo+hi)/2);if(put(mid))lo=mid;else hi=mid;}
-      return localStorage.getItem('test-quota-pad').length;
-    });
-    assert.ok(occupied>0);fs.writeFileSync(file,JSON.stringify(add,null,2));assert.ok(fs.statSync(file).size>5*MiB);
-    t.diagnostic(`Synthetic filler reached ${occupied} UTF-16 code units before merge; retry file: ${fs.statSync(file).size} bytes.`);
+    // Apply an actual one-byte quota in this isolated Chromium origin. The
+    // failed IDB transaction must leave the legacy recovery copy untouched.
+    const restoreQuota=await setQuota(page,1);
+    fs.writeFileSync(file,JSON.stringify(add,null,2));assert.ok(fs.statSync(file).size>5*MiB);
+    t.diagnostic(`Quota-restricted origin; identical retry file: ${fs.statSync(file).size} bytes.`);
     assert.match(await selectBackup(page,file,true),/新增 2 篇/);
     assert.match(await importStatus(page).textContent(),/导入失败/);
     await page.getByRole('alert').filter({hasText:'空间不足'}).waitFor();
     assert.equal(await read(page),before);assert.equal(await articleRaw(page),articleStore);
-    // Only the synthetic test filler is removed; existing user-facing data remains intact.
-    await page.evaluate(()=>localStorage.removeItem('test-quota-pad'));
+    await restoreQuota();
     assert.match(await selectBackup(page,file,true),/新增 2 篇/);
     assert.match(await importStatus(page).textContent(),/导入完成/);
     await page.reload();assert.equal(await read(page),JSON.stringify([...add,old]));assert.equal(await articleRaw(page),articleStore);

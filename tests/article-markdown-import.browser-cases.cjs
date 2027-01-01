@@ -1,3 +1,4 @@
+const {readRaw,setQuota,waitQueue} = require('./draft-idb-probe.cjs');
 // #17: local file selections and real downloads using disposable profiles and synthetic data.
 'use strict';
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
@@ -10,7 +11,7 @@ const lab = '\ufeff# 观察记录 🪴  \r\n\r\n' + String.raw`行内 $\alpha_i$
   + '<script>window.mdExecuted=true</script>\n<img src="https://example.invalid/md-raw.png">\n'
   + '![合成图](https://example.invalid/md-linked.png) [参考页](https://example.invalid/paper)\n\n尾行  ';
 const normalized = s => s.replace(/\r\n?/g,'\n');
-const stores = p => p.evaluate(([a,n])=>[localStorage.getItem(a),localStorage.getItem(n)],[key,privateKey]);
+const stores = p => Promise.all([readRaw(p,key),readRaw(p,privateKey)]);
 const stage = async (p,file) => {
   await p.locator('#mdFile').setInputFiles(file);
   await p.locator('#mdPreview').waitFor();
@@ -19,7 +20,7 @@ const file = (name,bytes) => ({name,mimeType:'application/octet-stream',buffer:B
 const clickApply = p => p.getByRole('button',{name:'确认新增这篇草稿'}).click();
 const apply = async p => { await clickApply(p); await p.locator('#mdOpen').waitFor(); };
 const hold = p => p.evaluate(k=>new Promise(ready=>navigator.locks.request(k,()=>new Promise(done=>{window.releaseMd=done;ready();}))),key);
-const queued = p => p.waitForFunction(async k=>(await navigator.locks.query()).pending.some(x=>x.name===k),key);
+const queued = p => waitQueue(p,key,1);
 const release = p => p.evaluate(k=>{window.releaseMd();return navigator.locks.request(k,()=>{});},key);
 module.exports = ({test,assert,getBrowser,getOrigin,note}) => {
   async function setup(t,width) {
@@ -161,7 +162,7 @@ module.exports = ({test,assert,getBrowser,getOrigin,note}) => {
     }
     const q=await ctx.newPage();await q.goto(origin+'/#studio');await hold(holder);
     await Promise.all([stage(p,file(title+'.md','第一份')),stage(q,file(title+'.md','第二份'))]);await Promise.all([clickApply(p),clickApply(q)]);
-    await holder.waitForFunction(async k=>(await navigator.locks.query()).pending.filter(x=>x.name===k).length===2,key);
+    await waitQueue(holder,key,2);
     const changed={...original,body:'持锁页已改原稿',revision:4};
     await holder.evaluate(([k,a])=>{const db=JSON.parse(localStorage.getItem(k));db.articles=[a];localStorage.setItem(k,JSON.stringify(db));},[key,changed]);
     await release(holder);await Promise.all([p.locator('#mdOpen').waitFor(),q.locator('#mdOpen').waitFor()]);
@@ -205,11 +206,10 @@ module.exports = ({test,assert,getBrowser,getOrigin,note}) => {
     await p.evaluate(k=>{delete navigator.locks;localStorage.setItem(k,'{损坏');},key);
     await clickApply(p);await p.locator('#mdError').filter({hasText:'草稿库格式异常'}).waitFor();
     assert.deepEqual(await stores(p),['{损坏',priv]);
-    await p.evaluate(([k,db])=>{localStorage.setItem(k,db);let lo=0,hi=10*1024*1024;
-      while(hi-lo>1){const mid=Math.floor((hi+lo)/2);try{localStorage.setItem('synthetic-md-space','x'.repeat(mid));lo=mid;}
-      catch(e){if(e.name!=='QuotaExceededError')throw e;hi=mid;}}},[key,raw]);
+    await p.evaluate(([k,db])=>localStorage.setItem(k,db),[key,raw]);
+    const restore=await setQuota(p,1);
     await clickApply(p);await p.locator('#mdError').filter({hasText:'空间不足'}).waitFor();assert.deepEqual(await stores(p),[raw,priv]);
-    await p.evaluate(()=>localStorage.removeItem('synthetic-md-space'));await apply(p);
+    await restore();await apply(p);
     const [after,n]=await stores(p);assert.equal(n,priv);assert.deepEqual(JSON.parse(after).articles.map(a=>a.body),['合成正文'.repeat(1024),original.body]);
   });
 };

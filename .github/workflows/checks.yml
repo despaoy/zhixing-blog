@@ -15,6 +15,7 @@ jobs:
           node-version: '24'
       - name: Check JavaScript and run unit regressions
         run: |
+          node --check dist/draft-store.js
           node --check dist/app.js
           node --check dist/article-backup.js
           node --check dist/article-markdown-import.js

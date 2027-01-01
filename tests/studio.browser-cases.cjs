@@ -1,8 +1,9 @@
+const {readRaw,writeRaw} = require('./draft-idb-probe.cjs');
 // Issue #5: exercise the local author workflow in the same real-browser
 // harness as the existing private-note/public-reading regression suite.
 module.exports = ({ test, assert, isolated, go, note, read, seed }) => {
   const key = 'zx-article-drafts-v1';
-  const raw = page => page.evaluate(k=>localStorage.getItem(k),key);
+  const raw = page => readRaw(page,key);
   const articles = async page => JSON.parse(await raw(page)).articles;
   const unique = '隐藏笔记边界样本Zx5';
   const privateFixture = () => ({...note('local-private-5',unique),body:'仅供本人阅读的合成私密正文Zx5'});
@@ -163,8 +164,8 @@ module.exports = ({ test, assert, isolated, go, note, read, seed }) => {
     const original=await fixture(page);
     await openNew(page);await edit(page,'写入失败时的输入Zx5');
     await page.evaluate(k=>{
-      const original=Storage.prototype.setItem;
-      Storage.prototype.setItem=function(name,value){if(name===k)throw new DOMException('synthetic quota','QuotaExceededError');return original.call(this,name,value);};
+      const original=IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put=function(...args){if(this.transaction.db.name===k+'-tx-v1')throw new DOMException('synthetic quota','QuotaExceededError');return original.apply(this,args);};
     },key);
     await page.locator('#articleSave').click();
     await alert(page);
@@ -204,7 +205,8 @@ module.exports = ({ test, assert, isolated, go, note, read, seed }) => {
     await Promise.all([go(a,route),go(b,route)]);
     await Promise.all([edit(a,'胜出版本 Zx5'),edit(b,'陈旧版本 Zx5')]);
     await a.locator('#articleSave').click();
-    await a.waitForFunction(([k,id])=>JSON.parse(localStorage.getItem(k)).articles.find(x=>x.id===id).title==='胜出版本 Zx5',[key,target.id]);
+    await a.locator('#studioStatus').filter({hasText:'已保存到当前入口'}).waitFor();
+    assert.equal((await articles(a)).find(x=>x.id===target.id).title,'胜出版本 Zx5');
     const committed=await raw(a);
     // An implementation may disable stale save immediately; either way the
     // conflict diagnosis must be visible and the stale form must remain.
@@ -245,7 +247,7 @@ module.exports = ({ test, assert, isolated, go, note, read, seed }) => {
     const initialBody='A\r\n第二行';
     // Seed a legitimate existing draft with Windows line endings; a textarea
     // presents LF, and a metadata-only save must not rewrite its raw bytes.
-    await page.evaluate(([k,doc])=>localStorage.setItem(k,JSON.stringify(doc)),[key,{version:1,articles:[{...created,body:initialBody}]}]);
+    await writeRaw(page,key,JSON.stringify({version:1,articles:[{...created,body:initialBody}]}));
     await page.reload();
     const body = page.locator('#articleSource');
     assert.equal(await body.inputValue(),'A\n第二行');
@@ -253,7 +255,8 @@ module.exports = ({ test, assert, isolated, go, note, read, seed }) => {
     assert.equal(checkpoint,'A\n第二行');
     const submitCurrent = async expectedRevision => {
       await page.locator('#articleSave').click();
-      await page.waitForFunction(([k,r])=>JSON.parse(localStorage.getItem(k)).articles[0].revision===r,[key,expectedRevision]);
+      await page.locator('#studioStatus').filter({hasText:'已保存到当前入口'}).waitFor();
+      assert.equal((await articles(page))[0].revision,expectedRevision);
       await page.locator('#articleSave:not([disabled])').waitFor();
       assert.ok(await body.evaluate(el=>window.__draftBodyForTest===el),'same editor DOM remains mounted');
       return (await articles(page))[0];

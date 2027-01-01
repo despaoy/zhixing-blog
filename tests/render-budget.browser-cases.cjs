@@ -1,3 +1,4 @@
+const {readRaw} = require('./draft-idb-probe.cjs');
 'use strict';
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -92,7 +93,7 @@ module.exports=({test,isolated,go,read,selectBackup})=>{
       await page.locator('#returnToDraft').click();
     }
     // A proof is not a save.
-    assert.equal(await page.evaluate(k=>localStorage.getItem(k),articleKey),null);
+    assert.equal(await readRaw(page,articleKey),null);
   });
 
   test('budget long formula: an oversized single TeX remains complete at 320px and does not consume the next formula slot',async t=>{
@@ -181,7 +182,7 @@ module.exports=({test,isolated,go,read,selectBackup})=>{
 
   test('budget backups: actual UTF-8 downloads into an empty profile keep both over-budget bodies in their own stores',async t=>{
     const {page}=await isolated(t),{page:fresh}=await isolated(t);
-    const drafts=p=>p.evaluate(k=>localStorage.getItem(k),articleKey);
+    const drafts=p=>readRaw(p,articleKey);
     const noteText=whole.source,articleText=whole.source.replace('整篇原文','文章原文');
     await go(page,'#write');await page.locator('#title').fill('私有合成观测');await page.locator('#body').fill(noteText);
     await page.locator('#editor button[type=submit]').click();await page.waitForURL('**/#post/*');await go(page,'#write');

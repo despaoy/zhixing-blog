@@ -31,6 +31,7 @@ module.exports=({test,assert,isolated,go,note,read,seed,selectBackup})=>{
   const {a,b}=await uiLockOff(t);
   const base={...note('old'),extra:{unknown:'kept'}},raw=JSON.stringify([base],null,2);
   await seed(a,raw);await go(a,'#write');
+  await a.locator('#singlePageWarning').waitFor();
   assert.equal(await a.locator('#singlePageWarning').isVisible(),true);
   assert.equal(await a.locator('#checkNote').isVisible(),false);
   await fill(a,'未提交','  # 原始\n源文 🌱  ');await a.locator('#tags').fill('A，B');await a.locator('#summary').fill('合成摘要');
@@ -47,9 +48,9 @@ module.exports=({test,assert,isolated,go,note,read,seed,selectBackup})=>{
   assert.equal(await a.locator('#body').isEditable(),true);
   const id=JSON.parse(await read(a))[0].id;assert.equal(new URL(a.url()).hash,'#write/'+id);
   await a.locator('#body').fill('第二版');await prompt(a,()=>submit(a),true);
-  await a.waitForFunction(id=>JSON.parse(localStorage.getItem('zx-drafts')).find(n=>n.id===id)?.body==='第二版',id);
+  await status(a,'#saveStatus',/^本页已提交保存/);assert.equal(JSON.parse(await read(a)).find(n=>n.id===id)?.body,'第二版');
   await a.locator('#body').fill('  # 原始\n源文 🌱  ');await prompt(a,()=>submit(a),true);
-  await a.waitForFunction(id=>JSON.parse(localStorage.getItem('zx-drafts')).find(n=>n.id===id)?.body==='  # 原始\n源文 🌱  ',id);
+  await status(a,'#saveStatus',/^本页已提交保存/);assert.equal(JSON.parse(await read(a)).find(n=>n.id===id)?.body,'  # 原始\n源文 🌱  ');
   await b.reload();const saved=JSON.parse(await read(b));
   assert.equal(saved.length,2);assert.equal(saved[0].id,id);assert.equal(saved[0].body,'  # 原始\n源文 🌱  ');assert.deepEqual(saved[1],base);
   await prompt(a,()=>a.locator('[data-delete="old"]').click(),true);
@@ -85,7 +86,7 @@ module.exports=({test,assert,isolated,go,note,read,seed,selectBackup})=>{
   await Promise.all([go(a,hash),go(b,hash)]);await Promise.all([a.reload(),b.reload()]);
   await Promise.all([fill(a,'first','已提交版本'),fill(b,'second','请保留未提交版本')]);
   await submitFresh(a,/^本页已提交保存/,'first','已提交版本');
-  await b.waitForFunction(id=>JSON.parse(localStorage.getItem('zx-drafts')).find(n=>n.id===id)?.body==='已提交版本',item.id);
+  assert.equal(JSON.parse(await read(b)).find(n=>n.id===item.id)?.body,'已提交版本');
   await submitFresh(b,/^未保存/,'second','请保留未提交版本');
   assert.equal(await b.getByRole('alert').filter({hasText:'已在其他页面修改或删除'}).isVisible(),true);
   assert.ok((await download(b,'#keepNoteInput')).endsWith('请保留未提交版本'));

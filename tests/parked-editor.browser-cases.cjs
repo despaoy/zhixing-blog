@@ -1,6 +1,7 @@
 // Real native reload/close after leaving an editor via site navigation. Reuse
 // the same real dialog/activation/storage probes as the direct-exit cases.
 'use strict';
+const {readRaw,writeRaw}=require('./draft-idb-probe.cjs');
 module.exports=({test,assert,go,setup,dirty,attempt,noPrompt,stores,initial})=>{
  const nav=(p,name)=>p.locator('[data-nav="'+name+'"]').click();
  const notice=p=>p.locator('#returnNotice');
@@ -100,9 +101,31 @@ module.exports=({test,assert,go,setup,dirty,attempt,noPrompt,stores,initial})=>{
   await nav(p,'archive');await p.getByRole('heading',{name:'文章归档'}).waitFor();const listToken=await token(p);
   const fresh=()=>p.locator('a.primary[href="#write"]').first().click();
   const redraw=async text=>{
-   await p.evaluate(()=>{window.parkedStorage=new Promise(r=>addEventListener('storage',e=>r(e.key),{once:true}))});
-   await f.observer.evaluate(value=>{const rows=JSON.parse(localStorage.getItem('zx-drafts'));rows[0].summary=value;localStorage.setItem('zx-drafts',JSON.stringify(rows))},text);
-   assert.equal(await p.evaluate(()=>window.parkedStorage),'zx-drafts');
+   const key='zx-drafts',rows=JSON.parse(await readRaw(f.observer,key));
+   rows[0].summary=text;
+   const raw=JSON.stringify(rows);
+   // The public archive output is intentionally unchanged. Join the native
+   // readonly transaction BACK IN THE READER that loaded the expected bytes;
+   // a sender receipt (or a JS message alone) is not a completed refresh.
+   await p.evaluate(({key,raw})=>{
+    const original=IDBObjectStore.prototype.get;
+    window.parkedStorage=new Promise(resolve=>{
+     IDBObjectStore.prototype.get=function(...args){
+      const tx=this.transaction,req=original.apply(this,args);
+      if(tx.db.name===key+'-tx-v1'&&tx.mode==='readonly'&&args[0]==='raw'){
+       req.addEventListener('success',()=>{
+        if(req.result===raw)tx.addEventListener('complete',()=>{
+         IDBObjectStore.prototype.get=original;setTimeout(()=>resolve(true),0);
+        });
+       });
+      }
+      return req;
+     };
+    });
+   },{key,raw});
+   await writeRaw(f.observer,key,raw);
+   assert.equal(await p.evaluate(()=>window.parkedStorage),true);
+
   };
   await fresh();await p.locator(f.body).fill('右侧旧分支');await p.goBack();await notice(p).waitFor();
   // The forward source is real but cannot support a verified one-click return.

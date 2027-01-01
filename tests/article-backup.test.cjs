@@ -43,3 +43,12 @@ test('apply may add fewer but never more IDs than were presented as new',()=>{
   assert.deepEqual(p,{add:[b],duplicate:0,conflict:1,removed:2});
   assert.equal(latest[0].body,'other tab won');
 });
+
+test('32 MiB limit measures portable UTF-8/envelope bytes; preserves exact boundary, not private extension size',()=>{
+  const {fitsBackup}=globalThis.ZXArticleBackup,limit=32*1024*1024;
+  const row={...draft('cap'),body:'中文🌱\\\n\u0001'},extra=limit-Buffer.byteLength(encode([row]));
+  const exact={...row,body:row.body+'x'.repeat(extra),extension:'private extra fields are not portable'};
+  assert.equal(Buffer.byteLength(encode([exact])),limit);
+  assert.ok(fitsBackup([exact]));assert.equal(fitsBackup([{...exact,body:exact.body+'x'}]),false);
+  assert.equal(fitsBackup([exact,draft('another')]),false);
+});

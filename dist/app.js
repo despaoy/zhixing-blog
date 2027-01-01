@@ -40,7 +40,13 @@ function showDraftNotice(message="",raw=null){
  draftNoticeText.textContent=message;
  draftNotice.hidden=!message;
  draftRecovery.hidden=raw===null;
- draftRecovery.onclick=raw===null?null:()=>downloadData(raw,"知行札记-原始笔记数据.txt","text/plain");
+ draftRecovery.onclick=raw===null?null:()=>{
+  if(!/\p{Surrogate}/u.test(raw)){downloadData(raw,"知行札记-原始笔记数据.txt","text/plain");return}
+  // UTF-8 Blob conversion would silently replace isolated UTF-16 units.
+  const bytes=new Uint8Array(raw.length*2);
+  for(let i=0;i<raw.length;i++){const n=raw.charCodeAt(i);bytes[2*i]=n&255;bytes[2*i+1]=n>>>8}
+  downloadData(new Blob([bytes]),"知行札记-原始笔记数据.utf16le.bin","application/octet-stream");
+ };
 }
 function validDrafts(value){
  if(!Array.isArray(value))return false;
@@ -54,10 +60,8 @@ function validDrafts(value){
  }
  return true;
 }
-function readDrafts(){
- let raw;
- try{raw=localStorage.getItem(DRAFT_KEY)}
- catch{return {error:"无法读取本地笔记：浏览器的本地存储不可用。"}}
+const noteStore=globalThis.ZXDraftStore.create(DRAFT_KEY);
+function parseDrafts(raw){
  if(raw===null)return {notes:[]};
  try{
   const notes=JSON.parse(raw);
@@ -65,16 +69,27 @@ function readDrafts(){
  }catch{}
  return {error:"无法读取本地笔记：数据格式异常。为避免覆盖原始内容，已暂停笔记写入；请先下载原始数据。",raw};
 }
-function reloadDrafts(snapshot=readDrafts()){
+async function readDrafts(){
+ try{return parseDrafts(await noteStore.read())}
+ catch{
+  // An unreadable authority must not masquerade as an empty notebook. The
+  // legacy bytes, if present, are a recovery copy, NOT necessarily the latest.
+  let raw=null;try{raw=localStorage.getItem(DRAFT_KEY)}catch{}
+  return {error:"无法读取本地笔记：浏览器的本机存储不可用。未修改数据。"+(raw===null?"":"可下载升级前的原始笔记备份；它可能不含之后的修改。"),raw};
+ }
+}
+let lastNoteSnapshot;
+function reloadDrafts(snapshot){
+ lastNoteSnapshot={raw:snapshot.stored??snapshot.raw,error:snapshot.error,cleanup:noteStore.cleanupPending};
  drafts=snapshot.notes||[];
  draftLoadFailed=!!snapshot.error;
- showDraftNotice(snapshot.error,snapshot.raw);
+ showDraftNotice(snapshot.error||(noteStore.cleanupPending?"笔记已保存；旧版笔记数据尚未清理。请在导出最新备份后关闭旧版标签页并核对。":""),snapshot.raw);
  return !draftLoadFailed;
 }
 function sameDraft(a,b){return !!a&&!!b&&JSON.stringify(a)===JSON.stringify(b)}
 const draftConflict="这篇笔记已在其他页面修改或删除，本次操作未执行。请先复制尚未保存的内容，再打开最新笔记。";
 function hasWebLocks(){try{return typeof navigator.locks?.request==="function"}catch{return false}}
-const draftSinglePage="当前入口缺少 Web Locks，只适合一个页面写私人笔记。即使是不同笔记，同时保存、删除或恢复备份也可能互相覆盖。";
+const draftSinglePage="当前入口缺少 Web Locks。请只留一个页面写私人笔记，不要混用旧版页面。新版笔记仍须由本机事务存储确认，存储不可用时不会回退写入。";
 const draftRecoveryHelp="请先复制或另存各页未保存的文字，再让其他页停止写入。下方「导出全部笔记」只备份当前已保存的版本。";
 const draftChanged="这篇笔记已在其他页面修改或删除。当前编辑框仍保留本页内容；请先复制或另存，再打开最新版本。";
 function confirmDraftAction(question,singlePage){
@@ -86,47 +101,53 @@ function newDraftId(current){
  while(current.some(p=>p.id===id))id=base+"-"+(++n);
  return id;
 }
-// Read/validate/update in one lock when supported, rather than overwriting a
-// stale page snapshot. Without Web Locks, the synchronous fresh-read fallback
-// protects sequential changes; truly simultaneous old-browser writes are
-// not guaranteed atomic by localStorage.
+// All current writers (including the explicit single-page mode) use the same
+// IDB authority. Never fork back to the legacy array if a lock or IDB fails.
 async function changeDrafts(update,attempt,singlePage){
  const unlocked=!hasWebLocks();
  if(unlocked&&!singlePage){
   showDraftNotice("此入口当前无法取得写锁，本次没有写入。请先复制当前输入，再重新打开编辑页核对写入模式。");return false;
  }
- const apply=()=>{
-  // This check is inside the lock. An abandoned queued form may not mutate
-  // storage or replace the current page's error/notice with an old result.
-  if(attempt?.cancelled)return false;
-  const before=readDrafts();
-  if(!reloadDrafts(before))return false;
-  const result=update(drafts);
-  if(result.error){showDraftNotice(result.error);return false}
-  // A duplicate-only import is a no-op, including the stored raw JSON.
-  try{if(result.notes!==drafts){
-   const raw=JSON.stringify(result.notes);
-   // Catch changes already visible during a large serialization. This is not
-   // compare-and-swap: a different tab can still write AFTER this last read.
-   if(unlocked&&localStorage.getItem(DRAFT_KEY)!==(before.stored??null)){
-    showDraftNotice("其他页面刚改动了笔记，本次没有写入。请复制或另存当前输入，停止其他页写入后再重试。");return false;
+ const run=async()=>{
+  let result,snapshot;
+  try{
+   const raw=await noteStore.change(old=>{
+    if(attempt&&(attempt.cancelled||!attempt.live()))return;
+    snapshot=parseDrafts(old);
+    if(snapshot.error)return;
+    result=update(snapshot.notes);
+    // No put for cancellation, conflict or duplicate-only import; in the
+    // latter case preserve even the indentation of a legacy backup.
+    if(!result.error&&result.notes!==snapshot.notes){
+     const next=JSON.stringify(result.notes);
+     // The compact portable array must remain importable. Explicit deletes
+     // may progressively shrink an already oversize legacy notebook.
+     if(result.notes.length>=snapshot.notes.length&&new Blob([next]).size>MAX_NOTE_BACKUP_BYTES){
+      result={error:`未保存：全部笔记合并后超过 ${NOTE_BACKUP_MIB} MiB，无法完整备份恢复。请保留输入或原文件，先导出已保存的笔记，再移出部分内容后重试。`};
+      return;
+     }
+     return next;
+    }
+   },{signal:attempt?.controller?.signal,oncommit:()=>{if(attempt)attempt.committed=true}});
+   if(attempt?.cancelled)return false;
+   if(snapshot?.error){reloadDrafts(snapshot);return false}
+   if(!result)return false;
+   if(result.error){reloadDrafts(snapshot);showDraftNotice(result.error);return false}
+   ++noteReadEpoch;
+   reloadDrafts({notes:result.notes,stored:raw});
+   return true;
+  }catch{
+   if(!attempt?.cancelled){
+    if(draftLoadFailed&&lastNoteSnapshot?.error)showDraftNotice(lastNoteSnapshot.error,lastNoteSnapshot.raw);
+    else showDraftNotice("本地存储不可用或空间不足，笔记未保存。请保留当前内容后重试。");
    }
-   localStorage.setItem(DRAFT_KEY,raw);
-  }}
-  catch{showDraftNotice("本地存储不可用或空间不足，笔记未保存。请保留当前内容后重试。");return false}
-  drafts=result.notes;
-  if(attempt)attempt.committed=true; // the synchronous write is already final
-  showDraftNotice();
-  return true;
+   return false;
+  }
  };
  try{
   if(!unlocked)return await (attempt?.controller?
-   navigator.locks.request(DRAFT_KEY,{signal:attempt.controller.signal},apply):navigator.locks.request(DRAFT_KEY,apply));
-  // A native confirm can leave this task's localStorage view behind other
-  // renderers. Let queued storage updates run before re-reading. This is a
-  // best-effort refresh, NOT a synchronization primitive or durability proof.
-  await new Promise(resolve=>setTimeout(resolve,0));
-  return apply();
+   navigator.locks.request(DRAFT_KEY,{signal:attempt.controller.signal},run):navigator.locks.request(DRAFT_KEY,run));
+  return await run();
  }catch{if(!attempt?.cancelled)showDraftNotice("无法取得笔记存储权限，笔记未保存。请稍后重试。");return false}
 }
 // The legacy export is a plain array of notes. IDs define identity; differing
@@ -180,7 +201,9 @@ function setupDraftImport(){
     return;
    }
    if(!stillOpen())return;
-   if(!reloadDrafts()){
+   const latest=await readDrafts();
+   if(!stillOpen())return;
+   if(!reloadDrafts(latest)){
     report("导入失败：无法安全读取现有笔记，原始数据未被修改。");return;
    }
    const preview=planDraftImport(drafts,incoming),singlePage=!hasWebLocks();
@@ -199,7 +222,7 @@ function setupDraftImport(){
    }else{
     const changed=importCounts(applied)!==importCounts(preview);
     const result=!singlePage?`导入完成：${importCounts(applied)}。重复和冲突的笔记均已跳过，现有笔记未被覆盖。`:
-     `本页已提交导入：${importCounts(applied)}。这是本页处理时的统计；若其他页同时写入，最终内容可能不同。请保留原备份，在只读页核对结果。`;
+     `本页已提交导入：${importCounts(applied)}。统计对应本次提交；其他页面之后的修改不在其中。请保留原备份，在只读页核对结果。`;
     report(`${result}${changed?" 已按最新数据重新统计。":""}${applied.skipped?" 若要恢复因并发删除跳过的笔记，请重新选择备份确认。":""}`);
    }
    if(stillOpen()){
@@ -235,14 +258,15 @@ function renderDraftManager(){
    },null,singlePage);
    if(document.getElementById("draftManager")!==manager)return;
    if(removed&&singlePage){
-    document.getElementById("saveStatus").textContent="本页已提交删除。若有其他页同时写入，最终结果可能不同；当前编辑框的文字仍可复制或另存。";
+    document.getElementById("saveStatus").textContent="本页已提交删除。当前编辑框的文字仍可复制或另存，请核对结果。";
     renderDraftManager();
    }else if(removed&&activeEditor?.note.id===shown.id)location.hash="write";
    else renderDraftManager();
   };
  });
- document.getElementById("export")?.addEventListener("click",()=>{
-  const snapshot=readDrafts();
+ document.getElementById("export")?.addEventListener("click",async()=>{
+  const snapshot=await readDrafts();
+  if(document.getElementById("draftManager")!==manager)return;
   if(!reloadDrafts(snapshot)){renderDraftManager();return}
   try{
    // Do not pretty-print: indentation in nested legacy fields can dwarf the
@@ -712,7 +736,7 @@ function listReturnNotice(previous,neighbor,directClick){
  // list entry. Do not guess a direction for an unknown/multi-step traversal.
  const canReturn=!!(target.entry||target.back);
  const kind=source.page==="write"?"私人笔记":"文章草稿";
- el.insertAdjacentHTML("afterbegin",`<aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">${kind}有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。${source.page==="write"&&source.unsaved.base?.id?"若原笔记已在其他页更改或删除，返回时以最新记录为准。":""}</p>${canReturn?'<button type="button" class="smallbutton" id="returnEdit">返回编辑</button>':'请使用浏览器历史返回原编辑页，再保存。'}</aside>`);
+ el.insertAdjacentHTML("afterbegin",`<aside id="returnNotice" class="notice" tabindex="-1" aria-labelledby="returnRisk"><p id="returnRisk">${kind}有未保存的修改，只暂留在此标签页。刷新或关闭会丢失这些修改。${source.page==="write"&&source.unsaved.base?.id?"若原笔记已在其他页更改或删除，返回后仍可复制本页文字；不会覆盖其他版本。":""}</p>${canReturn?'<button type="button" class="smallbutton" id="returnEdit">返回编辑</button>':'请使用浏览器历史返回原编辑页，再保存。'}</aside>`);
  const box=document.getElementById("returnNotice"),button=document.getElementById("returnEdit");
  const live=()=>view===list&&historyAPI?.state?.zxVisit===list.key&&box.isConnected;
  if(button)button.onclick=()=>{
@@ -736,11 +760,13 @@ window.addEventListener("pagehide",()=>{
 });
 // Ignore obsolete hashchange events during fast switches. No transition callback
 // mounts, removes or disables a view. Storage refreshes do not navigate.
-function route(refresh=false){
+let routeEpoch=0,noteReadEpoch=0,detached=null;
+async function route(refresh=false){
  const hash=location.hash||"#home";
  const eventHash=url=>url?.includes("#")?url.slice(url.indexOf("#")):"#home";
  if(refresh?.newURL&&eventHash(refresh.newURL)!==hash)return;
- if(refresh!==true&&view?.hash===hash&&studioController?.keepLive?.()!==false){
+ const ticket=++routeEpoch;
+ if(!detached&&refresh!==true&&view?.hash===hash&&studioController?.keepLive?.()!==false){
   const token=historyAPI?.state?.zxVisit;
   // Back may return to this entry before a cancel's departure event even
    // mounts the next page. A disposed editor is not a valid live view:
@@ -754,10 +780,32 @@ function route(refresh=false){
    return;
   }
  }
+ const names={later:"稍后阅读",home:"首页",articles:"文章",projects:"项目",archive:"归档",about:"关于",write:"写私人笔记",post:"文章",notebook:"私人笔记",notearchive:"私人归档",studio:"文章草稿箱",compose:"编辑文章草稿"};
+ let page="home",id;
+ try{
+  const parts=(location.hash.slice(1)||"home").split("/");
+  const decoded=parts.map(part=>decodeURIComponent(part));
+  if(decoded.length<=2&&Object.prototype.hasOwnProperty.call(names,decoded[0])&&
+    (decoded.length===1||["post","write","compose"].includes(decoded[0])))[page,id]=decoded;
+ }catch{}
+ // A real departure snapshots the outgoing form exactly once, before async
+ // storage I/O. Never leave another scope's private text or clickable controls
+ // mounted under the new address while waiting for its authority.
  const previous=view;
- if(previous)delete previous.laterRestore;
- clearReturnNotice();
- rememberView();
+ if(!detached){
+  if(previous)delete previous.laterRestore;
+  clearReturnNotice();rememberView();
+  detached={shelf:previous?.page==="later"?[...document.querySelectorAll("#laterEntries a.post")].map(a=>a.getAttribute("href")):[]};
+  activeEditor=null;studioController=null;
+  el.innerHTML='<p class="muted" role="status">正在打开…</p>';showDraftNotice();
+ }
+ const readArticle=page==="studio"||page==="compose";
+ const navEntry=window.navigation?.currentEntry?.key;
+ const articleSnapshot=readArticle?await globalThis.ZXArticleStudio.load():null;
+ const noteSnapshot=readArticle||page==="later"?null:await readDrafts();
+ if(ticket!==routeEpoch||hash!==(location.hash||"#home")||navEntry!==window.navigation?.currentEntry?.key)return;
+ ++noteReadEpoch;
+ const outgoing=detached;detached=null;
  const key=refresh===true&&view?view.key:visitKey();
  const known=visitCache.get(key);
  const incomingIndex=window.navigation?.currentEntry?.index;
@@ -767,17 +815,9 @@ function route(refresh=false){
  if(visitCache.size>64)visitCache.delete(visitCache.keys().next().value);
  activeEditor=null;
  studioController=null;
- const names={later:"稍后阅读",home:"首页",articles:"文章",projects:"项目",archive:"归档",about:"关于",write:"写私人笔记",post:"文章",notebook:"私人笔记",notearchive:"私人归档",studio:"文章草稿箱",compose:"编辑文章草稿"};
- let page="home",id;
- try{
-  const parts=(location.hash.slice(1)||"home").split("/");
-  const decoded=parts.map(part=>decodeURIComponent(part));
-  if(decoded.length<=2&&Object.prototype.hasOwnProperty.call(names,decoded[0])&&
-    (decoded.length===1||["post","write","compose"].includes(decoded[0])))[page,id]=decoded;
- }catch{}
  view.page=page;
  if(page==="later"||page==="studio"||page==="compose")showDraftNotice();
- else reloadDrafts();
+ else reloadDrafts(noteSnapshot);
 
  if(listPages.includes(page)){
   listScope=isNotebook(page)?"private":"public";
@@ -801,7 +841,7 @@ function route(refresh=false){
   view.origin=previous.key;
   // A pointer click doesn't always focus links on every platform.
   previous.card="#post/"+encodeURIComponent(id??"");
-  if(previous.page==="later")previous.shelfIndex=[...document.querySelectorAll("#laterEntries a.post")].findIndex(a=>a.getAttribute("href")===previous.card);
+  if(previous.page==="later")previous.shelfIndex=outgoing.shelf.indexOf(previous.card);
  }
  topicJump=null;
  // Studio criteria stay in the tab's visit cache, never in URLs or history.state.
@@ -840,10 +880,15 @@ else if(page==="post"){let p=publicArticles.get(id)||drafts.find(x=>x.id===id);e
 else if(page==="projects"){el.innerHTML=`<section class="page"><h2>项目与研究</h2><p class="muted">持续记录研究过程、技术方案与复现心得。</p><div class="project-grid"><div class="project"><span class="tag">三维视觉</span><h3>PointVRWKV</h3><p>以 RWKV 为基础，探索三维点云分类中的跨域泛化与特征表示。</p><a href="#post/point-dg">阅读研究笔记</a></div><div class="project"><span class="tag">参数高效微调</span><h3>联邦 LoRA 微调</h3><p>关注低秩适配、联邦聚合和通信效率之间的关系。</p><a href="#post/lora">阅读技术笔记</a></div></div></section>`}
 else if(page==="archive"||page==="notearchive"){el.innerHTML=archivePage(isNotebook(page)?drafts:initial,isNotebook(page))}
 else if(page==="studio"||page==="compose"){
- studioController=globalThis.ZXArticleStudio.mount({el,page,id,visit:view,esc,showNoteBody,downloadData,guardEditorExit});
+ studioController=globalThis.ZXArticleStudio.mount({el,page,id,visit:view,articleSnapshot,esc,showNoteBody,downloadData,guardEditorExit});
 }
 else if(page==="about"){el.innerHTML=`<section class="page"><h2>关于知行札记</h2><p>这里是一个属于自己的小天地，记录科研探索、技术学习、动漫游戏与生活中的小事。</p><h3>关注方向</h3><p>三维视觉、机器学习、域泛化、深度学习架构和参数高效微调。</p><h3>关于文章</h3><p>网站目前提供了一些示例文章，以便展示博客的阅读体验。真实的个人经历、成果和联系方式可以后续补充。</p><h3>笔记管理</h3><p>「私人笔记」用于记录和备份。准备给读者看的内容，请到「文章草稿」另建一篇；两者都仅保存在本机，预览不等于发布。</p></section>`}
-else if(page==="write"){const existing=drafts.find(x=>x.id===id);
+else if(page==="write"){const current=drafts.find(x=>x.id===id);
+ // A parked input belongs only to its original visit and original base.
+ // A cross-tab edit/deletion is a conflict, NOT permission to discard that
+ // input or rebase it silently. The user can copy it; stale writes still fail.
+ const parked=view.unsaved,staleParked=!!(id&&parked?.base?.id===id&&!sameDraft(current,parked.base));
+ const existing=staleParked?parked.base:current;
  if(id&&!existing){
   el.innerHTML='<section class="page"><h2>本地笔记不存在或暂时无法读取</h2><a class="back" href="#write">返回笔记管理</a></section>';
  }else{
@@ -879,12 +924,13 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  const readFields=()=>fieldNodes.map(node=>node.value);
  const originalFields=readFields();
  // Only an actual traversal to this same entry may restore unfinished input.
- // A new visit, a save, an explicit cancel, or a changed/deleted base never does.
+ // A new visit, a save or explicit cancel never restores a parked input.
  const suspended=editorVisit.unsaved;
  delete editorVisit.unsaved;
- if(suspended&&(!p.id?!suspended.base.id:(!draftLoadFailed&&sameDraft(p,suspended.base)))){
+ if(suspended&&(!p.id?!suspended.base.id:sameDraft(p,suspended.base))){
   fieldIds.forEach((k,i)=>{document.getElementById(k).value=suspended.values[i]});
  }
+ if(staleParked&&!draftLoadFailed)showDraftNotice(draftChanged);
  let disposed=false,pendingSave=null,submittedInSinglePage=false;
  const form=document.getElementById("editor");
  const exit=guardEditorExit(form,()=>!disposed&&!pendingSave?.committed&&(
@@ -923,9 +969,9 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
  setupDraftImport();
  form.onsubmit=async e=>{
   e.preventDefault();
-  if(submit.disabled)return;
+  if(submit.disabled||disposed||editorVisit!==view||location.hash!==editorVisit.hash)return;
   const v=k=>document.getElementById(k).value.trim();
-  if(!v("title")||!v("body")){if(reloadDrafts())showDraftNotice("请输入标题和正文，笔记未保存。");return}
+  if(!v("title")||!v("body")){if(!draftLoadFailed)showDraftNotice("请输入标题和正文，笔记未保存。");return}
   const fields={title:v("title"),category:categoryField.value,summary:v("summary")||v("body").slice(0,90),body:sourceBody(),tags:v("tags").split(/[,，]/).map(t=>t.trim()).filter(Boolean),date:new Date().toLocaleDateString("sv-SE"),local:true};
   if(singlePage&&!confirmDraftAction("要保存这篇私人笔记吗？",singlePage)){
    document.getElementById("saveStatus").textContent="已取消保存，没有写入。当前输入仍可复制或另存。";return;
@@ -936,8 +982,8 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   controls.forEach(control=>control.disabled=true);
   submit.textContent="正在保存…";
   document.getElementById("saveStatus").textContent="正在保存。若正在等待其他标签页，站内切换后可用后退继续编辑；确认刷新或关闭会丢弃尚未写入的更改。";
-  const attempt=pendingSave={cancelled:false,committed:false,
-   controller:!singlePage&&typeof AbortController==="function"?new AbortController():null,
+  const attempt=pendingSave={cancelled:false,committed:false,live:()=>!disposed&&editorVisit===view&&location.hash===editorVisit.hash&&document.getElementById("editor")===form,
+   controller:typeof AbortController==="function"?new AbortController():null,
    withdraw(){
     attempt.cancelled=true;pendingSave=null;attempt.controller?.abort();
     controls.forEach(control=>control.disabled=false);submit.textContent="保存本地笔记";
@@ -962,7 +1008,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
     try{historyAPI.replaceState(historyAPI.state,"",editHash);editorVisit.hash=editHash}catch{}
    }
    document.getElementById("noteHeading").textContent="编辑笔记";
-   document.getElementById("saveStatus").textContent="本页已提交保存，当前输入仍可复制或另存。如果其他页同时写入，最终内容可能不同；请在新页核对后再关闭本页。";
+   document.getElementById("saveStatus").textContent="本页已提交保存，当前输入仍可复制或另存。请在新页核对后再关闭本页。";
    const check=document.getElementById("checkNote");check.href="#post/"+encodeURIComponent(p.id);check.hidden=false;
    submit.textContent="保存本地笔记";controls.forEach(control=>control.disabled=false);renderDraftManager();
   }else if(saved){disposed=true;exit.stop();delete editorVisit.unsaved;category="全部";query="";tag="";location.hash="post/"+encodeURIComponent(written.id)}
@@ -1005,25 +1051,35 @@ window.addEventListener("popstate",event=>{
  if(view?.hash===(location.hash||"#home")&&token&&token!==view.key)route();
 });
 connectLaterChannel();
-window.addEventListener("pageshow",event=>{if(event.persisted)refreshLater()});
-window.addEventListener("focus",()=>refreshLater());
-document.addEventListener?.("visibilitychange",()=>{if(document.visibilityState==="visible")refreshLater()});
+function articleView(){return view?.page==="studio"||view?.page==="compose"}
+async function refreshNotes(){
+ if(detached||!view||view.hash!==(location.hash||"#home")||articleView()||view.page==="later")return;
+ const owner=view,ticket=++noteReadEpoch,before=await readDrafts();
+ if(detached||ticket!==noteReadEpoch||owner!==view||view.hash!==(location.hash||"#home"))return;
+ if(lastNoteSnapshot&&lastNoteSnapshot.raw===(before.stored??before.raw)&&lastNoteSnapshot.error===before.error&&lastNoteSnapshot.cleanup===noteStore.cleanupPending)return;
+ if(!activeEditor){
+  if(document.getElementById("posts")){reloadDrafts(before);if(listScope==="private"){refreshTagOptions();renderList()}}
+  else if(view.page==="post"||view.page==="notearchive")route(true);
+  else reloadDrafts(before);
+  return;
+ }
+ if(reloadDrafts(before)&&activeEditor.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note))showDraftNotice(draftChanged);
+ activeEditor.syncExit();
+ renderDraftManager();
+}
+function activated(){
+ refreshLater();
+ if(articleView())studioController?.refresh?.();else refreshNotes();
+}
+window.addEventListener("pageshow",event=>{if(event.persisted)activated()});
+window.addEventListener("focus",activated);
+document.addEventListener?.("visibilitychange",()=>{if(document.visibilityState==="visible")activated()});
+noteStore.subscribe(refreshNotes);
+globalThis.ZXArticleStudio?.subscribe?.(()=>{if(articleView())studioController?.refresh?.()});
 window.addEventListener("storage",event=>{
  if(event.key===LATER_KEY||event.key===null){refreshLater();if(event.key===LATER_KEY)return}
- if(view?.page==="later")return;
- if(view?.page==="studio"||view?.page==="compose"){
+ if(articleView()){
   if(event.key===globalThis.ZXArticleStudio.KEY||event.key===null)studioController?.refresh?.();
-  return;
- }
- if(event.key!==DRAFT_KEY&&event.key!==null)return;
- if(!activeEditor){
-  if(document.getElementById("posts")){reloadDrafts();if(listScope==="private"){refreshTagOptions();renderList()}}
-  else route(true);
-  return;
- }
- if(reloadDrafts()&&activeEditor.note.id&&!sameDraft(drafts.find(d=>d.id===activeEditor.note.id),activeEditor.note))showDraftNotice(draftChanged);
- activeEditor.syncExit();
- // Refresh the management rows, never the user's open editor.
- renderDraftManager();
+ }else if(event.key===DRAFT_KEY||event.key===null)refreshNotes();
 });
 route();

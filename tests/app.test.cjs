@@ -9,7 +9,13 @@ const key = 'zx-drafts';
 function note(id, title = id) {
   return { id, title, body: '正文', category: '生活日常', summary: '摘要', tags: ['生活'], date: '2026-12-18', local: true };
 }
+// Isolated app-layer unit port for the zero-dependency DOM harness. Keep the
+// legacy bytes separate from the new committed record. This is not an IDB
+// implementation; transaction/abort/lock/propagation guarantees are tested
+// against native browser databases in app.test.browser.cjs.
 function memoryStorage(raw) {
+  let record;
+
   const map = new Map(raw === undefined ? [] : [[key, raw]]);
   return {
     failWrite: false, failRead: false, writes: 0,
@@ -17,16 +23,29 @@ function memoryStorage(raw) {
       if (this.failRead && name === key) throw Error('read blocked');
       return map.has(name) ? map.get(name) : null;
     },
-    setItem(name, value) {
-      if (this.failWrite && name === key) throw Error('write blocked');
-      map.set(name, value);
-      if (name === key) this.writes++;
+    setItem(name, value) { map.set(name, value); },
+    raw() { return record===undefined ? this.getItem(key) : record; },
+    writeRecord(value) {
+      if(this.failWrite)throw Error('test port write failure');
+      record=value; this.writes++;
+    },
+    authority() {
+      return { read: async()=>this.raw(), subscribe() {},
+        change: async (update,{oncommit}={})=>{
+          const old=this.raw(), next=update(old);
+          if(next===undefined)return old;
+          const migrated=record===undefined;
+          this.writeRecord(next);
+          if(migrated && this.getItem(key)===old)map.delete(key);
+          oncommit?.();return next;
+        }
+      };
     },
   };
 }
 // Execute the real application script and its DOM event handlers. This small
 // DOM double implements only APIs used by app.js; it is not a browser/layout test.
-function session(storage, initialHash = '', locks) {
+async function session(storage, initialHash = '', locks) {
   const elements = [];
   const listeners = {};
   const downloads = [], prompts = [];
@@ -76,16 +95,16 @@ function session(storage, initialHash = '', locks) {
   const location = {};
   Object.defineProperty(location, 'hash', { get: () => hash, set: v => { hash = v.startsWith('#') ? v : '#' + v; } });
   const context = vm.createContext({
-    document: doc, localStorage: storage, location, navigator: { locks }, crypto: globalThis.crypto,
+    document: doc, ZXDraftStore:{create(name){assert.equal(name,key);return storage.authority()}}, localStorage: storage, location, navigator: { locks }, crypto: globalThis.crypto,
     window: { scrollTo() {}, removeEventListener(name, fn) { if (listeners[name] === fn) delete listeners[name]; }, addEventListener(name, fn) { listeners[name] = fn; } },
     alert: () => {}, confirm: message => { prompts.push(message); return onConfirm(message); },
     Blob, TextDecoder, URL: { createObjectURL(blob) { const id = 'blob:' + ++nextUrl; downloads.blobs.set(id, blob); return id; }, revokeObjectURL() {} },
     setTimeout: fn => fn(),
   });
-  vm.runInContext(source, context);
+  await vm.runInContext(source, context);
   const dom = id => doc.getElementById(id);
   return {
-    go(value) { location.hash = value; listeners.hashchange(); },
+    go(value) { location.hash = value; return listeners.hashchange(); },
     field(id) { return dom(id).value; },
     edit(title) {
       dom('title').value = title;
@@ -97,7 +116,7 @@ function session(storage, initialHash = '', locks) {
     // The marked notice can have its text split across span/button children.
     notice(substring) { return elements.some(e => !e.hidden && typeof e.textContent === 'string' && e.textContent.includes(substring)); },
     button(text) { return elements.find(e => e.tag === 'button' && e.textContent === text); },
-    storageChanged() { listeners.storage?.({ key }); },
+    async storageChanged() { listeners.storage?.({ key }); await new Promise(setImmediate); },
     confirmWith(fn) { onConfirm = fn; },
     async importFile(file) {
       const input = dom('draftImport');
@@ -106,7 +125,7 @@ function session(storage, initialHash = '', locks) {
     },
     importStatus() { return dom('draftImportStatus').textContent; },
     importDisabled() { return dom('draftImport').disabled; },
-    exportNotes() { dom('export').click(); },
+    exportNotes() { return dom('export').click(); },
     prompts,
     content() { return dom('content').innerHTML; },
     crumb() { return dom('crumb').textContent; },
@@ -114,11 +133,11 @@ function session(storage, initialHash = '', locks) {
     downloads,
   };
 }
-const stored = storage => JSON.parse(storage.getItem(key));
+const stored = storage => JSON.parse(storage.raw());
 
 test('independent notes added from already-open tabs both survive', async () => {
   const storage = memoryStorage();
-  const a = session(storage, '#write'), b = session(storage, '#write');
+  const a = await session(storage, '#write'), b = await session(storage, '#write');
   a.edit('A'); b.edit('B');
   await a.submit();
   await b.submit();
@@ -135,7 +154,7 @@ test('simultaneous note writes use a shared Web Lock when supported', async () =
     pending = next.catch(() => {});
     return next;
   } };
-  const a = session(storage, '#write', locks), b = session(storage, '#write', locks);
+  const a = await session(storage, '#write', locks), b = await session(storage, '#write', locks);
   a.edit('A'); b.edit('B');
   await Promise.all([a.submit(), b.submit()]);
   assert.deepEqual(stored(storage).map(n => n.title).sort(), ['A', 'B']);
@@ -145,10 +164,10 @@ test('simultaneous note writes use a shared Web Lock when supported', async () =
 
 test('stale edit is rejected without discarding the editor text', async () => {
   const storage = memoryStorage(JSON.stringify([note('local-1', '初稿')]));
-  const a = session(storage, '#write/local-1'), b = session(storage, '#write/local-1');
+  const a = await session(storage, '#write/local-1'), b = await session(storage, '#write/local-1');
   a.edit('版本 A'); b.edit('版本 B');
   await a.submit();
-  b.storageChanged();
+  await b.storageChanged();
   await b.submit();
   assert.equal(stored(storage)[0].title, '版本 A');
   assert.equal(b.field('title'), '版本 B');
@@ -159,61 +178,61 @@ test('stale edit is rejected without discarding the editor text', async () => {
 
 test('malformed storage is never silently replaced and offers raw recovery', async () => {
   const raw = '{broken', storage = memoryStorage(raw);
-  const tab = session(storage, '#write');
+  const tab = await session(storage, '#write');
   tab.edit('不允许覆盖');
   await tab.submit();
-  assert.equal(storage.getItem(key), raw);
+  assert.equal(storage.raw(), raw);
   assert.ok(tab.notice('无法读取本地笔记'));
   assert.equal(tab.field('title'), '不允许覆盖');
   tab.button('下载原始笔记数据').click();
   assert.equal(await tab.downloads[0].text(), raw);
 });
 
-test('invalid shapes, records and duplicate ids fail closed without crashing', () => {
+test('invalid shapes, records and duplicate ids fail closed without crashing', async () => {
   for (const raw of ['null', '{}', '[null]', '[{"id":"local-x"}]', JSON.stringify([note('local-dup'), note('local-dup')])]) {
-    const storage = memoryStorage(raw), tab = session(storage);
+    const storage = memoryStorage(raw), tab = await session(storage);
     assert.ok(tab.notice('无法读取本地笔记'), raw);
     assert.match(tab.crumb(), /首页/);
-    assert.equal(storage.getItem(key), raw);
+    assert.equal(storage.raw(), raw);
   }
 });
 
-test('localStorage write failure keeps editor and previous data unchanged', async () => {
+test('authority write failure keeps editor and previous data unchanged', async () => {
   const raw = JSON.stringify([note('local-1')]), storage = memoryStorage(raw);
-  const tab = session(storage, '#write');
+  const tab = await session(storage, '#write');
   storage.failWrite = true;
   tab.edit('未保存的新笔记');
   await tab.submit();
   assert.ok(tab.notice('笔记未保存'));
-  assert.equal(storage.getItem(key), raw);
+  assert.equal(storage.raw(), raw);
   assert.equal(tab.field('title'), '未保存的新笔记');
   storage.failWrite = false;
   await tab.submit();
   assert.equal(stored(storage).length, 2);
 });
 
-test('read-blocked storage still leaves the sample site usable and warns the user', () => {
+test('read-blocked storage still leaves the sample site usable and warns the user', async () => {
   const storage = memoryStorage();
   storage.failRead = true;
-  const tab = session(storage);
+  const tab = await session(storage);
   assert.match(tab.crumb(), /首页/);
   assert.ok(tab.notice('无法读取本地笔记'));
 });
 
-test('malformed or inherited route names fall back to usable home', () => {
-  const tab = session(memoryStorage());
+test('malformed or inherited route names fall back to usable home', async () => {
+  const tab = await session(memoryStorage());
   for (const route of ['#%', '#constructor', '#__proto__', '#post/%E0%A4%A']) {
-    tab.go(route);
+    await tab.go(route);
     assert.match(tab.crumb(), /首页/);
     assert.match(tab.content(), /class="hero"/);
   }
-  tab.go('#articles');
+  await tab.go('#articles');
   assert.match(tab.crumb(), /文章/);
 });
 
 test('deleting another note does not redraw the open editor', async () => {
   const storage = memoryStorage(JSON.stringify([note('local-1'), note('local-2')]));
-  const tab = session(storage, '#write/local-1');
+  const tab = await session(storage, '#write/local-1');
   tab.edit('尚未保存的编辑');
   await tab.remove('local-2');
   assert.equal(tab.field('title'), '尚未保存的编辑');
@@ -223,7 +242,7 @@ test('deleting another note does not redraw the open editor', async () => {
 
 test('a stale deletion cannot remove another tab’s newly edited note', async () => {
   const storage = memoryStorage(JSON.stringify([note('local-1')]));
-  const a = session(storage, '#write/local-1'), b = session(storage, '#write');
+  const a = await session(storage, '#write/local-1'), b = await session(storage, '#write');
   a.edit('修改后');
   await a.submit();
   await b.remove('local-1');
@@ -231,22 +250,23 @@ test('a stale deletion cannot remove another tab’s newly edited note', async (
   assert.ok(b.notice('已在其他页面修改'));
 });
 
-test('legacy note remains readable and editable with the same key and fields', async () => {
+test('legacy note remains readable and editable with the same ID and fields', async () => {
   const original = note('local-legacy','旧笔记'), storage = memoryStorage(JSON.stringify([original]));
-  const tab = session(storage, '#post/local-legacy');
+  const tab = await session(storage, '#post/local-legacy');
   assert.match(tab.content(), /旧笔记/);
-  tab.go('#write/local-legacy');
+  await tab.go('#write/local-legacy');
   tab.edit('新笔记');
   await tab.submit();
   const result = stored(storage)[0];
   assert.deepEqual(Object.keys(result).sort(), Object.keys(original).sort());
   assert.equal(result.id, original.id);
-  assert.match(session(storage, '#post/local-legacy').content(), /新笔记/);
+  assert.equal(storage.getItem(key),null,'migrated legacy copy retired');
+  assert.match((await session(storage, '#post/local-legacy')).content(), /新笔记/);
 });
 
 test('an editor cannot resurrect a note deleted in another tab', async () => {
   const storage = memoryStorage(JSON.stringify([note('local-1')]));
-  const a = session(storage, '#write/local-1'), b = session(storage, '#write');
+  const a = await session(storage, '#write/local-1'), b = await session(storage, '#write');
   a.edit('未保存的内容');
   await b.remove('local-1');
   await a.submit();
@@ -255,16 +275,16 @@ test('an editor cannot resurrect a note deleted in another tab', async () => {
   assert.ok(a.notice('已在其他页面修改或删除'));
 });
 
-test('archive headings escape stored dates and note links encode their IDs', () => {
+test('archive headings escape stored dates and note links encode their IDs', async () => {
   const p = { ...note('local/含%义'), date: '<b>2026-12' };
   const storage = memoryStorage(JSON.stringify([p]));
-  const publicArchive = session(storage, '#archive');
+  const publicArchive = await session(storage, '#archive');
   assert.doesNotMatch(publicArchive.content(), /local%2F/);
-  const tab = session(storage, '#notearchive');
+  const tab = await session(storage, '#notearchive');
   assert.match(tab.content(), /&lt;b&gt;2026/);
   assert.doesNotMatch(tab.content(), /<h3><b>/);
   assert.match(tab.content(), /#post\/local%2F/);
-  tab.go('#post/' + encodeURIComponent(p.id));
+  await tab.go('#post/' + encodeURIComponent(p.id));
   assert.match(tab.content(), /local\/含%义/);
 });
 
@@ -272,7 +292,7 @@ const backup = notes => new Blob([JSON.stringify(notes)], { type: 'application/j
 
 test('legacy JSON export restores into empty storage without losing active edits', async () => {
   const saved = [note('local-old', '旧备份'), note('local-life', '生活笔记')];
-  const storage = memoryStorage(), tab = session(storage, '#write');
+  const storage = memoryStorage(), tab = await session(storage, '#write');
   tab.edit('正在编辑');
   await tab.importFile(backup(saved));
   assert.deepEqual(stored(storage), saved);
@@ -287,7 +307,7 @@ test('legacy JSON export restores into empty storage without losing active edits
 test('import skips duplicates and same-ID conflicts without changing existing notes', async () => {
   const original = [note('local-a'), note('local-b', '保留此版本')];
   const storage = memoryStorage(JSON.stringify(original, null, 2));
-  const tab = session(storage, '#write/local-b');
+  const tab = await session(storage, '#write/local-b');
   tab.edit('尚未保存');
   const reordered = Object.fromEntries(Object.entries(original[0]).reverse());
   const file = backup([reordered, note('local-b', '其他版本'), note('local-c')]);
@@ -295,17 +315,17 @@ test('import skips duplicates and same-ID conflicts without changing existing no
   assert.match(tab.prompts[0], /新增 1 篇，重复 1 篇，冲突 1 篇/);
   assert.match(tab.importStatus(), /新增 1 篇，重复 1 篇，冲突 1 篇/);
   assert.deepEqual(stored(storage), [note('local-c'), ...original]);
-  const raw = storage.getItem(key), writes = storage.writes;
+  const raw = storage.raw(), writes = storage.writes;
   await tab.importFile(file);
   assert.match(tab.importStatus(), /新增 0 篇，重复 2 篇，冲突 1 篇/);
-  assert.equal(storage.getItem(key), raw);
+  assert.equal(storage.raw(), raw);
   assert.equal(storage.writes, writes, 'no-op imports must not rewrite storage');
   assert.equal(tab.field('title'), '尚未保存');
 });
 
 test('invalid backup or oversized file rejects the entire import before confirmation', async () => {
   const raw = JSON.stringify([note('local-a')]), storage = memoryStorage(raw);
-  const tab = session(storage, '#write');
+  const tab = await session(storage, '#write');
   let oversizedRead = false;
   const malformedUtf8 = Buffer.from(JSON.stringify([note('local-b','INVALID')]));
   malformedUtf8[malformedUtf8.indexOf('INVALID')] = 0xff;
@@ -317,7 +337,7 @@ test('invalid backup or oversized file rejects the entire import before confirma
   ]) {
     await tab.importFile(file);
     assert.match(tab.importStatus(), /导入失败/);
-    assert.equal(storage.getItem(key), raw);
+    assert.equal(storage.raw(), raw);
     assert.equal(tab.importDisabled(), false);
   }
   assert.equal(tab.prompts.length, 0);
@@ -327,34 +347,34 @@ test('invalid backup or oversized file rejects the entire import before confirma
 
 test('a valid empty backup and cancelled confirmation never write', async () => {
   const raw = JSON.stringify([note('local-a')], null, 2), storage = memoryStorage(raw);
-  const tab = session(storage, '#write');
+  const tab = await session(storage, '#write');
   await tab.importFile(backup([]));
   assert.match(tab.importStatus(), /新增 0 篇，重复 0 篇，冲突 0 篇/);
   tab.confirmWith(() => false);
   tab.edit('未提交');
   await tab.importFile(backup([note('local-b')]));
   assert.match(tab.importStatus(), /已取消导入/);
-  assert.equal(storage.getItem(key), raw);
+  assert.equal(storage.raw(), raw);
   assert.equal(storage.writes, 0);
   assert.equal(tab.field('title'), '未提交');
 });
 
 test('both damaged current storage and damage after preview prevent import', async () => {
   const damaged = '{broken';
-  let storage = memoryStorage(damaged), tab = session(storage, '#write');
+  let storage = memoryStorage(damaged), tab = await session(storage, '#write');
   await tab.importFile(backup([note('local-new')]));
   assert.match(tab.importStatus(), /无法安全读取现有笔记/);
   assert.equal(tab.prompts.length, 0);
-  assert.equal(storage.getItem(key), damaged);
+  assert.equal(storage.raw(), damaged);
   assert.ok(tab.notice('无法读取本地笔记'));
   tab.button('下载原始笔记数据').click();
   assert.equal(await tab.downloads[0].text(), damaged);
   storage = memoryStorage(JSON.stringify([note('local-a')]));
-  tab = session(storage, '#write');
-  tab.confirmWith(() => { storage.setItem(key, damaged); return true; });
+  tab = await session(storage, '#write');
+  tab.confirmWith(() => { storage.writeRecord(damaged); return true; });
   await tab.importFile(backup([note('local-new')]));
   assert.match(tab.importStatus(), /导入失败/);
-  assert.equal(storage.getItem(key), damaged);
+  assert.equal(storage.raw(), damaged);
   assert.ok(tab.notice('无法读取本地笔记'));
 });
 
@@ -362,10 +382,10 @@ test('post-confirmation import rechecks latest records under the same write lock
   const existing = note('local-a'), changed = note('local-b', '另一页刚保存');
   const storage = memoryStorage(JSON.stringify([existing]));
   const locks = { request(name, fn) { assert.equal(name, key); return Promise.resolve().then(fn); } };
-  const tab = session(storage, '#write', locks);
+  const tab = await session(storage, '#write', locks);
   tab.edit('当前编辑未保存');
   tab.confirmWith(() => {
-    storage.setItem(key, JSON.stringify([changed, note('local-external'), existing]));
+    storage.writeRecord(JSON.stringify([changed, note('local-external'), existing]));
     return true;
   });
   await tab.importFile(backup([note('local-b', '旧备份'), note('local-c')]));
@@ -378,14 +398,14 @@ test('post-confirmation import rechecks latest records under the same write lock
 
 test('storage write failure during import retains old data and editor, and allows retry', async () => {
   const raw = JSON.stringify([note('local-a')]), storage = memoryStorage(raw);
-  const tab = session(storage, '#write');
+  const tab = await session(storage, '#write');
   tab.edit('当前未保存');
   storage.failWrite = true;
   const file = backup([note('local-new')]);
   await tab.importFile(file);
   assert.match(tab.importStatus(), /导入失败/);
   assert.ok(tab.notice('笔记未保存'));
-  assert.equal(storage.getItem(key), raw);
+  assert.equal(storage.raw(), raw);
   assert.equal(tab.field('title'), '当前未保存');
   assert.equal(tab.importDisabled(), false);
   storage.failWrite = false;
@@ -394,27 +414,27 @@ test('storage write failure during import retains old data and editor, and allow
 });
 
 test('leaving the page while a file is being read cancels unconfirmed import', async () => {
-  const storage = memoryStorage(), tab = session(storage, '#write');
+  const storage = memoryStorage(), tab = await session(storage, '#write');
   let resolveFile;
   const waitingFile = { size: 10, arrayBuffer: () => new Promise(resolve => { resolveFile = resolve; }) };
   const pending = tab.importFile(waitingFile);
-  tab.go('#articles');
+  await tab.go('#articles');
   resolveFile(await backup([note('local-new')]).arrayBuffer());
   await pending;
   assert.equal(tab.prompts.length, 0);
-  assert.equal(storage.getItem(key), null);
+  assert.equal(storage.raw(), null);
 });
 
 test('previewed existing IDs cannot be resurrected by a concurrent deletion', async () => {
   const existing = [note('local-repeat'), note('local-conflict','最新内容')];
   const storage = memoryStorage(JSON.stringify(existing));
-  const tab = session(storage, '#write');
-  tab.confirmWith(() => { storage.setItem(key, '[]'); return true; });
+  const tab = await session(storage, '#write');
+  tab.confirmWith(() => { storage.writeRecord('[]'); return true; });
   await tab.importFile(backup([existing[0], note('local-conflict','旧内容')]));
   assert.match(tab.prompts[0], /新增 0 篇，重复 1 篇，冲突 1 篇/);
   assert.match(tab.importStatus(), /新增 0 篇，重复 0 篇，冲突 0 篇，因并发删除跳过 2 篇/);
   assert.match(tab.importStatus(), /重新选择备份确认/);
-  assert.equal(storage.getItem(key), '[]');
+  assert.equal(storage.raw(), '[]');
   assert.equal(storage.writes, 1, 'only the simulated concurrent deletion wrote data');
 });
 
@@ -425,10 +445,10 @@ test('export guard preserves raw data when a nonstandard source exceeds the impo
   const canonical=JSON.stringify([note('local-recovery')]);
   for(const extra of ['"'+ '测'.repeat(Math.ceil(32*1024*1024/3))+'"',deep]){
     const raw=canonical.slice(0,-2)+', "extension": '+extra+'} ]';
-    const storage=memoryStorage(raw),tab=session(storage,'#write');
-    tab.exportNotes();
+    const storage=memoryStorage(raw),tab=await session(storage,'#write');
+    await tab.exportNotes();
     assert.equal(tab.downloads.length,0,'no partial or unreadable ordinary backup');
-    assert.equal(storage.writes,0);assert.equal(storage.getItem(key),raw);
+    assert.equal(storage.writes,0);assert.equal(storage.raw(),raw);
     assert.ok(tab.notice('原笔记未改动'));
     tab.button('下载原始笔记数据').click();
     assert.equal(await tab.downloads[0].text(),raw,'original raw backup rather than normalized content');
@@ -440,31 +460,27 @@ test('compact export of a valid legacy extension remains a complete portable arr
   for(let i=0;i<350;i++)field=[field];
   // Even the indent before these 50,000 leaf values alone exceeds 32 MiB in the old pretty format.
   assert.ok(50000*350*2>32*1024*1024);
-  const raw=JSON.stringify([{...note('local-indent'),field}]),tab=session(memoryStorage(raw),'#write');
-  tab.exportNotes();
+  const raw=JSON.stringify([{...note('local-indent'),field}]),tab=await session(memoryStorage(raw),'#write');
+  await tab.exportNotes();
   assert.equal(tab.downloads.length,1);assert.equal(tab.downloads[0].size,Buffer.byteLength(raw));
-  const restored=memoryStorage();await session(restored,'#write').importFile(tab.downloads[0]);
-  assert.equal(restored.getItem(key),raw);
+  const restored=memoryStorage();await (await session(restored,'#write')).importFile(tab.downloads[0]);
+  assert.equal(restored.raw(),raw);
 });
 
-test('without locks: observable change during serialization aborts before replacing the whole collection',async()=>{
-  // Controlled memory-only model. Stand in for another writer AFTER the
-  // operation's first read, BEFORE the final comparison. Not a browser trial.
-  const original=note('local-a'),other=note('local-other');
-  const raw=JSON.stringify([original]),next=JSON.stringify([other,original]),db=memoryStorage(raw);
-  let armed=false,reads=0;
-  const port={setItem:(...args)=>db.setItem(...args),getItem(k){
-    if(armed&&k===key&&++reads===2)db.setItem(k,next);
-    return db.getItem(k);
-  }};
-  const a=session(port,'#write');a.edit('保留输入');armed=true;await a.submit();
-  assert.equal(db.getItem(key),next);assert.equal(db.writes,1,'only the modeled other tab wrote');
-  assert.ok(a.notice('本次没有写入'));assert.equal(a.field('body'),'正文 保留输入');assert.equal(a.hash(),'#write');
+test('without locks: same-note edit replaced before explicit confirmation is not overwritten',async()=>{
+  // This unit case supplies the current authoritative value during confirmation;
+  // the real two-renderer/queued writer checks run in the Chromium suite.
+  const original=note('local-a'),changed={...original,body:'另一页保存的正文'};
+  const raw=JSON.stringify([original]),next=JSON.stringify([changed]),db=memoryStorage(raw);
+  const a=await session(db,'#write/local-a');a.edit('保留输入');
+  a.confirmWith(()=>{db.writeRecord(next);return true});await a.submit();
+  assert.equal(db.raw(),next);assert.equal(db.writes,1,'only the modeled external replacement wrote');
+  assert.ok(a.notice('已在其他页面修改或删除'));assert.equal(a.field('body'),'正文 保留输入');assert.equal(a.hash(),'#write/local-a');
 });
 
 test('without locks: a missing write lock after rendering does not silently bypass consent',async()=>{
   const lock={request(_name,op){return op();}},db=memoryStorage();
-  const a=session(db,'#write',lock);a.edit('请勿静默降级');delete lock.request;await a.submit();
-  assert.equal(db.getItem(key),null);assert.equal(db.writes,0);assert.equal(a.prompts.length,0);
+  const a=await session(db,'#write',lock);a.edit('请勿静默降级');delete lock.request;await a.submit();
+  assert.equal(db.raw(),null);assert.equal(db.writes,0);assert.equal(a.prompts.length,0);
   assert.ok(a.notice('当前无法取得写锁'));assert.equal(a.field('body'),'正文 请勿静默降级');
 });
