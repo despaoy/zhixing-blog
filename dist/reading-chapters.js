@@ -113,11 +113,19 @@
   // paragraph or the plain-text fallback may span hundreds of screens.
   function readingMark(body,bar) {
     const mark={y:scrollY}, b=bar.getBoundingClientRect(), r=body.getBoundingClientRect();
-    if(b.top>1 || b.bottom<=0 || r.bottom<=b.bottom)return mark; // header / footer
+    const end=Math.min(r.bottom,innerHeight),start=Math.max(b.bottom,r.top);
+    if(b.bottom<=0 || start>=end)return mark; // no readable body in the window
+    // Before the bar sticks, an already visible paragraph can sit near the
+    // foot of the screen. Preserve its viewport line rather than scrollY=0.
+    const flow=b.top>1;
     const x=r.left+Math.min(40,r.width/3);
+    const atPoint=point=>{
+      const top=point.getBoundingClientRect().top;
+      return {...mark,point,flow,gap:flow?top:top-b.height};
+    };
     let block;
     for(const step of [8,28,56,88]){
-      const y=Math.max(b.bottom+step,r.top+2);
+      const y=flow ? Math.min(end-1,start+(end-start)/2+step-8) : Math.max(b.bottom+step,r.top+2);
       if(y>=Math.min(r.bottom,innerHeight))break;
       const hit=document.elementFromPoint(x,y);
       if(!body.contains(hit))continue;
@@ -136,17 +144,17 @@
         range.setStart(node,at);range.setEnd(node,at+1);
         const line=range.getBoundingClientRect();
         if(line.height && line.bottom>=b.bottom && Math.abs(line.top-y)<65){
-          return {...mark,point:range,gap:line.top-b.height};
+          return atPoint(range);
         }
       }
       if(hit!==body)block??=hit;
     }
-    return block?{...mark,point:block,gap:block.getBoundingClientRect().top-b.height}:mark;
+    return block?atPoint(block):mark;
   }
   function restoreReading(mark,bar) {
     if(mark.point){
       const top=mark.point.getBoundingClientRect().top;
-      document.scrollingElement.scrollTop+=top-bar.getBoundingClientRect().height-mark.gap;
+      document.scrollingElement.scrollTop+=top-(mark.flow?mark.gap:bar.getBoundingClientRect().height+mark.gap);
     }else document.scrollingElement.scrollTop=mark.y;
   }
   function layoutKey(body){
@@ -365,6 +373,22 @@
         }
       });
     }
+    // A sticky element can occlude an otherwise "in-viewport" tab stop.
+    // Native Tab may focus a copy button without scrolling it out from under
+    // this bar. Correct only a still-focused interactive target, after the
+    // browser has had its own chance to position it.
+    body.addEventListener("focusin",e=>{
+      const item=e.target;
+      if(!item.matches("a,button,input,textarea,select,pre,.math-block,.note-table"))return;
+      requestAnimationFrame(()=>{
+        if(document.activeElement!==item)return;
+        const b=bar.getBoundingClientRect(),r=item.getBoundingClientRect();
+        if(b.top<=1 && b.bottom>0 && r.top<b.bottom+3 && r.bottom>=0 &&
+           (r.height<innerHeight-b.height || r.bottom<=b.bottom+3)){
+          document.scrollingElement.scrollTop+=r.top-b.bottom-6;
+        }
+      });
+    });
     size.onchange=leading.onchange=apply;
     panel.querySelector("button").onclick=()=>{size.value=leading.value="";apply();};
   }

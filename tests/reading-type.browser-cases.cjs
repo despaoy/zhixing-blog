@@ -93,12 +93,35 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
   const {p,origin}=await session(t,320,true,text);
   const type=p.getByRole('button',{name:'排版',exact:true}),size=p.getByRole('combobox',{name:'字号',exact:true}),leading=p.getByRole('combobox',{name:'行距',exact:true});
   const body=p.locator('#articleBody.source-only');assert.equal(await body.textContent(),text);
-  await p.evaluate(()=>scrollTo(0,0));await type.press('Enter');await size.selectOption('largest');assert.equal(await p.evaluate(()=>scrollY),0);
+  await p.evaluate(()=>scrollTo(0,0));
+  const first=()=>body.evaluate(e=>{const r=new Range();r.setStart(e.firstChild,0);r.setEnd(e.firstChild,1);return r.getBoundingClientRect().top;});
+  const atStart=await first();await type.press('Enter');await size.selectOption('largest');
+  if(atStart<760)assert.ok(await first()<760,'the first visible source line remains on screen');
   await place(p,body,'记录 2810：');const old=await geom(p);visible(old);
   await leading.selectOption('tight');await paint(p);visible(await geom(p));
   await place(p,body,'记录 5880：');await leading.selectOption('loose');await paint(p);visible(await geom(p));
   assert.equal(await body.textContent(),text);
   await p.goto(origin+'/#articles');await p.goto(origin+'/#post/paper-demo');await p.getByRole('button',{name:'排版',exact:true}).press('Space');
   assert.equal(await size.inputValue(),'');assert.equal(await leading.inputValue(),'');assert.equal(await body.textContent(),text);
+ });
+ test('reading type: first visible paragraph and sticky keyboard copy target',async t=>{
+  const para='起始标记，先观察已经进入屏幕的这一段。';
+  const tail=Array.from({length:65},(_,i)=>'条 '+i+'：'+repeated.repeat(5)).join('\n\n');
+  const {p}=await session(t,320,false,'## 第一节\n\n'+para+'\n\n'+tail+'\n\n~~~python\nprint(1)\n~~~\n\n## 第二节\n\n'+tail);
+  const copy=p.locator('.code-copy'),type=p.getByRole('button',{name:'排版',exact:true}),reset=p.getByRole('button',{name:'恢复默认'});
+  const first=p.getByText(para,{exact:true}),top=()=>first.evaluate(e=>{const r=new Range();r.setStart(e.firstChild,0);r.setEnd(e.firstChild,1);return r.getBoundingClientRect().top;});
+  // Establish the natural first-screen boundary without editing the article.
+  // At least part of the paragraph is visible and the bar is NOT sticky.
+  const y=await top();await p.setViewportSize({width:320,height:Math.ceil(y+32)});await paint(p);
+  assert.ok(await p.locator(toolbar).evaluate(e=>e.getBoundingClientRect().top>1));
+  const before=await top();assert.ok(before<await p.evaluate(()=>innerHeight));
+  await type.press('Enter');await p.getByRole('combobox',{name:'字号'}).selectOption('largest');await p.getByRole('combobox',{name:'行距'}).selectOption('loose');await paint(p);
+  const after=await top();assert.ok(after>0 && after<await p.evaluate(()=>innerHeight),JSON.stringify({before,after}));
+  await reset.focus();await copy.evaluate(e=>scrollBy(0,e.getBoundingClientRect().top-20));await paint(p);
+  const hit=()=>copy.evaluate(e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===e;});
+  assert.equal(await hit(),false,'reproduce a real control hidden behind the sticky bar before Tab');
+  await p.keyboard.press('Tab');await paint(p);assert.ok(await copy.evaluate(e=>e===document.activeElement));
+  assert.ok(await hit(),'focused copy control is actually exposed');await copy.press('Space');
+  assert.deepEqual(await p.evaluate(()=>clipWrites),['print(1)\n']);t.diagnostic(JSON.stringify({before,after,keyboardHit:true}));
  });
 };
