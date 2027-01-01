@@ -1,0 +1,8 @@
+{"name":"resolve-from-notebook","group":"scope","width":320,"status":"REJECTED_AS_EXPECTED","signal":"private/unpublished data in public area: 私人标记Z21"}
+{"name":"overwrite-bad-json","group":"malformed","width":320,"status":"REJECTED_AS_EXPECTED","signal":"malformed stored value visibly explained"}
+{"name":"track-open","group":"passive","width":320,"status":"REJECTED_AS_EXPECTED","signal":"Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   'history-mutant': 'local-r21'\n+ }\n- {}\n"}
+{"name":"wrong-origin-return","group":"flow","width":320,"status":"REJECTED_AS_EXPECTED","signal":"explicit return to exact originating shelf\n+ actual - expected\n\n+ '#articles'\n- '#later'\n"}
+{"name":"request-static-on-save","group":"flow","width":320,"status":"REJECTED_AS_EXPECTED","signal":"unexpected interaction request(s)\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:35067/manga.css',\n+   'http://127.0.0.1:35067/manga.css',\n+   'http://127.0.0.1:35067/manga.css',\n+   'http://127.0.0.1:35067/manga.css',\n+   'http://127.0.0.1:35067/manga.css'\n+ ]\n- []\n"}
+{"name":"deep-shelf-restore-offscreen","group":"long-return","width":320,"status":"REJECTED_AS_EXPECTED","signal":"focus off-screen after returning from removed deep shelf item: {\"focused\":\"H2:laterHeading\",\"top\":-6786.8125,\"bottom\":-6751.8125,\"height\":768,\"scrollY\":7003}"}
+{"name":"merge-by-title","group":"flow","width":320,"status":"REJECTED_AS_EXPECTED","signal":"expected pressed state ra21-b=true; DOM=false; stored={\"zx-read-later-v1\":\"[\\\"ra21-a\\\"]\"}"}
+{"name":"stale-copy-in-lock","group":"tabs","width":320,"status":"REJECTED_AS_EXPECTED","signal":"expected pressed state ra21-a=true; DOM=false; stored={\"zx-read-later-v1\":\"[\\\"ra21-b\\\"]\"}"}

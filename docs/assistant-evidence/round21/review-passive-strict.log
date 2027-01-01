@@ -1,0 +1,4 @@
+versions {"browser":"151.0.7922.34","playwright":"1.62.1","mode":"candidate"}
+{"width":320,"group":"passive","status":"PASS","detail":{"privateReaderAndDraftEditorNoActions":true,"saveOperations":0,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"passive","status":"PASS","detail":{"privateReaderAndDraftEditorNoActions":true,"saveOperations":0,"startup":[14],"interactionRequests":0}}
+summary {"passes":2,"fails":0}

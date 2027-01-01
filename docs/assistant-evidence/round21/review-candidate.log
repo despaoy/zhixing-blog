@@ -1,0 +1,22 @@
+versions {"browser":"151.0.7922.34","playwright":"1.62.1","mode":"candidate"}
+{"width":320,"group":"storage-disabled","status":"PASS","detail":{"entireStorageGetterDeniedAfterStartup":true,"publicReadingStillWorks":true,"storedBytesPreserved":true,"startup":[14],"interactionRequests":0}}
+{"width":320,"group":"long-return","status":"PASS","detail":{"rect":{"focused":"A:#post/long21-29","top":420.65625,"bottom":605.515625,"height":768,"scrollY":7003},"remaining":29,"startup":[14],"interactionRequests":0}}
+{"width":320,"group":"no-locks","status":"PASS","detail":{"readOnlyButReadable":true,"startup":[14],"interactionRequests":0}}
+{"width":320,"group":"passive","status":"PASS","detail":{"privateReaderAndDraftEditorNoActions":true,"saveOperations":0,"startup":[14],"interactionRequests":0}}
+{"width":320,"group":"flow","status":"PASS","detail":{"twins":["ra21-a","ra21-b"],"keyboard":["Tab","Enter","Space"],"restored":"category+tag+query, twin B link; removed shelf item → visible content focus","reload":["ra21-a"],"startup":[14,14],"interactionRequests":0}}
+{"width":320,"group":"tabs","status":"PASS","detail":{"twoTabs":true,"overlaps":["add A+add B","remove A+add B","both add A","both remove A"],"remoteFilterFocus":true,"removedInPeer":true,"startup":[14,14],"interactionRequests":0}}
+{"width":320,"group":"orphan","status":"PASS","detail":{"savedBeforeRetire":["ra21-b","ra21-a"],"afterReloadVisible":["ra21-a"],"orphanKeptUntilExplicitCleanup":true,"startup":[14,14],"interactionRequests":0}}
+{"width":320,"group":"scope","status":"PASS","detail":{"invalidPrivateID":"not resolved/disclosed","unpublishedID":"not resolved/disclosed","passiveWriteCount":0,"startup":[14],"interactionRequests":0}}
+{"width":320,"group":"failure","status":"PASS","detail":{"writeAndReadFailures":true,"oldBytesPreserved":true,"reloadRecovered":["ra21-a"],"startup":[14,14],"interactionRequests":0}}
+{"width":320,"group":"malformed","status":"PASS","detail":{"rawPreserved":true,"noSilentRepair":true,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"storage-disabled","status":"PASS","detail":{"entireStorageGetterDeniedAfterStartup":true,"publicReadingStillWorks":true,"storedBytesPreserved":true,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"long-return","status":"PASS","detail":{"rect":{"focused":"A:#post/long21-29","top":409.34375,"bottom":575.453125,"height":768,"scrollY":3174},"remaining":29,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"no-locks","status":"PASS","detail":{"readOnlyButReadable":true,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"passive","status":"PASS","detail":{"privateReaderAndDraftEditorNoActions":true,"saveOperations":0,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"flow","status":"PASS","detail":{"twins":["ra21-a","ra21-b"],"keyboard":["Tab","Enter","Space"],"restored":"category+tag+query, twin B link; removed shelf item → visible content focus","reload":["ra21-a"],"startup":[14,14],"interactionRequests":0}}
+{"width":1280,"group":"tabs","status":"PASS","detail":{"twoTabs":true,"overlaps":["add A+add B","remove A+add B","both add A","both remove A"],"remoteFilterFocus":true,"removedInPeer":true,"startup":[14,14],"interactionRequests":0}}
+{"width":1280,"group":"orphan","status":"PASS","detail":{"savedBeforeRetire":["ra21-b","ra21-a"],"afterReloadVisible":["ra21-a"],"orphanKeptUntilExplicitCleanup":true,"startup":[14,14],"interactionRequests":0}}
+{"width":1280,"group":"scope","status":"PASS","detail":{"invalidPrivateID":"not resolved/disclosed","unpublishedID":"not resolved/disclosed","passiveWriteCount":0,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"failure","status":"PASS","detail":{"writeAndReadFailures":true,"oldBytesPreserved":true,"reloadRecovered":["ra21-a"],"startup":[14,14],"interactionRequests":0}}
+{"width":1280,"group":"malformed","status":"PASS","detail":{"rawPreserved":true,"noSilentRepair":true,"startup":[14],"interactionRequests":0}}
+summary {"passes":20,"fails":0}

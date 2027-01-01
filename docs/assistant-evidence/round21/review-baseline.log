@@ -1,0 +1,4 @@
+versions {"browser":"151.0.7922.34","playwright":"1.62.1","mode":"baseline"}
+{"width":320,"group":"baseline","status":"PASS","detail":{"twoPublicCardsSameTitle":true,"saveActions":0,"passiveNewKeys":0,"startup":[14],"interactionRequests":0,"preexistingThemeInit":1}}
+{"width":1280,"group":"baseline","status":"PASS","detail":{"twoPublicCardsSameTitle":true,"saveActions":0,"passiveNewKeys":0,"startup":[14],"interactionRequests":0,"preexistingThemeInit":1}}
+summary {"passes":2,"fails":0}

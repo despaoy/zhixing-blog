@@ -1,0 +1,50 @@
+✖ journal list, keyboard focus and article history at 320px (2040.319999ms)
+✖ journal list, keyboard focus and article history at 1280px (1427.878872ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4027.801945
+
+✖ failing tests:
+
+test at tests/app.test.browser.cjs:583:3
+✖ journal list, keyboard focus and article history at 320px (2040.319999ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + null
+  - '#post/entry-13'
+
+      at TestContext.<anonymous> (tests/app.test.browser.cjs:626:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '#post/entry-13',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/app.test.browser.cjs:583:3
+✖ journal list, keyboard focus and article history at 1280px (1427.878872ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + null
+  - '#post/entry-13'
+
+      at TestContext.<anonymous> (tests/app.test.browser.cjs:626:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '#post/entry-13',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

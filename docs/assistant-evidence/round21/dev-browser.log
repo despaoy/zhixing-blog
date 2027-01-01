@@ -1,0 +1,20 @@
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (2648.585998ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (2203.392791ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (613.69882ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (651.253568ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1036.461646ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (1294.828514ms)
+✔ read later: malformed protects stored bytes; public article remains readable (905.320605ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (612.74793ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (707.725315ms)
+✔ read later: quota protects stored bytes; public article remains readable (762.25995ms)
+✔ read later: no lock protects stored bytes; public article remains readable (1057.843682ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px (974.038456ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14431.249136

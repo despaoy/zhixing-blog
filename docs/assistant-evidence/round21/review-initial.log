@@ -1,0 +1,16 @@
+versions {"browser":"151.0.7922.34","playwright":"1.62.1","mode":"candidate"}
+{"width":320,"group":"passive","status":"PASS","detail":{"privateReaderAndDraftEditorNoActions":true,"saveOperations":0,"startup":[14],"interactionRequests":0}}
+{"width":320,"group":"flow","status":"PASS","detail":{"twins":["ra21-a","ra21-b"],"keyboard":["Tab","Enter","Space"],"restored":"category+tag+query, twin B link; removed shelf item → visible content focus","reload":["ra21-a"],"startup":[14,14],"interactionRequests":0}}
+{"width":320,"group":"tabs","status":"PASS","detail":{"twoTabs":true,"overlaps":["add A+add B","remove A+add B"],"remoteFilterFocus":true,"removedInPeer":true,"startup":[14,14],"interactionRequests":0}}
+{"width":320,"group":"orphan","status":"PASS","detail":{"savedBeforeRetire":["ra21-b","ra21-a"],"afterReloadVisible":["ra21-a"],"orphanKeptUntilExplicitCleanup":true,"startup":[14,14],"interactionRequests":0}}
+{"width":320,"group":"scope","status":"PASS","detail":{"invalidPrivateID":"not resolved/disclosed","unpublishedID":"not resolved/disclosed","passiveWriteCount":0,"startup":[14],"interactionRequests":0}}
+{"width":320,"group":"failure","status":"PASS","detail":{"writeAndReadFailures":true,"oldBytesPreserved":true,"reloadRecovered":["ra21-a"],"startup":[14,14],"interactionRequests":0}}
+{"width":320,"group":"malformed","status":"PASS","detail":{"rawPreserved":true,"noSilentRepair":true,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"passive","status":"PASS","detail":{"privateReaderAndDraftEditorNoActions":true,"saveOperations":0,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"flow","status":"PASS","detail":{"twins":["ra21-a","ra21-b"],"keyboard":["Tab","Enter","Space"],"restored":"category+tag+query, twin B link; removed shelf item → visible content focus","reload":["ra21-a"],"startup":[14,14],"interactionRequests":0}}
+{"width":1280,"group":"tabs","status":"PASS","detail":{"twoTabs":true,"overlaps":["add A+add B","remove A+add B"],"remoteFilterFocus":true,"removedInPeer":true,"startup":[14,14],"interactionRequests":0}}
+{"width":1280,"group":"orphan","status":"PASS","detail":{"savedBeforeRetire":["ra21-b","ra21-a"],"afterReloadVisible":["ra21-a"],"orphanKeptUntilExplicitCleanup":true,"startup":[14,14],"interactionRequests":0}}
+{"width":1280,"group":"scope","status":"PASS","detail":{"invalidPrivateID":"not resolved/disclosed","unpublishedID":"not resolved/disclosed","passiveWriteCount":0,"startup":[14],"interactionRequests":0}}
+{"width":1280,"group":"failure","status":"PASS","detail":{"writeAndReadFailures":true,"oldBytesPreserved":true,"reloadRecovered":["ra21-a"],"startup":[14,14],"interactionRequests":0}}
+{"width":1280,"group":"malformed","status":"PASS","detail":{"rawPreserved":true,"noSilentRepair":true,"startup":[14],"interactionRequests":0}}
+summary {"passes":14,"fails":0}

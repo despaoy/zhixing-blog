@@ -1,0 +1,12 @@
+probe {"width":320,"originY":3618,"articleY":640,"beforeTab":{"href":"#post/entry-12","y":3618,"q":"观测簿","html":"<a class=\"post\" href=\"#post/entry-12\"><div class=\"post-meta\"><span class=\"entry-no\" aria-hidden=\"true\">Nº 13</"},"firstTab":{"tag":"BUTTON","id":"entry-12","pressed":"false","visible":true,"sameCard":"#post/entry-12","fit":true,"y":3618},"secondTab":{"href":"#post/entry-13","focusVisible":true,"y":3618},"allPriorAssertionsPreserved":true}
+✔ journal list, keyboard focus and article history at 320px (1775.113887ms)
+probe {"width":1280,"originY":1891,"articleY":640,"beforeTab":{"href":"#post/entry-12","y":1891,"q":"观测簿","html":"<a class=\"post\" href=\"#post/entry-12\"><div class=\"post-meta\"><span class=\"entry-no\" aria-hidden=\"true\">Nº 13</"},"firstTab":{"tag":"BUTTON","id":"entry-12","pressed":"false","visible":true,"sameCard":"#post/entry-12","fit":true,"y":1891},"secondTab":{"href":"#post/entry-13","focusVisible":true,"y":1891},"allPriorAssertionsPreserved":true}
+✔ journal list, keyboard focus and article history at 1280px (1220.660927ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3760.338801

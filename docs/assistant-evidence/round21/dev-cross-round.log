@@ -1,0 +1,33 @@
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (2064.824088ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (1161.886255ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (1066.968203ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":5.3,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (473.958192ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (408.062729ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (663.120113ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (396.673673ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (1253.062125ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (1593.668776ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1072.346084ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (1213.159065ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1831.556004ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (636.230807ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (816.65615ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (910.996346ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (1431.429115ms)
+✔ read later: malformed protects stored bytes; public article remains readable (883.150369ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (970.373096ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (1058.117448ms)
+✔ read later: quota protects stored bytes; public article remains readable (850.85651ms)
+✔ read later: no lock protects stored bytes; public article remains readable (609.334352ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px (747.397067ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22616.675628

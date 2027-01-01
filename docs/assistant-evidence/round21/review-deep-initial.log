@@ -1,0 +1,4 @@
+versions {"browser":"151.0.7922.34","playwright":"1.62.1","mode":"candidate"}
+{"width":320,"group":"long-return","status":"FAIL","error":"focus off-screen after returning from removed deep shelf item: {\"focused\":\"H2:laterHeading\",\"top\":-6786.8125,\"bottom\":-6751.8125,\"height\":768,\"scrollY\":7003}","at":["    at longReturn (docs/assistant-evidence/round21/review-acceptance.cjs:161:213)","    at async main (docs/assistant-evidence/round21/review-acceptance.cjs:180:156)"]}
+{"width":1280,"group":"long-return","status":"FAIL","error":"focus off-screen after returning from removed deep shelf item: {\"focused\":\"H2:laterHeading\",\"top\":-2970.96875,\"bottom\":-2928.96875,\"height\":768,\"scrollY\":3174}","at":["    at longReturn (docs/assistant-evidence/round21/review-acceptance.cjs:161:213)","    at async main (docs/assistant-evidence/round21/review-acceptance.cjs:180:156)"]}
+summary {"passes":0,"fails":2}

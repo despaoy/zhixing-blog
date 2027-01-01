@@ -1,0 +1,7 @@
+{"name":"overwrite-bad-json","group":"malformed","width":320,"status":"REJECTED_AS_EXPECTED","signal":"malformed stored value visibly explained"}
+{"name":"resolve-from-notebook","group":"scope","width":320,"status":"REJECTED_AS_EXPECTED","signal":"private/unpublished data in public area: 私人标记Z21"}
+{"name":"track-open","group":"passive","width":320,"status":"REJECTED_AS_EXPECTED","signal":"Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   'history-mutant': 'local-r21'\n+ }\n- {}\n"}
+{"name":"wrong-origin-return","group":"flow","width":320,"status":"REJECTED_AS_EXPECTED","signal":"explicit return to exact originating shelf\n+ actual - expected\n\n+ '#articles'\n- '#later'\n"}
+{"name":"merge-by-title","group":"flow","width":320,"status":"REJECTED_AS_EXPECTED","signal":"page.waitForFunction: Timeout 2500ms exceeded."}
+{"name":"request-static-on-save","group":"flow","width":320,"status":"REJECTED_AS_EXPECTED","signal":"unexpected interaction request(s)\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:36985/manga.css',\n+   'http://127.0.0.1:36985/manga.css',\n+   'http://127.0.0.1:36985/manga.css',\n+   'http://127.0.0.1:36985/manga.css',\n+   'http://127.0.0.1:36985/manga.css'\n+ ]\n- []\n"}
+{"name":"stale-copy-in-lock","group":"tabs","width":320,"status":"REJECTED_AS_EXPECTED","signal":"page.waitForFunction: Timeout 2500ms exceeded."}
