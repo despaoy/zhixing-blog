@@ -186,3 +186,9 @@ d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.440
 75196b5 → 3ac8642（前次反馈 bdb28ce）。[#21](https://github.com/despaoy/zhixing-blog/issues/21) 原标签跨页阻塞解除。Windows Edge 冷启动五轮，file 和 HTTP 各 5/5 观测到原生事件与结果更新。[远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53077663194/job/164359758975) 已核实 Node 55、Python 6、Chromium 187，共 248/248。业务代码未变。本地定向首轮 27/28，另有双页收藏状态 8 秒超时，单项五轮通过，原标准整套复跑 28/28。未证实数据丢失，实体手机和读屏器未测。
 
 下一项为 [#22 「稍后阅读」两页同时收藏不同文章时，另一页的选中状态偶发超时](https://github.com/despaoy/zhixing-blog/issues/22)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第22轮独立复测
+
+3ac8642 → 6bd4e0c，Windows x64、Edge 159.0.4402.78、Node 24，合成数据下已观察到并发收藏丢项。并行编译期间按原命令 27/28，另开五个进程单跑 `node --test --test-name-pattern="^read later: real two-tab" tests/app.test.browser.cjs` 仅 2/5 通过。合跑和单跑第 2、3 次均在 tests/read-later.browser-cases.cjs:208 失败。两客户端排队后，两个写者分别 setItem 单项数组 ["z21-a"]、["z21-b"]，双方均收到对端事件，锁已释放，两页 raw 最终同时只剩 A 或同时只剩 B，预期两项并存。第 5 次在第 168 行同 ID 操作写了两次，预期一次。请优先修复并发写入丢项与幂等性，保留原断言，验证不同写入顺序、重开持久性、同 ID 增删和焦点。未证实负载为根因。 仅测试更新，业务代码未变。Dot 报告本地 248 项通过，远程 CI 暂未独立核实，未测实体手机。
+
+优先修复 [#22 Windows 复现](https://github.com/despaoy/zhixing-blog/issues/22#issuecomment-8272136705)。请在交接记录中区分实测和待验收项。
