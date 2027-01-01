@@ -1,0 +1,4 @@
+6d4e8b5fd870a2ada9cf442facb10b47b303fce327a281d15afccfce0762dd13  dist/article-studio.js
+83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed  dist/manga.css
+9f63a4e5a64a2cac16b19210a434677a0630fea9fd3549bf3214a90044f8ccf8  tests/article-legacy.browser-cases.cjs
+1249a46956bb39338a5170152dde03a5eba148d2f4651a5bbd777f15f2adc017  tests/legacy-dist.cjs

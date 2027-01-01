@@ -1,0 +1,34 @@
+✔ independent notes added from already-open tabs both survive (49.835521ms)
+✔ simultaneous note writes use a shared Web Lock when supported (3.709847ms)
+✔ stale edit is rejected without discarding the editor text (11.21629ms)
+✔ malformed storage is never silently replaced and offers raw recovery (2.55317ms)
+✔ invalid shapes, records and duplicate ids fail closed without crashing (8.756089ms)
+✔ authority write failure keeps editor and previous data unchanged (1.904361ms)
+✔ read-blocked storage still leaves the sample site usable and warns the user (2.508124ms)
+✔ malformed or inherited route names fall back to usable home (6.854666ms)
+✔ deleting another note does not redraw the open editor (1.632788ms)
+✔ a stale deletion cannot remove another tab’s newly edited note (5.203104ms)
+✔ legacy note remains readable and editable with the same ID and fields (17.656102ms)
+✔ an editor cannot resurrect a note deleted in another tab (23.622033ms)
+✔ archive headings escape stored dates and note links encode their IDs (13.406796ms)
+✔ legacy JSON export restores into empty storage without losing active edits (3.892997ms)
+✔ import skips duplicates and same-ID conflicts without changing existing notes (9.916509ms)
+✔ invalid backup or oversized file rejects the entire import before confirmation (3.28362ms)
+✔ a valid empty backup and cancelled confirmation never write (2.691611ms)
+✔ both damaged current storage and damage after preview prevent import (6.70355ms)
+✔ post-confirmation import rechecks latest records under the same write lock (4.316207ms)
+✔ storage write failure during import retains old data and editor, and allows retry (4.676063ms)
+✔ leaving the page while a file is being read cancels unconfirmed import (3.344894ms)
+✔ previewed existing IDs cannot be resurrected by a concurrent deletion (20.139845ms)
+✔ export guard preserves raw data when a nonstandard source exceeds the import ceiling or cannot be serialized (693.256929ms)
+✔ compact export of a valid legacy extension remains a complete portable array even when indentation would exceed the cap (11.222819ms)
+✔ without locks: same-note edit replaced before explicit confirmation is not overwritten (1.931101ms)
+✔ without locks: a missing write lock after rendering does not silently bypass consent (1.800432ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1147.120934

@@ -1,0 +1,11 @@
+✖ legacy note recovery: forgotten real old editor writes after migration; compare and save a conflicting version as a distinct note (7596.145236ms)
+ℹ Native IDB records: 1; actual old-tab localStorage writes produced 2 records (one divergent shared ID).
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8762.548989
+Prior build lacked #noteLegacySummary after a real old-tab write; previous/new records remained stored. The mandatory dual-recovery locator timed out (4000 ms).

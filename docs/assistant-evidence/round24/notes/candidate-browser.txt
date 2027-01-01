@@ -1,0 +1,27 @@
+✔ notes transaction: natural concurrent edit order A-B (3888.787675ms)
+✔ notes transaction: controlled stale cache edit order A-B (4655.055385ms)
+✔ notes transaction: controlled stale cache edit order B-A (2704.308311ms)
+✔ notes transaction: controlled stale cache same order A-B (2324.813334ms)
+✔ notes transaction: controlled stale cache same order B-A (2899.470042ms)
+✔ notes transaction: controlled stale cache import order A-B (5072.353156ms)
+✔ notes transaction: controlled stale cache import order B-A (4011.7666ms)
+✔ notes transaction: failed first migration leaves raw intact, clean retry retires exactly imported bytes (1550.109911ms)
+✔ notes transaction: retained different legacy recovery survives reopen; empty canonical store never resurrects it (2342.719016ms)
+✔ notes transaction: missing canonical record fails closed and exposes only labelled legacy raw recovery (2012.085817ms)
+✔ notes transaction: two individually valid payloads cannot grow the portable backup past 32 MiB (6727.335629ms)
+✔ notes transaction: malformed raw UTF-16 can be rescued without Unicode replacement (768.934899ms)
+✔ legacy note recovery: forgotten real old editor writes after migration; compare and save a conflicting version as a distinct note (3700.632782ms)
+ℹ Native IDB records: 1; actual old-tab localStorage writes produced 2 records (one divergent shared ID).
+✔ legacy note recovery: raw equality, formatting-only difference, unknown fields and late same-count changes (1410.573635ms)
+✔ legacy note recovery: malformed or empty v1 stays separate; unpaired raw code units download losslessly (3191.32799ms)
+✔ legacy note recovery: exceptionally deep extension never hides either exact raw rescue (1507.079117ms)
+✔ legacy note recovery: inaccessible old storage and malformed current do not invent an empty or latest copy (1788.636693ms)
+✔ legacy note recovery: actual target quota, cancel, retry and no-lock opt-in keep both versions intact (8086.57256ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59670.168133

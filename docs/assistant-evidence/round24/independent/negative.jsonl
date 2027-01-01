@@ -1,0 +1,4 @@
+{"mutation": "pretty-raw-silently-normalized", "kind": "notes", "case": "format-diff", "rejectedBy": "assert b==raw", "observed": "AssertionError"}
+{"mutation": "pretty-raw-silently-normalized", "kind": "articles", "case": "format-diff", "rejectedBy": "assert b==raw", "observed": "AssertionError"}
+{"mutation": "payload-substituted-for-canonical", "kind": "notes", "case": "current-malformed", "rejectedBy": "assert re.search", "observed": "AssertionError"}
+{"mutation": "payload-substituted-for-canonical", "kind": "articles", "case": "current-malformed", "rejectedBy": "assert re.search", "observed": "AssertionError"}
