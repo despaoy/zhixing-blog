@@ -1,0 +1,349 @@
+{
+ "node": "v24.24.0",
+ "distHashes": {
+  "/": "ff04cfaec7508cec3f3c2d22db328de85bd9f71aeb98e4e01131022ba3d46ef5",
+  "/manga.css": "a572ee0182c2a36f41ad7a566cf7d77a0b4d4a8f7b6d49f9e949268cc19e9516",
+  "/note-render.css": "3a378b24f7d996ec77c025d7dfc83d0921dc6ef001f5f04c7dc47a42893d8950",
+  "/wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+  "/app.js": "dd388a58d3ac27f5cecd6d6f77151baeeabbacd33a6e90965cd00908d5b4c2ac",
+  "/article-backup.js": "9e72594e0c7be385753f07f219a097f39f89b51c42d096dcd7e146daa70f5383",
+  "/article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+  "/article-studio.js": "535439e591be79b93779382a88d83259748e3c42b0e680cb2d05d23a324c9777",
+  "/note-render.js": "643da7688a377f733d1b9837ff3e6f6cf3fd6db9ca49cc46ceb9e1fec34b6ab5",
+  "/reading-chapters.js": "81de0c1ab4b8401717a045cbfb1969b306b6624ffc380b02c879ade61fba87fd",
+  "/wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f",
+  "/vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+  "/vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+  "/vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f"
+ },
+ "cases": [
+  {
+   "mode": "abort-first",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "abort genuinely observed",
+     "ms": 12
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": false,
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== '[\"lora\"]'\n\n    at run (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:198:35)\n    at async <test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:330:264",
+   "final": [
+    {
+     "buttons": [
+      [
+       "false",
+       false,
+       "加入收藏"
+      ],
+      [
+       "false",
+       false,
+       "加入收藏"
+      ],
+      [
+       "false",
+       false,
+       "加入收藏"
+      ]
+     ],
+     "status": "本机存储不可用或空间不足，收藏未更改。请检查浏览器设置后重试。",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774765417.8,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774765422.4,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774765539.4,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774765541.1,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774765565.4,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774765568.6,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774765588.4,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774765590.1,
+       "id": 1
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774765693.4,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774765693.5,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774765693.6,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774765693.7,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774765753.7,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774765754.8,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774765754.8,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774765757,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774765757.1,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774765757.3,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774765757.3,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774765758.2,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "forced-abort",
+       "t": 1798774765758.2,
+       "id": 2
+      },
+      {
+       "what": "abort",
+       "t": 1798774765761.1,
+       "id": 2
+      },
+      {
+       "what": "db-open",
+       "t": 1798774765762.9,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774765765.6,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774765765.6,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774765767.8,
+       "id": 3
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774765767.8,
+       "raw": null
+      },
+      {
+       "what": "complete",
+       "t": 1798774765768.7,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774765876.1,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774765876.1,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774765876.7,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774765876.7,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774765877.7,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774765877.8,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774765881.5,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774765881.6,
+       "id": 0,
+       "value": []
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  }
+ ],
+ "browser": "151.0.7922.34"
+}

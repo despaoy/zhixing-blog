@@ -1,0 +1,70 @@
+Cold process 1
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (3415.161382ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (2004.913543ms)
+ℹ {"first":"p","firstStageStaleLegacyReads":[[null],[]],"transactionReads":[[{"key":"ids","previous":null}],[{"key":"ids","previous":["z21-a"]}]],"commits":[[["shelf","ids",["z21-a"]]],[["shelf","ids",["z21-a","z21-b"]]]]}
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (2080.164413ms)
+ℹ {"first":"q","firstStageStaleLegacyReads":[[],[null]],"transactionReads":[[{"key":"ids","previous":["z21-b"]}],[{"key":"ids","previous":null}]],"commits":[[["shelf","ids",["z21-b","z21-a"]]],[["shelf","ids",["z21-b"]]]]}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8276.313605
+Cold process 2
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (3350.402782ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (3476.444267ms)
+ℹ {"first":"p","firstStageStaleLegacyReads":[[null],[]],"transactionReads":[[{"key":"ids","previous":null}],[{"key":"ids","previous":["z21-a"]}]],"commits":[[["shelf","ids",["z21-a"]]],[["shelf","ids",["z21-a","z21-b"]]]]}
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (2702.072801ms)
+ℹ {"first":"q","firstStageStaleLegacyReads":[[],[null]],"transactionReads":[[{"key":"ids","previous":["z21-b"]}],[{"key":"ids","previous":null}]],"commits":[[["shelf","ids",["z21-b","z21-a"]]],[["shelf","ids",["z21-b"]]]]}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10374.152967
+Cold process 3
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (3220.797972ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (3485.108968ms)
+ℹ {"first":"p","firstStageStaleLegacyReads":[[null],[]],"transactionReads":[[{"key":"ids","previous":null}],[{"key":"ids","previous":["z21-a"]}]],"commits":[[["shelf","ids",["z21-a"]]],[["shelf","ids",["z21-a","z21-b"]]]]}
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (3481.445705ms)
+ℹ {"first":"q","firstStageStaleLegacyReads":[[],[null]],"transactionReads":[[{"key":"ids","previous":["z21-b"]}],[{"key":"ids","previous":null}]],"commits":[[["shelf","ids",["z21-b","z21-a"]]],[["shelf","ids",["z21-b"]]]]}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10990.891962
+Cold process 4
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (3484.457489ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (2835.781156ms)
+ℹ {"first":"p","firstStageStaleLegacyReads":[[null],[]],"transactionReads":[[{"key":"ids","previous":null}],[{"key":"ids","previous":["z21-a"]}]],"commits":[[["shelf","ids",["z21-a"]]],[["shelf","ids",["z21-a","z21-b"]]]]}
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (2663.097333ms)
+ℹ {"first":"q","firstStageStaleLegacyReads":[[],[null]],"transactionReads":[[{"key":"ids","previous":["z21-b"]}],[{"key":"ids","previous":null}]],"commits":[[["shelf","ids",["z21-b","z21-a"]]],[["shelf","ids",["z21-b"]]]]}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9633.452104
+Cold process 5
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (4222.999379ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (2667.475769ms)
+ℹ {"first":"p","firstStageStaleLegacyReads":[[null],[]],"transactionReads":[[{"key":"ids","previous":null}],[{"key":"ids","previous":["z21-a"]}]],"commits":[[["shelf","ids",["z21-a"]]],[["shelf","ids",["z21-a","z21-b"]]]]}
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (2450.194848ms)
+ℹ {"first":"q","firstStageStaleLegacyReads":[[],[null]],"transactionReads":[[{"key":"ids","previous":["z21-b"]}],[{"key":"ids","previous":null}]],"commits":[[["shelf","ids",["z21-b","z21-a"]]],[["shelf","ids",["z21-b"]]]]}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10185.868766

@@ -1,0 +1,25 @@
+legacy-authority-instead-of-transaction
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (10220.557837ms)
+ℹ {"queue":[[[{"client":"1F42DDEE75D790EACEDAA15F15A38AAB","mode":"exclusive"}],[{"client":"1F42DDEE75D790EACEDAA15F15A38AAB","mode":"exclusive"},{"client":"9C8D6167683DB3E8797A0B98D8297B7A","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-b\"]","db":{"exists":true,"ids":["z21-b"]},"visible":"visible","focused":true,"pressed":["false","false"],"writes":[["shelf","ids",["z21-a"]]],"attempts":[["shelf","ids",["z21-a"]]],"reads":[{"key":"ids","previous":null}],"unexpected":[],"events":[{"trusted":true,"origin":"http://127.0.0.1:33627","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:33627","data":"changed","visible":"visible"}],"sent":[["changed",1]],"legacyWrites":[]},{"raw":"[\"z21-b\"]","db":{"exists":true,"ids":["z21-b"]},"visible":"visible","focused":true,"pressed":["false","false"],"writes":[["shelf","ids",["z21-b"]]],"attempts":[["shelf","ids",["z21-b"]]],"reads":[{"key":"ids","previous":["z21-a"]}],"unexpected":[],"events":[{"trusted":true,"origin":"http://127.0.0.1:33627","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:33627","data":"changed","visible":"visible"}],"sent":[["changed",1]],"legacyWrites":[]}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11331.804234
+
+✖ failing tests:
+
+test at ../../../../../tmp/zx22-negative-wuqIKI/tests/read-later.browser-cases.cjs:198:41
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (10220.557837ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+    - waiting for locator('button[data-later="z21-b"][aria-pressed="true"]')
+
+      at state (/tmp/zx22-negative-wuqIKI/tests/read-later.browser-cases.cjs:202:106)
+      at TestContext.<anonymous> (/tmp/zx22-negative-wuqIKI/tests/read-later.browser-cases.cjs:308:28) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('button[data-later="z21-b"][aria-pressed="true"]')` ]
+  }

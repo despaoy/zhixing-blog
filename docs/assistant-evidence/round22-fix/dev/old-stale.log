@@ -1,0 +1,38 @@
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p forced first (11520.556939ms)
+ℹ {"queue":[[[{"client":"0061ED1AD5BDBCB42D806D30AFEA3838","mode":"exclusive"}],[{"client":"0061ED1AD5BDBCB42D806D30AFEA3838","mode":"exclusive"},{"client":"913AAA04B4C366F83E5018F61F5242EF","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-b\"]","visible":"visible","focused":true,"pressed":["false","true"],"writes":[["setItem","zx-read-later-v1","[\"z21-a\"]"]],"events":[{"old":"[\"z21-a\"]","value":"[\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:37797/#articles","raw":"[\"z21-b\"]","visible":"visible","pressed":["false","true"]}]},{"raw":"[\"z21-b\"]","visible":"visible","focused":true,"pressed":["false","true"],"writes":[["setItem","zx-read-later-v1","[\"z21-b\"]"]],"events":[{"old":null,"value":"[\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:37797/#articles","raw":"[\"z21-a\"]","visible":"visible","pressed":["true","false"]}]}],"staleReads":[[null],[null]]}
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q forced first (9174.469169ms)
+ℹ {"queue":[[[{"client":"4C1372471BDDB5590C0BC43F47A5D30B","mode":"exclusive"}],[{"client":"D572DD563510B873F38A9A3E6FCF987A","mode":"exclusive"},{"client":"4C1372471BDDB5590C0BC43F47A5D30B","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-a\"]","visible":"visible","focused":true,"pressed":["true","false"],"writes":[["setItem","zx-read-later-v1","[\"z21-a\"]"]],"events":[{"old":null,"value":"[\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:37797/#articles","raw":"[\"z21-b\"]","visible":"visible","pressed":["false","true"]}]},{"raw":"[\"z21-a\"]","visible":"visible","focused":true,"pressed":["true","false"],"writes":[["setItem","zx-read-later-v1","[\"z21-b\"]"]],"events":[{"old":"[\"z21-b\"]","value":"[\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:37797/#articles","raw":"[\"z21-a\"]","visible":"visible","pressed":["true","false"]}]}],"staleReads":[[null],[null]]}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22295.648689
+
+✖ failing tests:
+
+test at ../../../../../tmp/zx22-stale-oDzP0p/tests/read-later.browser-cases.cjs:137:31
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p forced first (11520.556939ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+    - waiting for locator('button[data-later="z21-a"][aria-pressed="true"]')
+
+      at state (/tmp/zx22-stale-oDzP0p/tests/read-later.browser-cases.cjs:141:106)
+      at TestContext.<anonymous> (/tmp/zx22-stale-oDzP0p/tests/read-later.browser-cases.cjs:220:50) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('button[data-later="z21-a"][aria-pressed="true"]')` ]
+  }
+
+test at ../../../../../tmp/zx22-stale-oDzP0p/tests/read-later.browser-cases.cjs:137:31
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q forced first (9174.469169ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+    - waiting for locator('button[data-later="z21-b"][aria-pressed="true"]')
+
+      at state (/tmp/zx22-stale-oDzP0p/tests/read-later.browser-cases.cjs:141:106)
+      at TestContext.<anonymous> (/tmp/zx22-stale-oDzP0p/tests/read-later.browser-cases.cjs:220:28) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('button[data-later="z21-b"][aria-pressed="true"]')` ]
+  }

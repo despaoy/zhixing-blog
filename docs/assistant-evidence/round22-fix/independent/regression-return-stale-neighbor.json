@@ -1,0 +1,1086 @@
+{
+ "node": "v24.24.0",
+ "distHashes": {
+  "/": "ff04cfaec7508cec3f3c2d22db328de85bd9f71aeb98e4e01131022ba3d46ef5",
+  "/manga.css": "a572ee0182c2a36f41ad7a566cf7d77a0b4d4a8f7b6d49f9e949268cc19e9516",
+  "/note-render.css": "3a378b24f7d996ec77c025d7dfc83d0921dc6ef001f5f04c7dc47a42893d8950",
+  "/wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+  "/app.js": "77333a40a0f63d81f39920021b334f772a7feea43c2c7f8e410f41b01409a435",
+  "/article-backup.js": "9e72594e0c7be385753f07f219a097f39f89b51c42d096dcd7e146daa70f5383",
+  "/article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+  "/article-studio.js": "535439e591be79b93779382a88d83259748e3c42b0e680cb2d05d23a324c9777",
+  "/note-render.js": "643da7688a377f733d1b9837ff3e6f6cf3fd6db9ca49cc46ceb9e1fec34b6ab5",
+  "/reading-chapters.js": "81de0c1ab4b8401717a045cbfb1969b306b6624ffc380b02c879ade61fba87fd",
+  "/wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f",
+  "/vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+  "/vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+  "/vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f"
+ },
+ "browser": "151.0.7922.34",
+ "cases": [
+  {
+   "mode": "return-stale-neighbor",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    },
+    {
+     "name": "Q",
+     "route": "articles",
+     "requests": [
+      "/?Q",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "seed shelf",
+     "ms": 147,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ],
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "\u53d6\u6d88\u6536\u85cf"
+        ],
+        [
+         "false",
+         false,
+         "\u52a0\u5165\u6536\u85cf"
+        ],
+        [
+         "true",
+         false,
+         "\u53d6\u6d88\u6536\u85cf"
+        ]
+       ],
+       "shelf": [],
+       "status": "\u5df2\u52a0\u5165\u7a0d\u540e\u9605\u8bfb\u3002",
+       "raw": null
+      },
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "\u53d6\u6d88\u6536\u85cf"
+        ],
+        [
+         "false",
+         false,
+         "\u52a0\u5165\u6536\u85cf"
+        ],
+        [
+         "true",
+         false,
+         "\u53d6\u6d88\u6536\u85cf"
+        ]
+       ],
+       "shelf": [],
+       "status": "",
+       "raw": null
+      }
+     ]
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": false,
+   "error": "AssertionError [ERR_ASSERTION]: return restores desired card after stale neighbor fallback\n+ actual - expected\n\n+ '#post/lora'\n- '#post/point-dg'\n         ^\n\n    at run (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:238:11)\n    at async <test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:313:264",
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "\u53d6\u6d88\u6536\u85cf"
+      ],
+      null,
+      [
+       "true",
+       false,
+       "\u53d6\u6d88\u6536\u85cf"
+      ]
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"\u5408\u6210\u79c1\u4eba\u6807\u8bb0\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"\u751f\u6d3b\u65e5\u5e38\",\"summary\":\"\u5408\u6210\",\"tags\":[\"\u5408\u6210\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"\u5408\u6210\u8349\u7a3f\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"\u6280\u672f\u5b66\u4e60\",\"summary\":\"\u5408\u6210\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"\u5408\u6210\u79c1\u4eba\u6807\u8bb0\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"\u751f\u6d3b\u65e5\u5e38\",\"summary\":\"\u5408\u6210\",\"tags\":[\"\u5408\u6210\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"\u5408\u6210\u8349\u7a3f\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"\u6280\u672f\u5b66\u4e60\",\"summary\":\"\u5408\u6210\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#later",
+     "shelf": [
+      "#post/point-dg",
+      "#post/lora"
+     ],
+     "focus": "#post/lora",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774648290.3,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774648294.9,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774648358,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774648364.4,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774648365.4,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774648365.5,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774648378.5,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774648396.8,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774648873.5999,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774648877.8,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774648877.8,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774648887.0999,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774648887.0999,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774648887.3,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774648887.7,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774648888.5,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774648888.5,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774648888.5999,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774648888.5999,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774648888.7,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774648889,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774648889.0999,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774648889.5999,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774648889.9,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774648984.0999,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774648984.0999,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774648984.9,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774648984.9,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774648998.5999,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774648998.7,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774649001.4,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774649001.4,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774649103.5,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774649113.2,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774649113.2,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774649113.7,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774649116.0999,
+       "id": 4
+      },
+      {
+       "what": "db-open",
+       "t": 1798774649178.7,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774649212.2,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774649212.2,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774649216.9,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774649217.5,
+       "id": 5
+      },
+      {
+       "what": "bc-message",
+       "t": 1798774649311.4,
+       "name": "zx-read-later-v2",
+       "message": "changed",
+       "isTrusted": true
+      },
+      {
+       "what": "db-open",
+       "t": 1798774649311.5,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774649312.2,
+       "id": 6,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774649312.3,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774649312.4,
+       "id": 6,
+       "value": [
+        "lora"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774649312.8,
+       "id": 6
+      },
+      {
+       "what": "db-open",
+       "t": 1798774649424.2,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774649426.5999,
+       "id": 7,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774649426.5999,
+       "id": 7,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774649427.2,
+       "id": 7,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774649427.4,
+       "id": 7
+      }
+     ]
+    },
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "\u53d6\u6d88\u6536\u85cf"
+      ],
+      [
+       "false",
+       false,
+       "\u52a0\u5165\u6536\u85cf"
+      ],
+      [
+       "true",
+       false,
+       "\u53d6\u6d88\u6536\u85cf"
+      ]
+     ],
+     "status": "\u5df2\u52a0\u5165\u7a0d\u540e\u9605\u8bfb\u3002",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"\u5408\u6210\u79c1\u4eba\u6807\u8bb0\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"\u751f\u6d3b\u65e5\u5e38\",\"summary\":\"\u5408\u6210\",\"tags\":[\"\u5408\u6210\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"\u5408\u6210\u8349\u7a3f\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"\u6280\u672f\u5b66\u4e60\",\"summary\":\"\u5408\u6210\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"\u5408\u6210\u79c1\u4eba\u6807\u8bb0\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"\u751f\u6d3b\u65e5\u5e38\",\"summary\":\"\u5408\u6210\",\"tags\":[\"\u5408\u6210\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"\u5408\u6210\u8349\u7a3f\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"\u6280\u672f\u5b66\u4e60\",\"summary\":\"\u5408\u6210\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774648630.9,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774648636.4,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774648704.0999,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774648707.2,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774648707.2998,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774648707.5999,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774648709.5999,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774648710.2998,
+       "id": 1
+      },
+      {
+       "what": "bc-message",
+       "t": 1798774648892.9,
+       "name": "zx-read-later-v2",
+       "message": "changed",
+       "isTrusted": true
+      },
+      {
+       "what": "db-open",
+       "t": 1798774648892.9,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774648893.0999,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774648893.5,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774648893.5,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774648893.5999,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774648893.7,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774648893.7,
+       "id": 2,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774648893.7998,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774648894.2,
+       "id": 2
+      },
+      {
+       "what": "complete",
+       "t": 1798774648894.4,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774648984.0999,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774648984.0999,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774648984.7998,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774648984.9,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774648997.0999,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774648997.5999,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774648999.5999,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774649000,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774649302.5,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774649308.2,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774649308.2,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774649309.0999,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774649309.0999,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        [
+         "lora"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774649309.4,
+       "id": 4,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774649310.9,
+       "id": 4
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774649311,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774649311.4,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774649312.0999,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774649312.0999,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774649312.4,
+       "id": 5,
+       "value": [
+        "lora"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774649312.5,
+       "id": 5
+      },
+      {
+       "what": "db-open",
+       "t": 1798774649385.5999,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774649386.4,
+       "id": 6,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774649386.4,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774649386.9,
+       "id": 6,
+       "value": [
+        "lora"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774649386.9,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774649387.4,
+       "id": 6,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774649387.7,
+       "id": 6
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774649387.7,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774649389.7,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774649391.2998,
+       "id": 7,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774649391.4,
+       "id": 7,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774649391.7,
+       "id": 7,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774649392.2998,
+       "id": 7
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  }
+ ]
+}

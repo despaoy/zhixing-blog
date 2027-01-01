@@ -1,0 +1,7280 @@
+{
+ "node": "v24.24.0",
+ "distHashes": {
+  "/": "ff04cfaec7508cec3f3c2d22db328de85bd9f71aeb98e4e01131022ba3d46ef5",
+  "/manga.css": "a572ee0182c2a36f41ad7a566cf7d77a0b4d4a8f7b6d49f9e949268cc19e9516",
+  "/note-render.css": "3a378b24f7d996ec77c025d7dfc83d0921dc6ef001f5f04c7dc47a42893d8950",
+  "/wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+  "/app.js": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "/article-backup.js": "9e72594e0c7be385753f07f219a097f39f89b51c42d096dcd7e146daa70f5383",
+  "/article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+  "/article-studio.js": "535439e591be79b93779382a88d83259748e3c42b0e680cb2d05d23a324c9777",
+  "/note-render.js": "643da7688a377f733d1b9837ff3e6f6cf3fd6db9ca49cc46ceb9e1fec34b6ab5",
+  "/reading-chapters.js": "81de0c1ab4b8401717a045cbfb1969b306b6624ffc380b02c879ade61fba87fd",
+  "/wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f",
+  "/vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+  "/vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+  "/vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f"
+ },
+ "cases": [
+  {
+   "mode": "legacy-invalid",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [],
+   "trace": [],
+   "legacyOld": "[broken",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       null,
+       true,
+       "收藏暂不可用"
+      ],
+      null,
+      null
+     ],
+     "status": "无法读取本机收藏，未改动原数据。请检查浏览器的本地存储后刷新。",
+     "raw": "[broken",
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[broken",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#post/point-dg",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774737252.7998,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774737259.7,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774737434.9,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774737441.5999,
+       "raw": "[broken"
+      },
+      {
+       "what": "tx",
+       "t": 1798774737442.7,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774737442.7998,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774737443.2,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774737443.4,
+       "id": 1
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774737573.7,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774737573.7998,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774737574,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774737574.0999,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774737623.0999,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774737644.7,
+       "raw": "[broken"
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "db-invalid",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "valid before corruption",
+     "ms": 79,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      }
+     ]
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       null,
+       true,
+       "收藏暂不可用"
+      ],
+      [
+       null,
+       true,
+       "收藏暂不可用"
+      ],
+      [
+       null,
+       true,
+       "收藏暂不可用"
+      ]
+     ],
+     "status": "无法读取本机收藏，未改动原数据。请检查浏览器的本地存储后刷新。",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#home",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774738141,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774738173.3,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774738335.1,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774738543.2,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774738544.1,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774738544.2,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774738556.6,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774738559,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774738784.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774738792,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774738792.1,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774738794.2,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774738794.2,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774738794.4,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774738794.8,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774738795.5,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774738795.6,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774738795.8,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774738795.8,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774738795.9,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774738796.5,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774738796.5,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774738796.8,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774738797,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774738864.8,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774738864.9,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774738868,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774738868,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774738869.2,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774738869.2,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774738869.4,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774738869.4,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774738873.3,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774738873.8,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite"
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774738873.8,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        {
+         "not": "an array"
+        },
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774738874.1,
+       "id": 4,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774738874.3,
+       "id": 4
+      },
+      {
+       "what": "db-open",
+       "t": 1798774738917.7,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774738966.5,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774738966.6,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774738969.2,
+       "id": 5,
+       "value": {
+        "not": "an array"
+       }
+      },
+      {
+       "what": "abort",
+       "t": 1798774738970.4,
+       "id": 5
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774739000.3,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774739000.3,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774739001.2,
+       "id": 0,
+       "value": [
+        {
+         "not": "an array"
+        }
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774739001.2,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774739001.5,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774739001.5,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774739001.6,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774739001.6,
+       "id": 0,
+       "value": []
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "invalid-after-boot",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       null,
+       true,
+       "收藏暂不可用"
+      ],
+      [
+       null,
+       true,
+       "收藏暂不可用"
+      ],
+      [
+       null,
+       true,
+       "收藏暂不可用"
+      ]
+     ],
+     "status": "无法读取本机收藏，未改动原数据。请检查浏览器的本地存储后刷新。",
+     "raw": "[invalid-after-boot",
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774739458,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774739462.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774739602.9001,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774739625.1,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774739628.9001,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774739628.9001,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774739661.1,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774739741.9001,
+       "id": 1
+      },
+      {
+       "what": "ls-put",
+       "t": 1798774739870.1,
+       "key": "zx-read-later-v1",
+       "value": "[invalid-after-boot"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774739914.9001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774739922.5,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774739922.6,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774739933,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774739933.1,
+       "raw": "[invalid-after-boot"
+      },
+      {
+       "what": "abort",
+       "t": 1798774739934.2,
+       "id": 2
+      },
+      {
+       "what": "db-open",
+       "t": 1798774739934.3,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774739934.8,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774739934.8,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774739935.3,
+       "id": 3
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774739935.4001,
+       "raw": "[invalid-after-boot"
+      },
+      {
+       "what": "abort",
+       "t": 1798774739935.6,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774739982,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774739982.1,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774739982.4001,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774739982.4001,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774739982.9001,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774739982.9001,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774739983.3,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774739983.3,
+       "id": 0,
+       "value": []
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "no-idb",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       null,
+       true,
+       "收藏暂不可用"
+      ],
+      null,
+      null
+     ],
+     "status": "无法读取本机收藏，未改动原数据。请检查浏览器的本地存储后刷新。",
+     "raw": "[\"lora\"]",
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#post/point-dg",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774740466.1,
+       "key": "zx-theme",
+       "value": "light"
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "no-lock",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "false",
+       false,
+       "加入收藏"
+      ],
+      [
+       "false",
+       false,
+       "加入收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "当前入口缺少 Web Locks，无法安全更新收藏；已有收藏仍可阅读。",
+     "raw": "[\"lora\"]",
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774741862.6,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774741867,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774742004.2,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774742009.4001,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774742010.2,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774742010.3,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774742010.6,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774742017.6,
+       "id": 1
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "missing-event",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    },
+    {
+     "name": "Q",
+     "route": "articles",
+     "requests": [
+      "/?Q",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "migrate normally",
+     "ms": 289,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      }
+     ]
+    },
+    {
+     "tag": "authority written",
+     "ms": 11
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "focusTriggerSynthetic": true,
+   "catchupBefore": "false",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "已加入稍后阅读。",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774742731.7,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774742738.0999,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774742894,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774742931.2998,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774742934.0999,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774742934.2,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774742956.7998,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774742965.4,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774743138.7998,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774743162.9,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774743163.0999,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774743180.7998,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774743180.9,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774743181,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774743196.5999,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774743197.0999,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774743197.0999,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774743197.2998,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774743197.2998,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774743197.2998,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774743198,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774743198,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774743198.9,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774743200.2,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774743360.2,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774743360.4,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774743361,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774743361.0999,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774743386.5999,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774743386.5999,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774743392,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774743392.0999,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774744298.9,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774744300.2,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774744300.2,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774744300.5999,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774744300.5999,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg",
+         "rwkv-key"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774744301.5,
+       "id": 4,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774744301.7998,
+       "id": 4
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774744301.9,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774744301.9,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774744305.7998,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774744305.9,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774744307.7998,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774744313.2,
+       "id": 5
+      }
+     ]
+    },
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": null,
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774743820.8,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774743826.9001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774743946.4001,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774743951.2002,
+       "id": 1,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774743951.3,
+       "id": 1,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774743952.6,
+       "id": 2,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774743952.6,
+       "id": 2,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774743985.1,
+       "id": 1,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774743985.4001,
+       "id": 2,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774743993.6,
+       "id": 1
+      },
+      {
+       "what": "complete",
+       "t": 1798774744038.7002,
+       "id": 2
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774744331.1,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774744331.2002,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774744334.1,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg",
+         "rwkv-key"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774744334.2002,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774744334.8,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774744335.1,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774744335.5,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774744335.8,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774744344.8,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774744347.8,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774744347.8,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774744348.7002,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774744351,
+       "id": 3
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "missing-event-nav",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    },
+    {
+     "name": "Q",
+     "route": "articles",
+     "requests": [
+      "/?Q",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "migrate normally",
+     "ms": 21,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      }
+     ]
+    },
+    {
+     "tag": "authority written",
+     "ms": 5
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "catchupBefore": "false",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "已加入稍后阅读。",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774744750,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774744756.4001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774744877.4001,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774744879.1,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774744879.9001,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774744879.9001,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774744977.9001,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774745034.9001,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774745199.2,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774745213.9001,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774745214,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774745215.5,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774745215.6,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774745215.6,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774745216.2,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774745216.5,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774745216.5,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774745216.7,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774745216.7,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774745216.8,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774745217.6,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774745217.6,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774745217.9001,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774745218.5,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774745234.4001,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774745234.5,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774745234.7,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774745234.7,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774745235.3,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774745235.3,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774745235.5,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774745235.5,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774746097,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774746097.6,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774746097.6,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774746097.8,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774746097.8,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg",
+         "rwkv-key"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774746104.2,
+       "id": 4,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774746104.5,
+       "id": 4
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774746104.5,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774746104.5,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774746105.3,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774746105.4001,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774746105.6,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774746109.7,
+       "id": 5
+      }
+     ]
+    },
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": null,
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#later",
+     "shelf": [
+      "#post/point-dg",
+      "#post/rwkv-key",
+      "#post/lora"
+     ],
+     "focus": "laterHeading",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774745630.5,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774745665.7998,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774745819.0999,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774745819.7998,
+       "id": 1,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774745819.9,
+       "id": 1,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774745821,
+       "id": 2,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774745821,
+       "id": 2,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774745821.0999,
+       "id": 1,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774745826.7,
+       "id": 1
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774745827.2,
+       "id": 2,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774745828.7998,
+       "id": 2
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774746134.5999,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774746134.7,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774746134.9,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg",
+         "rwkv-key"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774746134.9,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774746135.2,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774746135.2,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774746135.4,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774746135.4,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774746183.0999,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774746187.9,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774746187.9,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774746188.7998,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774746189.2,
+       "id": 3
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "delayed-read",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    },
+    {
+     "name": "Q",
+     "route": "articles",
+     "requests": [
+      "/?Q",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "initial save",
+     "ms": 80,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      }
+     ]
+    },
+    {
+     "tag": "late read does not regress",
+     "ms": 28,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg",
+          "rwkv-key"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ],
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg",
+          "rwkv-key"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 2,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "",
+       "raw": null
+      },
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      }
+     ]
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774746646.2,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774746652.3,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774746722.8,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774746730.1,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774746731.1,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774746731.2,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774746802.4001,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774746827.4001,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774746997.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774747005.5,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774747005.5,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774747006.5,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774747006.6,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774747006.6,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774747007.1,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774747008.6,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774747008.6,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774747008.7,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774747008.8,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774747008.8,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774747009.6,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774747009.6,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774747009.8,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774747010.1,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774747078.3,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774747078.4001,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774747080.4001,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774747080.5,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774747081.9001,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774747081.9001,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774747082,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774747082.1,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774747086.8,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774747087.5,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774747087.9001,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774747090.9001,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774747091.4001,
+       "id": 4
+      },
+      {
+       "what": "bc-message",
+       "t": 1798774747672.8,
+       "name": "zx-read-later-v2",
+       "message": "changed",
+       "isTrusted": true
+      },
+      {
+       "what": "db-open",
+       "t": 1798774747673,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774747677,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774747677.1,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774747677.5,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774747677.7,
+       "id": 5
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774747989.9001,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774747990.1,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774747990.4001,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg",
+         "rwkv-key"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774747990.5,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774747991.1,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774747991.1,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774747991.5,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774747991.5,
+       "id": 0,
+       "value": []
+      }
+     ]
+    },
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "已加入稍后阅读。",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": null,
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774747351.0999,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774747354.5999,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774747455.0999,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774747455.7,
+       "id": 1,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774747455.7,
+       "id": 1,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774747460.8,
+       "id": 2,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774747460.8,
+       "id": 2,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774747461.9,
+       "id": 1,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774747461.9,
+       "id": 2,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774747462.2,
+       "id": 1
+      },
+      {
+       "what": "complete",
+       "t": 1798774747462.5,
+       "id": 2
+      },
+      {
+       "what": "db-open",
+       "t": 1798774747655.5999,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774747658.3,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774747658.4,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774747661.5,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774747661.5999,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg",
+         "rwkv-key"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774747662.7,
+       "id": 3,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774747663.5,
+       "id": 3
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774747663.5999,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774747663.7,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774747677.2,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774747677.2,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774747677.7,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774747677.9,
+       "id": 4
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774747990.5999,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774747990.5999,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774747990.9,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg",
+         "rwkv-key"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774747990.9,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774747991.2,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774747991.2,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774747991.4,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774747991.4,
+       "id": 0,
+       "value": []
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "navigate",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "queued",
+     "ms": 11
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      null,
+      null,
+      null
+     ],
+     "raw": "[\"lora\"]",
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#about",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774748405.2998,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774748409.7998,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774748473.5999,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774748486,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774748486.7998,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774748486.7998,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774748489.4,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774748489.9,
+       "id": 1
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774749005.0999,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774749005.0999,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774749005.4,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774749005.4,
+       "id": 0,
+       "value": []
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "focus",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    },
+    {
+     "name": "Q",
+     "route": "articles",
+     "requests": [
+      "/?Q",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "first",
+     "ms": 40,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ],
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      },
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "",
+       "raw": null
+      }
+     ]
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "false",
+       false,
+       "加入收藏"
+      ]
+     ],
+     "status": "已取消收藏。",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774749470.8,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774749476.9001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774749533.1,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774749542.8,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774749543.8,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774749543.9001,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774749544.1,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774749544.8,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750506.4001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750510,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750510,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750513.3,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774750513.4001,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774750513.5,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774750515.7002,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774750516,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774750516.1,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774750516.6,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774750516.6,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750516.7002,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750517.1,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750517.1,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750518,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774750518.7002,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774750544.9001,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774750544.9001,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774750545.7002,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774750546.7002,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774750547.6,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774750547.7002,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774750549,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774750553,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750730.2002,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750730.7002,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750730.7002,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750730.9001,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774750730.9001,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg",
+         "rwkv-key"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774750731.1,
+       "id": 4,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774750731.2002,
+       "id": 4
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774750731.2002,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750731.4001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750731.6,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750731.6,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750731.8,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774750732,
+       "id": 5
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750830.9001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750833.6,
+       "id": 6,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750833.6,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750833.8,
+       "id": 6,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774750833.9001,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        [
+         "point-dg",
+         "rwkv-key"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774750834.3,
+       "id": 6,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774750834.7002,
+       "id": 6
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774750834.7002,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750834.7002,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750835.4001,
+       "id": 7,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750835.4001,
+       "id": 7,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750836.9001,
+       "id": 7,
+       "value": [
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774750837,
+       "id": 7
+      }
+     ]
+    },
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      null
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#later",
+     "shelf": [
+      "#post/point-dg",
+      "#post/rwkv-key"
+     ],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774750128.6,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750136.9,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750226.4,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750277.7,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774750277.8,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774750293,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774750304.3,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774750305.6,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750517.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "bc-message",
+       "t": 1798774750517.3,
+       "name": "zx-read-later-v2",
+       "message": "changed",
+       "isTrusted": true
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750517.4,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750520.8,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750520.9,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750521,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750521,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750521.1,
+       "id": 2,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774750521.7,
+       "id": 2
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750521.8,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774750522,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774750545.4,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774750545.4,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774750547.7,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774750547.7,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774750548.9,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774750549,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774750556,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774750556,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750652.3,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750660,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750660,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750660.6,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774750660.8,
+       "id": 4
+      },
+      {
+       "what": "bc-message",
+       "t": 1798774750731.9,
+       "name": "zx-read-later-v2",
+       "message": "changed",
+       "isTrusted": true
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750732,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750732.5,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750732.5,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750732.7,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774750732.9,
+       "id": 5
+      },
+      {
+       "what": "bc-message",
+       "t": 1798774750836.1,
+       "name": "zx-read-later-v2",
+       "message": "changed",
+       "isTrusted": true
+      },
+      {
+       "what": "db-open",
+       "t": 1798774750836.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774750837.2,
+       "id": 6,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774750837.3,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774750837.6,
+       "id": 6,
+       "value": [
+        "point-dg",
+        "rwkv-key"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774750837.8,
+       "id": 6
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "private",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [],
+   "trace": [],
+   "legacyOld": null,
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      null,
+      null,
+      null
+     ],
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": null,
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#studio",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774751253,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774751258.2,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774751327.2,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774751328.3,
+       "raw": null
+      },
+      {
+       "what": "tx",
+       "t": 1798774751364.8,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774751364.8,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774751368.8,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774751369.6,
+       "id": 1
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "passive-private",
+   "boots": [
+    {
+     "name": "P",
+     "route": "notebook",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      null,
+      null,
+      null
+     ],
+     "raw": "[\"lora\"]",
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#compose/pub-review22",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774752035.5,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774752103.5,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774752113.4001,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774752113.4001,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774752120.3,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774752130,
+       "id": 1
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774752671,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774752671,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774752671.4001,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774752671.4001,
+       "id": 0,
+       "value": []
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "route-back-delay",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "seed shelf",
+     "ms": 60,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      }
+     ]
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      null,
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#later",
+     "shelf": [
+      "#post/point-dg",
+      "#post/lora"
+     ],
+     "focus": "#post/point-dg",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774753053,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753059.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753150.2,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774753161.5,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774753162.3,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774753162.4001,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774753193.3,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774753210.5,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753331.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774753333.3,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774753333.3,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774753337.1,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774753337.1,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774753337.2,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774753338,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774753345,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774753345,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774753345.2,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774753345.2,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753345.2,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774753346.2,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774753346.2,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774753349.4001,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774753355.7,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774753383.7,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774753383.7,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774753384.1,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774753384.1,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774753384.5,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774753384.5,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774753384.9001,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774753384.9001,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753432.3,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774753436,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774753436.1,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774753436.4001,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774753436.6,
+       "id": 4
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753506.9001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774753528.6,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774753528.6,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774753531.9001,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774753532.6,
+       "id": 5
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753543.2,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753585.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774753589,
+       "id": 6,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774753589.1,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774753590.5,
+       "id": 6,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774753591,
+       "id": 6
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "route-tab-away",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "seed shelf",
+     "ms": 73,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      }
+     ]
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      null,
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#later",
+     "shelf": [
+      "#post/point-dg",
+      "#post/lora"
+     ],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774753984,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774753989.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774754047,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774754049.3,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774754057.6,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774754057.6,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774754059.6,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774754061.6,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774754216.5,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774754217.4001,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774754217.4001,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774754218.4001,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774754218.4001,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774754218.4001,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774754221,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774754221.7002,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774754221.7002,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774754221.8,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774754221.9001,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774754221.9001,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774754224.3,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774754224.3,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774754228.9001,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774754229.3,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774754283.2002,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774754283.2002,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774754284.3,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774754284.3,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774754284.7002,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774754284.7002,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774754285.1,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774754285.1,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774754333.5,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774754346.6,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774754346.6,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774754350.2002,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774754356.9001,
+       "id": 4
+      },
+      {
+       "what": "db-open",
+       "t": 1798774754430.8,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774754496.6,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774754498.6,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774754501.8,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774754502.1,
+       "id": 5
+      },
+      {
+       "what": "db-open",
+       "t": 1798774754534.6,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774754623.8,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774754626.4001,
+       "id": 6,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774754626.6,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774754629.3,
+       "id": 6,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774754636.9001,
+       "id": 6
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "return-stale-neighbor",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "/?P",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    },
+    {
+     "name": "Q",
+     "route": "articles",
+     "requests": [
+      "/?Q",
+      "/manga.css",
+      "/note-render.css",
+      "/vendor/markdown-it.min.js",
+      "/vendor/katex.min.js",
+      "/vendor/prism-notes.min.js",
+      "/note-render.js",
+      "/reading-chapters.js",
+      "/article-backup.js",
+      "/article-markdown-import.js",
+      "/article-studio.js",
+      "/app.js",
+      "/wall.js",
+      "/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "seed shelf",
+     "ms": 57,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ],
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "lora",
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      },
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "true",
+         false,
+         "取消收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "",
+       "raw": null
+      }
+     ]
+    }
+   ],
+   "trace": [],
+   "legacyOld": "[\"lora\"]",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      null,
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#later",
+     "shelf": [
+      "#post/point-dg",
+      "#post/lora"
+     ],
+     "focus": "#post/point-dg",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774755233.2002,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755239.7002,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755319.7002,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774755332.8,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "tx",
+       "t": 1798774755385.6,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774755385.6,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774755388.9001,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774755389.5,
+       "id": 1
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755865.1,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774755870.5,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774755870.5,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774755871.4001,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774755871.7002,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-put",
+       "t": 1798774755871.7002,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774755872.4001,
+       "id": 2,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774755873,
+       "id": 2
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774755873,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "ls-delete",
+       "t": 1798774755873.2002,
+       "key": "zx-read-later-v1"
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774755873.2002,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755873.3,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774755873.7002,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774755873.7002,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774755874,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774755874.4001,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774755914.5,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774755914.5,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774755914.8,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774755914.8,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774755915.1,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774755915.2002,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774755915.4001,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774755915.4001,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755948.3,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774755951.8,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774755951.8,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774755952.7002,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774755953.4001,
+       "id": 4
+      },
+      {
+       "what": "db-open",
+       "t": 1798774756023.5,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774756035.9001,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774756035.9001,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774756040.1,
+       "id": 5,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774756040.4001,
+       "id": 5
+      },
+      {
+       "what": "bc-message",
+       "t": 1798774756100.8,
+       "name": "zx-read-later-v2",
+       "message": "changed",
+       "isTrusted": true
+      },
+      {
+       "what": "db-open",
+       "t": 1798774756101,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774756101.5,
+       "id": 6,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774756101.5,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774756102.3,
+       "id": 6,
+       "value": [
+        "lora"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774756102.7002,
+       "id": 6
+      },
+      {
+       "what": "db-open",
+       "t": 1798774756211.8,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774756214,
+       "id": 7,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774756214.1,
+       "id": 7,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774756215.8,
+       "id": 7,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774756216.1,
+       "id": 7
+      }
+     ]
+    },
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      [
+       "false",
+       false,
+       "加入收藏"
+      ],
+      [
+       "true",
+       false,
+       "取消收藏"
+      ]
+     ],
+     "status": "已加入稍后阅读。",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": "[\"lora\"]",
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#articles",
+     "shelf": [],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774755650.4001,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755655.2002,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755698.2002,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774755710.6,
+       "id": 1,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774755710.7002,
+       "id": 1,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "legacy-read",
+       "t": 1798774755711,
+       "raw": "[\"lora\"]"
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774755713.6,
+       "id": 1,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774755714.9001,
+       "id": 1
+      },
+      {
+       "what": "bc-message",
+       "t": 1798774755873.9001,
+       "name": "zx-read-later-v2",
+       "message": "changed",
+       "isTrusted": true
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755874,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774755874.2002,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774755874.5,
+       "id": 2,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774755874.5,
+       "id": 2,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774755874.6,
+       "id": 3,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774755874.6,
+       "id": 3,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774755876.7002,
+       "id": 2,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774755876.9001,
+       "id": 3,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774755877.1,
+       "id": 2
+      },
+      {
+       "what": "complete",
+       "t": 1798774755877.2002,
+       "id": 3
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774755917.1,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774755917.2002,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774755917.3,
+       "id": 0,
+       "value": [
+        [
+         "lora",
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774755917.3,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774755917.7002,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774755917.7002,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774755917.8,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774755917.8,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-open",
+       "t": 1798774756097.6,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774756098.3,
+       "id": 4,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774756098.4001,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774756098.7002,
+       "id": 4,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774756098.8,
+       "id": 4,
+       "store": "shelf",
+       "args": [
+        [
+         "lora"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774756099.1,
+       "id": 4,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774756099.4001,
+       "id": 4
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774756099.4001,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774756099.6,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774756100.8,
+       "id": 5,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774756100.9001,
+       "id": 5,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774756101.1,
+       "id": 5,
+       "value": [
+        "lora"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774756101.9001,
+       "id": 5
+      },
+      {
+       "what": "db-open",
+       "t": 1798774756180.8,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774756181.8,
+       "id": 6,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readwrite",
+        {
+         "durability": "strict"
+        }
+       ],
+       "mode": "readwrite"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774756181.8,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774756184.9001,
+       "id": 6,
+       "value": [
+        "lora"
+       ]
+      },
+      {
+       "what": "db-put",
+       "t": 1798774756184.9001,
+       "id": 6,
+       "store": "shelf",
+       "args": [
+        [
+         "lora",
+         "point-dg"
+        ],
+        "ids"
+       ]
+      },
+      {
+       "what": "db-put-ok",
+       "t": 1798774756188.9001,
+       "id": 6,
+       "value": "ids"
+      },
+      {
+       "what": "complete",
+       "t": 1798774756189.2002,
+       "id": 6
+      },
+      {
+       "what": "bc-post",
+       "t": 1798774756189.6,
+       "name": "zx-read-later-v2",
+       "message": "changed"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774756189.7002,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774756193.1,
+       "id": 7,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774756193.1,
+       "id": 7,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774756193.4001,
+       "id": 7,
+       "value": [
+        "lora",
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774756193.7002,
+       "id": 7
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  },
+  {
+   "mode": "file",
+   "boots": [
+    {
+     "name": "P",
+     "route": "articles",
+     "requests": [
+      "file:///tmp/zx22fix-final-cBO8atN/dist/index.html?P",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/manga.css",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/note-render.css",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/vendor/markdown-it.min.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/vendor/katex.min.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/vendor/prism-notes.min.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/note-render.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/reading-chapters.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/article-backup.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/article-markdown-import.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/article-studio.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/app.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/wall.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/wallpapers/manga.webp"
+     ]
+    },
+    {
+     "name": "P",
+     "route": "later-reload",
+     "requests": [
+      "file:///tmp/zx22fix-final-cBO8atN/dist/index.html?P",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/manga.css",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/note-render.css",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/vendor/markdown-it.min.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/vendor/katex.min.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/vendor/prism-notes.min.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/note-render.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/reading-chapters.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/article-backup.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/article-markdown-import.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/article-studio.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/app.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/wall.js",
+      "file:///tmp/zx22fix-final-cBO8atN/dist/wallpapers/manga.webp"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "tag": "file same-page save",
+     "ms": 63,
+     "dumps": [
+      [
+       {
+        "db": "zx-read-later-v2",
+        "version": 1,
+        "store": "shelf",
+        "records": [
+         [
+          "point-dg"
+         ]
+        ],
+        "keys": [
+         "ids"
+        ]
+       },
+       {
+        "db": "zx-wallpapers",
+        "version": 1,
+        "store": "images",
+        "records": [],
+        "keys": []
+       }
+      ]
+     ],
+     "committedTotal": 1,
+     "states": [
+      {
+       "buttons": [
+        [
+         "true",
+         false,
+         "取消收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ],
+        [
+         "false",
+         false,
+         "加入收藏"
+        ]
+       ],
+       "shelf": [],
+       "status": "已加入稍后阅读。",
+       "raw": null
+      }
+     ]
+    }
+   ],
+   "trace": [],
+   "legacyOld": null,
+   "fileScope": "retained-IDB",
+   "ok": true,
+   "final": [
+    {
+     "buttons": [
+      [
+       "true",
+       false,
+       "取消收藏"
+      ],
+      null,
+      null
+     ],
+     "status": "",
+     "raw": null,
+     "private": [
+      "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}"
+     ],
+     "before": {
+      "raw": null,
+      "private": "[{\"id\":\"local-review22\",\"title\":\"合成私人标记\",\"body\":\"SYNTH-PRIVATE-R22\",\"category\":\"生活日常\",\"summary\":\"合成\",\"tags\":[\"合成\"],\"date\":\"2026-12-18\",\"local\":true}]",
+      "draft": "{\"version\":1,\"articles\":[{\"id\":\"pub-review22\",\"revision\":1,\"title\":\"合成草稿\",\"body\":\"SYNTH-UNPUBLISHED-R22\",\"category\":\"技术学习\",\"summary\":\"合成\",\"updated\":\"2026-12-18T00:00:00.000Z\"}]}",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "route": "#later",
+     "shelf": [
+      "#post/point-dg"
+     ],
+     "focus": "",
+     "visibility": "visible",
+     "trace": [
+      {
+       "what": "ls-put",
+       "t": 1798774757300.4,
+       "key": "zx-theme",
+       "value": "light"
+      },
+      {
+       "what": "db-open",
+       "t": 1798774757302,
+       "args": [
+        "zx-read-later-v2",
+        1
+       ]
+      },
+      {
+       "what": "db-open",
+       "t": 1798774757302.5999,
+       "args": [
+        "zx-wallpapers",
+        1
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774757307.5999,
+       "id": 1,
+       "name": "zx-read-later-v2",
+       "args": [
+        "shelf",
+        "readonly"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-get",
+       "t": 1798774757307.7,
+       "id": 1,
+       "store": "shelf",
+       "args": [
+        "ids"
+       ]
+      },
+      {
+       "what": "tx",
+       "t": 1798774757309.7,
+       "id": 2,
+       "name": "zx-wallpapers",
+       "args": [
+        "images"
+       ],
+       "mode": "readonly"
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774757309.7,
+       "id": 2,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-get-ok",
+       "t": 1798774757309.9,
+       "id": 1,
+       "value": [
+        "point-dg"
+       ]
+      },
+      {
+       "what": "complete",
+       "t": 1798774757311.9,
+       "id": 1
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774757312.0999,
+       "id": 2,
+       "value": []
+      },
+      {
+       "what": "complete",
+       "t": 1798774757313.5999,
+       "id": 2
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774757561.2998,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774757561.4,
+       "id": 0,
+       "store": "shelf",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774757561.5,
+       "id": 0,
+       "value": [
+        [
+         "point-dg"
+        ]
+       ]
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774757561.5,
+       "id": 0,
+       "value": [
+        "ids"
+       ]
+      },
+      {
+       "what": "db-getAll",
+       "t": 1798774757562.2998,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAllKeys",
+       "t": 1798774757562.4,
+       "id": 0,
+       "store": "images",
+       "args": []
+      },
+      {
+       "what": "db-getAll-ok",
+       "t": 1798774757562.5,
+       "id": 0,
+       "value": []
+      },
+      {
+       "what": "db-getAllKeys-ok",
+       "t": 1798774757562.5,
+       "id": 0,
+       "value": []
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": []
+  }
+ ],
+ "browser": "151.0.7922.34"
+}

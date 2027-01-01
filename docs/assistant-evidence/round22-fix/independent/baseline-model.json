@@ -1,0 +1,976 @@
+{
+ "appHash": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+ "cases": [
+  {
+   "mode": "different",
+   "reverse": false,
+   "old": null,
+   "wanted": [
+    "point-dg",
+    "rwkv-key"
+   ],
+   "boot": [
+    [
+     "/?P",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/?Q",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "trace": [],
+   "queued": [
+    1,
+    2,
+    2
+   ],
+   "after": [
+    {
+     "raw": "[\"rwkv-key\"]",
+     "aria": [
+      "false",
+      "true"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774395468.2,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774395674.2,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774395674.5,
+       "meta": {
+        "before": null,
+        "after": "[\"point-dg\"]",
+        "arg": "[\"point-dg\"]"
+       }
+      },
+      {
+       "what": "event",
+       "t": 1798774395715.6,
+       "meta": {
+        "old": "[\"point-dg\"]",
+        "value": "[\"rwkv-key\"]",
+        "trusted": true,
+        "source": "http://127.0.0.1:34751/?Q#articles"
+       }
+      }
+     ]
+    },
+    {
+     "raw": "[\"rwkv-key\"]",
+     "aria": [
+      "false",
+      "true"
+     ],
+     "trace": [
+      {
+       "what": "event",
+       "t": 1798774395674.5,
+       "meta": {
+        "old": null,
+        "value": "[\"point-dg\"]",
+        "trusted": true,
+        "source": "http://127.0.0.1:34751/?P#articles"
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774395675.2002,
+       "meta": {
+        "forced": true
+       }
+      },
+      {
+       "what": "FORCED_STALE",
+       "t": 1798774395675.2002,
+       "meta": {
+        "override": null,
+        "actual": "[\"point-dg\"]"
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774395675.2002,
+       "meta": {
+        "before": "[\"point-dg\"]",
+        "after": "[\"rwkv-key\"]",
+        "arg": "[\"rwkv-key\"]"
+       }
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": [],
+   "writes": [
+    {
+     "what": "setItem",
+     "t": 1798774395674.5,
+     "meta": {
+      "before": null,
+      "after": "[\"point-dg\"]",
+      "arg": "[\"point-dg\"]"
+     }
+    },
+    {
+     "what": "setItem",
+     "t": 1798774395675.2002,
+     "meta": {
+      "before": "[\"point-dg\"]",
+      "after": "[\"rwkv-key\"]",
+      "arg": "[\"rwkv-key\"]"
+     }
+    }
+   ],
+   "forced": [
+    {
+     "what": "FORCED_STALE",
+     "t": 1798774395675.2002,
+     "meta": {
+      "override": null,
+      "actual": "[\"point-dg\"]"
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "mode": "different",
+   "reverse": true,
+   "old": null,
+   "wanted": [
+    "point-dg",
+    "rwkv-key"
+   ],
+   "boot": [
+    [
+     "/?P",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/?Q",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "trace": [],
+   "queued": [
+    1,
+    2,
+    2
+   ],
+   "after": [
+    {
+     "raw": "[\"point-dg\"]",
+     "aria": [
+      "true",
+      "false"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774396999.2,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "event",
+       "t": 1798774397133.5999,
+       "meta": {
+        "old": null,
+        "value": "[\"rwkv-key\"]",
+        "trusted": true,
+        "source": "http://127.0.0.1:34751/?Q#articles"
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774397134.5999,
+       "meta": {
+        "forced": true
+       }
+      },
+      {
+       "what": "FORCED_STALE",
+       "t": 1798774397134.7,
+       "meta": {
+        "override": null,
+        "actual": "[\"rwkv-key\"]"
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774397134.8,
+       "meta": {
+        "before": "[\"rwkv-key\"]",
+        "after": "[\"point-dg\"]",
+        "arg": "[\"point-dg\"]"
+       }
+      }
+     ]
+    },
+    {
+     "raw": "[\"point-dg\"]",
+     "aria": [
+      "true",
+      "false"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774397133,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774397133.2,
+       "meta": {
+        "before": null,
+        "after": "[\"rwkv-key\"]",
+        "arg": "[\"rwkv-key\"]"
+       }
+      },
+      {
+       "what": "event",
+       "t": 1798774397135.0999,
+       "meta": {
+        "old": "[\"rwkv-key\"]",
+        "value": "[\"point-dg\"]",
+        "trusted": true,
+        "source": "http://127.0.0.1:34751/?P#articles"
+       }
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": [],
+   "writes": [
+    {
+     "what": "setItem",
+     "t": 1798774397134.8,
+     "meta": {
+      "before": "[\"rwkv-key\"]",
+      "after": "[\"point-dg\"]",
+      "arg": "[\"point-dg\"]"
+     }
+    },
+    {
+     "what": "setItem",
+     "t": 1798774397133.2,
+     "meta": {
+      "before": null,
+      "after": "[\"rwkv-key\"]",
+      "arg": "[\"rwkv-key\"]"
+     }
+    }
+   ],
+   "forced": [
+    {
+     "what": "FORCED_STALE",
+     "t": 1798774397134.7,
+     "meta": {
+      "override": null,
+      "actual": "[\"rwkv-key\"]"
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "mode": "same-add",
+   "reverse": false,
+   "old": null,
+   "wanted": [
+    "point-dg"
+   ],
+   "boot": [
+    [
+     "/?P",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/?Q",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "trace": [],
+   "queued": [
+    1,
+    2,
+    2
+   ],
+   "after": [
+    {
+     "raw": "[\"point-dg\"]",
+     "aria": [
+      "true",
+      "false"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774398536.4,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774398725.1,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774398725.4,
+       "meta": {
+        "before": null,
+        "after": "[\"point-dg\"]",
+        "arg": "[\"point-dg\"]"
+       }
+      }
+     ]
+    },
+    {
+     "raw": "[\"point-dg\"]",
+     "aria": [
+      "true",
+      "false"
+     ],
+     "trace": [
+      {
+       "what": "event",
+       "t": 1798774398728.1,
+       "meta": {
+        "old": null,
+        "value": "[\"point-dg\"]",
+        "trusted": true,
+        "source": "http://127.0.0.1:34751/?P#articles"
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774398728.7,
+       "meta": {
+        "forced": true
+       }
+      },
+      {
+       "what": "FORCED_STALE",
+       "t": 1798774398728.8,
+       "meta": {
+        "override": null,
+        "actual": "[\"point-dg\"]"
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774398728.9001,
+       "meta": {
+        "before": "[\"point-dg\"]",
+        "after": "[\"point-dg\"]",
+        "arg": "[\"point-dg\"]"
+       }
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": [],
+   "writes": [
+    {
+     "what": "setItem",
+     "t": 1798774398725.4,
+     "meta": {
+      "before": null,
+      "after": "[\"point-dg\"]",
+      "arg": "[\"point-dg\"]"
+     }
+    },
+    {
+     "what": "setItem",
+     "t": 1798774398728.9001,
+     "meta": {
+      "before": "[\"point-dg\"]",
+      "after": "[\"point-dg\"]",
+      "arg": "[\"point-dg\"]"
+     }
+    }
+   ],
+   "forced": [
+    {
+     "what": "FORCED_STALE",
+     "t": 1798774398728.8,
+     "meta": {
+      "override": null,
+      "actual": "[\"point-dg\"]"
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "mode": "same-add",
+   "reverse": true,
+   "old": null,
+   "wanted": [
+    "point-dg"
+   ],
+   "boot": [
+    [
+     "/?P",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/?Q",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "trace": [],
+   "queued": [
+    1,
+    2,
+    2
+   ],
+   "after": [
+    {
+     "raw": "[\"point-dg\"]",
+     "aria": [
+      "true",
+      "false"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774400026,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "event",
+       "t": 1798774400197.8,
+       "meta": {
+        "old": null,
+        "value": "[\"point-dg\"]",
+        "trusted": true,
+        "source": "http://127.0.0.1:34751/?Q#articles"
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774400198.5,
+       "meta": {
+        "forced": true
+       }
+      },
+      {
+       "what": "FORCED_STALE",
+       "t": 1798774400198.5,
+       "meta": {
+        "override": null,
+        "actual": "[\"point-dg\"]"
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774400198.5,
+       "meta": {
+        "before": "[\"point-dg\"]",
+        "after": "[\"point-dg\"]",
+        "arg": "[\"point-dg\"]"
+       }
+      }
+     ]
+    },
+    {
+     "raw": "[\"point-dg\"]",
+     "aria": [
+      "true",
+      "false"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774400197.0999,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774400197.4,
+       "meta": {
+        "before": null,
+        "after": "[\"point-dg\"]",
+        "arg": "[\"point-dg\"]"
+       }
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": [],
+   "writes": [
+    {
+     "what": "setItem",
+     "t": 1798774400198.5,
+     "meta": {
+      "before": "[\"point-dg\"]",
+      "after": "[\"point-dg\"]",
+      "arg": "[\"point-dg\"]"
+     }
+    },
+    {
+     "what": "setItem",
+     "t": 1798774400197.4,
+     "meta": {
+      "before": null,
+      "after": "[\"point-dg\"]",
+      "arg": "[\"point-dg\"]"
+     }
+    }
+   ],
+   "forced": [
+    {
+     "what": "FORCED_STALE",
+     "t": 1798774400198.5,
+     "meta": {
+      "override": null,
+      "actual": "[\"point-dg\"]"
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "mode": "same-remove",
+   "reverse": false,
+   "old": "[\"point-dg\",\"rwkv-key\"]",
+   "wanted": [
+    "rwkv-key"
+   ],
+   "boot": [
+    [
+     "/?P",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/?Q",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "trace": [],
+   "queued": [
+    1,
+    2,
+    2
+   ],
+   "after": [
+    {
+     "raw": "[\"rwkv-key\"]",
+     "aria": [
+      "false",
+      "true"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774401634.0999,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774401781.7,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774401781.8,
+       "meta": {
+        "before": "[\"point-dg\",\"rwkv-key\"]",
+        "after": "[\"rwkv-key\"]",
+        "arg": "[\"rwkv-key\"]"
+       }
+      }
+     ]
+    },
+    {
+     "raw": "[\"rwkv-key\"]",
+     "aria": [
+      "false",
+      "true"
+     ],
+     "trace": [
+      {
+       "what": "event",
+       "t": 1798774401782.4,
+       "meta": {
+        "old": "[\"point-dg\",\"rwkv-key\"]",
+        "value": "[\"rwkv-key\"]",
+        "trusted": true,
+        "source": "http://127.0.0.1:34751/?P#articles"
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774401783.5999,
+       "meta": {
+        "forced": true
+       }
+      },
+      {
+       "what": "FORCED_STALE",
+       "t": 1798774401783.7,
+       "meta": {
+        "override": "[\"point-dg\",\"rwkv-key\"]",
+        "actual": "[\"rwkv-key\"]"
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774401784.7998,
+       "meta": {
+        "before": "[\"rwkv-key\"]",
+        "after": "[\"rwkv-key\"]",
+        "arg": "[\"rwkv-key\"]"
+       }
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": [],
+   "writes": [
+    {
+     "what": "setItem",
+     "t": 1798774401781.8,
+     "meta": {
+      "before": "[\"point-dg\",\"rwkv-key\"]",
+      "after": "[\"rwkv-key\"]",
+      "arg": "[\"rwkv-key\"]"
+     }
+    },
+    {
+     "what": "setItem",
+     "t": 1798774401784.7998,
+     "meta": {
+      "before": "[\"rwkv-key\"]",
+      "after": "[\"rwkv-key\"]",
+      "arg": "[\"rwkv-key\"]"
+     }
+    }
+   ],
+   "forced": [
+    {
+     "what": "FORCED_STALE",
+     "t": 1798774401783.7,
+     "meta": {
+      "override": "[\"point-dg\",\"rwkv-key\"]",
+      "actual": "[\"rwkv-key\"]"
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "mode": "same-remove",
+   "reverse": true,
+   "old": "[\"point-dg\",\"rwkv-key\"]",
+   "wanted": [
+    "rwkv-key"
+   ],
+   "boot": [
+    [
+     "/?P",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/?Q",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "trace": [],
+   "queued": [
+    1,
+    2,
+    2
+   ],
+   "after": [
+    {
+     "raw": "[\"rwkv-key\"]",
+     "aria": [
+      "false",
+      "true"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774403200.8,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "event",
+       "t": 1798774403331.2,
+       "meta": {
+        "old": "[\"point-dg\",\"rwkv-key\"]",
+        "value": "[\"rwkv-key\"]",
+        "trusted": true,
+        "source": "http://127.0.0.1:34751/?Q#articles"
+       }
+      },
+      {
+       "what": "lock-grant",
+       "t": 1798774403331.7,
+       "meta": {
+        "forced": true
+       }
+      },
+      {
+       "what": "FORCED_STALE",
+       "t": 1798774403331.8,
+       "meta": {
+        "override": "[\"point-dg\",\"rwkv-key\"]",
+        "actual": "[\"rwkv-key\"]"
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774403331.9,
+       "meta": {
+        "before": "[\"rwkv-key\"]",
+        "after": "[\"rwkv-key\"]",
+        "arg": "[\"rwkv-key\"]"
+       }
+      }
+     ]
+    },
+    {
+     "raw": "[\"rwkv-key\"]",
+     "aria": [
+      "false",
+      "true"
+     ],
+     "trace": [
+      {
+       "what": "lock-grant",
+       "t": 1798774403330.6,
+       "meta": {
+        "forced": false
+       }
+      },
+      {
+       "what": "setItem",
+       "t": 1798774403331.3,
+       "meta": {
+        "before": "[\"point-dg\",\"rwkv-key\"]",
+        "after": "[\"rwkv-key\"]",
+        "arg": "[\"rwkv-key\"]"
+       }
+      }
+     ]
+    }
+   ],
+   "network": [],
+   "errors": [],
+   "writes": [
+    {
+     "what": "setItem",
+     "t": 1798774403331.9,
+     "meta": {
+      "before": "[\"rwkv-key\"]",
+      "after": "[\"rwkv-key\"]",
+      "arg": "[\"rwkv-key\"]"
+     }
+    },
+    {
+     "what": "setItem",
+     "t": 1798774403331.3,
+     "meta": {
+      "before": "[\"point-dg\",\"rwkv-key\"]",
+      "after": "[\"rwkv-key\"]",
+      "arg": "[\"rwkv-key\"]"
+     }
+    }
+   ],
+   "forced": [
+    {
+     "what": "FORCED_STALE",
+     "t": 1798774403331.8,
+     "meta": {
+      "override": "[\"point-dg\",\"rwkv-key\"]",
+      "actual": "[\"rwkv-key\"]"
+     }
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "browser": "151.0.7922.34"
+}

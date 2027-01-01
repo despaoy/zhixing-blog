@@ -1,0 +1,46 @@
+legacy-authority-instead-of-transaction
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (10220.557837ms)
+ℹ {"queue":[[[{"client":"1F42DDEE75D790EACEDAA15F15A38AAB","mode":"exclusive"}],[{"client":"1F42DDEE75D790EACEDAA15F15A38AAB","mode":"exclusive"},{"client":"9C8D6167683DB3E8797A0B98D8297B7A","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-b\"]","db":{"exists":true,"ids":["z21-b"]},"visible":"visible","focused":true,"pressed":["false","false"],"writes":[["shelf","ids",["z21-a"]]],"attempts":[["shelf","ids",["z21-a"]]],"reads":[{"key":"ids","previous":null}],"unexpected":[],"events":[{"trusted":true,"origin":"http://127.0.0.1:33627","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:33627","data":"changed","visible":"visible"}],"sent":[["changed",1]],"legacyWrites":[]},{"raw":"[\"z21-b\"]","db":{"exists":true,"ids":["z21-b"]},"visible":"visible","focused":true,"pressed":["false","false"],"writes":[["shelf","ids",["z21-b"]]],"attempts":[["shelf","ids",["z21-b"]]],"reads":[{"key":"ids","previous":["z21-a"]}],"unexpected":[],"events":[{"trusted":true,"origin":"http://127.0.0.1:33627","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:33627","data":"changed","visible":"visible"}],"sent":[["changed",1]],"legacyWrites":[]}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11331.804234
+
+✖ failing tests:
+
+test at ../../../../../tmp/zx22-negative-wuqIKI/tests/read-later.browser-cases.cjs:198:41
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (10220.557837ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+    - waiting for locator('button[data-later="z21-b"][aria-pressed="true"]')
+
+      at state (/tmp/zx22-negative-wuqIKI/tests/read-later.browser-cases.cjs:202:106)
+      at TestContext.<anonymous> (/tmp/zx22-negative-wuqIKI/tests/read-later.browser-cases.cjs:308:28) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('button[data-later="z21-b"][aria-pressed="true"]')` ]
+  }
+
+write-no-op
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (11041.248715ms)
+ℹ {"first":"p","firstStageStaleLegacyReads":[[null],[]],"transactionReads":[[{"key":"ids","previous":null}],[{"key":"ids","previous":["z21-a"]}]],"commits":[[["shelf","ids",["z21-a"]]],[["shelf","ids",["z21-a","z21-b"]]]]}
+ℹ {"queue":[[[{"client":"8720B98D71A44B2923C1C3BFEFE1403B","mode":"exclusive"}],[{"client":"8720B98D71A44B2923C1C3BFEFE1403B","mode":"exclusive"},{"client":"0405480AC8146C37869142C76EDB6E70","mode":"exclusive"}]],[[{"client":"8720B98D71A44B2923C1C3BFEFE1403B","mode":"exclusive"}],[{"client":"8720B98D71A44B2923C1C3BFEFE1403B","mode":"exclusive"},{"client":"0405480AC8146C37869142C76EDB6E70","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-b\"]","db":{"exists":true,"ids":["z21-b"]},"visible":"visible","focused":true,"pressed":["false","true"],"writes":[["shelf","ids",["z21-a"]],["shelf","ids",["z21-b"]]],"attempts":[["shelf","ids",["z21-a"]],["shelf","ids",["z21-b"]]],"reads":[{"key":"ids","previous":null},{"key":"ids","previous":["z21-a","z21-b"]}],"unexpected":[],"events":[{"trusted":true,"origin":"http://127.0.0.1:34017","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:34017","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:34017","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:34017","data":"changed","visible":"visible"}],"sent":[["changed",1],["changed",2]],"legacyWrites":[]},{"raw":"[\"z21-b\"]","db":{"exists":true,"ids":["z21-b"]},"visible":"visible","focused":true,"pressed":["false","true"],"writes":[["shelf","ids",["z21-a","z21-b"]],["shelf","ids",["z21-b"]]],"attempts":[["shelf","ids",["z21-a","z21-b"]],["shelf","ids",["z21-b"]]],"reads":[{"key":"ids","previous":["z21-a"]},{"key":"ids","previous":["z21-b"]}],"unexpected":[],"events":[{"trusted":true,"origin":"http://127.0.0.1:34017","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:34017","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:34017","data":"changed","visible":"visible"},{"trusted":true,"origin":"http://127.0.0.1:34017","data":"changed","visible":"visible"}],"sent":[["changed",1],["changed",2]],"legacyWrites":[]}]}
+
+<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/dev/negative.cjs:20
+  if(r.status!==1||!output.includes('ℹ fail 1')||!expected.test(output))throw Error('negative control did not exercise expected failure: '+label);
+                                                                        ^
+
+Error: negative control did not exercise expected failure: write-no-op
+    at Object.<anonymous> (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/dev/negative.cjs:20:79)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.24.0

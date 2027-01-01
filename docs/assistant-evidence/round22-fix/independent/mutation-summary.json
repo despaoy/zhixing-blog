@@ -1,0 +1,140 @@
+{
+ "drop-second": {
+  "mode": "normal-pq",
+  "expected": "Error: different add: AssertionError",
+  "appBaseline": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "mutantSHA": "76609a6c9d1b6ee0e04165528e7a376b76ac459281313894b28d894066354fcf",
+  "returncode": 1,
+  "killed": true,
+  "error": [
+   "Error: different add: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "+ actual - expected",
+   "",
+   "  [",
+   "    'lora',",
+   "    'point-dg',",
+   "-   'rwkv-key'",
+   "  ]"
+  ]
+ },
+ "legacy-rmw": {
+  "mode": "normal-pq",
+  "expected": "Error: different add: AssertionError",
+  "appBaseline": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "mutantSHA": "f327fa1e3cd76ac17ec4968cf9f61f40a3a8494acbb6487eda4f1f42066674cb",
+  "returncode": 1,
+  "killed": true,
+  "error": [
+   "Error: different add: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "+ actual - expected",
+   "",
+   "  [",
+   "    'lora',",
+   "-   'point-dg',",
+   "    'rwkv-key'",
+   "  ]"
+  ]
+ },
+ "blind-toggle": {
+  "mode": "normal-pq",
+  "expected": "Error: same remove: AssertionError",
+  "appBaseline": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "mutantSHA": "7fbb353e4a5e00c73173cae45d312487a95586828c93730534bbce9a69fdc5a8",
+  "returncode": 1,
+  "killed": true,
+  "error": [
+   "Error: same remove: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "+ actual - expected",
+   "",
+   "  [",
+   "    'lora',",
+   "+   'point-dg',",
+   "    'rwkv-key'",
+   "  ]"
+  ]
+ },
+ "extra-noop-put": {
+  "mode": "normal-pq",
+  "expected": "Error: same remove: AssertionError",
+  "appBaseline": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "mutantSHA": "502997cbdc8048f9d3d9775de6427c1aa03d5ec99229341c8b8059f94585dacb",
+  "returncode": 1,
+  "killed": true,
+  "error": [
+   "Error: same remove: AssertionError [ERR_ASSERTION]: committed logical writes",
+   "",
+   "2 !== 1",
+   "",
+   "    at waitCheck (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:112:249)",
+   "    at async run (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:162:34)",
+   "    at async <test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:330:264"
+  ]
+ },
+ "blind-notify": {
+  "mode": "normal-pq",
+  "expected": "Error: different add: AssertionError",
+  "appBaseline": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "mutantSHA": "3e46444308526f91145b5ca6648baf34275171eeda8102708fc2d095446810a5",
+  "returncode": 1,
+  "killed": true,
+  "error": [
+   "Error: different add: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "",
+   "'false' !== 'true'",
+   "",
+   "    at waitCheck (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:112:249)",
+   "    at async run (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:161:38)",
+   "    at async <test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:330:264"
+  ]
+ },
+ "early-cleanup": {
+  "mode": "abort-first",
+  "expected": "AssertionError",
+  "appBaseline": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "mutantSHA": "dd388a58d3ac27f5cecd6d6f77151baeeabbacd33a6e90965cd00908d5b4c2ac",
+  "returncode": 1,
+  "killed": true,
+  "error": [
+   "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "",
+   "null !== '[\"lora\"]'",
+   "",
+   "    at run (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:198:35)",
+   "    at async <test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:330:264"
+  ]
+ },
+ "reimport-empty": {
+  "mode": "cleanup-fail",
+  "expected": "Error: remove last: AssertionError",
+  "appBaseline": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "mutantSHA": "40f41159c9fd162e827ae709c4a87f12a9688c0793d5484eacd3e69eca51a21a",
+  "returncode": 1,
+  "killed": true,
+  "error": [
+   "Error: remove last: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "",
+   "'true' !== 'false'",
+   "",
+   "    at waitCheck (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:112:249)",
+   "    at async run (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:187:27)",
+   "    at async <test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:330:264"
+  ]
+ },
+ "late-read": {
+  "mode": "delayed-read",
+  "expected": "locator.waitFor: Timeout",
+  "appBaseline": "5d75ff5616c782406f71c973a993f6a784083dcf6c79064c48ca1314fdc8702e",
+  "mutantSHA": "aacecf1894e9e52f5fbc9d98c6ab41dc983bfd6ca1990a85e8a8d9767c39af37",
+  "returncode": 1,
+  "killed": true,
+  "error": [
+   "locator.waitFor: Timeout 8000ms exceeded.",
+   "Call log:",
+   "\u001b[2m  - waiting for locator('button[data-later=\"rwkv-key\"][aria-pressed=\"true\"]:not([disabled])')\u001b[22m",
+   "",
+   "    at ready (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:111:124)",
+   "    at run (<test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:319:70)",
+   "    at async <test-workspace>/round22fixb/zhixing-blog/docs/assistant-evidence/round22-fix/independent/candidate-browser.cjs:330:264"
+  ]
+ }
+}
