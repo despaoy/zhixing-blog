@@ -146,3 +146,8 @@
 .excerpt-review-row blockquote {margin:.25rem 0 .65rem;padding:.4rem .75rem;border-inline-start:3px solid var(--mint);background:color-mix(in srgb,var(--mint) 15%,var(--paper))}
 #excerptPages {margin-top:.65rem}
 .excerpt-full {margin:.35rem 0;color:var(--ink)}
+#excerptExport:not([hidden]) {margin:.7rem 0}
+#excerptExportPanel:not([hidden]) {margin:.45rem 0;padding:.7rem;border:1px solid var(--rule);border-radius:5px}
+#excerptExportPanel .studio-actions {flex-wrap:wrap}
+#excerptExportStatus:empty {margin:0}
+#excerptExport[hidden],#excerptExportPanel[hidden] {display:none}

@@ -32,9 +32,9 @@ draftNotice.append(draftNoticeText," ",draftRecovery);
 el.before(draftNotice);
 function downloadData(data,name,type="application/json"){
  const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));
- const a=document.createElement("a");
- a.href=url;a.download=name;a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+ try{
+  const a=document.createElement("a");a.href=url;a.download=name;a.click();
+ }finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
 }
 function showDraftNotice(message="",raw=null){
  draftNoticeText.textContent=message;
@@ -774,17 +774,53 @@ function reviewExcerpt(note){
  if(!x||Array.isArray(x)||typeof x!=="object"||typeof x.text!=="string"||!x.text)return null;
  return {text:x.text,title:typeof x.title==="string"?x.title:"",source:literalExcerpt(note)?.articleId??null};
 }
+function excerptGroups(notes,onlyKey=null){
+  const map=new Map();
+  // Long imported labels must not fill a native menu. Original titles/text
+  // remain intact in the private row; menu ordinals also distinguish duplicates.
+  const short=s=>s.length<=80?s:s.slice(0,48)+"…"+s.slice(-24);
+  for(const note of notes){
+   const x=reviewExcerpt(note);if(!x)continue;
+   // Keep even title-identical unverified entries separate when the saved
+   // source key itself is missing; note identity is not an article identifier.
+   const key=x.source===null?"note:"+note.id:"source:"+x.source;
+   if(onlyKey!==null&&key!==onlyKey)continue;
+   if(!map.has(key)){
+    const article=x.source!==null?publicArticles.get(x.source):null;
+    const label=article?short(article.title)+" · "+short(article.id):x.source!==null?short(x.title||"未记录篇名")+" · "+short(x.source)+"（来源待核对）":
+      short(x.title||"未记录篇名")+" · 来源不完整（单条笔记："+short(note.title||"未命名")+"）";
+    map.set(key,{key,article,label,notes:[]});
+   }
+   map.get(key).notes.push({note,x});
+  }
+  return [...map.values()];
+}
 const excerptReviewMarkup=`<details id="excerptReview" class="excerpt-review"><summary>按来源回顾摘录</summary>
  <p class="note-help">按摘录时保存的文章标识归组，不受下方笔记筛选影响。这里只回顾，不修改笔记。</p>
  <label for="excerptSource">来源文章</label><select id="excerptSource"></select>
- <p id="excerptGroupStatus" role="status" aria-atomic="true"></p><div id="excerptSourceInfo"></div><div id="excerptPages" hidden><label for="excerptPage">摘录分页</label><select id="excerptPage"></select></div><div id="excerptReviewRows"></div></details>`;
+ <p id="excerptGroupStatus" role="status" aria-atomic="true"></p><div id="excerptSourceInfo"></div>
+ <button id="excerptExport" type="button" class="smallbutton" hidden>导出本组摘录（Markdown）</button>
+ <section id="excerptExportPanel" aria-labelledby="excerptExportHeading" hidden><h3 id="excerptExportHeading">核对读书笔记</h3>
+ <p id="excerptExportScope"></p><p id="excerptExportSample" class="note-help"></p>
+ <label><input id="excerptExportThoughts" type="checkbox"> 同时导出我的私人想法</label>
+ <p id="excerptExportPrivacy"></p><div class="studio-actions">
+ <button id="excerptExportConfirm" type="button" class="primary">确认下载 Markdown</button><button id="excerptExportCancel" type="button" class="smallbutton">取消导出</button></div></section>
+ <p id="excerptExportStatus" role="status" aria-atomic="true"></p><div id="excerptPages" hidden><label for="excerptPage">摘录分页</label><select id="excerptPage"></select></div><div id="excerptReviewRows"></div></details>`;
 function mountExcerptReview(){
  const box=document.getElementById("excerptReview"),pick=document.getElementById("excerptSource");
  const status=document.getElementById("excerptGroupStatus"),info=document.getElementById("excerptSourceInfo"),rows=document.getElementById("excerptReviewRows");
  const visit=view,make=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
  const pages=document.getElementById("excerptPages"),pagePick=document.getElementById("excerptPage"),pageSize=12;
  let groups=[],shownKey=null,shownPage=-1;
- const live=()=>box.isConnected&&view===visit&&view.page==="notebook"&&location.hash===visit.hash;
+ const live=()=>!detached&&box.isConnected&&view===visit&&view.page==="notebook"&&location.hash===visit.hash;
+ const exporter=globalThis.ZXExcerptExport?.bind({
+  live:()=>live()&&box.open,currentKey:()=>visit.reviewKey,
+  async read(key){
+   const snapshot=parseDrafts(await noteStore.read());
+   if(snapshot.error)throw Error("Unreadable notes");
+   return excerptGroups(snapshot.notes,key)[0];
+  },downloadData,refresh:refreshNotes
+ });
  function show(){
   const group=groups.find(g=>g.key===visit.reviewKey);
   const active=document.activeElement,wasLink=info.contains(active),focusedLong=rows.contains(active)&&active.closest(".excerpt-full");
@@ -827,30 +863,14 @@ function mountExcerptReview(){
    }
    rows.append(fragment);
   }
+  exporter?.sync(group);
   if(wasLink)(document.getElementById("excerptOriginal")||pick).focus({preventScroll:true});
   else if(focusedLong)(restoreLong||pick).focus({preventScroll:true});
   else if(active===pagePick&&pages.hidden)pick.focus({preventScroll:true});
  }
  function refresh(){
   if(!live()||!box.open)return;
-  const map=new Map();
-  // Long imported labels must not fill a native menu. Original titles/text
-  // remain intact in the private row; menu ordinals also distinguish duplicates.
-  const short=s=>s.length<=80?s:s.slice(0,48)+"…"+s.slice(-24);
-  for(const note of drafts){
-   const x=reviewExcerpt(note);if(!x)continue;
-   // Keep even title-identical unverified entries separate when the saved
-   // source key itself is missing; note identity is not an article identifier.
-   const key=x.source===null?"note:"+note.id:"source:"+x.source;
-   if(!map.has(key)){
-    const article=x.source!==null?publicArticles.get(x.source):null;
-    const label=article?short(article.title)+" · "+short(article.id):x.source!==null?short(x.title||"未记录篇名")+" · "+short(x.source)+"（来源待核对）":
-      short(x.title||"未记录篇名")+" · 来源不完整（单条笔记："+short(note.title||"未命名")+"）";
-    map.set(key,{key,article,label,notes:[]});
-   }
-   map.get(key).notes.push({note,x});
-  }
-  groups=[...map.values()];
+  groups=excerptGroups(drafts);
   pick.replaceChildren(new Option("选择来源文章",""));
   for(const [i,g] of groups.entries())pick.add(new Option((i+1)+". "+g.label+" · "+g.notes.length+" 条",String(i)));
   const chosen=groups.findIndex(g=>g.key===visit.reviewKey);
@@ -868,9 +888,9 @@ function mountExcerptReview(){
   if(!live())return;
   visit.reviewOpen=box.open;
   if(box.open)refresh();
-  else {groups=[];pick.replaceChildren();pages.hidden=true;pagePick.replaceChildren();rows.replaceChildren();info.replaceChildren();status.textContent=""}
+  else {exporter?.sync(null);groups=[];pick.replaceChildren();pages.hidden=true;pagePick.replaceChildren();rows.replaceChildren();info.replaceChildren();status.textContent=""}
  };
- box.refresh=refresh;
+ box.refresh=refresh;box.abandonExport=exporter?.abandon;
  if(visit.reviewOpen){box.open=true;refresh()}
 }
 function mountExcerpt(before,x,goBack){
@@ -1023,7 +1043,7 @@ function listReturnNotice(previous,neighbor,directClick){
 // A genuine document departure is not an in-page route. A BFCache return
 // must not resurrect any other parked visit after the user has left.
 window.addEventListener("pagehide",()=>{
- clearReturnNotice();excerptTrip=null;
+ clearReturnNotice();excerptTrip=null;document.getElementById("excerptReview")?.abandonExport?.();
  for(const v of visitCache.values()){delete v.excerptOrigin;delete v.excerptCommitted;delete v.excerptMark;delete v.unsaved;delete v.articleInput;delete v.editReturns;delete v.shownReturn}
 });
 // Ignore obsolete hashchange events during fast switches. No transition callback
