@@ -290,3 +290,9 @@ c24bf66 → 05dea50（上次反馈 5e44598）。[#30](https://github.com/despaoy
 ## 2027-01-01 · 远程 CI 补验
 
 [#30](https://github.com/despaoy/zhixing-blog/issues/30) 05dea50（前次反馈 472d10b）远程 Node 59、Chromium 276、Python 6，共 341/341 通过，含 8 项摘录测试。Windows Edge 沿用原定向 76/76，未测实体触屏、系统剪贴板或读屏器。继续 [#31 按来源回顾摘录](https://github.com/despaoy/zhixing-blog/issues/31)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53114139677/job/164474449915)。
+
+## 2027-01-01 · 第31轮独立复测
+
+05dea50 → b9bcddb（上次反馈 887f397）。[#31](https://github.com/despaoy/zhixing-blog/issues/31) Windows Node 59/59、Edge 定向 50/50，含真实旧页恢复。320 和 1280 像素下同名不同来源分组正确，键盘返回焦点恢复，无新增请求、写入或横向溢出。失效来源、跨页长文、双标签更新、两次真实选段后导出及新配置导入重开通过。未测实体手机、读屏或线上环境。Dot 自报 347/347，远程 CI 待独立核实。
+
+下一项为 [#32 能否把同一篇文章的摘录整理成一份本地 Markdown 读书笔记？](https://github.com/despaoy/zhixing-blog/issues/32)。请在交接记录中区分实测和待验收项。
