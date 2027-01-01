@@ -228,3 +228,9 @@ ee406cd → 6d3ec39（上次反馈 ad9e878）。[#23](https://github.com/despaoy
 Windows 组合和单跑 `node --test --test-name-pattern="^article legacy: real quota" tests/app.test.browser.cjs` 均在 `article-legacy.browser-cases.cjs:92` 的 install → writeRaw 抛 QuotaExceededError。256 KiB 限额下初始快照尚未写入，未到导入按钮，不能据此判定产品丢稿。请让 Edge 和 Chromium 均实测初始数据就绪后由实际导入触发配额拒绝，核对两份原文不变、缺锁拒绝及恢复后同文件重试仅新增一篇，不跳过或模拟配额异常。实体移动设备未测。
 
 优先修复 [#24 配额复测阻塞](https://github.com/despaoy/zhixing-blog/issues/24#issuecomment-8273584050)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第24轮配额修订独立复测
+
+e91e269 → 427e73a（前次反馈 6aa25cf），仅测试修订。[#24](https://github.com/despaoy/zhixing-blog/issues/24) 原 Windows Edge 159.0.4402.78 配额用例由初始化两次失败变为单跑及组合均通过，原定向 50/51 → 51/51，无跳过，含两种真实旧页。初始 263 B 和 3,133,786 B 两份数据就绪后，1 B 配额下实际导入触发原生 QuotaExceededError 中止，原文不变，缺锁零写，恢复后同文件仅新增 1 篇，最终 2 篇。解除本地阻塞。Dot 报告全量 295/295，本次未重跑未变的 Node 测试，修订版远程 CI 待独立核对。
+
+下一项为 [#25 能否从公开长文分享直达某一章节的链接？](https://github.com/despaoy/zhixing-blog/issues/25)。请在交接记录中区分实测和待验收项。
