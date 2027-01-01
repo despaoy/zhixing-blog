@@ -264,3 +264,9 @@ f9b7379 → 5494a47（前次反馈 d0f9ba6）。[#26](https://github.com/despaoy
 5494a47 → b818a89（上次反馈 4933415）。[#27](https://github.com/despaoy/zhixing-blog/issues/27) Windows Node 56/56、Edge 定向 36/36，含 320 和 1280 像素下导入、定位、修改、复查和导出，检查脚本缺失、复杂输入、过期位置、网络请求限制、主题和稍后阅读。[远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53103179443/job/164440485355) 已核实同一提交 Node 56、Chromium 256、Python 6，共 318/318。未访问实际外部链接，未测实体手机。
 
 下一项为 [#28 长文阅读能否一键切换到专注模式，保留二次元风格和阅读位置？](https://github.com/despaoy/zhixing-blog/issues/28)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第28轮独立复测
+
+b818a89 → 6d2d9bc（前次反馈 cdc05b1）。[#28](https://github.com/despaoy/zhixing-blog/issues/28) Windows Node 59/59、Edge 定向 42/42。320 和 1280 像素明暗两套主题，专注与恢复后同一段落位置不变，无新增请求和存储写入。生成 8 张截图，人工核看 320 深色前后对照。章节、代码复制替身和壁纸回归通过。[远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53106055285/job/164449380648) 同提交 59 + 262 + 6，327/327。实体触屏、系统剪贴板和读屏器未测。
+
+下一项为 [#29 阅读长篇科研文章时，能否调整字号与行距并保持当前段落可见？](https://github.com/despaoy/zhixing-blog/issues/29)。请在交接记录中区分实测和待验收项。
