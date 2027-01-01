@@ -1,0 +1,161 @@
+{
+  "mode": "candidate",
+  "entry": "file",
+  "modules": {
+    "index.html": "88d2abe234f273672284a7fb51cce04353909ed69d28718ed4c28b2cbb850e71",
+    "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "article-studio.js": "7fc2488f66b7f6a74a5c8d9d156e73203d22777de477ec73accab625d20f75fb",
+    "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "note-render.css": "eb3ddd83043cbfe48e6b8c66287cf3d877edc4a51fd240f2f46c8a31411e871f",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224"
+  },
+  "chromium": "151.0.7922.34",
+  "playwright": "1.62.1",
+  "fixtureBytes": 861,
+  "fixtureSHA256": "9824b8cdc05472f1c30b5d1fd508df4a8e8d8781af3151f9deeef7cad882079b",
+  "widths": {
+    "320": {
+      "unchangedExportSHA256": "9824b8cdc05472f1c30b5d1fd508df4a8e8d8781af3151f9deeef7cad882079b",
+      "initialStatus": "共 15 处（用法与定义分别计数）：本地依赖 4，需人工确认 10，普通 HTTPS 1。未验证资源可达性。",
+      "reported": [
+        {
+          "kind": "local",
+          "range": [
+            231,
+            261
+          ],
+          "piece": "C:\\Research\\group one\\only.pdf"
+        },
+        {
+          "kind": "local",
+          "range": [
+            272,
+            301
+          ],
+          "piece": "file:///C:/Research/paper.pdf"
+        },
+        {
+          "kind": "local",
+          "range": [
+            309,
+            329
+          ],
+          "piece": "\\\\nas\\team\\asset.csv"
+        },
+        {
+          "kind": "review",
+          "range": [
+            339,
+            356
+          ],
+          "piece": "../figs/a%20b.png"
+        },
+        {
+          "kind": "review",
+          "range": [
+            369,
+            372
+          ],
+          "piece": "#结果"
+        },
+        {
+          "kind": "web",
+          "range": [
+            379,
+            412
+          ],
+          "piece": "https://example.org/paper?v=2#fig"
+        },
+        {
+          "kind": "review",
+          "range": [
+            414,
+            426
+          ],
+          "piece": "[两处][figure]",
+          "definition": [
+            455,
+            474
+          ]
+        },
+        {
+          "kind": "review",
+          "range": [
+            429,
+            443
+          ],
+          "piece": "![另一次][FIGURE]",
+          "definition": [
+            455,
+            474
+          ]
+        },
+        {
+          "kind": "review",
+          "range": [
+            455,
+            474
+          ],
+          "piece": "diagrams/fig(1).svg"
+        },
+        {
+          "kind": "review",
+          "range": [
+            492,
+            501
+          ],
+          "piece": "./dup.png"
+        },
+        {
+          "kind": "review",
+          "range": [
+            512,
+            521
+          ],
+          "piece": "./dup.png"
+        },
+        {
+          "kind": "review",
+          "range": [
+            532,
+            549
+          ],
+          "piece": "./data/a\\(b\\).pdf"
+        },
+        {
+          "kind": "review",
+          "range": [
+            557,
+            574
+          ],
+          "piece": "/assets/cover.png"
+        },
+        {
+          "kind": "local",
+          "range": [
+            582,
+            606
+          ],
+          "piece": "https://127.0.0.1/sample"
+        },
+        {
+          "kind": "review",
+          "range": [
+            613,
+            640
+          ],
+          "piece": "https://192.168.4.1/archive"
+        }
+      ],
+      "staleStatus": "正文已修改，旧结果已清除。请重新检查。",
+      "editedStatus": "共 15 处（用法与定义分别计数）：本地依赖 4，需人工确认 9，普通 HTTPS 2。未验证资源可达性。",
+      "auditOnlyCalls": [],
+      "networkRequests": 0,
+      "unsavedExportBytes": 845,
+      "savedJsonBytes": 861,
+      "savedBodySHA256": "9824b8cdc05472f1c30b5d1fd508df4a8e8d8781af3151f9deeef7cad882079b",
+      "publicAndNoteNoAudit": true
+    }
+  }
+}

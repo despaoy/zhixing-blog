@@ -1,0 +1,287 @@
+{
+  "mode": "scope",
+  "entry": "loopback",
+  "modules": {
+    "index.html": "88d2abe234f273672284a7fb51cce04353909ed69d28718ed4c28b2cbb850e71",
+    "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "article-studio.js": "7fc2488f66b7f6a74a5c8d9d156e73203d22777de477ec73accab625d20f75fb",
+    "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "note-render.css": "eb3ddd83043cbfe48e6b8c66287cf3d877edc4a51fd240f2f46c8a31411e871f",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224"
+  },
+  "chromium": "151.0.7922.34",
+  "playwright": "1.62.1",
+  "fixtureBytes": 861,
+  "fixtureSHA256": "9824b8cdc05472f1c30b5d1fd508df4a8e8d8781af3151f9deeef7cad882079b",
+  "widths": {
+    "320": {
+      "matrix": {
+        "explicit": {
+          "status": "共 3 处（用法与定义分别计数）：本地依赖 3，需人工确认 0，普通 HTTPS 0。未验证资源可达性。",
+          "located": [
+            "local C:/test/a.md",
+            "local file:///D:/b.md",
+            "local \\\\fileserver\\share\\c.png"
+          ]
+        },
+        "relative-and-fragment": {
+          "status": "共 5 处（用法与定义分别计数）：本地依赖 0，需人工确认 5，普通 HTTPS 0。未验证资源可达性。",
+          "located": [
+            "review /assets/a.png",
+            "review ./chart%20Q3.svg",
+            "review ../data.tsv",
+            "review #结果",
+            "review ?lang=zh"
+          ]
+        },
+        "web-and-nonpublic": {
+          "status": "共 6 处（用法与定义分别计数）：本地依赖 3，需人工确认 2，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "web https://example.org/fig",
+            "local https://127.0.0.2/report",
+            "local https://[::1]/mesh",
+            "review https://192.168.1.35/x",
+            "local https://localhost/n",
+            "review https://10.2.3.4/y"
+          ]
+        },
+        "definitions-and-code": {
+          "status": "共 5 处（用法与定义分别计数）：本地依赖 1，需人工确认 4，普通 HTTPS 0。未验证资源可达性。",
+          "located": [
+            "review [初][a]",
+            "review ![再][A]",
+            "review ./main.png",
+            "local file:///C:/unused.png",
+            "review ./no-uses.jpg"
+          ]
+        },
+        "ignored-example-layers": {
+          "status": "共 1 处（用法与定义分别计数）：本地依赖 0，需人工确认 0，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "web https://example.org/seven"
+          ]
+        },
+        "nested-table-multiline-ref": {
+          "status": "共 6 处（用法与定义分别计数）：本地依赖 0，需人工确认 5，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "review ./multi first.svg",
+            "review [另见][tag]",
+            "review ./a\\|b.svg",
+            "review ./a\\|b.svg",
+            "review ./thumb.png",
+            "web https://example.org/paper"
+          ]
+        },
+        "bracket-escape-autolink": {
+          "status": "共 3 处（用法与定义分别计数）：本地依赖 0，需人工确认 2，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "review ./alpha\\(n\\).png",
+            "review ./space ok.svg",
+            "web https://example.org/query?q=a#b"
+          ]
+        },
+        "html-math-and-malformed": {
+          "status": "共 5 处（用法与定义分别计数）：本地依赖 0，需人工确认 4，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "review ./decor",
+            "review [空]()",
+            "review [悬空][UNKNOWN]",
+            "review #",
+            "web https://example.net/report"
+          ]
+        },
+        "protocol-relative-percent-ipv6": {
+          "status": "共 7 处（用法与定义分别计数）：本地依赖 1，需人工确认 6，普通 HTTPS 0。未验证资源可达性。",
+          "located": [
+            "review //assets.example.org/a",
+            "local //localhost/a",
+            "review https://[fd00::8]/work",
+            "review https://[fe80::1]/work",
+            "review https://172.20.1.9/w",
+            "review https://lab.local/w",
+            "review %43%3A%5Cprivate%5Cx.pdf"
+          ]
+        },
+        "scrollReveals": {
+          "recs": [
+            {
+              "start": 4,
+              "end": 13,
+              "text": "./top.png",
+              "scroll": 0,
+              "active": true,
+              "kind": "review"
+            },
+            {
+              "start": 969,
+              "end": 981,
+              "text": "./middle.png",
+              "scroll": 5260,
+              "active": true,
+              "kind": "review"
+            },
+            {
+              "start": 1937,
+              "end": 1949,
+              "text": "./bottom.png",
+              "scroll": 10538,
+              "active": true,
+              "kind": "review"
+            }
+          ],
+          "status": "共 3 处（用法与定义分别计数）：本地依赖 0，需人工确认 3，普通 HTTPS 0。未验证资源可达性。"
+        },
+        "rows400": {
+          "count": 400,
+          "status": "共 400 处（用法与定义分别计数）：本地依赖 0，需人工确认 400，普通 HTTPS 0。未验证资源可达性。"
+        },
+        "rows401": {
+          "count": 0,
+          "status": "引用超过 400 处，本次未完成。可分段另行核对。"
+        },
+        "changedWithoutInput": "正文已变化，不能使用旧位置。请重新检查。",
+        "renderBudget": {
+          "status": "正文超过 131072 个 UTF-16 单元，本次未检查。可分段另行核对；仍可导出原文。",
+          "n": 0,
+          "bytes": 393333
+        }
+      },
+      "calls": []
+    },
+    "1280": {
+      "matrix": {
+        "explicit": {
+          "status": "共 3 处（用法与定义分别计数）：本地依赖 3，需人工确认 0，普通 HTTPS 0。未验证资源可达性。",
+          "located": [
+            "local C:/test/a.md",
+            "local file:///D:/b.md",
+            "local \\\\fileserver\\share\\c.png"
+          ]
+        },
+        "relative-and-fragment": {
+          "status": "共 5 处（用法与定义分别计数）：本地依赖 0，需人工确认 5，普通 HTTPS 0。未验证资源可达性。",
+          "located": [
+            "review /assets/a.png",
+            "review ./chart%20Q3.svg",
+            "review ../data.tsv",
+            "review #结果",
+            "review ?lang=zh"
+          ]
+        },
+        "web-and-nonpublic": {
+          "status": "共 6 处（用法与定义分别计数）：本地依赖 3，需人工确认 2，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "web https://example.org/fig",
+            "local https://127.0.0.2/report",
+            "local https://[::1]/mesh",
+            "review https://192.168.1.35/x",
+            "local https://localhost/n",
+            "review https://10.2.3.4/y"
+          ]
+        },
+        "definitions-and-code": {
+          "status": "共 5 处（用法与定义分别计数）：本地依赖 1，需人工确认 4，普通 HTTPS 0。未验证资源可达性。",
+          "located": [
+            "review [初][a]",
+            "review ![再][A]",
+            "review ./main.png",
+            "local file:///C:/unused.png",
+            "review ./no-uses.jpg"
+          ]
+        },
+        "ignored-example-layers": {
+          "status": "共 1 处（用法与定义分别计数）：本地依赖 0，需人工确认 0，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "web https://example.org/seven"
+          ]
+        },
+        "nested-table-multiline-ref": {
+          "status": "共 6 处（用法与定义分别计数）：本地依赖 0，需人工确认 5，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "review ./multi first.svg",
+            "review [另见][tag]",
+            "review ./a\\|b.svg",
+            "review ./a\\|b.svg",
+            "review ./thumb.png",
+            "web https://example.org/paper"
+          ]
+        },
+        "bracket-escape-autolink": {
+          "status": "共 3 处（用法与定义分别计数）：本地依赖 0，需人工确认 2，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "review ./alpha\\(n\\).png",
+            "review ./space ok.svg",
+            "web https://example.org/query?q=a#b"
+          ]
+        },
+        "html-math-and-malformed": {
+          "status": "共 5 处（用法与定义分别计数）：本地依赖 0，需人工确认 4，普通 HTTPS 1。未验证资源可达性。",
+          "located": [
+            "review ./decor",
+            "review [空]()",
+            "review [悬空][UNKNOWN]",
+            "review #",
+            "web https://example.net/report"
+          ]
+        },
+        "protocol-relative-percent-ipv6": {
+          "status": "共 7 处（用法与定义分别计数）：本地依赖 1，需人工确认 6，普通 HTTPS 0。未验证资源可达性。",
+          "located": [
+            "review //assets.example.org/a",
+            "local //localhost/a",
+            "review https://[fd00::8]/work",
+            "review https://[fe80::1]/work",
+            "review https://172.20.1.9/w",
+            "review https://lab.local/w",
+            "review %43%3A%5Cprivate%5Cx.pdf"
+          ]
+        },
+        "scrollReveals": {
+          "recs": [
+            {
+              "start": 4,
+              "end": 13,
+              "text": "./top.png",
+              "scroll": 0,
+              "active": true,
+              "kind": "review"
+            },
+            {
+              "start": 969,
+              "end": 981,
+              "text": "./middle.png",
+              "scroll": 5260,
+              "active": true,
+              "kind": "review"
+            },
+            {
+              "start": 1937,
+              "end": 1949,
+              "text": "./bottom.png",
+              "scroll": 10538,
+              "active": true,
+              "kind": "review"
+            }
+          ],
+          "status": "共 3 处（用法与定义分别计数）：本地依赖 0，需人工确认 3，普通 HTTPS 0。未验证资源可达性。"
+        },
+        "rows400": {
+          "count": 400,
+          "status": "共 400 处（用法与定义分别计数）：本地依赖 0，需人工确认 400，普通 HTTPS 0。未验证资源可达性。"
+        },
+        "rows401": {
+          "count": 0,
+          "status": "引用超过 400 处，本次未完成。可分段另行核对。"
+        },
+        "changedWithoutInput": "正文已变化，不能使用旧位置。请重新检查。",
+        "renderBudget": {
+          "status": "正文超过 131072 个 UTF-16 单元，本次未检查。可分段另行核对；仍可导出原文。",
+          "n": 0,
+          "bytes": 393333
+        }
+      },
+      "calls": []
+    }
+  }
+}

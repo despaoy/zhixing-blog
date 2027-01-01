@@ -1,0 +1,75 @@
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (3547.106233ms)
+✖ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (1737.052247ms)
+✖ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (2208.527935ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8755.680677
+
+✖ failing tests:
+
+test at tests/search-context.browser-cases.cjs:65:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (3547.106233ms)
+  AssertionError [ERR_ASSERTION]: unexpected startup request: http://127.0.0.1:33525/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<isolated-before>/tests/search-context.browser-cases.cjs:53:12)
+      at async TestContext.<anonymous> (<isolated-before>/tests/search-context.browser-cases.cjs:68:98)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/topic-filter.browser-cases.cjs:102:32
+✖ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (1737.052247ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33525/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<isolated-before>/tests/topic-filter.browser-cases.cjs:80:12)
+      at async setup (<isolated-before>/tests/topic-filter.browser-cases.cjs:86:73)
+      at async TestContext.<anonymous> (<isolated-before>/tests/topic-filter.browser-cases.cjs:103:24)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:143:32
+✖ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (2208.527935ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33525/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<isolated-before>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<isolated-before>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<isolated-before>/tests/read-later.browser-cases.cjs:144:38)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

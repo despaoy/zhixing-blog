@@ -1,0 +1,20 @@
+[
+  {
+    "case": "pinned-owner",
+    "test": "import to locate, edit, recheck and native exports 320",
+    "failure_contains": "Locator.click: Timeout",
+    "exit": 1
+  },
+  {
+    "case": "first-equal-target",
+    "test": "import to locate, edit, recheck and native exports 320",
+    "failure_contains": "strict occurrence order",
+    "exit": 1
+  },
+  {
+    "case": "stale-programmatic-edit",
+    "test": "fail closed on complexity and encoding",
+    "failure_contains": "重新检查",
+    "exit": 1
+  }
+]

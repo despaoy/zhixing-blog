@@ -1,0 +1,13 @@
+✔ reference preflight: import to locate, edit, recheck and native exports 320 (4184.763257ms)
+✔ reference preflight: import to locate, edit, recheck and native exports 1280 (4761.800946ms)
+✔ reference preflight: optional checker asset unavailable cannot disable existing exports or editor (1592.915499ms)
+✔ reference preflight: parser boundaries, numeric hosts, unknown schemes and escaped labels (1380.92062ms)
+✔ reference preflight: fail closed on complexity and encoding; stale positions cannot write or focus (1890.49578ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16364.904558

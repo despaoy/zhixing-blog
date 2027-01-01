@@ -1,0 +1,48 @@
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (24689.692015ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (6685.131609ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (6408.704431ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":31,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (3026.838442ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (3159.79787ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (3425.818107ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (2410.558712ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (6816.325584ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (5136.311468ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (2812.428881ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (3785.597272ms)
+ℹ {"entry":"file","scope":"shared-commit-notification","nativeEvents":1,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (3255.537606ms)
+ℹ {"entry":"http","scope":"shared-commit-notification","nativeEvents":1,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (6124.120344ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (5053.691827ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (2391.784436ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (2354.509641ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (2867.069975ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (5184.294133ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (2977.152747ms)
+ℹ {"first":"p","firstStageStaleLegacyReads":[[null],[]],"transactionReads":[[{"key":"ids","previous":null}],[{"key":"ids","previous":["z21-a"]}]],"commits":[[["shelf","ids",["z21-a"]]],[["shelf","ids",["z21-a","z21-b"]]]]}
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (2844.63017ms)
+ℹ {"first":"q","firstStageStaleLegacyReads":[[],[null]],"transactionReads":[[{"key":"ids","previous":["z21-b"]}],[{"key":"ids","previous":null}]],"commits":[[["shelf","ids",["z21-b","z21-a"]]],[["shelf","ids",["z21-b"]]]]}
+✔ read later: malformed protects stored bytes; public article remains readable (1306.844515ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (1042.570576ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (691.686838ms)
+✔ read later: quota protects stored bytes; public article remains readable (739.995006ms)
+✔ read later: no lock protects stored bytes; public article remains readable (1158.226411ms)
+✔ read later: migration commit-or-abort; retained legacy bytes never resurrect after empty shelf (2546.420781ms)
+✔ read later: authoritative IDB inaccessible never writes fallback, including recovery of return focus (941.39801ms)
+✔ read later: future/invalid IDB bytes are read-only rather than importing a valid old shelf (1359.793899ms)
+✔ read later: missed live notification rechecks on real navigation without rewriting any shelf bytes (1517.005949ms)
+✔ read later: a silently restored saved article regains its return focus after the authoritative read (2429.742649ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (2118.305941ms)
+ℹ {"entry":"file","localStorageScope":"retained","indexedDBScope":"restored-record","sameDocumentSaveReadRemove":true}
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118276.845293

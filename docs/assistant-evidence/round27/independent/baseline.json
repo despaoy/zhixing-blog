@@ -1,0 +1,50 @@
+{
+  "mode": "baseline",
+  "entry": "loopback",
+  "modules": {
+    "index.html": "9e7a004288829b35fb057dff6e27d0421f79c58c24ef5bab1b55bbceb8650ce0",
+    "article-studio.js": "6d4e8b5fd870a2ada9cf442facb10b47b303fce327a281d15afccfce0762dd13",
+    "note-render.js": "9847539fbfb00f793adb809ff4f0ec4017197ec4412074aaf14cd2c22d395270",
+    "note-render.css": "ef7ebed73866c24358eb7dca7c44a42c0f0686d2277d6ab57e94bd46bbc75dda",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224"
+  },
+  "chromium": "151.0.7922.34",
+  "playwright": "1.62.1",
+  "fixtureBytes": 861,
+  "fixtureSHA256": "9824b8cdc05472f1c30b5d1fd508df4a8e8d8781af3151f9deeef7cad882079b",
+  "widths": {
+    "320": {
+      "checkButtonCount": 0,
+      "formButtons": [
+        "保存文章草稿",
+        "预览阅读效果",
+        "导出当前正文（Markdown）"
+      ],
+      "previewAnchors": [
+        "https://example.org/paper?v=2#fig",
+        "https://127.0.0.1/sample",
+        "https://192.168.4.1/archive"
+      ],
+      "renderedImages": 0,
+      "inertExamples": 2,
+      "exportedExact": true
+    },
+    "1280": {
+      "checkButtonCount": 0,
+      "formButtons": [
+        "保存文章草稿",
+        "预览阅读效果",
+        "导出当前正文（Markdown）"
+      ],
+      "previewAnchors": [
+        "https://example.org/paper?v=2#fig",
+        "https://127.0.0.1/sample",
+        "https://192.168.4.1/archive"
+      ],
+      "renderedImages": 0,
+      "inertExamples": 2,
+      "exportedExact": true
+    }
+  }
+}

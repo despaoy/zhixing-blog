@@ -1,0 +1,3 @@
+Original full log SHA256 1d206b4146cd24175f0c336d42c1293f0b6bbd985182f12ac6e0376ea0f796b1
+Normalized evidence log SHA256 82e17630ecb71dd0d29a2470b098220c1885f8fd0e69be9f9096ebe184536b95
+Only ephemeral checkout absolute prefix and trailing line whitespace normalized for publication. All 30 errors match exact startup missing static script assertion. Browser 256 total, 226 pass, 30 fail, 0 skipped/cancelled; Node56/56 + Python6/6 pass.

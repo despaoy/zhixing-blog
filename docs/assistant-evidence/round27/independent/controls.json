@@ -1,0 +1,62 @@
+{
+  "scope": "isolated synthetic dist copies",
+  "candidateModuleSHA256": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+  "checks": [
+    {
+      "name": "duplicate-jumps-to-first",
+      "detected": true,
+      "requiredWitness": "./dup.png",
+      "mutantSHA256": "46f21052e494abf560dd514c12ad20265dca5eabc39b7bfbcb1bce7a255b4173",
+      "exitCode": 1
+    },
+    {
+      "name": "old-results-survive-edit",
+      "detected": true,
+      "requiredWitness": "previous offsets stale after edit",
+      "mutantSHA256": "7174fab42c0e753648eddf295259a037096c6efd10dd8e4789b8314fe008e453",
+      "exitCode": 1
+    },
+    {
+      "name": "inner-network-marked-normal",
+      "detected": true,
+      "requiredWitness": "192.168.4.1",
+      "mutantSHA256": "d45e83d3336ab6ff7269c5148aee3a031876a8cf4d2b1ce342f5f08a4667eaf0",
+      "exitCode": 1
+    },
+    {
+      "name": "first-definition-replaced",
+      "detected": true,
+      "requiredWitness": "./main.png",
+      "mutantSHA256": "b22080a92a11a8453702f762a65dd3ffa321dd162085a2e366f887abebac2b16",
+      "exitCode": 1
+    },
+    {
+      "name": "checking-writes-storage",
+      "detected": true,
+      "requiredWitness": "Storage.setItem",
+      "mutantSHA256": "11792e288bd417f8e21d1f6a2c5c7b2149fefc5a01d1304d81c8e0a81917c427",
+      "exitCode": 1
+    },
+    {
+      "name": "checking-reads-file",
+      "detected": true,
+      "requiredWitness": "Blob.text",
+      "mutantSHA256": "129e6783824e92ba7b5ba709e879dcdf4f9b496033801dd53719d7fdf0725634",
+      "exitCode": 1
+    },
+    {
+      "name": "checking-requests-page",
+      "detected": true,
+      "requiredWitness": "Window.fetch",
+      "mutantSHA256": "f91eed181b9ea47cad1b44a470812a91914d9197ec77aff42d387bf09cc94d30",
+      "exitCode": 1
+    },
+    {
+      "name": "code-ref-reported",
+      "detected": true,
+      "requiredWitness": "exact fixture: 15",
+      "mutantSHA256": "d799ff620336557e058265eefe741c3966ed9211ba3dc9d6d1cd5fba9cf28806",
+      "exitCode": 1
+    }
+  ]
+}

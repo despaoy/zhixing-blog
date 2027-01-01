@@ -1,0 +1,2 @@
+guard-before.log: original c0cf06e560f1420365cf353cbc4a45a22c0aad0935504498bb36a1771389821d, published 2ae5cd470f648c36a73145d072c651686b8fcdd77ffb80914aed0f4566177dfd; trailing spaces only removed.
+guard-three-before.log: original f1bc8fa63f510762d7a19e9f843e0a8aa94964aa4ee933d13c1fce4ddba5ed09, published 82e13479f360b9aef48cb90772cce4c623c1e28a377e473a62d0ddb3003febb6; trailing spaces only removed.

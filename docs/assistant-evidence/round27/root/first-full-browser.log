@@ -1,0 +1,942 @@
+✔ independent concurrent and stale-tab saves preserve both notes (3393.327879ms)
+✔ same-note edit conflicts keep the unsaved form and prior version (1696.710686ms)
+✔ malformed storage is untouched and original bytes are downloadable (931.473435ms)
+✔ bad record shapes never break the sample site (1818.865148ms)
+✔ write failure retains editor text and previous data (1072.845364ms)
+✔ invalid hash routes fall back without a page error (542.218096ms)
+✔ delete in note management preserves another open editor (839.728077ms)
+✔ existing notes can be read, edited, refreshed, searched and exported (1644.009853ms)
+✔ pending cross-tab lock temporarily disables editor inputs, then saves (802.433939ms)
+✔ actual export JSON round-trips to a fresh browser and preserves an open form (1518.630977ms)
+✔ real import preview and result distinguish new, duplicate and conflict (1283.378703ms)
+✔ invalid files, corrupt storage and cancellation never overwrite data (1355.611316ms)
+✔ real quota failure during import preserves storage and draft, then allows retry (1093.932191ms)
+✔ after actual cross-tab lock wait, import recomputes conflicts and preserves latest data (2135.56012ms)
+✔ concurrent deletion cannot expand the preview-approved import set (1156.622035ms)
+✔ imported category round-trip: custom body-only (2290.764454ms)
+✔ imported category round-trip: preset body-only (2534.578091ms)
+✔ imported category round-trip: explicit change (2056.815158ms)
+✔ imported category round-trip: cancel after changing both fields (2570.131329ms)
+✔ imported category round-trip: literal text and surrounding whitespace (2130.228236ms)
+✔ imported category round-trip: empty category (2422.180212ms)
+✔ same synthetic Chinese Markdown, MathML and highlighted Python survive a real edit, export and import (2508.199493ms)
+✔ imported note renders inert markup and makes no media or third-party requests (1193.539379ms)
+✔ missing renderer and old plain text stay readable, editable and exportable (2077.33818ms)
+✔ 320px reading and live preview scroll long display formulas and code locally (1031.375889ms)
+✔ a long repeated mixed note remains complete and exportable when the render budget is exhausted (2298.815193ms)
+✔ journal list, keyboard focus and article history at 320px (1516.530401ms)
+✔ journal list, keyboard focus and article history at 1280px (1264.790316ms)
+✔ reduced motion, rapid final route, same-editor DOM and explicit discard (1179.23516ms)
+✔ returning to an old edit history entry does not revive a changed or deleted note (3087.863783ms)
+✔ an intermediate hash skipped during rapid browsing is not claimed as the return entry (643.834029ms)
+✔ a directly opened article has a usable list fallback after a reload (1027.242646ms)
+✔ a cold public deep link opens the requested article and survives reload (1044.99429ms)
+✔ real queued save is withdrawn by explicit cancel, leaving the exact stored bytes intact (1324.901158ms)
+✔ leaving an enqueued new draft cancels the old writer but history retains the unsaved text for one retry (1687.31589ms)
+✔ rapid return to the same article URL creates a fresh entry, not a false link to its old origin (1261.848894ms)
+✔ immediate Back after explicit cancel remounts an existing note from storage (814.321118ms)
+✔ delayed cancel departure delivered after Back cannot revive discarded input (884.584294ms)
+✔ public deep link, reload and list fallback work with a native private transaction still held (1957.742388ms)
+✔ private route waits for authority and survives same-hash native history entry change: note (941.342114ms)
+✔ private route waits for authority and survives same-hash native history entry change: article (978.781049ms)
+✔ scope change: note list detached while public destination read is blocked (1105.476695ms)
+✔ scope change: note editor detached while public destination read is blocked (1111.394494ms)
+✔ scope change: article editor detached while public destination read is blocked (1262.324708ms)
+✔ studio boundaries: only private notebook contains private notes; article draft is local, persisted, and absent from public lists (2973.530315ms)
+✔ studio preview is read-only and keyboard return preserves unsaved Markdown, LaTeX and code at 320px (1437.463411ms)
+✔ studio explicit cancel discards unsaved new/existing draft edits without changing either saved dataset (1511.424632ms)
+✔ studio blocked article writes and corrupt data preserve private notes and original article bytes (2054.712337ms)
+✔ studio concurrent new drafts stay distinct; stale same-draft edits are refused without overwriting either dataset (2363.361946ms)
+✔ studio cancel while another tab holds the write lock cannot later create the abandoned draft (1566.393149ms)
+✔ studio metadata-only save retains original CRLF and same-editor A to B to A saves retain the final selected source (2458.195333ms)
+✔ studio rapid explicit cancel and immediate history back cannot resurrect unsaved new or existing article content (1465.629745ms)
+✔ article backup: actual JSON download transfers only draft source to an empty separate profile, edits persist (3025.356625ms)
+✔ article backup: duplicate and same-ID conflict import does not even normalize local storage bytes (1020.082346ms)
+✔ article backup: incorrect file, encoding, duplicate IDs, mixed schemas or damaged target produce actionable no-write errors (1403.62367ms)
+✔ article backup: real storage quota failure is atomic, preserves typed editor and private bytes, retry works after freeing test space (1587.739774ms)
+✔ article backup: rechecks actual Web Lock state; concurrent conflict, duplicate, deleted and unrelated rows stay safe (1063.090645ms)
+✔ article backup: cancelling or leaving a queued restore never writes; rapid back and real editor input survive (1692.319143ms)
+✔ article backup: returning from studio retains unsaved fields against original revision after another tab changes or deletes article (2036.394403ms)
+✔ article backup: missing Web Locks refuses restore and preserves previewed file and unsaved input (874.007607ms)
+✔ entry scope: native file save, reload, download and manual restore at other entry (3889.83578ms)
+✔ entry scope: file without Web Locks refuses save and restore, saved drafts still export (2147.676933ms)
+✔ entry scope: native http save, reload, download and manual restore at other entry (3754.537147ms)
+✔ entry scope: http without Web Locks refuses save and restore, saved drafts still export (2388.116651ms)
+✔ studio search: local title/category/summary/body, exact IDs and full backup despite filters (1377.954546ms)
+✔ studio search: distinct literal, blank and custom categories; reset after no matches (1208.119947ms)
+✔ studio search: edit the matching duplicate by ID; explicit return, Back and a fresh list (1685.270193ms)
+✔ studio search: live cross-tab category removal, addition, stable focus and corrupt-store recovery (1597.816701ms)
+✔ studio search: separate fields, Unicode folding, and refreshed contents with unchanged ID/revision (1393.020026ms)
+✔ studio search: 320px keyboard-only filter, open and reset with import preview intact (2071.792097ms)
+✔ private backup size: actual saved Chinese array restores intact into a fresh profile; article and private stores stay separate (6553.399779ms)
+ℹ Synthetic private store: 1800544 UTF-16 code units; actual UTF-8 download: 5400628 bytes.
+✔ private backup size: valid legacy JSON at old and new byte edges; oversized file rejected before read (3906.424615ms)
+✔ private backup size: actual target quota prevents the whole merge, then the identical file can be retried (2278.454114ms)
+ℹ Quota-restricted origin; identical retry file: 5400462 bytes.
+✔ article transaction: new/new while second writer sees old v1 bytes, 0 first (1946.301896ms)
+ℹ {"kind":"new/new","first":0,"rows":3,"revisions":[1,1,9],"storedBodies":["未覆盖的源稿 1","未覆盖的源稿 0","旧稿\r\n二行"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: new/new while second writer sees old v1 bytes, 1 first (2781.144192ms)
+ℹ {"kind":"new/new","first":1,"rows":3,"revisions":[1,1,9],"storedBodies":["未覆盖的源稿 0","未覆盖的源稿 1","旧稿\r\n二行"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: edit/edit while second writer sees old v1 bytes, 0 first (2856.795699ms)
+ℹ {"kind":"edit/edit","first":0,"rows":1,"revisions":[10],"storedBodies":["未覆盖的源稿 0"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":0,"puts":0}]}
+✔ article transaction: edit/edit while second writer sees old v1 bytes, 1 first (2510.188949ms)
+ℹ {"kind":"edit/edit","first":1,"rows":1,"revisions":[10],"storedBodies":["未覆盖的源稿 1"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":0,"puts":0},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: edit/import while second writer sees old v1 bytes, 0 first (2805.420167ms)
+ℹ {"kind":"edit/import","first":0,"rows":2,"revisions":[9,10],"storedBodies":["独立新增","未覆盖的源稿 0"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: edit/import while second writer sees old v1 bytes, 1 first (2432.567479ms)
+ℹ {"kind":"edit/import","first":1,"rows":2,"revisions":[10,9],"storedBodies":["未覆盖的源稿 0","独立新增"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: bad canonical JSON can be downloaded exactly, no fallback to valid legacy, IDB failure refuses save (1838.83014ms)
+✔ article transaction: aggregate backup limit refuses one-byte overflow, existing oversized authority has exact raw recovery (7769.840403ms)
+✔ notes transaction: natural concurrent edit order A-B (3039.493558ms)
+✔ notes transaction: controlled stale cache edit order A-B (3288.949253ms)
+✔ notes transaction: controlled stale cache edit order B-A (3185.846856ms)
+✔ notes transaction: controlled stale cache same order A-B (3115.769877ms)
+✔ notes transaction: controlled stale cache same order B-A (3186.862479ms)
+✔ notes transaction: controlled stale cache import order A-B (3654.584188ms)
+✔ notes transaction: controlled stale cache import order B-A (3615.874735ms)
+✔ notes transaction: failed first migration leaves raw intact, clean retry retires exactly imported bytes (1252.181263ms)
+✔ notes transaction: retained different legacy recovery survives reopen; empty canonical store never resurrects it (1775.594987ms)
+✔ notes transaction: missing canonical record fails closed and exposes only labelled legacy raw recovery (842.530036ms)
+✔ notes transaction: two individually valid payloads cannot grow the portable backup past 32 MiB (7126.653793ms)
+✔ notes transaction: malformed raw UTF-16 can be rescued without Unicode replacement (733.393636ms)
+✔ legacy note recovery: forgotten real old editor writes after migration; compare and save a conflicting version as a distinct note (3937.044406ms)
+ℹ Native IDB records: 1; actual old-tab localStorage writes produced 2 records (one divergent shared ID).
+✔ legacy note recovery: raw equality, formatting-only difference, unknown fields and late same-count changes (1691.207976ms)
+✔ legacy note recovery: malformed or empty v1 stays separate; unpaired raw code units download losslessly (2545.30232ms)
+✔ legacy note recovery: exceptionally deep extension never hides either exact raw rescue (1141.622869ms)
+✔ legacy note recovery: inaccessible old storage and malformed current do not invent an empty or latest copy (1879.670459ms)
+✔ legacy note recovery: actual target quota, cancel, retry and no-lock opt-in keep both versions intact (7470.734451ms)
+✔ private notes without locks: single-page opt-in, cancellation, TXT rescue and stored JSON export (3055.447446ms)
+✔ private notes without locks: simultaneous distinct submissions and stale same-note form recovery (3334.312073ms)
+✔ private notes without locks: large backup preview overlaps edit, preserves file, form and restored data (3921.95607ms)
+✔ editor exit: note new dirty reload (1444.544623ms)
+✔ editor exit: note new dirty close (1901.107363ms)
+✔ editor exit: note new queued reload (2003.176318ms)
+✔ editor exit: note new queued close (2497.107447ms)
+✔ editor exit: note edit dirty reload (1423.166367ms)
+✔ editor exit: note edit dirty close (1622.888217ms)
+✔ editor exit: note edit queued reload (1775.2114ms)
+✔ editor exit: note edit queued close (2484.955702ms)
+✔ editor exit: article new dirty reload (1283.905778ms)
+✔ editor exit: article new dirty close (1839.04679ms)
+✔ editor exit: article new queued reload (1350.527114ms)
+✔ editor exit: article new queued close (1780.008214ms)
+✔ editor exit: article edit dirty reload (1687.92952ms)
+✔ editor exit: article edit dirty close (1548.495838ms)
+✔ editor exit: article edit queued reload (2019.306962ms)
+✔ editor exit: article edit queued close (1847.633007ms)
+✔ editor exit: unchanged pending note reload (1268.974886ms)
+✔ editor exit: unchanged pending note close (1073.270274ms)
+✔ editor exit: unchanged pending article reload (1533.061643ms)
+✔ editor exit: unchanged pending article close (1061.711358ms)
+✔ editor exit: native document Back after explicit leave note new dirty (1834.560261ms)
+✔ editor exit: native document Back after explicit leave note new queued (1812.587774ms)
+✔ editor exit: native document Back after explicit leave note edit dirty (2137.522775ms)
+✔ editor exit: native document Back after explicit leave note edit queued (2127.109921ms)
+✔ editor exit: native document Back after explicit leave article new dirty (1970.547629ms)
+✔ editor exit: native document Back after explicit leave article new queued (1729.04621ms)
+✔ editor exit: native document Back after explicit leave article edit dirty (1935.843654ms)
+✔ editor exit: native document Back after explicit leave article edit queued (1947.916653ms)
+✔ editor exit: queued note unlock during stay, explicit retry only (1828.327572ms)
+✔ editor exit: clean, reverted, explicitly cancelled and saved note new (3124.21741ms)
+✔ editor exit: clean, reverted, explicitly cancelled and saved note edit (2624.403352ms)
+✔ editor exit: queued article unlock during stay, explicit retry only (1458.034363ms)
+✔ editor exit: clean, reverted, explicitly cancelled and saved article new (2694.663488ms)
+✔ editor exit: clean, reverted, explicitly cancelled and saved article edit (2337.235207ms)
+✔ editor exit: no-lock article failure remains protected; accepted close did not save (1298.276217ms)
+✔ editor exit: single-page note, clean submission and last local copy after observed overwrite (2267.08525ms)
+✔ parked editor: note new reload (2506.41679ms)
+✔ parked editor: note new close (2327.799817ms)
+✔ parked editor: note existing reload (1960.497239ms)
+✔ parked editor: note existing close (2013.545713ms)
+✔ parked editor: article new reload (1736.619912ms)
+✔ parked editor: article new close (2072.443155ms)
+✔ parked editor: article existing reload (1637.421917ms)
+✔ parked editor: article existing close (2028.939895ms)
+✔ parked editor: no false warning after revert, cancel or save 私人笔记 (2404.054986ms)
+✔ parked editor: two new visits with identical hashes and rapid traversal 私人笔记 (2036.566597ms)
+✔ parked editor: no false warning after revert, cancel or save 文章草稿 (2160.591962ms)
+✔ parked editor: two new visits with identical hashes and rapid traversal 文章草稿 (1751.77616ms)
+✔ parked editor: unrelated page and fresh list have no reminder or exit dialog (1926.468298ms)
+✔ parked editor: legacy archive storage redraw after forward branch replacement, left=false (2613.605231ms)
+✔ parked editor: legacy archive storage redraw after forward branch replacement, left=true (2727.75104ms)
+✔ parked editor: a burst of real anchor clicks must not guess Back, legacy=false (1391.051661ms)
+✔ parked editor: a burst of real anchor clicks must not guess Back, legacy=true (1796.703775ms)
+✔ parked editor: verified direct-list Back without Navigation API (1515.062087ms)
+✔ budget matrix: three real surfaces at 320px, including recovery and local scroll (56594.513003ms)
+ℹ {"name":"阈值以下","units":131071,"formulas":127,"codeSize":11999,"mode":"rich"}
+ℹ {"name":"恰好到线","units":131072,"formulas":128,"codeSize":12000,"mode":"rich"}
+ℹ {"name":"整篇原文","units":131073,"formulas":128,"codeSize":12000,"mode":"whole"}
+ℹ {"name":"只退局部","units":131072,"formulas":129,"codeSize":12001,"mode":"partial"}
+ℹ {"name":"恰好到线","units":131072,"formulas":128,"codeSize":12000,"mode":"rich"}
+✔ budget long formula: an oversized single TeX remains complete at 320px and does not consume the next formula slot (1215.833722ms)
+✔ budget editing: trusted clipboard paste, native undo and empty-field recovery (3564.420697ms)
+✔ budget proof close: a late native close event cannot take the keyboard away from the editor (1037.568334ms)
+✔ budget backups: actual UTF-8 downloads into an empty profile keep both over-budget bodies in their own stores (13134.064675ms)
+ℹ body UTF-16 units: 131073; UTF-8 body bytes: 387687; both restored, re-exported files byte-identical
+✔ wall sync: newly uploaded and removed selection in two tabs, 320px (3674.747901ms)
+ℹ {"width":320,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-markdown-import.js","GET /article-reference-check.js","GET /article-studio.js","GET /draft-store.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /reading-chapters.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":32,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-markdown-import.js","GET /article-reference-check.js","GET /article-studio.js","GET /draft-store.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /reading-chapters.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":57,"external":0,"nonGET":0}
+✔ wall sync: newly uploaded and removed selection in two tabs, 1280px (4015.807892ms)
+ℹ {"width":1280,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-markdown-import.js","GET /article-reference-check.js","GET /article-studio.js","GET /draft-store.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /reading-chapters.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":32,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-markdown-import.js","GET /article-reference-check.js","GET /article-studio.js","GET /draft-store.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /reading-chapters.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":57,"external":0,"nonGET":0}
+✔ wall sync: non-selected delete with unchanged preferences, stable focus and object URLs (1741.121286ms)
+✔ wall sync: no BroadcastChannel, reopening reconciles an unchanged selection (1742.075438ms)
+✔ wall sync: preferences quota after committed delete preserves stale preference until explicit default (2060.851455ms)
+✔ wall sync: transaction abort preserves existing image and retry; failed scan is not empty (2411.942671ms)
+✔ wall sync: startup without IndexedDB falls back without rewriting, manual default recovers (2185.407256ms)
+✔ wall sync: delayed settings and invalidation cannot supersede a newer explicit click (2217.458246ms)
+✔ wall sync: remote deletion during a delayed decode cannot revive the removed URL (2545.090262ms)
+✔ wall sync: overlapping upload and delete notifications converge without duplicate cards (1895.481551ms)
+✔ article markdown: exact current manuscript and same-title isolation at 1280px (1704.861626ms)
+ℹ {"stage":"first same-title record","filename":"前景：椅背与采样.md","bytes":28,"sha256":"531315a2dec0e6c4c6246853341094933df6349b8458949fbcb8ae52e26e8c70"}
+ℹ {"stage":"same title, mixed saved separators","filename":"前景：椅背与采样.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"only title changed, original separators","filename":"论文-甲-乙-.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"current edits, terminal blank lines","filename":"论文-甲-乙-.md","bytes":232,"sha256":"2c19bc5fa84301fc8f688c36594edc66ff59aab0dab9f2994e5389e289b59012"}
+✔ article markdown: exact current manuscript and same-title isolation at 320px (1137.92344ms)
+ℹ {"stage":"first same-title record","filename":"前景：椅背与采样.md","bytes":28,"sha256":"531315a2dec0e6c4c6246853341094933df6349b8458949fbcb8ae52e26e8c70"}
+ℹ {"stage":"same title, mixed saved separators","filename":"前景：椅背与采样.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"only title changed, original separators","filename":"论文-甲-乙-.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"current edits, terminal blank lines","filename":"论文-甲-乙-.md","bytes":232,"sha256":"2c19bc5fa84301fc8f688c36594edc66ff59aab0dab9f2994e5389e289b59012"}
+✔ article markdown: new, unsaved, Windows-safe filenames; no write lock needed (1873.479626ms)
+ℹ {"stage":"filename","filename":"无标题草稿.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"无标题草稿.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"_CON.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"_aux .结果.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"_lPt².txt.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"_CONOUT$.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"课题-汇总.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"filename","filename":"文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+ℹ {"stage":"after refused save","filename":"文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文.md","bytes":42,"sha256":"15f1f43577ff563b285fed61e2b3beef90fbfa7f67d8cd84864ca2b0e94146c5"}
+✔ article markdown: another tab changes the opened draft; download keeps this edit and the conflict warning (1630.424316ms)
+ℹ {"stage":"stale editor","filename":"前景：椅背与采样.md","bytes":25,"sha256":"84a380ed17d9a209c8a52892e466404d59edcd0d15cecd8ab37d17e4c1a31398"}
+✔ article markdown: do not silently replace malformed UTF-16 on UTF-8 export (1845.074996ms)
+ℹ {"stage":"valid current field","filename":"前景：椅背与采样.md","bytes":9,"sha256":"f34f0ffc92485a004e16a905856fb8cc4036d195ec638f02273f88906a13a05b"}
+✔ article markdown: empty draft reports no download; nonempty whitespace is exact source (1181.894024ms)
+ℹ {"stage":"whitespace only","filename":"无标题草稿.md","bytes":6,"sha256":"19c6a981f658f73a4418183c94a09d30f05dbc284dbf876e47a811b8c0b47337"}
+✔ article markdown: a real download does not cancel or apply an article JSON import preview (1240.569107ms)
+ℹ {"stage":"while JSON import preview pending","filename":"前景：椅背与采样.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+✔ markdown import: local research file, inert preview and actual export/re-import at 1280px (3827.288033ms)
+ℹ {"width":1280,"bytes":384,"sha256":"b6f5e578bf90a801d60ea6c9379a91c3daf7755d1be462734cdcd7039d6346bc"}
+✔ markdown import: local research file, inert preview and actual export/re-import at 320px (3882.820469ms)
+ℹ {"width":320,"bytes":384,"sha256":"b6f5e578bf90a801d60ea6c9379a91c3daf7755d1be462734cdcd7039d6346bc"}
+✔ markdown import: encoding/length boundaries and recovery by selecting a different file (17172.995411ms)
+✔ markdown import: late/read-error files cannot replace the preview or survive cancellation (2784.869066ms)
+✔ markdown import: queued cancel, departure/Back and two same-title commits under the real lock (4101.759846ms)
+✔ markdown import: native reload/leave withdraws queued import while another tab releases the lock (4440.608618ms)
+✔ markdown import: native reload/stay withdraws queued import while another tab releases the lock (3241.627146ms)
+✔ markdown import: native close/leave withdraws queued import while another tab releases the lock (1881.353342ms)
+✔ markdown import: native close/stay withdraws queued import while another tab releases the lock (2631.441726ms)
+✔ markdown import: blocked commit retains the preview; real quota failure can be retried without reselecting (1491.053875ms)
+✔ reading chapters: imported unsaved proof, keyboard jumps and parked editor at 320 (1399.240663ms)
+ℹ {"width":320,"before":660,"afterLatestReturn":2719,"firstJump":12751}
+✔ reading chapters: reader list/back/forward and same-named target identity at 320 (2014.722651ms)
+ℹ {"width":320,"before":660,"afterLatestReturn":2956,"firstJump":12988}
+✔ reading chapters: imported unsaved proof, keyboard jumps and parked editor at 1280 (2270.81438ms)
+ℹ {"width":1280,"before":660,"afterLatestReturn":1317,"firstJump":5514}
+✔ reading chapters: reader list/back/forward and same-named target identity at 1280 (2092.143266ms)
+ℹ {"width":1280,"before":660,"afterLatestReturn":1528,"firstJump":5725}
+✔ reading chapters: no stale outline in short, empty, and over-budget source-only proofs (3454.724179ms)
+✔ reading chapters: tiny source boundaries and last heading under a wrapped toolbar (2359.413486ms)
+✔ reading chapters: keyboard browsing a near-bottom index does not overwrite its opening position (2287.054908ms)
+ℹ {"y":0,"browsingY":78,"returnY":0}
+✔ reading chapters: dense document pages bounded, search and jump to final ordinal (4134.389193ms)
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (1543.962194ms)
+✖ search context: scoped literal excerpts, replacement, return and clear at 1280px (1132.774602ms)
+✖ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (4323.079683ms)
+✖ search traffic guard: private search works without new requests while default wallpaper is still pending (1344.448904ms)
+✖ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (1653.360648ms)
+✖ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (1088.614486ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (1176.13964ms)
+✖ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (1633.943961ms)
+✖ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (1554.613651ms)
+✖ topic filter: actual file entry, private deletion and retained history criteria (924.071783ms)
+✖ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (555.414646ms)
+✖ topic filter: same HTTP origin and independent tab changing the private vocabulary (489.338585ms)
+✖ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (826.168585ms)
+✖ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1291.935396ms)
+✖ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (1122.91385ms)
+✖ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (1289.072005ms)
+✖ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1060.849515ms)
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (843.808411ms)
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (1112.064455ms)
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (1613.785647ms)
+✖ read later: malformed protects stored bytes; public article remains readable (1177.128694ms)
+✖ read later: wrong shape protects stored bytes; public article remains readable (890.205094ms)
+✖ read later: read blocked protects stored bytes; public article remains readable (890.925721ms)
+✖ read later: quota protects stored bytes; public article remains readable (978.024948ms)
+✖ read later: no lock protects stored bytes; public article remains readable (808.057819ms)
+✖ read later: migration commit-or-abort; retained legacy bytes never resurrect after empty shelf (1476.296179ms)
+✖ read later: authoritative IDB inaccessible never writes fallback, including recovery of return focus (632.373641ms)
+✖ read later: future/invalid IDB bytes are read-only rather than importing a valid old shelf (1369.606975ms)
+✖ read later: missed live notification rechecks on real navigation without rewriting any shelf bytes (1514.55771ms)
+✖ read later: a silently restored saved article regains its return focus after the authoritative read (666.717858ms)
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (618.641129ms)
+✔ article legacy: separate exact snapshots, cancel, only-add and chosen same-ID source as independent Markdown draft (3254.834244ms)
+ℹ {"currentRawSHA256":"177e86f114497cb05cb8bd806aee5ad705a77b35046268e6a647424130627076","legacyRawSHA256":"846e734e4130dee9323f9a053f0b7b60ac4f28e1519105db767816fe5f71deb3","portableCurrentSHA256":"35a784f4e422fc27357b1c813a95ad245c8534f91dfb5bd14bc9e7007b1a3fd9","portableLegacySHA256":"84f02947167c6081282df5a78a380792e659168dccb3172ca4e99b6a1dcadf7a","preservedConflictRevision":3,"independentRevision":1}
+✔ article legacy: invalid JSON including lone surrogate preserves raw code units; canonical corruption does not adopt valid legacy (1104.419683ms)
+✔ article legacy: identical, formatting-only and inaccessible legacy stay distinct; never show stale old text in catalogue (1071.924258ms)
+✔ article legacy: delayed notification cannot silently download the wrong old revision (947.91135ms)
+✔ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (20548.81535ms)
+ℹ {"coldProfile":true,"initialCanonicalBytes":263,"initialLegacyBytes":3133786,"currentSHA256":"8651aeeff2b2fc76fc17ef70b00cfbed7d395db0332240e1980fb494e8fb9a83","legacySHA256":"fbb236f2f85a629ff5c9f5aef5d9bf5f74d21924c93c5202588fd6ebe1ea0982","backupSHA256":"314f2634bdd9f51205ed71bb6cf35d0c82a8cd3f79a76ad84a874786d714ba57","initialUsage":3602,"quotaBytes":1,"nativeTransactions":[{"event":"abort","error":"QuotaExceededError"}],"afterRetryRows":2}
+✔ article legacy: genuine pre-transaction tab writes after retirement alongside true current authoring; recover both without merging (15444.568167ms)
+ℹ {"pretransaction":"ad9e878","common":"pub-061e3aa2-10a4-4178-ae05-d9744b3dee40","currentOriginalRevision":2,"oldOriginalRevision":2,"currentRows":2,"oldRows":2,"afterRecovery":3,"rawCurrentSHA256":"dc09bdfb31a2c3a11e41e64199b1f0606e1171ee064cfed8f1dde2e4841fe094","rawLegacySHA256":"8ca555446a2f70079df9496a2fe6ba8aaa4df37e9aefeb9ce0e3d1368f44e4c9"}
+✔ chapter citations: actual public UI, cold entry, refresh and per-visit progress at 320 (18290.529145ms)
+ℹ {"width":320,"entry":{"gap":7.6,"y":9577},"reload":{"gap":7.6,"y":9577},"readY":9815,"yA":9917,"yB":14289}
+✔ chapter citations: actual public UI, cold entry, refresh and per-visit progress at 1280 (17943.674202ms)
+ℹ {"width":1280,"entry":{"gap":7.3,"y":3921},"reload":{"gap":7.3,"y":3921},"readY":4159,"yA":4261,"yB":5806}
+✔ chapter citations: published point-dg card to second chapter without a catalogue fixture (1760.098386ms)
+✔ chapter citations: same-name insert, reorder, edit, delete and identical-pair ambiguity (13641.507198ms)
+✔ chapter citations: denied, unavailable or unconfirmed copies give an operative manual selection (11068.902347ms)
+✔ chapter citations: overlapping native attempts cannot confirm the wrong manual field (3113.283379ms)
+✔ chapter citations: section URLs never resolve private notebook records or expose draft-only text (4189.213461ms)
+✔ chapter citations: malformed or missing section stays on the public article, even in source fallback (8602.639505ms)
+✔ chapter citations: MathML and literal-TeX readers resolve the same real Markdown heading/source (4245.34196ms)
+✔ chapter citations: nested distribution retains public path only, without current query or credentials (2958.606945ms)
+✔ chapter citations: file preview offers only a portable fragment, never its local path (1418.574591ms)
+✔ code copy: exact per-block public reader payload, layout and selection at 320 (4125.019791ms)
+ℹ {"width":320,"blocks":7,"UTF8":[36,36,13,18,12346,0,30],"tabs":5}
+✔ code copy: exact per-block public reader payload, layout and selection at 1280 (3423.999432ms)
+ℹ {"width":1280,"blocks":7,"UTF8":[36,36,13,18,12346,0,30],"tabs":5}
+✔ code copy: shipped LoRA Python example from catalogue without article injection (1454.189252ms)
+✔ code copy: missing, denied, thrown or unconfirmed write leaves exact selected manual field (2536.209294ms)
+✔ code copy: later block, later route and late rejection never confirm or refocus the wrong block (3034.689292ms)
+✔ code copy: chapter and code share one outstanding writer in both directions (2610.043616ms)
+✔ code copy: no public action on private readers, source fallback, inline code or proofs (1162.157043ms)
+✔ reference preflight: import to locate, edit, recheck and native exports 320 (4601.277371ms)
+✔ reference preflight: import to locate, edit, recheck and native exports 1280 (4337.138832ms)
+✔ reference preflight: optional checker asset unavailable cannot disable existing exports or editor (1967.153637ms)
+✔ reference preflight: parser boundaries, numeric hosts, unknown schemes and escaped labels (1722.669439ms)
+✔ reference preflight: fail closed on complexity and encoding; stale positions cannot write or focus (1960.802464ms)
+ℹ tests 256
+ℹ suites 0
+ℹ pass 226
+ℹ fail 30
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 699570.084256
+
+✖ failing tests:
+
+test at tests/search-context.browser-cases.cjs:65:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (1543.962194ms)
+  AssertionError [ERR_ASSERTION]: unexpected startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:53:12)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:68:98)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/search-context.browser-cases.cjs:65:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 1280px (1132.774602ms)
+  AssertionError [ERR_ASSERTION]: unexpected startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:53:12)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:68:98)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/search-context.browser-cases.cjs:122:2
+✖ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (4323.079683ms)
+  AssertionError [ERR_ASSERTION]: unexpected startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:53:12)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:125:40)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/search-context.browser-cases.cjs:149:2
+✖ search traffic guard: private search works without new requests while default wallpaper is still pending (1344.448904ms)
+  AssertionError [ERR_ASSERTION]: unexpected startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:53:12)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:162:3)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/search-context.browser-cases.cjs:164:2
+✖ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (1653.360648ms)
+  AssertionError [ERR_ASSERTION]: unexpected startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:53:12)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:172:3)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/search-context.browser-cases.cjs:176:36
+✖ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (1088.614486ms)
+  AssertionError [ERR_ASSERTION]: unexpected startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:53:12)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/search-context.browser-cases.cjs:181:47)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/topic-filter.browser-cases.cjs:102:32
+✖ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (1633.943961ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:80:12)
+      at async setup (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:86:73)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:103:24)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/topic-filter.browser-cases.cjs:102:32
+✖ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (1554.613651ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:80:12)
+      at async setup (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:86:73)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:103:24)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/topic-filter.browser-cases.cjs:195:2
+✖ topic filter: actual file entry, private deletion and retained history criteria (924.071783ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: file://<FROZEN_CHECKOUT>/dist/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:80:12)
+      at async setup (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:86:73)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:196:24)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/topic-filter.browser-cases.cjs:207:37
+✖ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (555.414646ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: file://<FROZEN_CHECKOUT>/dist/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:80:12)
+      at async setup (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:86:73)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:208:40)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/topic-filter.browser-cases.cjs:207:37
+✖ topic filter: same HTTP origin and independent tab changing the private vocabulary (489.338585ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at ready (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:80:12)
+      at async setup (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:86:73)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/topic-filter.browser-cases.cjs:208:40)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:143:32
+✖ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (826.168585ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:144:38)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:143:32
+✖ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1291.935396ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:144:38)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:181:32
+✖ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (1122.91385ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:183:94)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:181:32
+✖ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (1289.072005ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:183:94)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:191:2
+✖ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1060.849515ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:192:111)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:199:41
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (843.808411ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:200:30)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:199:41
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (1112.064455ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:200:30)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:199:41
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (1613.785647ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:200:30)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:335:81
+✖ read later: malformed protects stored bytes; public article remains readable (1177.128694ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:337:38)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:335:81
+✖ read later: wrong shape protects stored bytes; public article remains readable (890.205094ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:337:38)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:335:81
+✖ read later: read blocked protects stored bytes; public article remains readable (890.925721ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:337:38)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:335:81
+✖ read later: quota protects stored bytes; public article remains readable (978.024948ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:337:38)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:335:81
+✖ read later: no lock protects stored bytes; public article remains readable (808.057819ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:337:38)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:358:2
+✖ read later: migration commit-or-abort; retained legacy bytes never resurrect after empty shelf (1476.296179ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:359:88)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:390:2
+✖ read later: authoritative IDB inaccessible never writes fallback, including recovery of return focus (632.373641ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:391:82)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:409:2
+✖ read later: future/invalid IDB bytes are read-only rather than importing a valid old shelf (1369.606975ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:410:88)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:426:2
+✖ read later: missed live notification rechecks on real navigation without rewriting any shelf bytes (1514.55771ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:427:54)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:445:2
+✖ read later: a silently restored saved article regains its return focus after the authoritative read (666.717858ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: http://127.0.0.1:33269/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:446:54)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/read-later.browser-cases.cjs:461:2
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (618.641129ms)
+  AssertionError [ERR_ASSERTION]: unknown startup request: file://<FROZEN_CHECKOUT>/dist/article-reference-check.js
+  + actual - expected
+
+  + undefined
+  - 'script'
+
+      at load (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:124:12)
+      at async Object.open (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:138:57)
+      at async TestContext.<anonymous> (<FROZEN_CHECKOUT>/tests/read-later.browser-cases.cjs:462:52)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'script',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

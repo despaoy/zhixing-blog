@@ -1,0 +1,10 @@
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (3234.32065ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (1599.48809ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5721.523485
