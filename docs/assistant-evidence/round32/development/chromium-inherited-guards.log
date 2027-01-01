@@ -1,0 +1,31 @@
+✔ reading type: character, TOC return, overflow and controls at 320 light (28499.17509ms)
+ℹ {"width":320,"dark":false,"before":{"gap":9.53125,"y":8471,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"large":{"gap":59.453125,"y":17814,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"returned":{"gap":59.453125,"y":17814,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"closed":{"gap":9.53125,"y":8471,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"requests":0,"appearanceStoreAccess":0}
+✔ reading type: character, TOC return, overflow and controls at 320 dark (30091.541055ms)
+ℹ {"width":320,"dark":true,"before":{"gap":9.53125,"y":8471,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"large":{"gap":59.453125,"y":17814,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"returned":{"gap":59.453125,"y":17814,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"closed":{"gap":9.53125,"y":8471,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"requests":0,"appearanceStoreAccess":0}
+✔ reading type: character, TOC return, overflow and controls at 1280 light (19646.716249ms)
+ℹ {"width":1280,"dark":false,"before":{"gap":9.984375,"y":3574,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"large":{"gap":59.796875,"y":7019,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"returned":{"gap":59.796875,"y":7019,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"closed":{"gap":9.984375,"y":3574,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"requests":0,"appearanceStoreAccess":0}
+✔ reading type: character, TOC return, overflow and controls at 1280 dark (12177.88919ms)
+ℹ {"width":1280,"dark":true,"before":{"gap":9.984375,"y":3574,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"large":{"gap":59.796875,"y":7019,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"returned":{"gap":59.796875,"y":7019,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"closed":{"gap":9.984375,"y":3574,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"requests":0,"appearanceStoreAccess":0}
+✔ reading type: full-source fallback, first/last view and route isolation (14694.694348ms)
+✔ reading type: first visible paragraph and sticky keyboard copy target (23346.535827ms)
+ℹ {"before":682.609375,"after":682.734375,"keyboardHit":true}
+✔ reading excerpt: private review, save/reopen and original position 320 false (18250.356754ms)
+ℹ {"width":320,"quiet":false,"before":23.65625,"after":23.65625,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 320 true (15109.873109ms)
+ℹ {"width":320,"quiet":true,"before":24.03125,"after":24.03125,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 1280 false (18098.21311ms)
+ℹ {"width":1280,"quiet":false,"before":23.5,"after":23.5,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 1280 true (17440.739849ms)
+ℹ {"width":1280,"quiet":true,"before":23.375,"after":23.375,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: literal Markdown, native math/code, cancellation and out-of-body selection (16415.052533ms)
+✔ reading excerpt: parked forward note protected; duplicate gesture and quote-only save (21402.873988ms)
+✔ reading excerpt: revisit parked extraction with font changes; earlier unrelated editor survives (7624.977923ms)
+✔ reading excerpt: single-page rescue file and confirmation; canonical local backup preserves versioned field (8492.898086ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255682.305133

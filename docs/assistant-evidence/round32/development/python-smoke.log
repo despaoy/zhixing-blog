@@ -1,0 +1,40 @@
+test_accessible_dialog_and_narrow_layout (__main__.BlogSmoke.test_accessible_dialog_and_narrow_layout) ... ok
+test_corrupt_notes_preserved_after_save_attempt (__main__.BlogSmoke.test_corrupt_notes_preserved_after_save_attempt) ... ok
+test_initial_image_requests_and_wallpaper_focus (__main__.BlogSmoke.test_initial_image_requests_and_wallpaper_focus) ... ok
+test_malformed_hash_and_prototype_names (__main__.BlogSmoke.test_malformed_hash_and_prototype_names) ...
+  test_malformed_hash_and_prototype_names (__main__.BlogSmoke.test_malformed_hash_and_prototype_names) (fragment='#%') ... ERROR
+test_two_tabs_preserve_independent_notes (__main__.BlogSmoke.test_two_tabs_preserve_independent_notes) ... ok
+test_wallpaper_upload_reload_and_remove (__main__.BlogSmoke.test_wallpaper_upload_reload_and_remove) ... ok
+
+======================================================================
+ERROR: test_malformed_hash_and_prototype_names (__main__.BlogSmoke.test_malformed_hash_and_prototype_names) (fragment='#%')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/browser_smoke.py", line 97, in test_malformed_hash_and_prototype_names
+    self.open(fragment)
+  File "tests/browser_smoke.py", line 46, in open
+    self.page.goto(self.url + fragment)
+  File "<python-site-packages>/playwright/sync_api/_generated.py", line 9875, in goto
+    self._sync(
+  File "<python-site-packages>/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "<python-site-packages>/playwright/_impl/_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-site-packages>/playwright/_impl/_frame.py", line 156, in goto
+    await self._channel.send(
+  File "<python-site-packages>/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-site-packages>/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+Call log:
+  - navigating to "http://127.0.0.1:45089/#%", waiting until "load"
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 100.379s
+
+FAILED (errors=1)

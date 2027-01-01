@@ -1,0 +1,8 @@
+{"mutation": "consent-forced-on", "test": "byte-exact fenced", "oracle": "doesNotMatch", "killed": true}
+{"mutation": "emits-internal-key", "test": "byte-exact fenced", "oracle": "doesNotMatch", "killed": true}
+{"mutation": "constant-fence", "test": "byte-exact fenced", "oracle": "strictEqual", "killed": true}
+{"mutation": "misses-remaining-pages", "test": "complete source across pages, real bytes, optional thoughts, keyboard 320", "oracle": "match", "killed": true}
+{"mutation": "ignores-authority-on-confirm", "test": "silent authoritative other-page-quote", "oracle": "重新核对", "killed": true}
+{"mutation": "ignores-identity", "test": "silent authoritative same-count-new-id", "oracle": "重新核对", "killed": true}
+{"mutation": "scope-by-title", "test": "complete source across pages, real bytes, optional thoughts, keyboard 320", "oracle": "共 15 条摘录", "killed": true}
+Detected 7/7 negative controls.

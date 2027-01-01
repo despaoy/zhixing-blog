@@ -1,0 +1,58 @@
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (6847.304015ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (5117.173189ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (3483.81855ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":52,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (1019.513889ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (1405.451059ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (1290.697159ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (1528.15392ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3533.453492ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (4046.220421ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (2102.033315ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (3184.147844ms)
+ℹ {"entry":"file","scope":"shared-commit-notification","nativeEvents":1,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (9449.932052ms)
+ℹ {"entry":"http","scope":"shared-commit-notification","nativeEvents":1,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (5550.854738ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (5400.542341ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (2714.073104ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (2111.776428ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (2610.500376ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (5183.723932ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; p first with stale localStorage cache model (7022.711352ms)
+ℹ {"first":"p","firstStageStaleLegacyReads":[[null],[]],"transactionReads":[[{"key":"ids","previous":null}],[{"key":"ids","previous":["z21-a"]}]],"commits":[[["shelf","ids",["z21-a"]]],[["shelf","ids",["z21-a","z21-b"]]]]}
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus; q first with stale localStorage cache model (7893.057863ms)
+ℹ {"first":"q","firstStageStaleLegacyReads":[[],[null]],"transactionReads":[[{"key":"ids","previous":["z21-b"]}],[{"key":"ids","previous":null}]],"commits":[[["shelf","ids",["z21-b","z21-a"]]],[["shelf","ids",["z21-b"]]]]}
+✔ read later: malformed protects stored bytes; public article remains readable (2214.558704ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (2289.615362ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (1976.9338ms)
+✔ read later: quota protects stored bytes; public article remains readable (1265.108385ms)
+✔ read later: no lock protects stored bytes; public article remains readable (2229.702998ms)
+✔ read later: migration commit-or-abort; retained legacy bytes never resurrect after empty shelf (4371.809307ms)
+✔ read later: authoritative IDB inaccessible never writes fallback, including recovery of return focus (2203.878427ms)
+✔ read later: future/invalid IDB bytes are read-only rather than importing a valid old shelf (2062.82529ms)
+✔ read later: missed live notification rechecks on real navigation without rewriting any shelf bytes (4416.422048ms)
+✔ read later: a silently restored saved article regains its return focus after the authoritative read (4950.167835ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (4698.21477ms)
+ℹ {"entry":"file","localStorageScope":"retained","indexedDBScope":"restored-record","sameDocumentSaveReadRemove":true}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light (7968.9681ms)
+ℹ {"width":320,"theme":"light","before":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark (5060.304278ms)
+ℹ {"width":320,"theme":"dark","before":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 light (7921.710258ms)
+ℹ {"width":1280,"theme":"light","before":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 dark (6563.261522ms)
+ℹ {"width":1280,"theme":"dark","before":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1613,"x":280.359375,"top":102.8125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: headingless and route teardown (2899.672832ms)
+✔ reading appearance: source fallback and route teardown (4447.54786ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151022.058715

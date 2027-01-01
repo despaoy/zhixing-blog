@@ -1,0 +1,53 @@
+Owner  ce269fdf85e3f4bf18602c8d7c4357d3bca1381d tree 46d56bb0e86036e4c8ad3c6d890ae2afe0493a8e, retained documentation only.
+Product 51c4ff5b1b506640f8f96fd809e016a08eea825c; registration 0971696ab45353008ed5ea371b89f89da262844a
+Root exact immutable source archive from a0e0a59; subsequent rebase is owner feedback only. Production and tests exact byte identity:
+README.md: OK
+dist/app.js: OK
+dist/excerpt-export.js: OK
+dist/index.html: OK
+dist/note-render.css: OK
+tests/app.test.browser.cjs: OK
+tests/excerpt-export.browser-cases.cjs: OK
+tests/excerpt-export.test.cjs: OK
+.github/workflows/checks.yml: OK
+tests/read-later.browser-cases.cjs: OK
+tests/reading-appearance.browser-cases.cjs: OK
+tests/search-context.browser-cases.cjs: OK
+tests/topic-filter.browser-cases.cjs: OK
+Full browser root run not started on first attempt because Python smoke exited1 (page.goto root load timeout, shared environment). This is not a full local pass. Developer first smoke failed on a different navigation timeout; no thresholds changed. Exact remote CI and low-load rerun are pending.
+Independent SHA256 manifest:
+README.md: OK
+audit.cjs: OK
+baseline.json: OK
+final.json: OK
+negative.json: OK
+consent-320.png: OK
+static-registration.cjs: OK
+static-registration.json: OK
+static-registration.md: OK
+Development SHA256 manifest:
+./README.md: OK
+./behavior-freeze.sha256: OK
+./boot-inventory.cjs: OK
+./boot-inventory.log: OK
+./capture-scope.cjs: OK
+./capture.log: OK
+./chromium-boot-guards.log: OK
+./chromium-inherited-guards.log: OK
+./chromium-targeted.log: OK
+./confirm-1280.png: OK
+./confirm-320.png: OK
+./freeze.sha256: OK
+./mutations.log: OK
+./mutations.py: OK
+./node-test.log: OK
+./parent-probe.cjs: OK
+./parent-probe.log: OK
+./python-smoke.log: OK
+./registered-boot.sha256: OK
+./size-probe.cjs: OK
+./size-probe.log: OK
+
+Non-semantic trailing whitespace normalized only for Git diff hygiene:
+development/python-smoke.log: 1f335076c5e90e67f9e23190f53702ab2363df30dc1dc5e9cc623123102a6287 -> f69937a6935bc2e025f63ad2e026f2a02c3de63f2e162cf174cb361156243712; manifest d1953fb5bb5bc5f563798e7631d5d9e1b8b7abe4b8aa9643eec18d619b52f53c -> 51d2e8b92ca7974d1376a79368ee0c247462dcb6d44f8a0274c5c7ce48600695
+independent/audit.cjs: 7858826dd0f7f5338d6ef938d30c9d1b640f331a2b6e796ab3bb7b47876dc9a1 -> f6660ee9e43fce8fa45874c881d9103f4e71fe223b9443865068221c7c40b84d; manifest 75579b8b4511716c2fda4c1eae54e5e3e2e02f36d025bb99ede6f590a6594aca -> 0c67d0f8b587f283d46aad571405a3b2c8b99fc50d1f59fd5c74127084ff734d

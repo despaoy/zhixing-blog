@@ -1,0 +1,72 @@
+{
+  "againstProductCommit": "c46b854c7306fae8c1fa20a674098dcf7b11ca2b",
+  "frozenProducts": {
+    "dist/app.js": "cb6c835de6cf48758ae3221ac7d4e4b8d20442088782c5c4bf739eb8b3f416a1",
+    "dist/article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "dist/article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "dist/article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "dist/article-studio.js": "7fc2488f66b7f6a74a5c8d9d156e73203d22777de477ec73accab625d20f75fb",
+    "dist/draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "dist/excerpt-export.js": "649c0c96d780f7edc57b961b495773da5cc3013f8d249a849ee81df32fb304fb",
+    "dist/index.html": "61528cb2c3c1adae752051911ff0e247b3b34b545553a3088ae1cde8bdb2b731",
+    "dist/manga.css": "83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed",
+    "dist/note-render.css": "bb26375b0708a35136971783c7c9440dda85a05c9382f38c9f6072bac023b968",
+    "dist/note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "dist/reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1",
+    "dist/vendor/README.md": "8b90cebd10487d11694b561b19967c41092af0f4c78f0b9542a7e498725c3f21",
+    "dist/vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+    "dist/vendor/licenses/entities.txt": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "dist/vendor/licenses/katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "dist/vendor/licenses/linkify-it.txt": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+    "dist/vendor/licenses/markdown-it.txt": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "dist/vendor/licenses/mdurl.txt": "6b6a356c4337e2446841f30f3cdf7e7023af8c5260b5e347c0f987b9f6aa2644",
+    "dist/vendor/licenses/prismjs.txt": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+    "dist/vendor/licenses/punycode.js.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "dist/vendor/licenses/uc.micro.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "dist/vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+    "dist/vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f",
+    "dist/wall.js": "18c0748525326d51064e29155b433955111a680addbb9887192b308d72731fc4",
+    "dist/wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+    "dist/wallpapers/night.webp": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "dist/wallpapers/sakura.webp": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16",
+    "dist/wallpapers/summer.webp": "7d08ad4c90671f71cc477f711647c206c01421a813aca3a056993dabbf35308f"
+  },
+  "adjustedTests": {
+    "tests/read-later.browser-cases.cjs": {
+      "exactlyOneAddedStringLiteral": "'excerpt-export',",
+      "sha256": "549879d3e77891590333f3ecc3621c59f62526cb36bc4e39701c1a4bfe2e368d",
+      "allOtherBytesAndOriginalAssertionsUnchanged": true
+    },
+    "tests/reading-appearance.browser-cases.cjs": {
+      "exactlyOneAddedStringLiteral": "'excerpt-export',",
+      "sha256": "bd8de46bf10fb18f801871b1f6faabc2c22a8f0619d42600d6e56140cdbe1ea7",
+      "allOtherBytesAndOriginalAssertionsUnchanged": true
+    },
+    "tests/search-context.browser-cases.cjs": {
+      "exactlyOneAddedStringLiteral": "'excerpt-export',",
+      "sha256": "9a50580f022de1d842c2be463e2a835ccc7febe5eed84799b7892e5d64d10b02",
+      "allOtherBytesAndOriginalAssertionsUnchanged": true
+    },
+    "tests/topic-filter.browser-cases.cjs": {
+      "exactlyOneAddedStringLiteral": "'excerpt-export',",
+      "sha256": "a82f3346e5c95d82ea5e158a4bd4b6942b63c47bb69ab05ba7e599018a328f10",
+      "allOtherBytesAndOriginalAssertionsUnchanged": true
+    }
+  },
+  "docs": {
+    "readmeOnlyAddedScriptDescriptionAndSyntaxCheck": true,
+    "sha256": "ef8f413f80e8285f56821986f0fa43d5b80219046b0cb1a87b4ec9289af5cd35"
+  },
+  "workflow": {
+    "sha256": "9bc5e922b7802b4e89cdaffb3c6a17d148cd83785e190a58b6b6aeb1f79d009a",
+    "onlyAddedSyntaxCheck": true
+  },
+  "sameHistoricalUpgradePin": true,
+  "newStaticLoad": {
+    "src": "excerpt-export.js",
+    "additionalStaticScriptRequestsPerFullDocument": 1,
+    "otherIndexBytesUnchanged": true
+  },
+  "syntaxCheckPassed": true,
+  "ok": true
+}

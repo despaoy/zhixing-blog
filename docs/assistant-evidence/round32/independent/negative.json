@@ -1,0 +1,54 @@
+{
+  "browser": "151.0.7922.34",
+  "unmutatedProductSha256": {
+    "app.js": "cb6c835de6cf48758ae3221ac7d4e4b8d20442088782c5c4bf739eb8b3f416a1",
+    "excerpt-export.js": "649c0c96d780f7edc57b961b495773da5cc3013f8d249a849ee81df32fb304fb",
+    "index.html": "61528cb2c3c1adae752051911ff0e247b3b34b545553a3088ae1cde8bdb2b731",
+    "note-render.css": "bb26375b0708a35136971783c7c9440dda85a05c9382f38c9f6072bac023b968"
+  },
+  "cases": [
+    {
+      "mutation": "mixed",
+      "detected": true,
+      "specificDetection": "missing, extra or partial fenced fields\n\n57 !== 55\n",
+      "servedMutatedScripts": 1
+    },
+    {
+      "mutation": "page",
+      "detected": true,
+      "specificDetection": "missing, extra or partial fenced fields\n\n25 !== 55\n",
+      "servedMutatedScripts": 1
+    },
+    {
+      "mutation": "optin",
+      "detected": true,
+      "specificDetection": "DEFAULT WAS NOT OFF\n\ntrue !== false\n",
+      "servedMutatedScripts": 1
+    },
+    {
+      "mutation": "implicit",
+      "detected": true,
+      "specificDetection": "missing, extra or partial fenced fields\n\n82 !== 55\n",
+      "servedMutatedScripts": 1
+    },
+    {
+      "mutation": "metadata",
+      "detected": true,
+      "specificDetection": "non-exportable internal/private metadata: article-opaque-591\n\n2 !== 1\n",
+      "servedMutatedScripts": 1
+    },
+    {
+      "mutation": "fence",
+      "detected": true,
+      "specificDetection": "field became Markdown link/image/HTML\n\n2 !== 0\n",
+      "servedMutatedScripts": 1
+    },
+    {
+      "mutation": "stale",
+      "detected": true,
+      "specificDetection": "The input did not match the regular expression /变化|重新核对/. Input:\n\n'已发起本地下载：知行札记-来源摘录.md。请在浏览器下载记录核对；原笔记未改动。'\n",
+      "servedMutatedScripts": 3
+    }
+  ],
+  "detected": 7
+}

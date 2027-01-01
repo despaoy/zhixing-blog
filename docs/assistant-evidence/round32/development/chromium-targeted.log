@@ -1,0 +1,36 @@
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (5382.022329ms)
+ℹ {"width":320,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (5628.046132ms)
+ℹ {"width":1280,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+✔ excerpt review: unavailable, forged, incomplete, future versions retain literal quotes without a target (2558.031942ms)
+✔ excerpt review: two real selection saves, JSON export, fresh-profile import and reload (5337.39968ms)
+✔ excerpt review: large group pages and long texts are available in full on deliberate expansion (4133.322338ms)
+✔ excerpt review: live authority changes group membership without broadening to a namesake (2502.199716ms)
+✔ excerpt export download: complete source across pages, real bytes, optional thoughts, keyboard 320 (2196.00527ms)
+ℹ {"width":320,"canonical":true,"whole":15,"visible":3,"plain":[106677,"f7319c84ca443e0b65ddba00215377118ee6a047a3567f426749fb0ceab7ba9d"],"annotated":[212572,"d77a61a2f121add44c51775c5a79a1f1d5acd585f542108be4e3457c789b6259"],"writes":0,"requests":0}
+✔ excerpt export download: complete source across pages, real bytes, optional thoughts, keyboard 1280 (3059.610496ms)
+ℹ {"width":1280,"canonical":false,"whole":15,"visible":3,"plain":[106677,"f7319c84ca443e0b65ddba00215377118ee6a047a3567f426749fb0ceab7ba9d"],"annotated":[212572,"d77a61a2f121add44c51775c5a79a1f1d5acd585f542108be4e3457c789b6259"],"writes":0,"requests":0}
+✔ excerpt export confirmation: silent authoritative add (2562.018685ms)
+✔ excerpt export confirmation: silent authoritative delete (2372.342424ms)
+✔ excerpt export confirmation: silent authoritative other-page-quote (2741.069487ms)
+✔ excerpt export confirmation: silent authoritative capture-title (2046.340353ms)
+✔ excerpt export confirmation: silent authoritative same-count-new-id (2327.256998ms)
+✔ excerpt export confirmation: silent authoritative thought-even-when-off (2020.667061ms)
+✔ excerpt export confirmation: silent authoritative move-to-namesake (1989.556283ms)
+✔ excerpt export confirmation: silent authoritative unrelated (2177.376881ms)
+✔ excerpt export confirmation: read failure does not export stale canonical, readable legacy, or mutate either (2737.198157ms)
+✔ excerpt export confirmation: Unicode errors on selected data and object URL failure are read-only; unchecked private text not encoded (2964.701143ms)
+✔ excerpt export confirmation: queued real IDB read abandoned on cancel (2405.38294ms)
+✔ excerpt export confirmation: queued real IDB read abandoned on switch (2030.080581ms)
+✔ excerpt export confirmation: queued real IDB read abandoned on collapse (2005.356972ms)
+✔ excerpt export confirmation: queued real IDB read abandoned on leave (3133.41344ms)
+✔ excerpt export confirmation: queued real IDB read abandoned on pagehide (2018.754011ms)
+✔ excerpt export confirmation: notified same-source change closes old opt-in; missing/future records stay separate and unverified (2994.185092ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71789.455875

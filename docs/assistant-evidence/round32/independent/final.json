@@ -1,0 +1,220 @@
+{
+  "mode": "final",
+  "mutation": "",
+  "checks": [
+    {
+      "name": "default and opt-in exact Markdown bytes + approved public surfaces (320)",
+      "ok": true,
+      "w": 320,
+      "scope": "范围：同题读书笔记；仅此来源，全部 27 条摘录，包含所有分页。",
+      "off": {
+        "bytes": 92480,
+        "sha256": "68cf7311d3586ab65a34856cbb13d25b2eb14e309ac08a31eee1c5657b74797b",
+        "quotedFields": 55,
+        "headings": 27,
+        "interpretedLinksImagesHtml": 0
+      },
+      "on": {
+        "bytes": 94011,
+        "sha256": "9d1407fba8810916d25529453cc36b8fcbdf8c89ca03b7a644d1999dfae514ec",
+        "quotedFields": 82,
+        "headings": 27,
+        "interpretedLinksImagesHtml": 0
+      },
+      "overflow": 0,
+      "extraNetworkRequests": 0,
+      "storageChanges": 0,
+      "publicRoutesChecked": 5
+    },
+    {
+      "name": "default and opt-in exact Markdown bytes + approved public surfaces (1280)",
+      "ok": true,
+      "w": 1280,
+      "scope": "范围：同题读书笔记；仅此来源，全部 27 条摘录，包含所有分页。",
+      "off": {
+        "bytes": 92480,
+        "sha256": "68cf7311d3586ab65a34856cbb13d25b2eb14e309ac08a31eee1c5657b74797b",
+        "quotedFields": 55,
+        "headings": 27,
+        "interpretedLinksImagesHtml": 0
+      },
+      "on": {
+        "bytes": 94011,
+        "sha256": "9d1407fba8810916d25529453cc36b8fcbdf8c89ca03b7a644d1999dfae514ec",
+        "quotedFields": 82,
+        "headings": 27,
+        "interpretedLinksImagesHtml": 0
+      },
+      "overflow": 0,
+      "extraNetworkRequests": 0,
+      "storageChanges": 0,
+      "publicRoutesChecked": 5
+    },
+    {
+      "name": "public/private metadata after real JSON restore and reload",
+      "ok": true,
+      "fromJson": true,
+      "cases": [
+        {
+          "provenance": "known",
+          "bytes": 459,
+          "sha256": "74362f4171023322c865155c1555d387c45ca13fd00405ca94e880318a2cdbc0",
+          "quotedFields": 3,
+          "headings": 1,
+          "interpretedLinksImagesHtml": 0
+        },
+        {
+          "provenance": "known",
+          "bytes": 209,
+          "sha256": "eac3560d05956a3dcfd269f3b1bf5f074e798566270576782d8b309b3819b812",
+          "quotedFields": 3,
+          "headings": 1,
+          "interpretedLinksImagesHtml": 0
+        },
+        {
+          "provenance": "unverified",
+          "bytes": 218,
+          "sha256": "aae9704ee9bacbad66d120db29a429a7c6836c55170eb3eb88c9613a2b403d60",
+          "quotedFields": 2,
+          "headings": 1,
+          "interpretedLinksImagesHtml": 0
+        },
+        {
+          "provenance": "unverified",
+          "bytes": 224,
+          "sha256": "d013d10a8e2a8020fe6060655a3aa78dfdecdb9ffd92a415adba2c0d3085e207",
+          "quotedFields": 2,
+          "headings": 1,
+          "interpretedLinksImagesHtml": 0
+        },
+        {
+          "provenance": "unverified",
+          "bytes": 223,
+          "sha256": "431fc0db9e2223670aef6f6716ab1c108034f7b2f6845526d67964ee356b8655",
+          "quotedFields": 2,
+          "headings": 1,
+          "interpretedLinksImagesHtml": 0
+        }
+      ]
+    },
+    {
+      "name": "real two-tab save refreshes nonvisible last row",
+      "ok": true,
+      "revalidated": true,
+      "suppressedHints": false,
+      "repaired": {
+        "bytes": 94030,
+        "sha256": "eae6c297dd924aa98819619a8d67aa2860f7971fd14a095396baed829a76934e",
+        "quotedFields": 82,
+        "headings": 27,
+        "interpretedLinksImagesHtml": 0
+      }
+    },
+    {
+      "name": "fresh authority check catches silent nonvisible last row edit",
+      "ok": true,
+      "revalidated": true,
+      "suppressedHints": true,
+      "repaired": {
+        "bytes": 94030,
+        "sha256": "eae6c297dd924aa98819619a8d67aa2860f7971fd14a095396baed829a76934e",
+        "quotedFields": 82,
+        "headings": 27,
+        "interpretedLinksImagesHtml": 0
+      }
+    },
+    {
+      "name": "native selection/save, change source, delete last item",
+      "ok": true,
+      "nativeCrossTabSelectionSaves": 1,
+      "targetGroupAfterSave": 2,
+      "manualSwitchReset": true,
+      "deletedLastMember": true,
+      "namesakeFallback": false,
+      "single": {
+        "bytes": 209,
+        "sha256": "eac3560d05956a3dcfd269f3b1bf5f074e798566270576782d8b309b3819b812",
+        "quotedFields": 3,
+        "headings": 1,
+        "interpretedLinksImagesHtml": 0
+      }
+    },
+    {
+      "name": "unrelated ordinary note does not broaden or poison export",
+      "ok": true,
+      "unrelatedCommitDidNotChangeSelectedRange": true,
+      "bytes": 512,
+      "sha256": "55c6e738bcf1b91422450e9d3ecbd243db72eb7a42ef2712f56aed625ab3359f",
+      "quotedFields": 4,
+      "headings": 1,
+      "interpretedLinksImagesHtml": 0
+    },
+    {
+      "name": "authority/Blob failure never falls back and retries",
+      "ok": true,
+      "readFailureTwice": true,
+      "blobUrlFailure": true,
+      "failedDispatchRevokedBlob": true,
+      "storageUnchanged": true,
+      "newConsentRequired": true,
+      "repaired": {
+        "bytes": 92480,
+        "sha256": "68cf7311d3586ab65a34856cbb13d25b2eb14e309ac08a31eee1c5657b74797b",
+        "quotedFields": 55,
+        "headings": 27,
+        "interpretedLinksImagesHtml": 0
+      }
+    },
+    {
+      "name": "invalid UTF-16 rejected without losing valid exports",
+      "ok": true,
+      "badThoughtExcluded": {
+        "bytes": 207,
+        "sha256": "b1a08269ff168eaf60345dafd9bc1f9b804d0d6edfa0dce056b8259cc2a89028",
+        "quotedFields": 3,
+        "headings": 1,
+        "interpretedLinksImagesHtml": 0
+      },
+      "badIncludedThoughtRejected": true,
+      "badQuoteRejected": true,
+      "storageUnchanged": true
+    },
+    {
+      "name": "canonical authority never replaced by old copy or unavailable read",
+      "ok": true,
+      "oldCopyUntouched": true,
+      "canonicalUntouched": true,
+      "canonicalUnavailableDidNotUseLegacy": true,
+      "downloadedOnlyCanonical": true
+    },
+    {
+      "name": "pending authority read cancelled/closed/navigated",
+      "ok": true,
+      "realIdbTransactionsHeld": 4,
+      "actions": [
+        "cancel",
+        "switch",
+        "close",
+        "route"
+      ],
+      "lateDownloads": 0
+    }
+  ],
+  "product": {
+    "app.js": "cb6c835de6cf48758ae3221ac7d4e4b8d20442088782c5c4bf739eb8b3f416a1",
+    "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "article-studio.js": "7fc2488f66b7f6a74a5c8d9d156e73203d22777de477ec73accab625d20f75fb",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "excerpt-export.js": "649c0c96d780f7edc57b961b495773da5cc3013f8d249a849ee81df32fb304fb",
+    "index.html": "61528cb2c3c1adae752051911ff0e247b3b34b545553a3088ae1cde8bdb2b731",
+    "note-render.css": "bb26375b0708a35136971783c7c9440dda85a05c9382f38c9f6072bac023b968",
+    "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1",
+    "wall.js": "18c0748525326d51064e29155b433955111a680addbb9887192b308d72731fc4"
+  },
+  "browser": "151.0.7922.34",
+  "mutationInjected": 0,
+  "ok": true
+}
