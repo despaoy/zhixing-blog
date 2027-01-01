@@ -1,0 +1,20 @@
+✔ reading excerpt: private review, save/reopen and original position 320 false (7865.726638ms)
+ℹ {"width":320,"quiet":false,"before":23.65625,"after":23.65625,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 320 true (6211.202912ms)
+ℹ {"width":320,"quiet":true,"before":24.03125,"after":24.03125,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 1280 false (9347.497392ms)
+ℹ {"width":1280,"quiet":false,"before":23.5,"after":23.5,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 1280 true (8702.758118ms)
+ℹ {"width":1280,"quiet":true,"before":23.375,"after":23.375,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: literal Markdown, native math/code, cancellation and out-of-body selection (7968.925667ms)
+✔ reading excerpt: parked forward note protected; duplicate gesture and quote-only save (10783.675199ms)
+✔ reading excerpt: revisit parked extraction with font changes; earlier unrelated editor survives (7823.166453ms)
+✔ reading excerpt: single-page rescue file and confirmation; canonical local backup preserves versioned field (5497.282171ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65408.387586

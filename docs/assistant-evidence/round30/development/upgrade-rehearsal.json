@@ -1,0 +1,26 @@
+{
+  "browser": "151.0.7922.34",
+  "fixture": "shipped point-dg; synthetic notebook",
+  "baselineApp": "4a36bbca98d040c8f25b9a067e22c155cd23563ffb50f1b3a0087f5607114112",
+  "candidateApp": "b84f3dbd7afc345434d886353d5d0d827b1f61a1644e07f1061b977bae5201c0",
+  "baseline": {
+    "availableControls": 0,
+    "createdNotes": 0,
+    "prefilledTitle": false,
+    "prefilledBody": false
+  },
+  "candidate": {
+    "usingNavigationAPI": false,
+    "caretMode": true,
+    "keyboardSelection": "域泛化的",
+    "saveReturned": true
+  },
+  "oldEdit": {
+    "noteCount": 1,
+    "sameId": true,
+    "sameExcerpt": true,
+    "newThought": true
+  },
+  "reopened": true,
+  "pageErrors": []
+}

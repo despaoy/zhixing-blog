@@ -1,0 +1,5 @@
+b84f3dbd7afc345434d886353d5d0d827b1f61a1644e07f1061b977bae5201c0  dist/app.js
+ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1  dist/reading-chapters.js
+543c0a9cc94e89f732b13bd981f8692d4f57533085f2ac3740734c909b5ee584  dist/note-render.css
+7491801975f4120adab3d3c1cdb8d58a2b0b4532dddf48d65f6881c6bdc19c1e  tests/reading-excerpts.browser-cases.cjs
+f9da105bb1d103ca03b92d098aed14a98278120bf70c8c45f45a230ae32e6ccf  tests/reading-appearance.browser-cases.cjs

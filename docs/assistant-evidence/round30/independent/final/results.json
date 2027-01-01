@@ -1,0 +1,280 @@
+{
+  "chromium": "151.0.7922.34",
+  "fixture": "synthetic loopback only",
+  "distSHA": {
+    "wall.js": "18c0748525326d51064e29155b433955111a680addbb9887192b308d72731fc4",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "index.html": "88d2abe234f273672284a7fb51cce04353909ed69d28718ed4c28b2cbb850e71",
+    "reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1",
+    "article-studio.js": "7fc2488f66b7f6a74a5c8d9d156e73203d22777de477ec73accab625d20f75fb",
+    "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "manga.css": "83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed",
+    "app.js": "b84f3dbd7afc345434d886353d5d0d827b1f61a1644e07f1061b977bae5201c0",
+    "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "note-render.css": "543c0a9cc94e89f732b13bd981f8692d4f57533085f2ac3740734c909b5ee584"
+  },
+  "results": {
+    "320-normal": {
+      "ok": true,
+      "details": {
+        "width": 320,
+        "quiet": false,
+        "atSelection": {
+          "y": 2795,
+          "quiet": false,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "afterSave": {
+          "y": 2795,
+          "quiet": false,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "noteCountAfterSave": 2,
+        "sameTitleSourceVerified": true,
+        "beforeSaveWrites": 0,
+        "transitionRequests": 0,
+        "clipboard": 0,
+        "reloaded": true
+      }
+    },
+    "320-focus": {
+      "ok": true,
+      "details": {
+        "width": 320,
+        "quiet": true,
+        "atSelection": {
+          "y": 2795,
+          "quiet": true,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "afterSave": {
+          "y": 2795,
+          "quiet": true,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "noteCountAfterSave": 2,
+        "sameTitleSourceVerified": true,
+        "beforeSaveWrites": 0,
+        "transitionRequests": 0,
+        "clipboard": 0,
+        "reloaded": true
+      }
+    },
+    "1280-normal": {
+      "ok": true,
+      "details": {
+        "width": 1280,
+        "quiet": false,
+        "atSelection": {
+          "y": 1569,
+          "quiet": false,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "afterSave": {
+          "y": 1569,
+          "quiet": false,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "noteCountAfterSave": 2,
+        "sameTitleSourceVerified": true,
+        "beforeSaveWrites": 0,
+        "transitionRequests": 0,
+        "clipboard": 0,
+        "reloaded": true
+      }
+    },
+    "1280-focus": {
+      "ok": true,
+      "details": {
+        "width": 1280,
+        "quiet": true,
+        "atSelection": {
+          "y": 1569,
+          "quiet": true,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "afterSave": {
+          "y": 1569,
+          "quiet": true,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "noteCountAfterSave": 2,
+        "sameTitleSourceVerified": true,
+        "beforeSaveWrites": 0,
+        "transitionRequests": 0,
+        "clipboard": 0,
+        "reloaded": true
+      }
+    },
+    "cancel-forward-keyboard": {
+      "ok": true,
+      "details": {
+        "nativeShiftArrowChars": "甲段：粒度",
+        "cancelWrites": 0,
+        "cancelForwardEmpty": true,
+        "position": 2890
+      }
+    },
+    "literal-math-code": {
+      "ok": true,
+      "details": [
+        {
+          "kind": "literal",
+          "selected": "[字面链接](https://example.invalid/never-clipped) **粗体标记** <观察> $a+b$",
+          "excerpt": "[字面链接](https://example.invalid/never-clipped) **粗体标记** <观察> $a+b$"
+        },
+        {
+          "kind": "codeB",
+          "selected": "\tvalue = \"Z908\"  ",
+          "excerpt": "\tvalue = \"Z908\"  "
+        },
+        {
+          "kind": "math",
+          "selected": "符号试读：\n𝑥\n17\n+\n𝑞\n，带下标。",
+          "excerpt": "符号试读：\n𝑥\n17\n+\n𝑞\n，带下标。"
+        },
+        {
+          "kind": "bothCode",
+          "selected": "\tvalue = \"Q007\"  \n\tvalue = \"Z908\"  ",
+          "excerpt": "\tvalue = \"Q007\"  \n\tvalue = \"Z908\"  "
+        }
+      ]
+    },
+    "cross-tab-stale": {
+      "ok": true,
+      "details": {
+        "noteCount": 3,
+        "independentSourceIds": [
+          "review-quote-a",
+          "review-quote-b"
+        ],
+        "oldNoteIntact": true,
+        "staleInputKept": true
+      }
+    },
+    "queued-cancel-double-save": {
+      "ok": true,
+      "details": {
+        "queuedCancelWrites": 0,
+        "nativeLockExercised": true,
+        "rapidSaveActivations": 2,
+        "newNotes": 1,
+        "emptyThoughtAllowed": true
+      }
+    },
+    "undo-redo-then-save": {
+      "ok": true,
+      "details": {
+        "source": {
+          "y": 6207,
+          "quiet": true,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "afterBack": {
+          "y": 6207,
+          "quiet": true,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "afterResumedSave": {
+          "y": 6207,
+          "quiet": true,
+          "w": 0,
+          "hash": "#post/review-quote-a",
+          "title": "同题 · 摘录与我的思考"
+        },
+        "size": "largest"
+      }
+    },
+    "dirty-existing-backward": {
+      "ok": true,
+      "details": {
+        "historyTraversals": 2,
+        "oldEditRestored": true,
+        "oldPersistedNoteIntact": true
+      }
+    },
+    "dirty-existing-forward": {
+      "ok": true,
+      "details": {
+        "outcome": "refused prune; Forward retrieved original",
+        "oldDraft": true,
+        "writes": 0
+      }
+    },
+    "scope-stale-selection": {
+      "ok": true,
+      "details": {
+        "headerWholePageCollapsed": "ignored",
+        "privateAndMissing": "no entry",
+        "scopeWrites": 0
+      }
+    },
+    "missing-source-same-title": {
+      "ok": true,
+      "details": {
+        "removedId": "review-quote-a",
+        "presentSameTitle": "review-quote-b",
+        "activeSourceLinks": 0,
+        "quoteThoughtPreserved": true
+      }
+    },
+    "edit-saved-literal": {
+      "ok": true,
+      "details": {
+        "literalOnReload": true,
+        "addedOnEdit": 0,
+        "sourceAndQuotePreserved": true,
+        "privateEdit": true
+      }
+    },
+    "malformed-authority": {
+      "ok": true,
+      "details": {
+        "rawUnmodified": true,
+        "quoteAndThoughtRetained": true,
+        "withheldSave": true
+      }
+    },
+    "single-page-no-locks": {
+      "ok": true,
+      "details": {
+        "maskedWebLocks": true,
+        "realIDB": true,
+        "declinedWrites": 0,
+        "confirmedNew": 1,
+        "samePosition": 2795
+      }
+    },
+    "full-source-fallback": {
+      "ok": true,
+      "details": {
+        "sourceUnits": 161200,
+        "sourceOnly": true,
+        "selected": "本第5717条：没有 Markdown 解释",
+        "cancelWrites": 0
+      }
+    }
+  }
+}

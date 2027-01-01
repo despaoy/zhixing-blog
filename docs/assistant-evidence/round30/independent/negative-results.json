@@ -1,0 +1,44 @@
+[
+  {
+    "mutation": "write on opening editor",
+    "case": "320-normal",
+    "detected": true,
+    "reason": "opening/typing wrote storage ()"
+  },
+  {
+    "mutation": "wrong source with same title",
+    "case": "1280-normal",
+    "detected": true,
+    "reason": "not the static article identity ('#post/review-quote-b',)"
+  },
+  {
+    "mutation": "flatten paragraph break",
+    "case": "320-normal",
+    "detected": true,
+    "reason": "not exact, plain-text quote ('甲段：粒度不同，边界仍可比较。 乙段：先保留原句，再补自己的解释。', '甲段：粒度不同，边界仍可比较。 乙段：先保留原句，再补自己的解释。')"
+  },
+  {
+    "mutation": "forget resume appearance",
+    "case": "undo-redo-then-save",
+    "detected": true,
+    "reason": "first Back lost reading context ({'y': 6207, 'quiet': True, 'w': 0, 'hash': '#post/review-quote-a', 'title': '同题 · 摘录与我的思考'}, {'y': 6207, 'quiet': False, 'w': 0"
+  },
+  {
+    "mutation": "prune forward dirty edit",
+    "case": "dirty-existing-forward",
+    "detected": true,
+    "reason": "forward dirty editor silently pruned ()"
+  },
+  {
+    "mutation": "strip provenance on original edit",
+    "case": "edit-saved-literal",
+    "detected": true,
+    "reason": "Locator.wait_for: Timeout 6500ms exceeded."
+  },
+  {
+    "mutation": "include hidden math metadata",
+    "case": "literal-math-code",
+    "detected": true,
+    "reason": "math metadata duplicated or missing ('符号试读：\\n𝑥\\n17\\n+\\n𝑞\\n，带下标。x_{17}+q',)"
+  }
+]
