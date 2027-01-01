@@ -105,14 +105,25 @@ module.exports=({test,assert,getBrowser,getOrigin,note,selectBackup})=>{
  test('excerpt review: large group pages and long texts are available in full on deliberate expansion',async t=>{
   const group=Array.from({length:14},(_,i)=>n('local-l'+i,a,same,secret+i,'想法'+i));
   group[13].excerpt.text='汉'.repeat(65536)+'摘录末尾';group[13].body='思'.repeat(32768)+'想法末尾';
-  const {p,raw}=await session(t,320,group),old=await snap(p);await open(p);assert.equal(await row(p).count(),0);
+  const {p,ctx,raw}=await session(t,320,group),old=await snap(p);await open(p);assert.equal(await row(p).count(),0);
   await choose(p,a);assert.equal(await row(p).count(),12);const page=p.getByRole('combobox',{name:'摘录分页'});
   await page.focus();await page.press('End');assert.equal(await row(p).count(),2);assert.equal(await row(p).last().locator('blockquote').count(),0);
   const toggle=row(p).last().locator('summary');await toggle.press('Enter');await row(p).last().locator('blockquote').waitFor();
   assert.equal(await row(p).last().locator('blockquote').textContent(),group[13].excerpt.text);
   assert.equal(await row(p).last().locator('.excerpt-thought').textContent(),group[13].body);
-  await toggle.press('Enter');await row(p).last().locator('blockquote').waitFor({state:'detached'});
   assert.deepEqual(await snap(p),old);assert.equal(await readRaw(p,key),raw);
+  const other=await ctx.newPage();await other.goto(getOrigin()+'/#write');
+  await other.locator('#title').fill('外页普通笔记');await other.locator('#body').fill('无关更新');
+  await other.locator('#editor button[type=submit]').click();
+  await p.locator('#posts .post').filter({hasText:'外页普通笔记'}).waitFor();
+  assert.ok(await toggle.evaluate(e=>e===document.activeElement&&e.parentElement.open));
+  assert.equal(await row(p).last().locator('.excerpt-thought').textContent(),group[13].body);
+  // A deleted focused row must not transfer its open state to another note.
+  await other.locator('.actions a[href="#write"]').click();other.once('dialog',d=>d.accept());
+  await other.locator('[data-delete="local-l13"]').click();
+  await p.waitForFunction(()=>document.querySelectorAll('#excerptReviewRows .excerpt-review-row').length===1);
+  assert.equal(await row(p).first().locator('blockquote').textContent(),group[12].excerpt.text);
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'excerptSource');
  });
  test('excerpt review: live authority changes group membership without broadening to a namesake',async t=>{
   const {p,ctx}=await session(t,320);

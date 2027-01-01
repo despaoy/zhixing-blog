@@ -783,14 +783,20 @@ function mountExcerptReview(){
  const status=document.getElementById("excerptGroupStatus"),info=document.getElementById("excerptSourceInfo"),rows=document.getElementById("excerptReviewRows");
  const visit=view,make=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
  const pages=document.getElementById("excerptPages"),pagePick=document.getElementById("excerptPage"),pageSize=12;
- let groups=[];
+ let groups=[],shownKey=null,shownPage=-1;
  const live=()=>box.isConnected&&view===visit&&view.page==="notebook"&&location.hash===visit.hash;
  function show(){
   const group=groups.find(g=>g.key===visit.reviewKey);
-  const wasLink=info.contains(document.activeElement);
-  info.replaceChildren();rows.replaceChildren();
+  const active=document.activeElement,wasLink=info.contains(active),focusedLong=rows.contains(active)&&active.closest(".excerpt-full");
   const nPages=Math.ceil((group?.notes.length||0)/pageSize);
   const page=Math.min(visit.reviewPage||0,Math.max(0,nPages-1));
+  // A notebook commit replaces every record object, even for an unrelated
+  // new ordinary note. Keep expanded text and keyboard focus only for the
+  // same note on the same displayed page in the same source group.
+  const samePage=!!group&&group.key===shownKey&&page===shownPage;
+  const expanded=new Set(samePage?[...rows.querySelectorAll(".excerpt-full[open]")].map(d=>d.reviewNote):[]);
+  let restoreLong=null;
+  shownKey=group?.key;shownPage=page;info.replaceChildren();rows.replaceChildren();
   visit.reviewPage=page;pages.hidden=nPages<=1;pagePick.replaceChildren();
   if(nPages>1){
    for(let i=0;i<nPages;i++)pagePick.add(new Option("第 "+(i+1)+" 页",String(i)));
@@ -811,7 +817,10 @@ function mountExcerptReview(){
     if(x.text.length+note.body.length<=32768)content(row);
     else {
      const full=make("details","","excerpt-full"),body=make("div","");
-     full.append(make("summary","长摘录：展开全文与想法"),body);row.append(full);
+     const toggle=make("summary","长摘录：展开全文与想法");
+     full.reviewNote=note.id;full.append(toggle,body);row.append(full);
+     if(expanded.has(note.id)){full.open=true;content(body)}
+     if(samePage&&focusedLong&&focusedLong.reviewNote===note.id)restoreLong=toggle;
      full.ontoggle=()=>{if(!live()||!full.isConnected)return;if(full.open){if(!body.hasChildNodes())content(body)}else body.replaceChildren()};
     }
     fragment.append(row);
@@ -819,6 +828,8 @@ function mountExcerptReview(){
    rows.append(fragment);
   }
   if(wasLink)(document.getElementById("excerptOriginal")||pick).focus({preventScroll:true});
+  else if(focusedLong)(restoreLong||pick).focus({preventScroll:true});
+  else if(active===pagePick&&pages.hidden)pick.focus({preventScroll:true});
  }
  function refresh(){
   if(!live()||!box.open)return;
