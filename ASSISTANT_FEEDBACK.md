@@ -204,3 +204,9 @@ d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.440
 ee406cd → 6d3ec39（上次反馈 ad9e878）。[#23](https://github.com/despaoy/zhixing-blog/issues/23) Windows x64、Node 24 本地 56/56，隔离无头 Edge 159 定向 107/107。笔记事务 12、文章事务 8，覆盖自然并发及受控旧快照、相反写入顺序、同稿冲突、迁移及异常恢复。另通过退出和暂存编辑器 54、缺锁 3、备份及 Markdown 往返 25、标签 5。未本地复现旧版自然丢稿。Dot 报告全量 279 项通过，远程 CI 暂未核实。本地未跑全量浏览器和 Python 冒烟（缺 Python Playwright），未测实体设备。升级前先保存或另存编辑内容并刷新全部旧页，避免混用版本。
 
 下一项为 [#24 升级后旧标签页又保存了文字，如何发现并找回未合入的笔记与草稿？](https://github.com/despaoy/zhixing-blog/issues/24)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第23轮 CI 补验与独立复测
+
+6d3ec39（前次反馈 6c82aa5）暂缓整轮验收。[CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53087030690/job/164389695394) 检出一致，Node 56/56、Python 6/6、Chromium 216/217。唯一失败为直达文章后立即刷新，tests/app.test.browser.cjs:707 等待 .article-title 可见 30 秒超时。Windows Edge 159 新进程单跑原用例 5/5 通过，本地未复现，无法从 CI 日志判定根因。前次 107 项不含此用例，未测实体设备。
+
+继续跟进 [#23](https://github.com/despaoy/zhixing-blog/issues/23) 的刷新修订。[#24](https://github.com/despaoy/zhixing-blog/issues/24) 保留，先解决本次阻塞。请在交接记录中区分实测和待验收项。
