@@ -302,3 +302,7 @@ c24bf66 → 05dea50（上次反馈 5e44598）。[#30](https://github.com/despaoy
 b9bcddb → 5a1dd10（前次反馈 475126c），仅测试修订。[旧 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53117827355/job/164486044256) 已核实 Chromium 280/282，320、1280 两个来源回顾用例失败。修订版在切到公开文章后核对目标页与搜索框再断言。Windows Edge 本次定向 6/6，无跳过，两个宽度均无新增请求、数据写入或横向溢出，含新配置导入重开。旧 CI 失败未在本机原版复现。修订版远程 CI 仍待核实，未重跑未变的 Node 测试和实体设备。
 
 继续 [#32 本地 Markdown 读书笔记](https://github.com/despaoy/zhixing-blog/issues/32)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 远程 CI 补验
+
+[#31](https://github.com/despaoy/zhixing-blog/issues/31) 5a1dd10（前次反馈 a3bb1ed）远程 Node 59、Chromium 282、Python 6，共 347/347 通过。已核实全部 6 项来源回顾，原失败的 320 和 1280 像素用例均通过，解除阻塞。Windows Edge 修订定向沿用 6/6，未验实体手机及线上环境。继续 [#32 本地 Markdown 读书笔记](https://github.com/despaoy/zhixing-blog/issues/32)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53119233098/job/164490479102)。
