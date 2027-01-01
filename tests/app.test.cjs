@@ -30,14 +30,20 @@ function memoryStorage(raw) {
       record=value; this.writes++;
     },
     authority() {
-      return { read: async()=>this.raw(), subscribe() {},
-        change: async (update,{oncommit}={})=>{
+      const observation = () => {
+        try {
+          const current=this.raw(), canonical=record!==undefined;
+          return {authority:canonical?"canonical":"pre-migration",current,legacy:canonical?this.getItem(key):null,legacyUnavailable:false};
+        } catch { return {authority:"unavailable",current:null,legacy:null,legacyUnavailable:true}; }
+      };
+      return { read: async()=>this.raw(), inspect:async()=>observation(), subscribe() {},
+        change: async (update,{oncommit,inspect}={})=>{
           const old=this.raw(), next=update(old);
-          if(next===undefined)return old;
+          if(next===undefined)return inspect?observation():old;
           const migrated=record===undefined;
           this.writeRecord(next);
           if(migrated && this.getItem(key)===old)map.delete(key);
-          oncommit?.();return next;
+          oncommit?.();return inspect?observation():next;
         }
       };
     },

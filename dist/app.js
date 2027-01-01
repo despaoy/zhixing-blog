@@ -69,21 +69,34 @@ function parseDrafts(raw){
  }catch{}
  return {error:"无法读取本地笔记：数据格式异常。为避免覆盖原始内容，已暂停笔记写入；请先下载原始数据。",raw};
 }
-async function readDrafts(){
+async function readDrafts(inspect=false){
+ // Public routes retain the original asynchronous storage-health diagnostic.
+ // Comparing two private copies is reserved for a notebook-owned view.
+ if(inspect){
+  const pair=await noteStore.inspect();
+  if(pair.authority!=="unavailable")return {...parseDrafts(pair.current),pair};
+  return {...unavailableNotes(pair.legacy),pair};
+ }
  try{return parseDrafts(await noteStore.read())}
  catch{
-  // An unreadable authority must not masquerade as an empty notebook. The
-  // legacy bytes, if present, are a recovery copy, NOT necessarily the latest.
   let raw=null;try{raw=localStorage.getItem(DRAFT_KEY)}catch{}
-  return {error:"无法读取本地笔记：浏览器的本机存储不可用。未修改数据。"+(raw===null?"":"可下载升级前的原始笔记备份；它可能不含之后的修改。"),raw};
+  return unavailableNotes(raw);
  }
+}
+function unavailableNotes(raw){
+ return {error:"无法读取本地笔记：浏览器的本机存储不可用。未修改数据。"+(raw===null?"":"可下载升级前的原始笔记备份；它可能不含之后的修改。"),raw};
 }
 let lastNoteSnapshot;
 function reloadDrafts(snapshot){
- lastNoteSnapshot={raw:snapshot.stored??snapshot.raw,error:snapshot.error,cleanup:noteStore.cleanupPending};
+ lastNoteSnapshot={raw:snapshot.stored??snapshot.raw,error:snapshot.error,cleanup:noteStore.cleanupPending,pair:snapshot.pair};
  drafts=snapshot.notes||[];
  draftLoadFailed=!!snapshot.error;
- showDraftNotice(snapshot.error||(noteStore.cleanupPending?"笔记已保存；旧版笔记数据尚未清理。请在导出最新备份后关闭旧版标签页并核对。":""),snapshot.raw);
+ const pair=snapshot.pair,oldExists=pair?.authority==="canonical"&&pair.legacy!==null;
+ const msg=oldExists?"旧版笔记数据尚未清理。"+(pair.current===pair.legacy?"两份原文此刻相同。":"旧副本与新版原文不同。")+"请停止旧页写入，到「写私人笔记」下方分别备份核对。":
+  pair?.legacyUnavailable?"目前无法核对旧版笔记副本，请勿清理浏览器资料。":
+  !pair&&noteStore.cleanupPending?"旧版笔记数据尚未清理。可到「写私人笔记」核对。":"";
+ showDraftNotice(snapshot.error||msg,snapshot.raw);
+ renderNoteRecovery();
  return !draftLoadFailed;
 }
 function sameDraft(a,b){return !!a&&!!b&&JSON.stringify(a)===JSON.stringify(b)}
@@ -111,7 +124,7 @@ async function changeDrafts(update,attempt,singlePage){
  const run=async()=>{
   let result,snapshot;
   try{
-   const raw=await noteStore.change(old=>{
+   const pair=await noteStore.change(old=>{
     if(attempt&&(attempt.cancelled||!attempt.live()))return;
     snapshot=parseDrafts(old);
     if(snapshot.error)return;
@@ -128,13 +141,14 @@ async function changeDrafts(update,attempt,singlePage){
      }
      return next;
     }
-   },{signal:attempt?.controller?.signal,oncommit:()=>{if(attempt)attempt.committed=true}});
+   },{inspect:true,signal:attempt?.controller?.signal,oncommit:()=>{if(attempt)attempt.committed=true}});
    if(attempt?.cancelled)return false;
+   if(snapshot)snapshot.pair=pair;
    if(snapshot?.error){reloadDrafts(snapshot);return false}
    if(!result)return false;
    if(result.error){reloadDrafts(snapshot);showDraftNotice(result.error);return false}
    ++noteReadEpoch;
-   reloadDrafts({notes:result.notes,stored:raw});
+   reloadDrafts({notes:result.notes,stored:pair.current,pair});
    return true;
   }catch{
    if(!attempt?.cancelled){
@@ -153,9 +167,16 @@ async function changeDrafts(update,attempt,singlePage){
 // The legacy export is a plain array of notes. IDs define identity; differing
 // object field order alone is not an edit, but differing values are a conflict.
 function sameBackupNote(a,b){
- const keys=Object.keys(a);
- return keys.length===Object.keys(b).length&&keys.every(k=>
-  Object.prototype.hasOwnProperty.call(b,k)&&JSON.stringify(a[k])===JSON.stringify(b[k]));
+ // Both are validated JSON values. Walk iteratively so a deep unknown
+ // extension cannot throw from JSON.stringify and hide the rescue buttons.
+ const pending=[[a,b]];
+ while(pending.length){
+  const [x,y]=pending.pop();if(x===y)continue;
+  if(!x||!y||typeof x!=="object"||typeof y!=="object"||Array.isArray(x)!==Array.isArray(y))return false;
+  const keys=Object.keys(x);if(keys.length!==Object.keys(y).length)return false;
+  for(const k of keys){if(!Object.hasOwn(y,k))return false;pending.push([x[k],y[k]])}
+ }
+ return true;
 }
 function planDraftImport(current,incoming,approvedIds){
  const byId=new Map(current.map(note=>[note.id,note]));
@@ -175,6 +196,78 @@ function planDraftImport(current,incoming,approvedIds){
 }
 function importCounts(plan){
  return `新增 ${plan.added} 篇，重复 ${plan.duplicates} 篇，冲突 ${plan.conflicts} 篇`+(plan.skipped?`，因并发删除跳过 ${plan.skipped} 篇`:"");
+}
+// Recovery is a read-only view of two independently observed stores. Its
+// controls live INSIDE the private editor and disappear on route departure.
+const noteRecoveryMarkup=`<section id="noteLegacyRecovery" class="notice" style="overflow-wrap:anywhere" aria-labelledby="noteRecoveryHeading" hidden>
+ <h3 id="noteRecoveryHeading">核对升级前后的笔记</h3>
+ <p id="noteLegacySummary" role="status"></p>
+ <div class="editor-buttons"><button class="smallbutton" type="button" id="noteCurrentRaw">下载新版权威笔记</button><button class="smallbutton" type="button" id="noteLegacyRaw">下载旧版笔记副本</button></div>
+ <p id="noteLegacyHelp"></p>
+ <div id="noteConflictPreview" hidden><label for="noteLegacyConflict">查看同 ID 的旧稿（输入序号）</label><input type="number" id="noteLegacyConflict" value="1" min="1" step="1">
+ <p id="noteConflictLabel"></p><label for="noteLegacyBody">旧版正文（只读，可复制）</label><textarea id="noteLegacyBody" readonly></textarea></div>
+ </section>`;
+const sameNotePair=(a,b)=>a===b||!!a&&!!b&&a.authority===b.authority&&a.current===b.current&&a.legacy===b.legacy&&a.legacyUnavailable===b.legacyUnavailable;
+function renderNoteRecovery(){
+ const panel=document.getElementById("noteLegacyRecovery");if(!panel)return;
+ const pair=lastNoteSnapshot?.pair;
+ if(sameNotePair(panel.seenPair,pair))return;
+ panel.seenPair=pair;
+ panel.hidden=!pair||pair.authority==="pre-migration"||(pair.legacy===null&&!pair.legacyUnavailable);
+ if(panel.hidden)return;
+ const byId=id=>document.getElementById(id),summary=byId("noteLegacySummary"),help=byId("noteLegacyHelp");
+ const current=pair.authority==="canonical"&&!draftLoadFailed?drafts:null;
+ const old=pair.legacy===null?null:parseDrafts(pair.legacy).notes;
+ const portable=(raw,rows)=>{
+  if(!rows||/\p{Surrogate}/u.test(raw)||new Blob([raw]).size>MAX_NOTE_BACKUP_BYTES)return false;
+  try { return new Blob([JSON.stringify(rows)]).size<=MAX_NOTE_BACKUP_BYTES; } catch {return false}
+ };
+ const format=(raw,rows)=>portable(raw,rows)?"json":"txt";
+ const save=(id,side,stem)=>{
+  const button=byId(id);button.hidden=typeof pair[side]!=="string";
+  button.onclick=button.hidden?null:async()=>{
+   const hash=location.hash;
+   try {
+    const latest=await readDrafts(true);
+    if(byId("noteLegacyRecovery")!==panel||location.hash!==hash)return;
+    const raw=latest.pair[side];
+    if(!sameNotePair(pair,latest.pair))void refreshNotes();
+    if(typeof raw!=="string"||latest.pair.authority==="pre-migration"){
+     showDraftNotice("所选笔记版本已不可读取，未生成文件。请保留已有备份，不要清理当前入口。");return;
+    }
+    const rows=side==="current"?latest.notes:parseDrafts(raw).notes;
+    globalThis.ZXDraftStore.downloadRaw(downloadData,raw,stem,format(raw,rows));
+   }catch{if(byId("noteLegacyRecovery")===panel&&location.hash===hash)showDraftNotice("未能下载所选笔记版本，两份存储均未改动。请保留当前页面后重试。")}
+  };
+ };
+ save("noteCurrentRaw","current","知行札记-新版权威笔记");
+ save("noteLegacyRaw","legacy","知行札记-旧版笔记副本");
+ const describe=(name,raw,rows)=>name+"："+(raw===null?"不可读取":rows?rows.length+" 篇":"格式异常，仅供原样保全");
+ let text=describe("新版权威库",pair.current,current)+"；"+describe("旧版副本",pair.legacy,old)+"。";
+ let conflicts=[];
+ if(current&&old){
+  const fresh=new Map(current.map(n=>[n.id,n]));
+  const unique=old.filter(n=>!fresh.has(n.id)).length;
+  conflicts=old.filter(n=>fresh.has(n.id)&&!sameBackupNote(fresh.get(n.id),n));
+  text+=(pair.current===pair.legacy?"两份原文完全相同。":"两份原文不同。")+
+   `旧版独有 ${unique} 篇，新版独有 ${current.length-old.length+unique} 篇，同 ID 内容不同 ${conflicts.length} 篇，相同记录 ${old.length-unique-conflicts.length} 篇。`;
+ }else if(pair.authority!=="canonical")text+="未能核对新库。旧版不是权威版本，可能缺少更新；不能据此恢复整库。";
+ else if(pair.legacyUnavailable)text+="旧存储不可访问，无法判断其中是否仍有内容。";
+ else if(!old)text+="旧副本损坏，不能作为笔记导入。";
+ else text+="新版数据异常；不要用旧副本覆盖它。";
+ summary.textContent=text;
+ const both="先另存未保存的输入，停止旧页写入。每次下载时重新读取所选原文；两个下载不是同时进行的，不会自动合并或删除。";
+ const steps=old&&current&&portable(pair.legacy,old)?"要恢复旧版独有笔记，可将旧版 JSON 选入下方「导入笔记备份」，核对后确认仅新增；同 ID 冲突会跳过。":"请先下载各份可读原文，在本机核对或修复后再处理。";
+ help.textContent=both+steps+(conflicts.length?"要保留同 ID 的两个版本，可从下方复制旧稿正文，在空白的「写私人笔记」中另存为新笔记；原笔记不会被替换。":"")+
+  "原文为 .txt 或 .utf16le.bin 时仅用于保全，不是可直接导入的备份。未保存、被覆盖或已清除且无备份的文字无法从这里找回。";
+ const preview=byId("noteConflictPreview"),index=byId("noteLegacyConflict"),label=byId("noteConflictLabel"),body=byId("noteLegacyBody");
+ preview.hidden=!conflicts.length;body.value="";label.textContent="";index.oninput=null;
+ if(!conflicts.length)return;
+ index.max=String(conflicts.length);index.value="1";
+ index.oninput=()=>{
+  const i=Number(index.value)-1,n=Number.isInteger(i)?conflicts[i]:null;
+  label.textContent=n?`第 ${i+1}/${conflicts.length} 篇 · 旧版标题：${n.title}（ID：${n.id}）`:"请输入有效序号。";body.value=n?.body??"";
+ };index.oninput();
 }
 function setupDraftImport(){
  const input=document.getElementById("draftImport");
@@ -201,7 +294,7 @@ function setupDraftImport(){
     return;
    }
    if(!stillOpen())return;
-   const latest=await readDrafts();
+   const latest=await readDrafts(true);
    if(!stillOpen())return;
    if(!reloadDrafts(latest)){
     report("导入失败：无法安全读取现有笔记，原始数据未被修改。");return;
@@ -241,6 +334,7 @@ function setupDraftImport(){
  };
 }
 function renderDraftManager(){
+ renderNoteRecovery();
  const manager=document.getElementById("draftManager");
  if(!manager)return;
  manager.innerHTML=draftLoadFailed?'<p class="muted">本地笔记暂时无法读取。</p>':drafts.length?
@@ -265,7 +359,7 @@ function renderDraftManager(){
   };
  });
  document.getElementById("export")?.addEventListener("click",async()=>{
-  const snapshot=await readDrafts();
+  const snapshot=await readDrafts(true);
   if(document.getElementById("draftManager")!==manager)return;
   if(!reloadDrafts(snapshot)){renderDraftManager();return}
   try{
@@ -807,7 +901,7 @@ async function route(refresh=false){
  const readNotes=page==="write"||isNotebook(page)||(page==="post"&&!publicArticles.has(id));
  const navEntry=window.navigation?.currentEntry?.key;
  const articleSnapshot=readArticle?await globalThis.ZXArticleStudio.load():null;
- const noteSnapshot=readNotes?await readDrafts():null;
+ const noteSnapshot=readNotes?await readDrafts(true):null;
  if(ticket!==routeEpoch||hash!==(location.hash||"#home"))return;
  if(navEntry!==window.navigation?.currentEntry?.key){
   // The navigation entry can settle/change during an asynchronous read
@@ -905,7 +999,7 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
  }else{
  let p=existing||{};
  const singlePage=!hasWebLocks();
- el.innerHTML=`<section class="page editor"><h2 id="noteHeading">${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。刷新或关闭可能丢失输入，手机上不一定会提醒。</div>${singlePage?`<div class="notice" id="singlePageWarning"><strong>私人笔记 · 单页写入模式</strong><p>${draftSinglePage}</p><p>${draftRecoveryHelp}</p></div>`:""}<form id="editor" autocomplete="off"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button>${singlePage?'<button class="smallbutton" type="button" id="keepNoteInput">另存当前输入（TXT）</button>':""}<a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p>${singlePage?'<a id="checkNote" target="_blank" rel="noopener" hidden>在新页核对已保存的版本</a>':""}</form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div><label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。按 ID 仅新增，不含壁纸，也不会上传。${singlePage?"单页模式：恢复期间其他页面请勿写入。":""}</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
+ el.innerHTML=`<section class="page editor"><h2 id="noteHeading">${p.id?"编辑笔记":"写一篇笔记"}</h2><div class="notice">这是私人笔记。保存后可在<a href="#notebook">我的私人笔记</a>中阅读、搜索，也可在下方编辑或导出。不会进入文章列表或文章草稿箱。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。刷新或关闭可能丢失输入，手机上不一定会提醒。</div>${singlePage?`<div class="notice" id="singlePageWarning"><strong>私人笔记 · 单页写入模式</strong><p>${draftSinglePage}</p><p>${draftRecoveryHelp}</p></div>`:""}<form id="editor" autocomplete="off"><label for="title">标题</label><input id="title" required maxlength="100" value="${esc(p.title)}" placeholder="今天想记录什么？"><label for="category">分类</label><select id="category"></select><label for="summary">摘要</label><input id="summary" maxlength="200" value="${esc(p.summary)}" placeholder="一句话概括（可选）"><label for="tags">标签</label><input id="tags" value="${esc(p.tags?.join("，"))}" placeholder="多个标签用逗号分隔"><label for="body">正文</label><p id="bodyHelp" class="note-help">可写纯文本或 Markdown：用 # 写标题，$…$ 写行内公式，$$ 单独成行写独立公式，三个反引号加 python 写代码块。</p><textarea id="body" required aria-describedby="bodyHelp" placeholder="写下你的思考…"></textarea><details class="note-preview" open><summary>正文预览</summary><div id="bodyPreview" class="article-body"></div></details><div class="editor-buttons"><button class="primary" type="submit">保存本地笔记</button>${singlePage?'<button class="smallbutton" type="button" id="keepNoteInput">另存当前输入（TXT）</button>':""}<a class="smallbutton" id="cancelEdit" href="#articles">取消</a></div><p class="note-help" id="saveStatus" role="status"></p>${singlePage?'<a id="checkNote" target="_blank" rel="noopener" hidden>在新页核对已保存的版本</a>':""}</form><div class="drafts"><h3>我的本地笔记</h3><div id="draftManager"></div>${noteRecoveryMarkup}<label for="draftImport">导入笔记备份（JSON）</label><input id="draftImport" type="file" accept=".json,application/json" aria-describedby="draftImportHelp"><p class="muted" id="draftImportHelp">可导入「导出全部笔记」生成的 JSON 文件，文章草稿备份请在「文章草稿」中导入。单个文件最大 ${NOTE_BACKUP_MIB} MiB（按 UTF-8 文件字节计）；恢复还需要足够的本机存储空间。按 ID 仅新增，不含壁纸，也不会上传。升级前请先另存各旧页未保存的文字，再刷新所有旧页；此处无法找回从未保存、已被覆盖或已清除且无备份的内容。${singlePage?"单页模式：恢复期间其他页面请勿写入。":""}</p><p class="muted" id="draftImportStatus" role="status"></p></div></section>`;
  const categoryField=document.getElementById("category");
  const choices=categories.slice(1,-1);
  if(existing&&!choices.includes(p.category))choices.push(p.category);
@@ -1069,10 +1163,10 @@ connectLaterChannel();
 function articleView(){return view?.page==="studio"||view?.page==="compose"}
 async function refreshNotes(){
  if(detached||!view||view.hash!==(location.hash||"#home")||articleView()||view.page==="later")return;
- const owner=view,ticket=++noteReadEpoch,before=await readDrafts();
+ const owner=view,ticket=++noteReadEpoch,before=await readDrafts(view.noteScoped);
  if(detached||ticket!==noteReadEpoch||owner!==view||view.hash!==(location.hash||"#home"))return;
  if(!view.noteScoped){reloadDrafts(before);return}
- if(lastNoteSnapshot&&lastNoteSnapshot.raw===(before.stored??before.raw)&&lastNoteSnapshot.error===before.error&&lastNoteSnapshot.cleanup===noteStore.cleanupPending)return;
+ if(lastNoteSnapshot&&lastNoteSnapshot.raw===(before.stored??before.raw)&&lastNoteSnapshot.error===before.error&&lastNoteSnapshot.cleanup===noteStore.cleanupPending&&sameNotePair(lastNoteSnapshot.pair,before.pair))return;
  if(!activeEditor){
   if(document.getElementById("posts")){reloadDrafts(before);if(listScope==="private"){refreshTagOptions();renderList()}}
   else if(view.page==="post"||view.page==="notearchive")route(true);

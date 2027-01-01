@@ -30,7 +30,15 @@ jobs:
         run: |
           python -m pip install -r tests/requirements.txt
           python -m playwright install --with-deps chromium
+      - name: Check out the pinned pre-transaction client for upgrade rehearsal
+        uses: actions/checkout@v4
+        with:
+          ref: ad9e87889af92df8cd8299418b0446e15c789783
+          path: .upgrade-baseline
+          persist-credentials: false
       - name: Browser regression tests (isolated data)
+        env:
+          LEGACY_DIST: ${{ github.workspace }}/.upgrade-baseline/dist
         run: |
           python -B tests/browser_smoke.py
           npm install --no-save --package-lock=false playwright@1.62.1

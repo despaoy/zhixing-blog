@@ -1037,6 +1037,7 @@ require('./studio-search.browser-cases.cjs')({test,assert,isolated,go,note});
 require('./note-backup-size.browser-cases.cjs')({test,assert,isolated,go,note,read,seed,selectBackup,importStatus});
 require('./articles-transaction.browser-cases.cjs')({test,assert,isolated,go});
 require('./notes-transaction.browser-cases.cjs')({test,assert,isolated,go,note});
+require("./notes-recovery.browser-cases.cjs")({test,assert,isolated,go,note,selectBackup});
 require('./note-fallback.browser-cases.cjs')({test,assert,isolated,go,note,read,seed,selectBackup});
 
 require("./editor-exit.browser-cases.cjs")({test,assert,isolated,go,note});
@@ -1051,3 +1052,5 @@ require('./search-context.browser-cases.cjs')({test,assert,getBrowser:()=>browse
 require('./topic-filter.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 
 require('./read-later.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
+
+require('./article-legacy.browser-cases.cjs')({test,assert,isolated,go});

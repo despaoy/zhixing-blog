@@ -15,11 +15,25 @@
     } catch {} // Each activation, navigation and explicit operation also reads.
     const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
     const legacy = () => localStorage.getItem(key);
-    function run(edit, {signal,oncommit} = {}) {
+    // A canonical database may coexist with an old renderer’s localStorage
+    // copy. Report observations separately; there is no cross-store atomic
+    // snapshot, clock or safe "latest wins" rule.
+    function observation(authority,current) {
+      let raw = null, legacyUnavailable = false;
+      if (authority !== "pre-migration") {
+        // Do not load or even call getItem on a retired legacy value. An
+        // own-key presence check also avoids consulting a stale renderer
+        // reader when there is no separate recovery copy to inspect.
+        try { if (Object.prototype.hasOwnProperty.call(localStorage,key)) raw = legacy(); }
+        catch { legacyUnavailable = true; }
+      }
+      return {authority,current,legacy:raw,legacyUnavailable};
+    }
+    function run(edit, {signal,oncommit,inspect=false} = {}) {
       return new Promise((resolve,reject) => {
         const cancelled = () => new DOMException("Draft operation cancelled","AbortError");
         if (signal?.aborted) { reject(cancelled()); return; }
-        let req, db, tx, problem, value, imported, changed = false, done = false, rolledBackNoop = false;
+        let req, db, tx, problem, value, imported, changed = false, done = false, rolledBackNoop = false, canonical = false;
         const abort = () => {
           problem = cancelled();
           if (tx) { try { tx.abort(); } catch {} }
@@ -44,6 +58,9 @@
             try { channel?.postMessage("changed"); } catch {}
             try { oncommit?.(); } catch {} // observer failures cannot undo a durable write
           }
+          if (inspect) {
+            resolve(observation(canonical || changed ? "canonical" : "pre-migration",value)); return;
+          }
           resolve(value);
         }
         function apply(old, store, first) {
@@ -51,7 +68,7 @@
             if (old === undefined) value = imported = legacy();
             else {
               if (typeof old !== "string") throw Error("Unexpected draft record");
-              value = old;
+              value = old; canonical = true;
               // An interrupted retirement may survive a restart. Surface it
               // without reading the legacy bytes or trusting them over IDB.
               try { cleanupPending = Object.prototype.hasOwnProperty.call(localStorage,key); } catch {}
@@ -107,7 +124,21 @@
         };
       });
     }
-    return {read:() => run(), change:run, subscribe, get cleanupPending() { return cleanupPending; }};
+    const inspect = async () => {
+      try { return await run(undefined,{inspect:true}); }
+      catch { return observation("unavailable",null); }
+    };
+    return {read:() => run(), inspect, change:run, subscribe, get cleanupPending() { return cleanupPending; }};
   }
-  globalThis.ZXDraftStore = Object.freeze({create});
+  function downloadRaw(downloadData,raw,stem,ext="txt") {
+    if (typeof raw !== "string") return;
+    if (!/\p{Surrogate}/u.test(raw)) {
+      downloadData(raw,stem+"."+ext,ext==="json"?"application/json":"text/plain"); return;
+    }
+    // Blob string conversion cannot preserve unpaired UTF-16 code units.
+    const bytes=new Uint8Array(raw.length*2);
+    for(let i=0;i<raw.length;i++){const unit=raw.charCodeAt(i);bytes[2*i]=unit&255;bytes[2*i+1]=unit>>>8}
+    downloadData(new Blob([bytes]),stem+".utf16le.bin","application/octet-stream");
+  }
+  globalThis.ZXDraftStore = Object.freeze({create,downloadRaw});
 })();

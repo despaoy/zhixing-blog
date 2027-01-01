@@ -432,7 +432,13 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   await button(p,a).click();await state(p,a,true);
   assert.deepEqual(await inspect(q),{exists:true,ids:[a]});
   // Recovery is not dependent on fake storage events or an extra write.
-  await press(q,q.locator('[data-nav=later]'),'Enter');await link(q,a).waitFor();assert.equal(await q.locator('#laterCount').innerText(),'1 篇文章');
+  await press(q,q.locator('[data-nav=later]'),'Enter');
+  // The catalogue still contains the same href during the route handoff.
+  // Scope the original link assertion to the mounted shelf, whose count is
+  // updated by the same authoritative render. Do not accept the old list.
+  await q.locator('#laterHeading').waitFor();
+  await q.locator('#laterEntries a.post[href="#post/'+a+'"]').waitFor();
+  assert.equal(await q.locator('#laterCount').innerText(),'1 篇文章');
   assert.deepEqual(await commits(q),[]);assert.deepEqual(await commits(p),[['shelf','ids',[a]]]);
   await f.sameStores(p);await f.sameStores(q);f.quiet();
  });

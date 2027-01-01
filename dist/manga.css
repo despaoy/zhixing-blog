@@ -123,3 +123,6 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .public-post .post{flex:1;border:0!important;box-shadow:none}.public-post .post:hover{transform:none;background:var(--soft)}
 .public-post .later-toggle{align-self:flex-start;margin:0 0 12px 14px}.later-toggle[aria-pressed=true]{color:var(--ink);background:var(--mint)}
 .later-status:empty{margin:0}.later-status:not(:empty){padding-block:.4rem}
+
+/* Long manuscript titles and IDs must not widen the 320px rescue view. */
+#articleLegacyPick{display:block;width:100%;min-width:0;max-width:100%}

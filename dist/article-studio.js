@@ -24,19 +24,16 @@
   }
   async function readStore() { return parse(await readRaw()); }
   async function load() {
+    // Inspect is read-only and scope-specific. Normal reads/writes still use
+    // the authority alone; a second copy is never used as an editor base.
+    const sources = await store.inspect();
+    const rescue = sources.authority !== "pre-migration" && (sources.legacy !== null || sources.legacyUnavailable) ? sources : null;
+    if (sources.authority === "unavailable")
+      return {error:unavailable + (sources.legacy !== null ? " 可下载仍可读取的旧版副本；它可能不含最新修改。" : ""),rescue};
     try {
-      const raw = await readRaw(), db = parse(raw);
-      return backup.fitsBackup(db.articles) ? {db} : {db,raw,oversize:true};
-    }
-    catch(e) {
-      if (e.message === unavailable) {
-        // An explicit rescue copy may still exist. Never parse it here, display
-        // it as the current draft, or allow a write based on it.
-        let legacy = null; try { legacy = localStorage.getItem(KEY); } catch {}
-        if (legacy !== null) return {error:unavailable+" 可下载仍可读取的旧版副本；它可能不含最新修改。",raw:legacy,legacy:true};
-      }
-      return {error:e.message,raw:e.raw};
-    }
+      const raw = sources.current, db = parse(raw);
+      return backup.fitsBackup(db.articles) ? {db,rescue} : {db,raw,oversize:true,rescue};
+    } catch (e) { return {error:e.message,raw:e.raw,rescue}; }
   }
   // Editor optimistic concurrency covers the entire stored record (including
   // future extension fields); portable backup equality uses only its seven keys.
@@ -61,11 +58,7 @@
               fail("整库文章草稿备份将超过 32 MiB，无法完整恢复，本次未写入。请保留原文件或另存当前正文，再缩短稿件重试。");
             return JSON.stringify(next.db);
           } catch (e) { appError = e; throw e; }
-        },{signal,oncommit:()=>{
-          oncommit?.();
-          const notice=document.getElementById("articleMigrationNotice");
-          if(notice && store.cleanupPending)notice.hidden=false;
-        }});
+        },{signal,oncommit});
       } catch(e) {
         if (appError) throw appError;
         if (signal?.aborted) throw e;
@@ -114,39 +107,110 @@
     const bind = options => backup.bind({readStore,changeStore,downloadData,...options});
     // Distinguish raw recovery of the current source from an explicitly labeled
     // old upgrade copy. Neither is a seven-field portable import.
-    const recovery = '<button type="button" id="articleRaw" class="smallbutton" hidden>下载原始文章草稿数据</button><p id="articleOversize" class="note-help" hidden>现有草稿超过 32 MiB 的整库 JSON 恢复上限。可下载原始数据用于保全（不是可直接导入的备份），再分别另存 Markdown 或缩短正文。</p><p id="articleMigrationNotice" class="note-help" role="status" hidden>新库已保存，但旧副本未能清理。请停止旧版标签页写入，导出当前文章草稿 JSON 后再清理浏览器资料。</p>';
+    const recovery = `<button type="button" id="articleRaw" class="smallbutton" hidden>下载原始文章草稿数据</button><p id="articleOversize" class="note-help" hidden>现有草稿超过 32 MiB 的整库 JSON 恢复上限。可下载原始数据用于保全（不是可直接导入的备份），再分别另存 Markdown 或缩短正文。</p>
+      <section id="articleLegacyRecovery" class="notice" aria-label="文章草稿升级副本核对" hidden>
+      <h3>核对升级前后的文章草稿</h3><p role="status" id="articleLegacyStatus"></p>
+      <p>先把各旧标签页还在编辑框中的文字另存，再停止旧页写入并刷新全部页面。下列下载分别保存已核对的快照，不含未保存输入；点击时如发现副本变化，会先提示重新核对。文件未加密，只在本机处理。</p>
+      <div class="studio-actions"><button type="button" class="smallbutton" id="articleCurrentBackup">导出当前版文章草稿备份（JSON）</button>
+      <button type="button" class="smallbutton" id="articleLegacyBackup">导出旧版文章草稿备份（JSON）</button>
+      <button type="button" class="smallbutton" id="articleCurrentRaw">下载当前版文章草稿原始数据</button>
+      <button type="button" class="smallbutton" id="articleLegacyRaw">下载升级前旧版文章草稿副本</button></div>
+      <p>原始数据保留原格式和扩展字段，并非可直接导入的备份。要找回仅旧版有的稿件，请在草稿箱选择旧版 JSON 备份，预览后「确认仅新增」；取消不写入，同 ID 从不覆盖。</p>
+      <div id="articleLegacyChoice" hidden><label for="articleLegacyPick">想把某篇旧正文保留为另一篇？选择旧稿</label><select id="articleLegacyPick"></select>
+      <button type="button" class="smallbutton" id="articleLegacyMarkdown">另存所选旧正文（Markdown）</button>
+      <p class="note-help">在草稿箱「导入单篇 Markdown」（UTF-8，最大 16 MiB）预览后确认，可生成独立的新稿，不改变同 ID 的当前版本。Markdown 只含正文；分类、摘要等请参照旧版 JSON 补回。</p></div>
+      <p class="note-help">已经被覆盖或删除、两份数据和其他备份都没有的文字无法还原。这里不是历史版本库，也不会自动合并或清理旧副本。</p>
+      </section><p role="status" id="articleRescueResult"></p>`;
+    let listedRaw, refreshAfterChange;
+    function sameObservation(a,b) {
+      return a.authority===b.authority && a.current===b.current && a.legacy===b.legacy && a.legacyUnavailable===b.legacyUnavailable;
+    }
     function showRecovery(snapshot) {
-      const notice = byId("articleMigrationNotice"); if (notice) notice.hidden = !store.cleanupPending;
-      const oversize = byId("articleOversize"); if (oversize) oversize.hidden = !snapshot.oversize;
-      const button = byId("articleRaw"); if (!button) return;
-      button.hidden = typeof snapshot.raw !== "string";
-      button.textContent=snapshot.legacy?"下载升级前旧版文章草稿副本":"下载原始文章草稿数据";
-      const filename=snapshot.legacy?"知行札记-旧版文章草稿副本":"知行札记-原始文章草稿数据";
-      button.onclick = button.hidden ? null : () => {
-        // Blob([string]) silently changes an unpaired surrogate to U+FFFD.
-        // Normally offer a readable UTF-8 file; use explicit LE code units
-        // only for an ill-formed string so even damaged input is recoverable.
-        if (!/\p{Surrogate}/u.test(snapshot.raw)) {
-          downloadData(snapshot.raw,filename+".txt","text/plain"); return;
-        }
-        const bytes = new Uint8Array(snapshot.raw.length*2);
-        for(let i=0;i<snapshot.raw.length;i++){
-          const unit=snapshot.raw.charCodeAt(i); bytes[2*i]=unit & 255; bytes[2*i+1]=unit >>> 8;
-        }
-        downloadData(new Blob([bytes]),filename+".utf16le.bin","application/octet-stream");
+      const {rescue:r} = snapshot;
+      const report = message => { const out=byId("articleRescueResult"); if(out)out.textContent=message; };
+      const getFile = (id,enabled,download) => {
+        const button=byId(id); button.hidden=!enabled;
+        button.onclick=enabled ? async () => {
+          const here=()=>button.isConnected && location.hash===expectedHash;
+          const selection=byId("articleLegacyPick")?.value;
+          try {
+            if(r){
+              const checked=await store.inspect();
+              if(!here())return;
+              if(!sameObservation(r,checked)){
+                if(refreshAfterChange)await refreshAfterChange();
+                else{const latest=await load();if(here())showRecovery(latest);}
+                if(here())report("核对期间数据有变化，未下载先前快照。请查看更新后的状态并重新选择。");
+                return;
+              }
+            }
+            download(selection);report("已发起所选快照的下载。请确认文件保存在站点外；本机数据未修改。");
+          } catch (e) {if(here())report(e.message || "下载未完成；原数据未修改，请重试。");}
+        } : null;
       };
+      const rawFile = (raw,stem) => globalThis.ZXDraftStore.downloadRaw(downloadData,raw,"知行札记-"+stem);
+      const oversize=byId("articleOversize");oversize.hidden=!snapshot.oversize;
+      const hasRaw=typeof snapshot.raw==="string";
+      getFile("articleRaw",hasRaw,()=>rawFile(snapshot.raw,"原始文章草稿数据"));
+      byId("articleLegacyRecovery").hidden=!r;
+      if(!r){
+        if(listedRaw!==undefined){
+          byId("articleLegacyPick").replaceChildren();byId("articleLegacyStatus").textContent="";report("");
+          for(const id of ["articleCurrentBackup","articleLegacyBackup","articleCurrentRaw","articleLegacyRaw","articleLegacyMarkdown"])
+            byId(id).onclick=null;
+        }
+        listedRaw=undefined;return;
+      }
+      const current=snapshot.db, currentAvailable=r.authority==="canonical";
+      let old; if(r.legacy!==null)try {old=parse(r.legacy);}catch{}
+      const messages=[];
+      if(r.legacyUnavailable)messages.push("无法读取旧版副本，暂时不能判断是否有遗漏。");
+      else if(!currentAvailable)messages.push("当前权威库暂不可读取；下方旧版副本不是当前库，不能据此判断哪份更新。");
+      else if(r.current===r.legacy)messages.push("当前库和旧版副本的原始内容完全相同。"+(current?"无需从旧版补入。":"请保留原始副本以便排查格式。"));
+      else messages.push("发现当前库和旧版副本的原始内容不同。新版只以当前库为准，不会据此自动替换或合并。");
+      if(current&&old&&r.current!==r.legacy){
+        const p=backup.plan(current.articles,old.articles);
+        messages.push(`按可备份字段核对：仅旧版有 ${p.add.length} 篇，同 ID 同内容 ${p.duplicate} 篇，同 ID 冲突 ${p.conflict} 篇，仅当前版有 ${current.articles.length-p.duplicate-p.conflict} 篇。空格、顺序或扩展字段的差异只反映在原始数据中。`);
+      }
+      if(!current&&currentAvailable)messages.push("当前库格式损坏或不受支持；未使用旧版替换。");
+      if(!old&&r.legacy!==null)messages.push("旧版副本格式损坏或不受支持，不能直接导入，请下载旧版原始数据。");
+      const oldFits=!!old&&backup.fitsBackup(old.articles);
+      if(old&&!oldFits)messages.push("旧版整库超过 32 MiB，不能生成可导入的整库备份；请另存原始数据及所需正文。");
+      byId("articleLegacyStatus").textContent=messages.join(" ");
+      const portable=(db,which) => downloadData(backup.encode(db.articles),"知行札记-"+which+"版文章草稿-v1.json");
+      getFile("articleCurrentBackup",!!current&&!snapshot.oversize,()=>portable(current,"当前"));
+      getFile("articleLegacyBackup",oldFits,()=>portable(old,"旧"));
+      getFile("articleCurrentRaw",currentAvailable&&!hasRaw,()=>rawFile(r.current,"当前版文章草稿原始数据"));
+      getFile("articleLegacyRaw",r.legacy!==null,()=>rawFile(r.legacy,"旧版文章草稿副本"));
+      const choice=byId("articleLegacyChoice"),pick=byId("articleLegacyPick");
+      choice.hidden=!old?.articles.length;
+      if(listedRaw!==r.legacy){
+        const previous=pick.value;
+        const options=document.createDocumentFragment();
+        for(const a of old?.articles||[])options.append(new Option(a.title.slice(0,100)+" · "+a.id,a.id));
+        pick.replaceChildren(options);
+        if(old?.articles.some(a=>a.id===previous))pick.value=previous;
+        listedRaw=r.legacy;
+      }
+      getFile("articleLegacyMarkdown",!choice.hidden,id=>{
+        const article=old.articles.find(a=>a.id===id);
+        if(!article)throw Error("找不到所选旧稿，请重新核对。");
+        if(!article.body.length || /\p{Surrogate}/u.test(article.body))
+          throw Error("正文为空或含不完整的 Unicode 字符，不适合另存为 Markdown；请保留旧版 JSON 或原始副本。");
+        downloadData(article.body,markdownFilename(article.title),"text/markdown;charset=utf-8");
+      });
     }
     if (page === "studio") {
       const markdownImport = globalThis.ZXArticleMarkdownImport;
       el.innerHTML = `<section class="page studio-page"><div class="folio-label">AUTHOR'S DESK · 本机</div><h2>文章草稿箱</h2>
-        <p class="muted">${note} 私人笔记不会自动带入。要带走单篇 Markdown 源稿，请打开对应的草稿；带回本机文件，请使用下方「导入单篇 Markdown」。</p>${scopeHelp}
+        <p class="muted">${note} 私人笔记不会自动带入。要带走单篇 Markdown 源稿，请打开对应的草稿；带回本机文件，请使用下方「导入单篇 Markdown」。</p>${scopeHelp}${recovery}
         <div class="studio-actions"><a class="primary" href="#compose">＋ 新建文章草稿</a><a class="smallbutton" href="#notebook">查看私人笔记</a></div>
         <h3>待编辑的草稿</h3><div class="studio-filters" role="search" aria-label="查找本机文章草稿">
         <label>关键词<input id="studioQuery" type="search" autocomplete="off" spellcheck="false" placeholder="标题、分类、摘要或正文"></label>
         <label>草稿分类<select id="studioCategory"></select></label>
         <button type="button" class="smallbutton" id="studioReset">清空筛选</button></div>
         <p class="note-help" role="status" id="studioCount"></p><div id="articleDraftList"></div>
-        ${recovery}${markdownImport.markup}${backup.markup}</section>`;
+        ${markdownImport.markup}${backup.markup}</section>`;
       const target = byId("articleDraftList"), count = byId("studioCount");
       const search = byId("studioQuery"), select = byId("studioCategory");
       const filters = visit.studioFilters ||= {query:"", category:null};
@@ -200,6 +264,7 @@
         const ticket = ++epoch, snapshot = await load();
         if (ticket === epoch && target.isConnected && location.hash === expectedHash) paint(snapshot);
       };
+      refreshAfterChange=refresh;
       search.oninput = () => { filters.query = search.value; render(); };
       select.onchange = () => { filters.category = select.value ? select.value.slice(1) : null; categories(); render(); };
       byId("studioReset").onclick = () => {
@@ -317,7 +382,7 @@
           visit.savedRoute = "#compose/" + saved.id;
           location.replace(visit.savedRoute);
         } else {
-          base = saved; origText = fields.body.value; fields.title.value = saved.title; clean = values(); status.textContent = "文章草稿已保存到当前入口，未发布。";
+          base = saved; origText = fields.body.value; fields.title.value = saved.title; clean = values(); status.textContent = "文章草稿已保存到当前入口，未发布。"; void refresh();
         }
       } catch (err) {
         if (current()) { status.textContent = ""; report(err.message || "保存失败，输入仍保留。"); }
@@ -334,6 +399,7 @@
       else if (base && !same(base,snapshot.db.articles.find(a=>a.id===base.id))) report(conflict);
       else if ([conflict,corrupt].includes(error.textContent) || error.textContent.startsWith(unavailable)) report("");
     };
+    refreshAfterChange=refresh;
     bind({live,dirty,refresh});
     return {
       keepLive: () => !disposed,
