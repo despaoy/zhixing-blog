@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "geometry",
+    "probe": "matrix-320-light",
+    "expected_assertion": "same glyph not restored entering",
+    "detected": true
+  },
+  {
+    "variant": "wall-visible",
+    "probe": "matrix-1280-light",
+    "expected_assertion": "wall still visible",
+    "detected": true
+  },
+  {
+    "variant": "preference-write",
+    "probe": "matrix-320-dark",
+    "expected_assertion": "flag/selection/storage",
+    "detected": true
+  },
+  {
+    "variant": "late-timer",
+    "probe": "stale-decode",
+    "expected_assertion": "in-flight auto decode clobbered selection",
+    "detected": true
+  }
+]
