@@ -1,0 +1,24 @@
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (22337.412376ms)
+ℹ {"queue":[[[{"client":"C4F3F838C4F4F2D15CA6DBCD75AE1A0D","mode":"exclusive"}],[{"client":"D3A741AA8782B8245F44DF2EAEF5C3CE","mode":"exclusive"},{"client":"C4F3F838C4F4F2D15CA6DBCD75AE1A0D","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-b\"]","visible":"visible","focused":true,"pressed":["false","true"],"writes":[],"events":[{"old":null,"value":"[\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:42029/#articles","raw":"[\"z21-b\"]","visible":"visible","pressed":["false","true"]}]},{"raw":"[\"z21-b\"]","visible":"visible","focused":true,"pressed":["false","true"],"writes":[["setItem","zx-read-later-v1","[\"z21-b\"]"]],"events":[]}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25374.1617
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:137:2
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (22337.412376ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('button[data-later="z21-a"][aria-pressed="true"]')[22m
+
+      at state ([temporary-checkout]/tests/read-later.browser-cases.cjs:141:106)
+      at TestContext.<anonymous> ([temporary-checkout]/tests/read-later.browser-cases.cjs:208:50) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('button[data-later="z21-a"][aria-pressed="true"]')` ]
+  }

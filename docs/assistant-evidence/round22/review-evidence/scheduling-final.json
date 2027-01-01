@@ -1,0 +1,1776 @@
+{
+ "node": "v24.24.0",
+ "appSHA256": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+ "steps": [
+  {
+   "mode": "async-check",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "remote-only",
+     "afterMs": 29,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "falsePredicateReturn": false,
+   "final": [
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772513862.3,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772516793.4,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772516895.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772516981.4,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772518299.5,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772526307.9,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772526308.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772526308.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772521868.4,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772523470,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772523472.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772523480.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772523675.6,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772526294.1,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772526294.4,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772526295,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772526306.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772526306.8,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772526306.9,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772526306.9,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772526307,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772526308.3,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "frame-only",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "DOM-while-P-frames-held",
+     "afterMs": 42,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "at-8s-before-resume",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "both-after-scheduler-control",
+     "afterMs": 19,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "DOMAfterMs": 716,
+   "oldWait": {
+    "resolved": false,
+    "ms": 8107,
+    "error": "TimeoutError"
+   },
+   "candidateWait": {
+    "resolved": true,
+    "ms": 1132
+   },
+   "oldSamples": 1,
+   "receivedWhileHeld": 1,
+   "final": [
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772528210.5,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772529409.9,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772529412.7,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772529419,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772530146.4,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772536063.3,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772536063.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772536063.7,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772532030,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772533026.5,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772533035.1,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772533042,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772533837.3,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772536031.4,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772536031.7,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772536031.9,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772536059.1,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772536059.3,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772536059.4,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772536059.4,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772536059.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772536059.9,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "blocked-receiver",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "at-8s-before-resume",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "both-after-scheduler-control",
+     "afterMs": 15,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "oldWait": {
+    "resolved": false,
+    "ms": 8019,
+    "error": "TimeoutError"
+   },
+   "candidateWait": {
+    "resolved": false,
+    "ms": 8005,
+    "error": "TimeoutError"
+   },
+   "oldSamples": 434,
+   "receivedWhileHeld": 0,
+   "final": [
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772544867.5,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772546093.3,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772546124.3,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772546129.4,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772546452,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772550217,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772550217,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772550217,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772548917.2,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772549525.6,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772549532.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772549538.2,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772549793.7,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772551106.2,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772551106.5,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772551106.7,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772551121,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772551121,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772551121.1,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772551121.1,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772551121.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772551121.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "freeze",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "resume-after-real-freeze",
+     "afterMs": 36,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "writerDuringFreeze": {
+    "raw": "[\"rwkv-key\"]",
+    "privateOK": true,
+    "buttons": [
+     [
+      "false",
+      "加入收藏",
+      "加入收藏：《三维点云域泛化：从问题出发》",
+      false
+     ],
+     [
+      "true",
+      "取消收藏",
+      "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+      false
+     ]
+    ],
+    "hash": "#articles",
+    "shelf": [],
+    "visibility": "visible",
+    "focus": true
+   },
+   "final": [
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772560200.5,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772561976.2,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772561978.6,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772561986.8,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772562693.9,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772567540.6,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772567540.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772567544.4,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772564410.1,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772564854.4,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772564856.2,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772564877.9,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772565020.7,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772567508.5,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772567509.3,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772567509.5,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772567536.9,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772567536.9,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772567537.1,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772567537.1,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772567537.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772567537.8,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "lifecycleObserved": [],
+   "ok": true
+  }
+ ],
+ "failures": [],
+ "browser": "151.0.7922.34"
+}

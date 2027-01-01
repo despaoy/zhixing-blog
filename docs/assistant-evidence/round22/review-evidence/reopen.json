@@ -1,0 +1,77 @@
+{
+ "appHash": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+ "boots": [
+  {
+   "phase": 1,
+   "pid": 20,
+   "loads": [
+    {
+     "name": "P",
+     "rawBeforeApp": {
+      "raw": null,
+      "wall": null
+     },
+     "startupGET": 14
+    },
+    {
+     "name": "Q",
+     "rawBeforeApp": {
+      "raw": null,
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "startupGET": 14
+    }
+   ],
+   "locks": [
+    1,
+    2,
+    2
+   ],
+   "final": [
+    {
+     "raw": "[\"point-dg\",\"rwkv-key\"]",
+     "events": [
+      {
+       "old": "[\"point-dg\"]",
+       "value": "[\"point-dg\",\"rwkv-key\"]",
+       "trusted": true,
+       "area": true
+      }
+     ]
+    },
+    {
+     "raw": "[\"point-dg\",\"rwkv-key\"]",
+     "events": [
+      {
+       "old": null,
+       "value": "[\"point-dg\"]",
+       "trusted": true,
+       "area": true
+      }
+     ]
+    }
+   ],
+   "extraRequests": []
+  },
+  {
+   "phase": 2,
+   "pid": 110,
+   "loads": [
+    {
+     "name": "R",
+     "rawBeforeApp": {
+      "raw": "[\"point-dg\",\"rwkv-key\"]",
+      "wall": "{\"id\":\"manga\",\"auto\":false}"
+     },
+     "startupGET": 14
+    }
+   ],
+   "shelf": [
+    "#post/point-dg",
+    "#post/rwkv-key"
+   ],
+   "extraRequests": []
+  }
+ ],
+ "ok": true
+}

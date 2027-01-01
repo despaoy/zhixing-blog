@@ -1,0 +1,33 @@
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (23951.468841ms)
+ℹ {"queue":[[[{"client":"8CD858F32F4A84B364B63FFA21306E2B","mode":"exclusive"}],[{"client":"A4F68CA79C3A15DB656E607C85A91D77","mode":"exclusive"},{"client":"8CD858F32F4A84B364B63FFA21306E2B","mode":"exclusive"}]],[[{"client":"8CD858F32F4A84B364B63FFA21306E2B","mode":"exclusive"}],[{"client":"8CD858F32F4A84B364B63FFA21306E2B","mode":"exclusive"},{"client":"A4F68CA79C3A15DB656E607C85A91D77","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-b\"]","visible":"visible","focused":true,"pressed":["false","true"],"writes":[["setItem","zx-read-later-v1","[\"z21-b\",\"z21-a\"]"],["setItem","zx-read-later-v1","[\"z21-b\"]"]],"events":[{"old":null,"value":"[\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:36269/#articles","raw":"[\"z21-b\"]","visible":"visible","pressed":["false","true"]}]},{"raw":"[\"z21-b\"]","visible":"visible","focused":true,"pressed":["false","true"],"writes":[["setItem","zx-read-later-v1","[\"z21-b\"]"],["setItem","zx-read-later-v1","[\"z21-b\"]"]],"events":[{"old":"[\"z21-b\"]","value":"[\"z21-b\",\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:36269/#articles","raw":"[\"z21-b\",\"z21-a\"]","visible":"visible","pressed":["true","true"]},{"old":"[\"z21-b\",\"z21-a\"]","value":"[\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:36269/#articles","raw":"[\"z21-b\"]","visible":"visible","pressed":["false","true"]}]}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26003.794984
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:137:2
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (23951.468841ms)
+  Error: waitFor() timed out
+      at Timeout.<anonymous> (node:internal/test_runner/test:480:19)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7) {
+    cause: AssertionError [ERR_ASSERTION]: one real write per changed intent, no writes for a no-op
+
+    2 !== 1
+
+        at t.waitFor.timeout ([temporary-checkout]/tests/read-later.browser-cases.cjs:168:12)
+        at async Timeout.poller [as _onTimeout] (node:internal/test_runner/test:491:24) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: 2,
+      expected: 1,
+      operator: 'strictEqual',
+      diff: 'simple'
+    }
+  }

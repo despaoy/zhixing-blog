@@ -1,0 +1,44 @@
+✔ journal list, keyboard focus and article history at 320px (10652.399079ms)
+✔ journal list, keyboard focus and article history at 1280px (5721.461378ms)
+✔ a directly opened article has a usable list fallback after a reload (1662.066783ms)
+✔ studio search: 320px keyboard-only filter, open and reset with import preview intact (2912.334315ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (5582.92784ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (7178.904545ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (4376.400233ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":10.3,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (1926.928635ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (939.584895ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (966.085117ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (1742.614657ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (6386.874053ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (8682.703733ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (3509.481149ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (7388.804064ms)
+ℹ {"entry":"file","scope":"isolated","nativeEvents":0,"writerPrivateCount":1,"readerRetainedBeforeOwnDelete":true,"bidirectionalNoMix":true,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (4146.58663ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (3759.369568ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (5143.907266ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (2417.717952ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (2262.768173ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (2674.645446ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (4989.69437ms)
+✔ read later: malformed protects stored bytes; public article remains readable (2261.813825ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (2134.47683ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (1380.138629ms)
+✔ read later: quota protects stored bytes; public article remains readable (2294.327645ms)
+✔ read later: no lock protects stored bytes; public article remains readable (1863.897754ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (2646.078952ms)
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109834.801351

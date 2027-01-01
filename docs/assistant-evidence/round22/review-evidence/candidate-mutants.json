@@ -1,0 +1,251 @@
+{
+ "clean": {
+  "testBaseline": "9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8",
+  "appBaseline": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+  "exit": 0,
+  "diagnostic": false,
+  "ok": true
+ },
+ "lost-second": {
+  "testBaseline": "9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8",
+  "appBaseline": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+  "modified": "dist/app.js",
+  "variant": "1e29c0e27c33cdfb0929297f428d67f0f3093e35ad1662de5152fc58eee01092",
+  "exit": 1,
+  "diagnostic": true,
+  "raw": [
+   "[\"z21-b\"]",
+   "[\"z21-b\"]"
+  ],
+  "pressed": [
+   [
+    "false",
+    "true"
+   ],
+   [
+    "false",
+    "true"
+   ]
+  ],
+  "queueSizes": [
+   [
+    1,
+    2
+   ]
+  ],
+  "writes": [
+   0,
+   1
+  ],
+  "events": [
+   1,
+   0
+  ],
+  "ok": true
+ },
+ "ignore-event": {
+  "testBaseline": "9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8",
+  "appBaseline": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+  "modified": "dist/app.js",
+  "variant": "56f68a82bdca4e195d54abe61ade19b493be197aeb40ad079870c700dbe7bcf9",
+  "exit": 1,
+  "diagnostic": true,
+  "raw": [
+   "[\"z21-a\",\"z21-b\"]",
+   "[\"z21-a\",\"z21-b\"]"
+  ],
+  "pressed": [
+   [
+    "true",
+    "false"
+   ],
+   [
+    "true",
+    "true"
+   ]
+  ],
+  "queueSizes": [
+   [
+    1,
+    2
+   ]
+  ],
+  "writes": [
+   1,
+   1
+  ],
+  "events": [
+   1,
+   1
+  ],
+  "ok": true
+ },
+ "blind-toggle": {
+  "testBaseline": "9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8",
+  "appBaseline": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+  "modified": "dist/app.js",
+  "variant": "4be8e1d4d2ad3dde0e2ce487bae0f075987752b755a1a25f04327aa9144cea3e",
+  "exit": 1,
+  "diagnostic": true,
+  "raw": [
+   "[\"z21-b\",\"z21-a\"]",
+   "[\"z21-b\",\"z21-a\"]"
+  ],
+  "pressed": [
+   [
+    "true",
+    "true"
+   ],
+   [
+    "true",
+    "true"
+   ]
+  ],
+  "queueSizes": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "writes": [
+   2,
+   2
+  ],
+  "events": [
+   2,
+   2
+  ],
+  "ok": true
+ },
+ "rewrite-noop": {
+  "testBaseline": "9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8",
+  "appBaseline": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+  "modified": "dist/app.js",
+  "variant": "801f4adb998af4f692e8494746093b3e3f64e6d9c798ea2a0cf3ca715b18bd81",
+  "exit": 1,
+  "diagnostic": true,
+  "raw": [
+   "[\"z21-b\"]",
+   "[\"z21-b\"]"
+  ],
+  "pressed": [
+   [
+    "false",
+    "true"
+   ],
+   [
+    "false",
+    "true"
+   ]
+  ],
+  "queueSizes": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "writes": [
+   2,
+   2
+  ],
+  "events": [
+   1,
+   2
+  ],
+  "ok": true
+ },
+ "bad-queue": {
+  "testBaseline": "9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8",
+  "appBaseline": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+  "modified": "tests/read-later.browser-cases.cjs",
+  "variant": "5ec06275ed2b641a299d50c3f9da4ed546e9d9b1c4ef3f087f84b4c897e3e469",
+  "exit": 1,
+  "diagnostic": true,
+  "raw": [
+   "[\"z21-a\"]",
+   "[\"z21-a\"]"
+  ],
+  "pressed": [
+   [
+    "true",
+    "false"
+   ],
+   [
+    "true",
+    "false"
+   ]
+  ],
+  "queueSizes": [
+   [
+    1,
+    1
+   ]
+  ],
+  "writes": [
+   1,
+   0
+  ],
+  "events": [
+   0,
+   1
+  ],
+  "ok": true
+ },
+ "extra-request": {
+  "testBaseline": "9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8",
+  "appBaseline": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+  "modified": "dist/app.js",
+  "variant": "6211dfebbd6faa5fb6d0390a0c5b563b4ddf498feee6c5a1253334f84acaa702",
+  "exit": 1,
+  "diagnostic": true,
+  "raw": [
+   "[\"z21-a\"]",
+   "[\"z21-a\"]"
+  ],
+  "pressed": [
+   [
+    "true",
+    "false"
+   ],
+   [
+    "true",
+    null
+   ]
+  ],
+  "queueSizes": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "writes": [
+   5,
+   2
+  ],
+  "events": [
+   2,
+   5
+  ],
+  "ok": true
+ }
+}

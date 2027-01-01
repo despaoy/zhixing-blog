@@ -1,0 +1,45 @@
+✔ journal list, keyboard focus and article history at 320px (3227.94328ms)
+✔ journal list, keyboard focus and article history at 1280px (3280.834567ms)
+✔ a directly opened article has a usable list fallback after a reload (1656.468731ms)
+✔ studio search: 320px keyboard-only filter, open and reset with import preview intact (2635.388829ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (5754.126318ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (5016.995953ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (2323.637084ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":17.4,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (1037.418696ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (924.676065ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (1334.489314ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (1051.168431ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (4887.276964ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (4021.714299ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (1468.638896ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1960.778325ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (3238.806096ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (3816.752905ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (2789.182857ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (1386.203861ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (1361.475501ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1820.493421ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (2421.42948ms)
+✔ read later: malformed protects stored bytes; public article remains readable (1395.30488ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (1527.314057ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (1598.489236ms)
+✔ read later: quota protects stored bytes; public article remains readable (1555.008343ms)
+✔ read later: no lock protects stored bytes; public article remains readable (1923.960097ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (2026.215053ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68786.769999

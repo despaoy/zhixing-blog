@@ -1,0 +1,46 @@
+Frozen process 1 9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8  tests/read-later.browser-cases.cjs
+✔ journal list, keyboard focus and article history at 320px (3911.895864ms)
+✔ journal list, keyboard focus and article history at 1280px (5057.394557ms)
+✔ a directly opened article has a usable list fallback after a reload (1203.023453ms)
+✔ studio search: 320px keyboard-only filter, open and reset with import preview intact (2011.694564ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (6415.31391ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (17373.906786ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (9022.292522ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":42.5,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (6440.746424ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (4279.310346ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (5466.959313ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (2193.493392ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (8612.160703ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (13828.874387ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (5881.968902ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (10931.877638ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (7123.385084ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (5782.469797ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (2977.070268ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (2194.134763ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (1333.668614ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (2338.039678ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (3258.678968ms)
+✔ read later: malformed protects stored bytes; public article remains readable (1790.20451ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (1716.297565ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (2096.85788ms)
+✔ read later: quota protects stored bytes; public article remains readable (2456.887729ms)
+✔ read later: no lock protects stored bytes; public article remains readable (1849.746823ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (1728.946409ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140516.39696

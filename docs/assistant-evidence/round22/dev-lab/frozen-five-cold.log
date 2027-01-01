@@ -1,0 +1,50 @@
+Cold process 1 9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8  tests/read-later.browser-cases.cjs
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (5319.36958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7015.538153
+Cold process 2 9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8  tests/read-later.browser-cases.cjs
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (6869.766817ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8270.984659
+Cold process 3 9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8  tests/read-later.browser-cases.cjs
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (7619.949488ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8913.159916
+Cold process 4 9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8  tests/read-later.browser-cases.cjs
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (5985.74103ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7455.118454
+Cold process 5 9e5eea6268704772fbabe331ac59fc13fd1631fe9ec5bfdde47e4e85fff8feb8  tests/read-later.browser-cases.cjs
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (5027.455329ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6579.372803

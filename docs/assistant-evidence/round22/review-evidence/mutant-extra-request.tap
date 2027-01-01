@@ -1,0 +1,83 @@
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (12587.497207ms)
+ℹ {"queue":[[[{"client":"726C19359A86B59747B7334754C544B4","mode":"exclusive"}],[{"client":"726C19359A86B59747B7334754C544B4","mode":"exclusive"},{"client":"F47E55D96A21CF4083E88125289C88E1","mode":"exclusive"}]],[[{"client":"726C19359A86B59747B7334754C544B4","mode":"exclusive"}],[{"client":"726C19359A86B59747B7334754C544B4","mode":"exclusive"},{"client":"F47E55D96A21CF4083E88125289C88E1","mode":"exclusive"}]],[[{"client":"726C19359A86B59747B7334754C544B4","mode":"exclusive"}],[{"client":"F47E55D96A21CF4083E88125289C88E1","mode":"exclusive"},{"client":"726C19359A86B59747B7334754C544B4","mode":"exclusive"}]],[[{"client":"726C19359A86B59747B7334754C544B4","mode":"exclusive"}],[{"client":"726C19359A86B59747B7334754C544B4","mode":"exclusive"},{"client":"F47E55D96A21CF4083E88125289C88E1","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-a\"]","visible":"visible","focused":true,"pressed":["true","false"],"writes":[["setItem","zx-read-later-v1","[\"z21-a\"]"],["setItem","zx-read-later-v1","[\"z21-b\"]"],["setItem","zx-read-later-v1","[\"z21-b\"]"],["setItem","zx-read-later-v1","[\"z21-b\",\"z21-a\"]"],["setItem","zx-read-later-v1","[\"z21-a\"]"]],"events":[{"old":"[\"z21-a\"]","value":"[\"z21-a\",\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:45185/#articles","raw":"[\"z21-a\",\"z21-b\"]","visible":"visible","pressed":["true","true"]},{"old":"[\"z21-b\"]","value":"[\"z21-b\",\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:45185/#articles","raw":"[\"z21-b\",\"z21-a\"]","visible":"visible","pressed":["true","true"]}]},{"raw":"[\"z21-a\"]","visible":"visible","focused":true,"pressed":["true",null],"writes":[["setItem","zx-read-later-v1","[\"z21-a\",\"z21-b\"]"],["setItem","zx-read-later-v1","[\"z21-b\",\"z21-a\"]"]],"events":[{"old":null,"value":"[\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:45185/#articles","raw":"[\"z21-a\"]","visible":"visible","pressed":["true","false"]},{"old":"[\"z21-a\",\"z21-b\"]","value":"[\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:45185/#articles","raw":"[\"z21-b\"]","visible":"visible","pressed":["false","true"]},{"old":"[\"z21-b\",\"z21-a\"]","value":"[\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:45185/#articles","raw":"[\"z21-b\"]","visible":"visible","pressed":["false","true"]},{"old":"[\"z21-b\"]","value":"[\"z21-b\",\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:45185/#articles","raw":"[\"z21-b\",\"z21-a\"]","visible":"visible","pressed":["true","true"]},{"old":"[\"z21-b\",\"z21-a\"]","value":"[\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:45185/#articles","raw":"[\"z21-a\"]","visible":"visible","pressed":["true",null]}]}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16930.719054
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:137:2
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (12587.497207ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ],
+  +   [
+  +     'GET',
+  +     'http://127.0.0.1:45185/wallpapers/manga.webp',
+  +     null
+  +   ]
+  + ]
+  - []
+
+      at Object.quiet ([temporary-checkout]/tests/read-later.browser-cases.cjs:57:55)
+      at TestContext.<anonymous> ([temporary-checkout]/tests/read-later.browser-cases.cjs:220:50)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ], [ 'GET', 'http://127.0.0.1:45185/wallpapers/manga.webp', null ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

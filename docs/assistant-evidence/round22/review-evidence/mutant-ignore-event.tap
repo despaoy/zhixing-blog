@@ -1,0 +1,24 @@
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (23529.72223ms)
+ℹ {"queue":[[[{"client":"EC715EF6BA16E219F0509D44570B6641","mode":"exclusive"}],[{"client":"EC715EF6BA16E219F0509D44570B6641","mode":"exclusive"},{"client":"0C3467885CB98F77A23D2473944FB521","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-a\",\"z21-b\"]","visible":"visible","focused":true,"pressed":["true","false"],"writes":[["setItem","zx-read-later-v1","[\"z21-a\"]"]],"events":[{"old":"[\"z21-a\"]","value":"[\"z21-a\",\"z21-b\"]","trusted":true,"local":true,"source":"http://127.0.0.1:44257/#articles","raw":"[\"z21-a\",\"z21-b\"]","visible":"visible","pressed":["true","false"]}]},{"raw":"[\"z21-a\",\"z21-b\"]","visible":"visible","focused":true,"pressed":["true","true"],"writes":[["setItem","zx-read-later-v1","[\"z21-a\",\"z21-b\"]"]],"events":[{"old":null,"value":"[\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:44257/#articles","raw":"[\"z21-a\"]","visible":"visible","pressed":["false","false"]}]}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32094.067502
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:137:2
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (23529.72223ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('button[data-later="z21-b"][aria-pressed="true"]')[22m
+
+      at state ([temporary-checkout]/tests/read-later.browser-cases.cjs:141:106)
+      at TestContext.<anonymous> ([temporary-checkout]/tests/read-later.browser-cases.cjs:208:28) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('button[data-later="z21-b"][aria-pressed="true"]')` ]
+  }

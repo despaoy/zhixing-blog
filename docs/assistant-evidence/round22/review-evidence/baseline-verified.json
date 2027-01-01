@@ -1,0 +1,9199 @@
+{
+ "node": "v24.24.0",
+ "appSHA256": "4232bdd4977a08ed8e36a8a46bfaa48b1e35a3ca16499d6ca83391ae3a7d1f0f",
+ "steps": [
+  {
+   "mode": "natural",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 78,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 32,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-add",
+     "afterMs": 47,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772433728.8,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772434148.6,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772434151.9,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772434156.2,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772434259.6,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435331.4,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772435333.5,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772435333.6,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772435430.5,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435430.8,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772435431.1,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772435488.3,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435488.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435488.7,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772435495.8,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772435495.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435495.8,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435495.8,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772435495.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435501.2,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772435560.3,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772435560.4,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772435560.4,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772435616.5,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772435616.5,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772435636.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772435636.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435636.9,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435636.9,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772435637,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435637,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772435672.3,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772435676.5,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772435676.5,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772435724,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772435724,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772435780.1,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772435780.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435780.2,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435780.2,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772435780.3,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435780.4,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772434698.7,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772435043.9,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772435045.7,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772435048.7,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772435090.9,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435420.9,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435421.1,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772435421.3,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772435485.1,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772435485.2,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772435485.2,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435485.2,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772435485.3,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435485.6,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772435501.2,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435501.3,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435501.5,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772435616.6,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435616.6,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435616.9,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772435616.9,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772435637.3,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\",\"point-dg\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435637.3,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435637.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772435639.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772435639.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435639.8,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772435639.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435736,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772435736,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772435789.4,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772435789.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772435789.5,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772435789.6,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772435789.6,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772435789.6,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772435789.6,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "natural",
+   "iteration": 2,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 28,
+     "pages": [
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 28,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-add",
+     "afterMs": 15,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772436082.4,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772436235.5,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772436237.3,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772436239.9,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772436332.3,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437270.3,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772437271.2,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772437271.2,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772437357.6,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437357.8,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772437357.9,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772437454,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772437454.1,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772437454.2,
+      "what": "setItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437454.2,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772437454.2,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437454.9,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772437455.7,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\"]",
+      "new": "[\"point-dg\",\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437455.8,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437455.9,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772437482.6,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772437482.8,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772437482.8,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772437542.5,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772437542.6,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772437569.7,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\",\"rwkv-key\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437569.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437569.8,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772437569.9,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772437569.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437569.9,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772437570,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437594,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772437594.3,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772437594.3,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772437666.4,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772437666.4,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772437699.1,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437699.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437699.2,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772437699.2,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772437699.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437699.4,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772437699.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     }
+    ],
+    [
+     {
+      "t": 1798772436736.2,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772436975,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772436976.7,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772436979.6,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772437077,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437393.2,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437393.6,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772437394.5,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772437454.6,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437454.7,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437455,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772437455.2,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772437455.3,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437455.4,
+      "what": "setItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437455.4,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772437455.5,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437455.6,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772437534,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437534.1,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772437534.3,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772437534.4,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772437566.9,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772437566.9,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437567.1,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437567.1,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772437567.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437567.3,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772437662.7,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772437662.7,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772437693.8,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772437693.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437693.9,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772437693.9,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772437694,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772437696,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "natural",
+   "iteration": 3,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 77,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 28,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-add",
+     "afterMs": 36,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772438087.5,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772438326.2,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772438333.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772438348.1,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772438485,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772439933,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772439936.9,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772439937,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772440124.3,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440124.8,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772440125.1,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772440151.9,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440152,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440152.1,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772440154.5,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772440154.6,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440154.6,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440154.6,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772440154.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440156.2,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772440227.1,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772440230.3,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772440230.3,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772440282.2,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772440282.2,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772440329.5,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772440329.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440329.5,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440329.5,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772440329.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440329.7,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772440357.5,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772440357.9,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772440357.9,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772440402,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772440402.1,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772440483.9,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772440483.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440484,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440484,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772440484,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440484.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772438914.5,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772439181.6,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772439183.6,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772439189,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772439374.1,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440046.1,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440046.2,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772440046.4,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772440146.5,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772440146.6,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772440146.7,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440146.7,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772440147.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440147.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772440162.5,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440162.6,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440162.8,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772440305.1,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440305.2,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440305.5,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772440305.5,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772440329.7,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\",\"point-dg\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440329.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440329.9,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772440330,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772440330,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440330.1,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772440330.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440423.7,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772440423.7,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772440485.5,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772440485.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772440485.7,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772440485.8,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772440485.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772440485.8,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772440485.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "natural",
+   "iteration": 4,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 17,
+     "pages": [
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 19,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-add",
+     "afterMs": 57,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772440861,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772441291,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772441296.9,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772441306.3,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772441465.2,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443164.5,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772443165.6,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772443165.6,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772443240.2,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443240.8,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772443241,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772443287.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772443287.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772443287.7,
+      "what": "setItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443287.7,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772443287.8,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443288.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772443292.5,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\"]",
+      "new": "[\"point-dg\",\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443292.6,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443293.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772443314.9,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772443315.8,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772443315.9,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772443353,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772443353,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772443391.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772443391.4,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443391.4,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443391.4,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772443391.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443391.6,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772443409.8,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772443410,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772443410,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772443482,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772443482.1,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772443611.1,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772443611.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443611.2,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443611.2,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772443611.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443611.6,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772442273.4,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772442699.5,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772442713.2,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772442727.7,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772442900.2,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443240.5,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443240.9,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772443241,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772443288.1,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443288.2,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443288.6,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772443289.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772443289.5,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443289.6,
+      "what": "setItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443289.6,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772443289.6,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443289.6,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772443374.4,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443374.4,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443374.5,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772443374.5,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772443392.4,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\",\"rwkv-key\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443392.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443392.7,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772443392.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772443392.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443392.7,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772443392.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443506.9,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772443507,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772443614.7,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772443614.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772443615.5,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772443615.8,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772443615.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772443615.9,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772443616,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "natural",
+   "iteration": 5,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "parallel",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 18,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 11,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-add",
+     "afterMs": 20,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772444409.7,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772444807,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772444814,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772444824.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772445106,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772446581.7,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772446582.5,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772446589.7,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772446847.9,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772446848.2,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772446848.3,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772446890.5,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772446890.6,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772446890.9,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772446891,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772446891.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772446891.3,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772446891.3,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772446891.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772446891.5,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772446908.2,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772446909.4,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772446909.4,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772447003.1,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772447003.2,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772447037.1,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772447037.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772447037.1,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772447037.1,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772447037.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772447037.4,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772447046.4,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772447046.6,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772447046.6,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772447070.7,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772447070.7,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772447113.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772447113.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772447113.5,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772447113.5,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772447113.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772447113.8,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772445635,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772445953.8,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772445956.7,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772445959.9,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772446209.5,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772446654.2,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772446654.5,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772446654.8,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772446889.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772446889.7,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772446889.8,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772446889.8,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772446889.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772446890.1,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772446894.8,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772446895.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772446895.4,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772447023.9,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772447024,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772447024.2,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772447024.2,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772447037.4,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\",\"point-dg\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772447037.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772447037.6,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772447037.8,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772447037.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772447037.8,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772447037.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772447091.1,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772447091.6,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772447113.7,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772447113.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772447113.9,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772447118.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772447118.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772447118.4,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772447118.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "pq",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 15,
+     "pages": [
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 11,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-add",
+     "afterMs": 46,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772447511.5,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772447686.7,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772447688,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772447690.3,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772447744.7,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772448959.3,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772448960.1,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772448960.1,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772449025.3,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449025.6,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772449025.8,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772449131.6,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772449131.8,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772449131.9,
+      "what": "setItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449131.9,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772449132,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449132.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772449137.3,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\"]",
+      "new": "[\"point-dg\",\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449137.4,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449137.7,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772449148.5,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772449151.1,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772449151.1,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772449197,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772449197,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772449296.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772449296.4,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449296.6,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449296.7,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772449296.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449296.8,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772449306.8,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772449311,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772449311,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772449351.1,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772449351.1,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772449444.2,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772449444.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449444.5,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449444.5,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772449444.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449444.8,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772448127.9,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772448340.3,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772448342.4,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772448345.8,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772448454.5,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449120,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449120.6,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772449120.8,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772449133.5,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449133.6,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449133.8,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772449134,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772449134.1,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449134.1,
+      "what": "setItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449134.1,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772449134.3,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449134.3,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772449278.6,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449278.7,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449278.8,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772449278.9,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772449297.1,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\",\"rwkv-key\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449297.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449297.3,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772449297.3,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772449297.4,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449297.4,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772449297.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449421.2,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772449421.2,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772449445.2,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772449445.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772449445.4,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772449446.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772449446.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772449446.7,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772449447.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "qp",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "qp",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "qp",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "qp",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 70,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 52,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-add",
+     "afterMs": 31,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772449960.7,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772450190.9,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772450192.3,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772450201.8,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772450351.6,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772451923.5,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772451927.1,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772451927.1,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772452181.5,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452182.1,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772452182.3,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772452214.9,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452219.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452220,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772452229.5,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772452229.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452229.7,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452229.7,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772452229.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452229.9,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772452283.2,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772452284.5,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772452284.5,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772452377.4,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772452377.4,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772452407.9,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\",\"point-dg\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452407.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452408,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772452410,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772452410,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452410,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772452410,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452452.2,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772452452.6,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772452452.6,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772452550.6,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772452550.6,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772452576.9,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452576.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452577.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772452579.5,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772452579.6,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452579.7,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772452579.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     }
+    ],
+    [
+     {
+      "t": 1798772450927.9,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772451453.3,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772451457.8,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772451477.3,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772451666.3,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452026.6,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452026.9,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772452031.9,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772452214,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772452214.1,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772452214.4,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452214.4,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772452214.6,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452215,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772452237.8,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452237.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452238.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772452332.2,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452332.3,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772452332.5,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772452332.5,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772452406.2,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772452406.3,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452406.8,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452406.8,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772452406.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452409.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772452518.7,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772452518.8,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772452576.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772452576.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452576.5,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772452576.5,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772452576.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772452576.7,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "ok": true
+  },
+  {
+   "mode": "lose-write",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 46,
+     "pages": [
+      {
+       "raw": "[\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772453067,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772453645,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772453647.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772453652.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772453777.2,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772455039.2,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772455041.6,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772455041.6,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772455160,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772455164.3,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772455164.5,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772455281.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772455281.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772455281.5,
+      "what": "setItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772455281.5,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772455281.6,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772455284.6,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772454280.6,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772454531.8,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772454534.9,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772454540.8,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772454635.6,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772455247.9,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772455248.2,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772455248.4,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772455284.5,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772455284.6,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772455285,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772455289,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772455289,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772455289,
+      "what": "discard-write-control",
+      "v": "[\"point-dg\",\"rwkv-key\"]"
+     },
+     {
+      "t": 1798772455289,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772455289.2,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "expectFailure": "CONVERGENCE different-add",
+   "observed": "CONVERGENCE different-add deadline 8000ms",
+   "ok": true
+  },
+  {
+   "mode": "ignore-event",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "remote-only",
+     "afterMs": 51,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "false",
+       "加入收藏",
+       "加入收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772464062,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772464590.5,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772464592.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772464597.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772464736.8,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772466912.1,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     }
+    ],
+    [
+     {
+      "t": 1798772465566,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772466132.4,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772466143.7,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772466160.7,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772466363.7,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772466886.5,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772466886.9,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772466887,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772466903.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772466905.9,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772466906,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772466906,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772466906,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772466906.3,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "expectFailure": "CONVERGENCE remote-only",
+   "observed": "CONVERGENCE remote-only deadline 8000ms",
+   "ok": true
+  },
+  {
+   "mode": "blind-toggle",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 139,
+     "pages": [
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 40,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "mutantSHA": "4be8e1d4d2ad3dde0e2ce487bae0f075987752b755a1a25f04327aa9144cea3e",
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772475411.8,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772476108.2,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772476124.8,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772476129.9,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772476782.6,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772481317.9,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772481319.9,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772481319.9,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772481555.3,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772481555.8,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772481556,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772481861.3,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772481861.4,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772481861.4,
+      "what": "setItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772481861.4,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772481861.5,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772481861.8,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772481866.9,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\"]",
+      "new": "[\"point-dg\",\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772481867.1,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772481867.5,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772482002,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772482002.7,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772482002.7,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772482075.2,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772482075.3,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772482186.9,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772482187,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772482187,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772482187,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772482187.1,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772482187.4,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772482197.5,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772482197.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772482197.7,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772478644.1,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772479523.2,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772479534.8,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772479561.3,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772480218.1,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772481806,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772481806.5,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772481806.7,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772481864.3,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772481864.5,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772481865.9,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772481866.1,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772481866.1,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772481866.2,
+      "what": "setItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772481866.2,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772481866.3,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772481866.4,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772482160.7,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772482160.9,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772482161.2,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772482161.2,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772482187.7,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\",\"rwkv-key\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772482187.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772482192.6,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772482194.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772482194.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772482194.8,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772482194.8,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772482194.8,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772482194.9,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "expectFailure": "CONVERGENCE same-remove",
+   "observed": "CONVERGENCE same-remove deadline 8000ms",
+   "ok": true
+  },
+  {
+   "mode": "bad-label",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 285,
+     "pages": [
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "错误标签",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "错误标签",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "错误标签",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "错误标签",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "错误标签",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "错误标签",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "错误标签",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "错误标签",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "mutantSHA": "e8916fa58cd7a82f6606cd93323e4b23e009786ee3020c6c33484714d2e1b177",
+   "final": [
+    {
+     "raw": "[\"point-dg\",\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "错误标签",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "错误标签",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"point-dg\",\"rwkv-key\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "错误标签",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "错误标签",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772492069.5,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772493227.6,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772493234.8,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772493238.5,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772494686.1,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772502540,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772502587.6,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772502587.6,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772502917.5,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772502917.8,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772502917.9,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772504201.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772504202.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772504202.6,
+      "what": "setItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772504202.6,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772504203.3,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772504207.4,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772504297.8,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\"]",
+      "new": "[\"point-dg\",\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772504297.9,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772504298.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772496623.6,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772497925.3,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772497947,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772497973.2,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772499898.5,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772504007.7,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772504008,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772504084.2,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772504210.2,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772504210.4,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772504210.8,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772504211,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772504211,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772504211.1,
+      "what": "setItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772504211.1,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772504211.1,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772504254.6,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ]
+   ],
+   "extraRequests": [],
+   "pageErrors": [],
+   "expectFailure": "CONVERGENCE different-add",
+   "observed": "CONVERGENCE different-add deadline 8000ms",
+   "ok": true
+  },
+  {
+   "mode": "extra-traffic",
+   "iteration": 1,
+   "startup": [
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ],
+    [
+     "/",
+     "/manga.css",
+     "/note-render.css",
+     "/vendor/markdown-it.min.js",
+     "/vendor/katex.min.js",
+     "/vendor/prism-notes.min.js",
+     "/note-render.js",
+     "/reading-chapters.js",
+     "/article-backup.js",
+     "/article-markdown-import.js",
+     "/article-studio.js",
+     "/app.js",
+     "/wall.js",
+     "/wallpapers/manga.webp"
+    ]
+   ],
+   "events": [
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "rwkv-key",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    },
+    {
+     "phase": "both-pending",
+     "order": "pq",
+     "x": "point-dg",
+     "y": "point-dg",
+     "held": 1,
+     "pending": 2,
+     "distinctPending": 2
+    }
+   ],
+   "observations": [
+    {
+     "tag": "both-ready",
+     "pages": [
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": null,
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "different-add",
+     "afterMs": 87,
+     "pages": [
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"point-dg\",\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-remove",
+     "afterMs": 103,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "false",
+         "加入收藏",
+         "加入收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "same-add",
+     "afterMs": 120,
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    },
+    {
+     "tag": "final",
+     "pages": [
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      },
+      {
+       "raw": "[\"rwkv-key\",\"point-dg\"]",
+       "privateOK": true,
+       "buttons": [
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《三维点云域泛化：从问题出发》",
+         false
+        ],
+        [
+         "true",
+         "取消收藏",
+         "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+         false
+        ]
+       ],
+       "hash": "#articles",
+       "shelf": [],
+       "visibility": "visible",
+       "focus": true
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    },
+    {
+     "raw": "[\"rwkv-key\",\"point-dg\"]",
+     "privateOK": true,
+     "buttons": [
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《三维点云域泛化：从问题出发》",
+       false
+      ],
+      [
+       "true",
+       "取消收藏",
+       "取消收藏：《理解 RWKV 中的 Key 与特征聚合》",
+       false
+      ]
+     ],
+     "hash": "#articles",
+     "shelf": [],
+     "visibility": "visible",
+     "focus": true
+    }
+   ],
+   "trace": [
+    [
+     {
+      "t": 1798772513114.6,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772514372.8,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772514380.9,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772514388.4,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772515064.6,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772518574.6,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772518584.5,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772518584.5,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772518934.9,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772518935.6,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772518936.2,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772519661.4,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772519661.5,
+      "what": "getItem",
+      "value": null,
+      "insideLock": true
+     },
+     {
+      "t": 1798772519661.6,
+      "what": "setItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772519661.6,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772519661.6,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772519662,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772519670.8,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\"]",
+      "new": "[\"point-dg\",\"rwkv-key\"]",
+      "source": "Q",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772519671.1,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772519671.5,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772519752.1,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772519752.4,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772519752.4,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772519872.3,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772519882.9,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772520176.5,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772520176.6,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772520176.6,
+      "what": "setItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772520176.6,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772520176.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772520177.1,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772520303.3,
+      "what": "request",
+      "gate": true
+     },
+     {
+      "t": 1798772520311.1,
+      "what": "grant",
+      "gate": true
+     },
+     {
+      "t": 1798772520311.1,
+      "what": "callback-return",
+      "gate": true
+     },
+     {
+      "t": 1798772520751.9,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772520752.3,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772521126.7,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772521126.7,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772521126.8,
+      "what": "setItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772521126.8,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772521126.9,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772521127,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     }
+    ],
+    [
+     {
+      "t": 1798772516331.7,
+      "what": "dom",
+      "dom": [
+       null,
+       null
+      ]
+     },
+     {
+      "t": 1798772517061,
+      "what": "other-write",
+      "key": "zx-theme"
+     },
+     {
+      "t": 1798772517124.7,
+      "what": "getItem",
+      "value": null,
+      "insideLock": false
+     },
+     {
+      "t": 1798772517173.6,
+      "what": "dom",
+      "dom": [
+       "false",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772517797.8,
+      "what": "pageshow",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772519478.2,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772519480.9,
+      "what": "click",
+      "id": "rwkv-key",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772519481.6,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772519667.2,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": null,
+      "new": "[\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "false"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772519667.2,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772519667.7,
+      "what": "dom",
+      "dom": [
+       "true",
+       "false"
+      ]
+     },
+     {
+      "t": 1798772519668.1,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772519668.4,
+      "what": "getItem",
+      "value": "[\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772519668.5,
+      "what": "setItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772519668.5,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772519668.6,
+      "what": "getItem",
+      "value": "[\"point-dg\",\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772519669.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772520089.6,
+      "what": "blur",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772520089.7,
+      "what": "focus",
+      "trusted": true,
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772520089.8,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "true",
+      "trusted": true
+     },
+     {
+      "t": 1798772520090.1,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772520177.1,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"point-dg\",\"rwkv-key\"]",
+      "new": "[\"rwkv-key\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "true",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772520177.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772520177.4,
+      "what": "dom",
+      "dom": [
+       "false",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772520179.5,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772520179.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772520179.5,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772520179.5,
+      "what": "getItem",
+      "value": "[\"rwkv-key\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772521008.2,
+      "what": "click",
+      "id": "point-dg",
+      "aria": "false",
+      "trusted": true
+     },
+     {
+      "t": 1798772521008.6,
+      "what": "request",
+      "gate": false
+     },
+     {
+      "t": 1798772521133.9,
+      "what": "event",
+      "key": "zx-read-later-v1",
+      "old": "[\"rwkv-key\"]",
+      "new": "[\"rwkv-key\",\"point-dg\"]",
+      "source": "P",
+      "trusted": true,
+      "areaMatches": true,
+      "dom": [
+       "false",
+       "true"
+      ],
+      "visibility": "visible"
+     },
+     {
+      "t": 1798772521134,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     },
+     {
+      "t": 1798772521134.1,
+      "what": "dom",
+      "dom": [
+       "true",
+       "true"
+      ]
+     },
+     {
+      "t": 1798772521134.2,
+      "what": "grant",
+      "gate": false
+     },
+     {
+      "t": 1798772521134.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": true
+     },
+     {
+      "t": 1798772521134.2,
+      "what": "callback-return",
+      "gate": false
+     },
+     {
+      "t": 1798772521134.2,
+      "what": "getItem",
+      "value": "[\"rwkv-key\",\"point-dg\"]",
+      "insideLock": false
+     }
+    ]
+   ],
+   "extraRequests": [
+    [
+     "GET",
+     "/wallpapers/manga.webp",
+     "fetch"
+    ],
+    [
+     "GET",
+     "/wallpapers/manga.webp",
+     "fetch"
+    ],
+    [
+     "GET",
+     "/wallpapers/manga.webp",
+     "fetch"
+    ],
+    [
+     "GET",
+     "/wallpapers/manga.webp",
+     "fetch"
+    ],
+    [
+     "GET",
+     "/wallpapers/manga.webp",
+     "fetch"
+    ],
+    [
+     "GET",
+     "/wallpapers/manga.webp",
+     "fetch"
+    ]
+   ],
+   "pageErrors": [],
+   "expectFailure": "TRAFFIC after startup",
+   "observed": "TRAFFIC after startup\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     '/wallpapers/manga.webp',\n+     'fetch'\n+   ],\n+   [\n+     'GET',\n+     '/wallpapers/manga.webp',\n+     'fetch'\n+   ],\n+   [\n+     'GET',\n+     '/wallpapers/manga.webp',\n+     'fetch'\n+   ],\n+   [\n+     'GET',\n+     '/wallpapers/manga.webp',\n+     'fetch'\n+   ],\n+   [\n+     'GET',\n+     '/wallpapers/manga.webp',\n+     'fetch'\n+   ],\n+   [\n+     'GET',\n+     '/wallpapers/manga.webp',\n+     'fetch'\n+   ]\n+ ]\n- []\n",
+   "ok": true
+  }
+ ],
+ "failures": [],
+ "browser": "151.0.7922.34"
+}

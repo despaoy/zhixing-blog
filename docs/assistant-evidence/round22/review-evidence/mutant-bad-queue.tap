@@ -1,0 +1,33 @@
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (19615.588698ms)
+ℹ {"queue":[[[{"client":"F61AAF18D278F59830811D563E360707","mode":"exclusive"}],[{"client":"F61AAF18D278F59830811D563E360707","mode":"exclusive"}]]],"locks":{"held":[],"pending":[]},"pages":[{"raw":"[\"z21-a\"]","visible":"visible","focused":true,"pressed":["true","false"],"writes":[["setItem","zx-read-later-v1","[\"z21-a\"]"]],"events":[]},{"raw":"[\"z21-a\"]","visible":"visible","focused":true,"pressed":["true","false"],"writes":[],"events":[{"old":null,"value":"[\"z21-a\"]","trusted":true,"local":true,"source":"http://127.0.0.1:39547/#articles","raw":"[\"z21-a\"]","visible":"visible","pressed":["true","false"]}]}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23929.194437
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:137:2
+✖ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (19615.588698ms)
+  Error: waitFor() timed out
+      at Timeout.<anonymous> (node:internal/test_runner/test:480:19)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7) {
+    cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+    1 !== 2
+
+        at t.waitFor.timeout ([temporary-checkout]/tests/read-later.browser-cases.cjs:199:41)
+        at async Timeout.poller [as _onTimeout] (node:internal/test_runner/test:491:24) {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: 1,
+      expected: 2,
+      operator: 'strictEqual',
+      diff: 'simple'
+    }
+  }
