@@ -1,0 +1,17 @@
+{
+  "product": {
+    "compare": "ae00b8e5a0d017926fe4ceaa38a143e62413f46b8154aa637406018fc2e20fec",
+    "studio": "4689a016940cb4b99e1d1cee5225d17b149483031fbeb17a8a49aace08dd0a42"
+  },
+  "outcome": {
+    "parkedDraftSelection": [
+      14,
+      29,
+      "backward"
+    ],
+    "publicRouteAndHistoryLeak": false,
+    "originalBasePreserved": true,
+    "staleSaveRejected": true
+  },
+  "ok": true
+}

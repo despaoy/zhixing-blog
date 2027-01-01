@@ -1,0 +1,38 @@
+Verified owner accepted #32 ccf9b392780b3ecc49884d08303d92cd3823b02a tree c7f01032ed14d6c47a871ae31a9a2ffc9aa2fcdb
+Local frozen d5fc160867d1265049519947d71fadff92878a63 tree 283b020e8fe40455b6d61fa8e572d0d0f3bdc01f; application commit 913c3213246a8e62a7982069bc468d05b3538a21; wallpaper fix 5cd250b2d2b02b3844e6c0051ef84f670924aca6.
+First intermediate archived run stopped after unit64/64 because the independent reviewer found actual wallpaper auto request; not counted as whole browser pass. Final archived root run: syntax/Node66/66 and Python6/6; full browser ongoing, exact remote CI pending.
+README.md: OK
+audit.cjs: OK
+baseline.json: OK
+capture.cjs: OK
+capture.json: OK
+early-observations.json: OK
+final.json: OK
+history.cjs: OK
+history.json: OK
+literal-1280.png: OK
+literal-320.png: OK
+negative.json: OK
+negatives.cjs: OK
+perf.cjs: OK
+perf.json: OK
+registration.json: OK
+registry.cjs: OK
+review-320.png: OK
+timer.cjs: OK
+timer.json: OK
+.github/workflows/checks.yml 93d6e397b36655f9c16a793ea9f04937046db7f4c8569b4da9978cf11ff31e6d
+README.md 333a011088e469cecd04ea03a1dfc7394353714eade5e8a2dc329f6945c4bcbf
+dist/article-compare.js ae00b8e5a0d017926fe4ceaa38a143e62413f46b8154aa637406018fc2e20fec
+dist/article-studio.js 4689a016940cb4b99e1d1cee5225d17b149483031fbeb17a8a49aace08dd0a42
+dist/index.html fd3cbf2f0d8fa26b6120adf2e28f6663d6efbc01d284846a22dde7fb817c6008
+dist/manga.css b0cee727ccd7a254c42a97458cdf8fe1236c2d348d4783d5d38c0361898c2727
+tests/article-compare.browser-cases.cjs f5b866a85ba90175527bfb7822b10b02bb66de657ee0186374fe81870276f8bb
+tests/article-compare.test.cjs 1ef8896d46be1fe337aca6685b1e4da291525fe179cd2c24267ceb28548dd743
+tests/app.test.browser.cjs 705187e9fed1f84a1223660dca19c792d8c729665a275f49f75bb0f0456b8cd4
+tests/read-later.browser-cases.cjs 51f33ed1b636252b9546119e74b7c507d733dfee05c1793b3d5a06f779e13cc2
+tests/reading-appearance.browser-cases.cjs 0038fff5036083d2ab9ab4a9efda9f9b7d3adecdca744085833ed46bbdae6936
+tests/search-context.browser-cases.cjs 9de7d3242f5469278302d0d0dd43f51842bd1c36cbc1fdb27ffe7817af1999f9
+tests/topic-filter.browser-cases.cjs 2de8d1ca78e1902f33dc468aad59fd8321a42cf455e6c899c109bc5fc3e09c42
+dist/wall.js a08a866897f4f9208a7f6a63b403a6da9953c2487cc8efd0199552a1fda4ecac
+tests/wall.test.cjs 1c36cfeb82414227b3be5d40c7243c90e79f0e88571817e1012bfe319f6c6dad

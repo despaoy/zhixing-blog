@@ -1,0 +1,8 @@
+{
+  "revision":"ccf9b392780b3ecc49884d08303d92cd3823b02a",
+  "browser":"151.0.7922.34",
+  "composeFields":4,
+  "compareControls":0,
+  "actions":["保存文章草稿","预览阅读效果","导出当前正文（Markdown）","检查正文引用"],
+  "unsaved":"重复段落\n\n$x^3$\n    c = 2\n新增段\n"
+}

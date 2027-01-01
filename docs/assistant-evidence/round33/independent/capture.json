@@ -1,0 +1,60 @@
+{
+  "mode": "capture",
+  "variant": "",
+  "pinnedBase": "ccf9b392780b3ecc49884d08303d92cd3823b02a",
+  "results": [
+    {
+      "name": "actual narrow keyboard-only review & intact selection/scroll",
+      "ok": true,
+      "detail": {
+        "width": 320,
+        "authority": "已核对本机库：载入的原稿（版本 9）在核对时仍一致。保存时会再次核验。",
+        "status": "元数据变化 3 项；正文新增 3 行，删除 2 行，修改 3 行。",
+        "baseline": "730948ce5f2edcbad1c94db5ac3919262695c9a072c2b63b19ae5e75998415b3",
+        "current": "4672a3fdc367a99d98c42f1f6587adfa031d31faf9a28d77b02933553d68afe5",
+        "tabs": 3,
+        "dims": {
+          "doc": 0,
+          "dialog": 0,
+          "card": 0
+        },
+        "fieldsRoundTrip": 4,
+        "backwardsSelection": [
+          6252,
+          6277,
+          "backward",
+          13926,
+          0
+        ],
+        "oldBytes": 16468,
+        "newBytes": 16518,
+        "matchedTextLines": 253,
+        "counts": {
+          "edit": 3,
+          "del": 2,
+          "add": 3
+        },
+        "extraRequests": 0,
+        "privateReads": 0,
+        "storeMutations": 0
+      }
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "product": {
+    "index.html": "fd3cbf2f0d8fa26b6120adf2e28f6663d6efbc01d284846a22dde7fb817c6008",
+    "manga.css": "b0cee727ccd7a254c42a97458cdf8fe1236c2d348d4783d5d38c0361898c2727",
+    "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "article-compare.js": "ae00b8e5a0d017926fe4ceaa38a143e62413f46b8154aa637406018fc2e20fec",
+    "article-studio.js": "4689a016940cb4b99e1d1cee5225d17b149483031fbeb17a8a49aace08dd0a42",
+    "excerpt-export.js": "649c0c96d780f7edc57b961b495773da5cc3013f8d249a849ee81df32fb304fb",
+    "app.js": "cb6c835de6cf48758ae3221ac7d4e4b8d20442088782c5c4bf739eb8b3f416a1",
+    "wall.js": "a08a866897f4f9208a7f6a63b403a6da9953c2487cc8efd0199552a1fda4ecac"
+  },
+  "ok": true
+}

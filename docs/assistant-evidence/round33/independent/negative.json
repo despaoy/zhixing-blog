@@ -1,0 +1,66 @@
+{
+  "syntheticOnly": true,
+  "results": [
+    {
+      "label": "count twice",
+      "asset": "article-compare.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-COUNT"
+    },
+    {
+      "label": "wrong occurrence",
+      "asset": "article-compare.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-ADDRESS"
+    },
+    {
+      "label": "invisible blank",
+      "asset": "article-compare.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-BLANK"
+    },
+    {
+      "label": "lost backward selection",
+      "asset": "article-compare.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-SELECTION"
+    },
+    {
+      "label": "discard on cancel",
+      "asset": "article-compare.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-BUFFER"
+    },
+    {
+      "label": "suppress delimiter changes",
+      "asset": "article-compare.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-EOL"
+    },
+    {
+      "label": "omit hard work limit",
+      "asset": "article-compare.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-LIMIT"
+    },
+    {
+      "label": "adopt concurrent baseline",
+      "asset": "article-studio.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-CAS"
+    },
+    {
+      "label": "pretend failed read succeeded",
+      "asset": "article-studio.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-UNREADABLE"
+    },
+    {
+      "label": "side effect on rendering",
+      "asset": "article-compare.js",
+      "pristinePassed": true,
+      "mutantRejectedBy": "DIFF-WRITE"
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,55 @@
+{
+  "mode": "baseline",
+  "variant": "",
+  "pinnedBase": "ccf9b392780b3ecc49884d08303d92cd3823b02a",
+  "results": [
+    {
+      "name": "exact parent; real studio provides reading preview only 320",
+      "ok": true,
+      "detail": {
+        "draftButtons": [
+          "保存文章草稿",
+          "预览阅读效果",
+          "导出当前正文（Markdown）",
+          "检查正文引用"
+        ],
+        "onlyCurrentPreview": true,
+        "comparisonControlCount": 0,
+        "unchangedStoredSource": "86f4aa2280975e5ff6d8c46d22dfc654da7e7bf54c7b62a8f759a164c2e5a87c",
+        "previewAssets": []
+      }
+    },
+    {
+      "name": "exact parent; real studio provides reading preview only 1280",
+      "ok": true,
+      "detail": {
+        "draftButtons": [
+          "保存文章草稿",
+          "预览阅读效果",
+          "导出当前正文（Markdown）",
+          "检查正文引用"
+        ],
+        "onlyCurrentPreview": true,
+        "comparisonControlCount": 0,
+        "unchangedStoredSource": "86f4aa2280975e5ff6d8c46d22dfc654da7e7bf54c7b62a8f759a164c2e5a87c",
+        "previewAssets": []
+      }
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "product": {
+    "index.html": "61528cb2c3c1adae752051911ff0e247b3b34b545553a3088ae1cde8bdb2b731",
+    "manga.css": "83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed",
+    "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "article-studio.js": "7fc2488f66b7f6a74a5c8d9d156e73203d22777de477ec73accab625d20f75fb",
+    "excerpt-export.js": "649c0c96d780f7edc57b961b495773da5cc3013f8d249a849ee81df32fb304fb",
+    "app.js": "cb6c835de6cf48758ae3221ac7d4e4b8d20442088782c5c4bf739eb8b3f416a1",
+    "wall.js": "18c0748525326d51064e29155b433955111a680addbb9887192b308d72731fc4"
+  },
+  "ok": true
+}

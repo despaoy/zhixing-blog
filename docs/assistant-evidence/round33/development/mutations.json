@@ -1,0 +1,44 @@
+[
+  {
+    "mutation": "ignore-line-endings",
+    "detected": true,
+    "failedCases": [
+      "✖ source comparison: ordered line operations reconstruct every literal byte across repeated/empty lines and endings (3.804278ms)"
+    ]
+  },
+  {
+    "mutation": "drop-added-empty-line",
+    "detected": true,
+    "failedCases": [
+      "✖ source comparison: ordered line operations reconstruct every literal byte across repeated/empty lines and endings (26.587785ms)"
+    ]
+  },
+  {
+    "mutation": "omit-source-limit",
+    "detected": true,
+    "failedCases": [
+      "✖ source comparison: exact/over UTF-16, line and LCS table bounds, common-end trimming, no partial success (2.806569ms)"
+    ]
+  },
+  {
+    "mutation": "omit-line-limit",
+    "detected": true,
+    "failedCases": [
+      "✖ source comparison: exact/over UTF-16, line and LCS table bounds, common-end trimming, no partial success (6.166268ms)"
+    ]
+  },
+  {
+    "mutation": "reject-exact-table-budget",
+    "detected": true,
+    "failedCases": [
+      "✖ source comparison: exact/over UTF-16, line and LCS table bounds, common-end trimming, no partial success (9.417007ms)"
+    ]
+  },
+  {
+    "mutation": "remove-suffix-optimization",
+    "detected": true,
+    "failedCases": [
+      "✖ source comparison: exact/over UTF-16, line and LCS table bounds, common-end trimming, no partial success (65.806572ms)"
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "firstCandidate": {
+    "product": {
+      "index.html": "fd3cbf2f0d8fa26b6120adf2e28f6663d6efbc01d284846a22dde7fb817c6008",
+      "manga.css": "b0cee727ccd7a254c42a97458cdf8fe1236c2d348d4783d5d38c0361898c2727",
+      "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+      "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+      "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+      "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+      "article-compare.js": "a75c1df102c3fac26531cd7635dd4ae5c59a14023d75181d503ecf60f5eaf478",
+      "article-studio.js": "b13a880079e690ad18c1812f11a96b2255525dd4c481ecb88056a4ab41e7be0c",
+      "excerpt-export.js": "649c0c96d780f7edc57b961b495773da5cc3013f8d249a849ee81df32fb304fb",
+      "app.js": "cb6c835de6cf48758ae3221ac7d4e4b8d20442088782c5c4bf739eb8b3f416a1",
+      "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+      "wall.js": "18c0748525326d51064e29155b433955111a680addbb9887192b308d72731fc4",
+      "reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1"
+    },
+    "passing": 12,
+    "total": 14,
+    "diagnoses": [
+      "The Chrome DevTools compositionstart and composition input events are trusted; Chromium 151 emits an untrusted completion event for CDP Input.insertText in this workflow. Rechecked the delivered characters and actual browser Undo/Redo instead of requiring a physical IME.",
+      "Long rehearsal observed a pre-existing wallpaper request. Initial wall preference was seeded after startup, i.e. the active application timer still ran. Compare path and ambient timer were isolated using timer.cjs."
+    ]
+  },
+  "firstFrozenCandidate": {
+    "product": {
+      "index.html": "fd3cbf2f0d8fa26b6120adf2e28f6663d6efbc01d284846a22dde7fb817c6008",
+      "manga.css": "b0cee727ccd7a254c42a97458cdf8fe1236c2d348d4783d5d38c0361898c2727",
+      "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+      "reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1",
+      "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+      "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+      "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+      "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+      "article-compare.js": "a75c1df102c3fac26531cd7635dd4ae5c59a14023d75181d503ecf60f5eaf478",
+      "article-studio.js": "5d79ae2d56b97e48b5f97c08a61eeac4e9e62e25b9c923f46ad05efcccc13a1c",
+      "excerpt-export.js": "649c0c96d780f7edc57b961b495773da5cc3013f8d249a849ee81df32fb304fb",
+      "app.js": "cb6c835de6cf48758ae3221ac7d4e4b8d20442088782c5c4bf739eb8b3f416a1",
+      "wall.js": "18c0748525326d51064e29155b433955111a680addbb9887192b308d72731fc4"
+    },
+    "passing": 13,
+    "total": 14,
+    "failingCase": "exact/over work limit, pages and DOM not truncated",
+    "observedExtraRequest": "/wallpapers/sakura.webp"
+  },
+  "reproductionAndFix": "timer.json includes old asset in otherwise identical current editor, native timer/writes, and fixed variant plus delayed decode."
+}

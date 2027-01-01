@@ -1,0 +1,110 @@
+{
+  "product": "ae00b8e5a0d017926fe4ceaa38a143e62413f46b8154aa637406018fc2e20fec",
+  "tests": [
+    {
+      "label": "1M unrelated DP cells",
+      "beforeUnits": 20869,
+      "afterUnits": 20869,
+      "expect": 999,
+      "state": 999,
+      "computeMs": {
+        "n": 9,
+        "min": 12.2,
+        "median": 45.6,
+        "max": 77.8
+      }
+    },
+    {
+      "label": "1M highly repetitive shifted lines",
+      "beforeUnits": 3996,
+      "afterUnits": 3996,
+      "expect": 2,
+      "state": 2,
+      "computeMs": {
+        "n": 9,
+        "min": 46.5,
+        "median": 62.7,
+        "max": 75.7
+      }
+    },
+    {
+      "label": "4096 repeated, one anchored replacement",
+      "beforeUnits": 8192,
+      "afterUnits": 8192,
+      "expect": 1,
+      "state": 1,
+      "computeMs": {
+        "n": 9,
+        "min": 3.3,
+        "median": 15.8,
+        "max": 47.3
+      }
+    },
+    {
+      "label": "UTF16 exact 131072 both sides",
+      "beforeUnits": 131072,
+      "afterUnits": 131072,
+      "expect": 1,
+      "state": 1,
+      "computeMs": {
+        "n": 9,
+        "min": 2.2,
+        "median": 12.9,
+        "max": 29
+      }
+    },
+    {
+      "label": "over 1M DP cells",
+      "beforeUnits": 20890,
+      "afterUnits": 20890,
+      "expect": "1000000",
+      "state": "无法完整对照：去掉相同首尾后，行对齐表超过 1000000 格。未展示部分结果。可以返回继续编辑或导出当前 Markdown。",
+      "computeMs": {
+        "n": 9,
+        "min": 1.1,
+        "median": 11.6,
+        "max": 23.2
+      }
+    },
+    {
+      "label": "4097th line",
+      "beforeUnits": 4097,
+      "afterUnits": 0,
+      "expect": "4096",
+      "state": "无法完整对照：每侧正文最多 4096 行。未展示部分结果。可以返回继续编辑或导出当前 Markdown。",
+      "computeMs": {
+        "n": 9,
+        "min": 0.4,
+        "median": 6.1,
+        "max": 25.3
+      }
+    },
+    {
+      "label": "UTF16 over",
+      "beforeUnits": 131073,
+      "afterUnits": 0,
+      "expect": "131072",
+      "state": "无法完整对照：每侧每个字段最多 131072 个 UTF-16 单元。未展示部分结果。可以返回继续编辑或导出当前 Markdown。",
+      "computeMs": {
+        "n": 9,
+        "min": 0,
+        "median": 0,
+        "max": 0.1
+      }
+    },
+    {
+      "label": "unpaired surrogate",
+      "beforeUnits": 1,
+      "afterUnits": 0,
+      "expect": "Unicode",
+      "state": "无法完整对照：输入含不完整的 Unicode 字符。未展示部分结果。可以返回继续编辑或导出当前 Markdown。",
+      "computeMs": {
+        "n": 9,
+        "min": 0,
+        "median": 0,
+        "max": 0.1
+      }
+    }
+  ],
+  "ok": true
+}

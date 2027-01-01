@@ -1,0 +1,62 @@
+{
+  "productSHA": {
+    "compare": "ae00b8e5a0d017926fe4ceaa38a143e62413f46b8154aa637406018fc2e20fec",
+    "studio": "4689a016940cb4b99e1d1cee5225d17b149483031fbeb17a8a49aace08dd0a42",
+    "wall": "a08a866897f4f9208a7f6a63b403a6da9953c2487cc8efd0199552a1fda4ecac"
+  },
+  "results": [
+    {
+      "name": "old-wall-in-new-editor",
+      "ok": true,
+      "detail": {
+        "legacyControl": true,
+        "leftBy": "Escape",
+        "waitedInsideMs": 11000,
+        "requestsInDialog": [
+          "/wallpapers/sakura.webp"
+        ],
+        "writesInDialog": [
+          "local/session:setItem"
+        ],
+        "afterRestoredID": "summer",
+        "retainedAutoplay": true
+      }
+    },
+    {
+      "name": "real-time-pause-and-Escape",
+      "ok": true,
+      "detail": {
+        "legacyControl": false,
+        "leftBy": "Escape",
+        "waitedInsideMs": 11000,
+        "requestsInDialog": [],
+        "writesInDialog": [],
+        "afterRestoredID": "sakura",
+        "retainedAutoplay": true
+      }
+    },
+    {
+      "name": "real-time-pause-and-Back",
+      "ok": true,
+      "detail": {
+        "legacyControl": false,
+        "leftBy": "Back",
+        "waitedInsideMs": 11000,
+        "requestsInDialog": [],
+        "writesInDialog": [],
+        "afterRestoredID": "sakura",
+        "retainedAutoplay": true
+      }
+    },
+    {
+      "name": "decode-in-flight-at-entry",
+      "ok": true,
+      "detail": {
+        "preEntryRequest": "/wallpapers/sakura.webp",
+        "unchangedAfterDecode": true,
+        "mutations": 0
+      }
+    }
+  ],
+  "ok": true
+}

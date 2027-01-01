@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "base": "ccf9b392780b3ecc49884d08303d92cd3823b02a",
+  "reviewed": "d5fc160867d1265049519947d71fadff92878a63",
+  "registeredNewFiles": {
+    "tests/article-compare.test.cjs": "1ef8896d46be1fe337aca6685b1e4da291525fe179cd2c24267ceb28548dd743",
+    "tests/article-compare.browser-cases.cjs": "f5b866a85ba90175527bfb7822b10b02bb66de657ee0186374fe81870276f8bb"
+  },
+  "tree": "c7f01032ed14d6c47a871ae31a9a2ffc9aa2fcdb",
+  "unchangedOldTestFiles": [
+    "tests/app.test.cjs",
+    "tests/article-backup.browser-cases.cjs",
+    "tests/article-backup.test.cjs",
+    "tests/article-legacy.browser-cases.cjs",
+    "tests/article-markdown-import.browser-cases.cjs",
+    "tests/article-markdown.browser-cases.cjs",
+    "tests/article-reference-check.browser-cases.cjs",
+    "tests/articles-transaction.browser-cases.cjs",
+    "tests/browser_smoke.py",
+    "tests/chapter-citations.browser-cases.cjs",
+    "tests/code-copy.browser-cases.cjs",
+    "tests/draft-idb-probe.cjs",
+    "tests/editor-exit.browser-cases.cjs",
+    "tests/entry-scope.browser-cases.cjs",
+    "tests/excerpt-export.browser-cases.cjs",
+    "tests/excerpt-export.test.cjs",
+    "tests/excerpt-review.browser-cases.cjs",
+    "tests/journal_capture.py",
+    "tests/legacy-dist.cjs",
+    "tests/note-backup-size.browser-cases.cjs",
+    "tests/note-fallback.browser-cases.cjs",
+    "tests/note-render.test.cjs",
+    "tests/notes-recovery.browser-cases.cjs",
+    "tests/notes-transaction.browser-cases.cjs",
+    "tests/parked-editor.browser-cases.cjs",
+    "tests/reading-chapters.browser-cases.cjs",
+    "tests/reading-excerpts.browser-cases.cjs",
+    "tests/reading-type.browser-cases.cjs",
+    "tests/render-budget.browser-cases.cjs",
+    "tests/requirements.txt",
+    "tests/studio-load.cjs",
+    "tests/studio-search.browser-cases.cjs",
+    "tests/studio.browser-cases.cjs",
+    "tests/wall-sync.browser-cases.cjs"
+  ],
+  "exactlyAdjusted": {
+    "tests/app.test.browser.cjs": {
+      "exactSingleAddedLiteral": "require('./article-compare.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});\n",
+      "sha256": "705187e9fed1f84a1223660dca19c792d8c729665a275f49f75bb0f0456b8cd4"
+    },
+    "tests/read-later.browser-cases.cjs": {
+      "exactSingleAddedLiteral": "'article-compare',",
+      "sha256": "51f33ed1b636252b9546119e74b7c507d733dfee05c1793b3d5a06f779e13cc2"
+    },
+    "tests/reading-appearance.browser-cases.cjs": {
+      "exactSingleAddedLiteral": "'article-compare',",
+      "sha256": "0038fff5036083d2ab9ab4a9efda9f9b7d3adecdca744085833ed46bbdae6936"
+    },
+    "tests/search-context.browser-cases.cjs": {
+      "exactSingleAddedLiteral": "'article-compare',",
+      "sha256": "9de7d3242f5469278302d0d0dd43f51842bd1c36cbc1fdb27ffe7817af1999f9"
+    },
+    "tests/topic-filter.browser-cases.cjs": {
+      "exactSingleAddedLiteral": "'article-compare',",
+      "sha256": "2de8d1ca78e1902f33dc468aad59fd8321a42cf455e6c899c109bc5fc3e09c42"
+    },
+    "tests/wall.test.cjs": {
+      "unchangedHistoricalCases": true,
+      "newFixtureHook": "    review(value) { elements.set(\"articleDiffDialog\",{open:value}); listeners.get(\"zx-article-review\")?.(); },\n",
+      "appendedTwoTimerCases": true,
+      "sha256": "1c36cfeb82414227b3be5d40c7243c90e79f0e88571817e1012bfe319f6c6dad"
+    },
+    ".github/workflows/checks.yml": {
+      "exactSingleAddedLiteral": "          node --check dist/article-compare.js\n",
+      "sha256": "93d6e397b36655f9c16a793ea9f04937046db7f4c8569b4da9978cf11ff31e6d"
+    },
+    "dist/index.html": {
+      "exactSingleAddedLiteral": "<script src=\"article-compare.js\"></script>\n",
+      "sha256": "fd3cbf2f0d8fa26b6120adf2e28f6663d6efbc01d284846a22dde7fb817c6008"
+    }
+  },
+  "pinnedUpgradeReaderUntouched": true,
+  "product": {
+    "dist/app.js": "cb6c835de6cf48758ae3221ac7d4e4b8d20442088782c5c4bf739eb8b3f416a1",
+    "dist/article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "dist/article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "dist/article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "dist/article-studio.js": "4689a016940cb4b99e1d1cee5225d17b149483031fbeb17a8a49aace08dd0a42",
+    "dist/draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "dist/excerpt-export.js": "649c0c96d780f7edc57b961b495773da5cc3013f8d249a849ee81df32fb304fb",
+    "dist/index.html": "fd3cbf2f0d8fa26b6120adf2e28f6663d6efbc01d284846a22dde7fb817c6008",
+    "dist/manga.css": "b0cee727ccd7a254c42a97458cdf8fe1236c2d348d4783d5d38c0361898c2727",
+    "dist/note-render.css": "bb26375b0708a35136971783c7c9440dda85a05c9382f38c9f6072bac023b968",
+    "dist/note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "dist/reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1",
+    "dist/vendor/README.md": "8b90cebd10487d11694b561b19967c41092af0f4c78f0b9542a7e498725c3f21",
+    "dist/vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+    "dist/vendor/licenses/entities.txt": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "dist/vendor/licenses/katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "dist/vendor/licenses/linkify-it.txt": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+    "dist/vendor/licenses/markdown-it.txt": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "dist/vendor/licenses/mdurl.txt": "6b6a356c4337e2446841f30f3cdf7e7023af8c5260b5e347c0f987b9f6aa2644",
+    "dist/vendor/licenses/prismjs.txt": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+    "dist/vendor/licenses/punycode.js.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "dist/vendor/licenses/uc.micro.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "dist/vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+    "dist/vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f",
+    "dist/wall.js": "a08a866897f4f9208a7f6a63b403a6da9953c2487cc8efd0199552a1fda4ecac",
+    "dist/wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+    "dist/wallpapers/night.webp": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "dist/wallpapers/sakura.webp": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16",
+    "dist/wallpapers/summer.webp": "7d08ad4c90671f71cc477f711647c206c01421a813aca3a056993dabbf35308f",
+    "dist/article-compare.js": "ae00b8e5a0d017926fe4ceaa38a143e62413f46b8154aa637406018fc2e20fec"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "base": "ccf9b392780b3ecc49884d08303d92cd3823b02a",
+  "scope": "development; isolated synthetic data, not native Windows acceptance",
+  "node": "v24.24.0",
+  "playwright": "1.62.1",
+  "chromium": "151.0.7922.34",
+  "unit": [
+    "ℹ tests 66",
+    "ℹ suites 0",
+    "ℹ pass 66",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 6939.681342"
+  ],
+  "browserFocused": [
+    "✔ article compare: Chinese manuscript, repeated paragraphs, code/formula, caret and private read-only path 320 (5489.750479ms)",
+    "✔ article compare: Chinese manuscript, repeated paragraphs, code/formula, caret and private read-only path 1280 (5000.30007ms)",
+    "✔ article compare: new, per-page 32 items, metadata-only mixed EOL, body edit LF, final newline and native Undo (3954.655909ms)",
+    "✔ article compare: live remote save/delete and stale parked base cannot overwrite or resurrect (5126.762574ms)",
+    "✔ article compare: invalid authority, damaged/over-budget input and failed optional asset do not write (6430.258594ms)",
+    "✔ article compare: cancel an in-flight readonly check; queued save excludes compare; composition does not create a report (5479.012878ms)",
+    "✔ article compare: default wallpaper timer stays quiet throughout review, resumes after close or route departure (3135.592118ms)",
+    "ℹ tests 7",
+    "ℹ suites 0",
+    "ℹ pass 7",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 36024.315551"
+  ],
+  "negativeControls": {
+    "cases": 6,
+    "detected": 6,
+    "evidence": "mutations.json"
+  },
+  "candidateSHA256": {
+    ".github/workflows/checks.yml": "93d6e397b36655f9c16a793ea9f04937046db7f4c8569b4da9978cf11ff31e6d",
+    "README.md": "333a011088e469cecd04ea03a1dfc7394353714eade5e8a2dc329f6945c4bcbf",
+    "dist/article-compare.js": "ae00b8e5a0d017926fe4ceaa38a143e62413f46b8154aa637406018fc2e20fec",
+    "dist/article-studio.js": "4689a016940cb4b99e1d1cee5225d17b149483031fbeb17a8a49aace08dd0a42",
+    "dist/index.html": "fd3cbf2f0d8fa26b6120adf2e28f6663d6efbc01d284846a22dde7fb817c6008",
+    "dist/manga.css": "b0cee727ccd7a254c42a97458cdf8fe1236c2d348d4783d5d38c0361898c2727",
+    "tests/article-compare.browser-cases.cjs": "f5b866a85ba90175527bfb7822b10b02bb66de657ee0186374fe81870276f8bb",
+    "tests/article-compare.test.cjs": "1ef8896d46be1fe337aca6685b1e4da291525fe179cd2c24267ceb28548dd743",
+    "tests/app.test.browser.cjs": "705187e9fed1f84a1223660dca19c792d8c729665a275f49f75bb0f0456b8cd4",
+    "tests/read-later.browser-cases.cjs": "51f33ed1b636252b9546119e74b7c507d733dfee05c1793b3d5a06f779e13cc2",
+    "tests/reading-appearance.browser-cases.cjs": "0038fff5036083d2ab9ab4a9efda9f9b7d3adecdca744085833ed46bbdae6936",
+    "tests/search-context.browser-cases.cjs": "9de7d3242f5469278302d0d0dd43f51842bd1c36cbc1fdb27ffe7817af1999f9",
+    "tests/topic-filter.browser-cases.cjs": "2de8d1ca78e1902f33dc468aad59fd8321a42cf455e6c899c109bc5fc3e09c42",
+    "dist/wall.js": "a08a866897f4f9208a7f6a63b403a6da9953c2487cc8efd0199552a1fda4ecac",
+    "tests/wall.test.cjs": "1c36cfeb82414227b3be5d40c7243c90e79f0e88571817e1012bfe319f6c6dad"
+  },
+  "wallpaperRegression": {
+    "test": "default auto on; advance chromium timer by 31s",
+    "beforeFix": {
+      "pass": 0,
+      "total": 1,
+      "unexpectedRequest": "/wallpapers/sakura.webp"
+    },
+    "afterFix": {
+      "pass": 1,
+      "total": 1,
+      "duringReview": {
+        "requests": 0,
+        "preferenceChanges": 0
+      },
+      "resumesAfterClose": true,
+      "resumesAfterLeavingRoute": true
+    }
+  }
+}

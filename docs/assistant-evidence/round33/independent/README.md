@@ -1,0 +1,29 @@
+# Independent review: saved source vs. pending manuscript (#33)
+
+**Reviewed product**: `d5fc160867d1265049519947d71fadff92878a63`; original parent `ccf9b392780b3ecc49884d08303d92cd3823b02a`. Real Chromium headless shell 151.0.7922.34, disposable local profiles, synthetic manuscripts, loopback HTTP. No actual manuscript, user browser, remote publication, or native Windows/Edge run. No changes proposed to storage format or backup semantics.
+
+## Results
+
+- **Baseline** (`baseline.json`): both 320px and 1280px had reading preview of the edited source, but no before/after review. Not inferred from missing files alone.
+- **Final** (`final.json`): 14/14 scenarios including 800 deterministic text pairs. An independently decoded DOM list rebuilt the 16,468-byte original and 16,518-byte candidate from reported old/new line addresses, skipped identical segments and displayed line endings. Three metadata edits; 3 added, 2 removed, 3 modified body lines. Checked duplicate Chinese lines, blanks, literal LaTeX and indented source, HTML/image/link spellings, trailing newlines and unmixed/mixed CR/CRLF/LF. No rendered image/link/HTML from those literals. Separate short-pair oracle verifies exact ordered occurrence, UTF-8 bytes, counts and maximum number of text-line matches; equally valid alignments of identical repeats are not guessed as semantic moves.
+- **Editing**: keyboard-only Tab/Enter, Escape and return button. Backward selection [6252,6277], source focus and textarea scrollTop 13,926 at 320px / 7,122 at 1280px restored; zero horizontal overflow. Native undo removed the committed Chinese composition and redo restored it. CDP sent the composition, not a physical IME (trusted start/composing input, observed untrusted end). `history.json` also checks a dirty parked original: another tab actually saved while on a public list, the return control restored the old base and selection, and explicit stale save refused without writing. No manuscript content in public list DOM or navigation state.
+- **Concurrency and recovery**: two same-origin tabs; notified edit via real Save, notified deletion in independent IDB transaction, no-notification deletion and same-revision/future-extension-only mutation. Opening re-read authority, displayed the stale original warning, kept pending text, and left transactional CAS intact. Article storage has no draft-delete UI; the deletion trials delete the actual stored record in the other page and do not invent a button. Checked failed read/retry; real held IDB operation, dismiss, route switch, and delayed completion; new empty manuscript doesn't migrate legacy data. Confirmed explicit Markdown export (including mixed original EOL on metadata-only edit), unchanged seven-field JSON backup, guarded dirty export, restore preview/cancel and add-only restore with duplicate/conflict. Non-mutating comparisons instrumented storage writes, notebook reads and HTTP, and byte-compared actual persistent state before/after.
+- **Wall timer finding**: an active pre-existing automatic wallpaper rotation could fetch an image during a long review. `timer.json` has a live old-wall-asset control and three final checks. On the 10-second setting, an 11-second open review in the control requested sakura.webp and wrote preferences. Final open review: zero requests/writes. Escape **and** Back restored the previous rotation; a delayed image requested before opening could not commit after a rapid open/close. Does not claim an already-sent request can be unsent. Other app or other-tab actions are not stopped.
+- **Complexity** (`perf.json`): per-field length guard, then linear tokenization, LCS on integer token IDs, at most 1,000,000 Uint16 cells (2,000,000 bytes for the table, not total browser memory); rendering at most 32 changes at once. 999×999 unrelated lines produced 999 edits, 32 pages, 32 visible items / 256 list descendants. 999-line repeated shift produced 2 changes. Boundary refusals show no partial result. Nine browser calls per shape; at the exact DP cap the median computation was 45.6 ms for unrelated lines, 62.7 ms for shifted repeated lines in this shared Linux environment. The separate full editor open includes reading/parsing the saved collection and full-record equality. These are not mobile, cold-boot, or interactive latency guarantees.
+- **Negative controls** (`negative.json`): 10/10 independent in-memory mutations killed; each exact predicate passed before mutation and failed for its specified assertion afterward. Includes false counts, wrong line addressing, invisible blank, clobbered selection or source, lost delimiter, removed work cap, adopting an external base, trusting an unreadable store, and a write on rendering. The old-wall control is in addition.
+- **Registration** (`registration.json`): all 40 inherited test files checked. Four historical fixed rosters each add exactly one literal, `article-compare`; old assertions and text byte-identical after stripping it. 34 other inherited files completely unchanged; the suite runner adds one new test registration and the wall fixture adds one review hook and two delay cases, without changing old cases. Historical upgrade pin preserved. The only CI change is the new syntax check. Script tag is exactly one same-origin static addition; there is no per-open script fetch. All final production/registered test/CI/README bytes checked against the commit. New tests and 30 distribution assets fingerprinted.
+
+## Re-run
+
+Use Node and development Playwright with its Chromium installed, or set `CHROMIUM_PATH` to a compatible local binary. From this directory run:
+```sh
+node audit.cjs baseline
+node audit.cjs final
+node history.cjs
+node negatives.cjs
+node perf.cjs
+node timer.cjs
+node registry.cjs
+node capture.cjs
+```
+The earlier candidate diagnostics in `early-observations.json` are not counted as final passes. Screenshots use synthetic editor data. The app does not need the test dependency.
