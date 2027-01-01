@@ -1,0 +1,50 @@
+run 1
+✔ topic filter: actual file entry and another tab changing the private vocabulary (2469.907924ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3284.763948
+run 2
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1613.258142ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2411.390408
+run 3
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1691.035865ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2283.479851
+run 4
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1461.933631ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2036.600515
+run 5
+✔ topic filter: actual file entry and another tab changing the private vocabulary (2124.422354ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2868.365094

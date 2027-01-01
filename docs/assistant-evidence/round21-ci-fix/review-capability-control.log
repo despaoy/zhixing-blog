@@ -1,0 +1,21 @@
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (4107.963682ms)
+ℹ {"entry":"file","scope":"shared-bytes-event-not-observed-in-window","observationMs":1500,"lateNativeEvents":0,"verifiedExplicitReturn":true,"postStartupRequests":0,"controlledInterceptedEvents":[{"trusted":true,"shared":true,"key":"zx-drafts"}]}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (3082.78598ms)
+ℹ {"entry":"file","scope":"shared-bytes-event-not-observed-in-window","observationMs":1500,"lateNativeEvents":0,"verifiedExplicitReturn":true,"postStartupRequests":0,"controlledInterceptedEvents":[{"trusted":true,"shared":true,"key":"zx-drafts"}]}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (3265.532694ms)
+ℹ {"entry":"file","scope":"shared-bytes-event-not-observed-in-window","observationMs":1500,"lateNativeEvents":0,"verifiedExplicitReturn":true,"postStartupRequests":0,"controlledInterceptedEvents":[{"trusted":true,"shared":true,"key":"zx-drafts"}]}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (2193.713083ms)
+ℹ {"entry":"file","scope":"isolated","nativeEvents":0,"writerPrivateCount":1,"readerRetainedBeforeOwnDelete":true,"bidirectionalNoMix":true,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (3246.438817ms)
+ℹ {"entry":"file","scope":"shared-bytes-event-not-observed-in-window","observationMs":1500,"lateNativeEvents":0,"verifiedExplicitReturn":true,"postStartupRequests":0,"controlledInterceptedEvents":[{"trusted":true,"shared":true,"key":"zx-drafts"}]}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (2980.927551ms)
+ℹ {"entry":"file","scope":"shared-bytes-event-not-observed-in-window","observationMs":1500,"lateNativeEvents":0,"verifiedExplicitReturn":true,"postStartupRequests":0,"controlledInterceptedEvents":[{"trusted":true,"shared":true,"key":"zx-drafts"}]}
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19382.309493
+{"epistemic":"controlled suppression, not naturally missing event","contexts":6,"sharedNativeEventIntercepted":5,"actualIsolated":1,"status":"PASS"}

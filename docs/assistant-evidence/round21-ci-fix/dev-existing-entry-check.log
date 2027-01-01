@@ -1,0 +1,50 @@
+FRESH ENTRY SCOPE 1
+✔ entry scope: native file save, reload, download and manual restore at other entry (3691.024527ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4385.648333
+FRESH ENTRY SCOPE 2
+✔ entry scope: native file save, reload, download and manual restore at other entry (3755.938114ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4424.47841
+FRESH ENTRY SCOPE 3
+✔ entry scope: native file save, reload, download and manual restore at other entry (4263.398435ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4981.096867
+FRESH ENTRY SCOPE 4
+✔ entry scope: native file save, reload, download and manual restore at other entry (4469.806555ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5243.372644
+FRESH ENTRY SCOPE 5
+✔ entry scope: native file save, reload, download and manual restore at other entry (3936.703912ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4763.087419

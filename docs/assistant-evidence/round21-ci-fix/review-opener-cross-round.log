@@ -1,0 +1,56 @@
+✔ journal list, keyboard focus and article history at 320px (2963.534294ms)
+✔ journal list, keyboard focus and article history at 1280px (2592.540609ms)
+✔ entry scope: native file save, reload, download and manual restore at other entry (3066.874335ms)
+✔ entry scope: file without Web Locks refuses save and restore, saved drafts still export (3378.327972ms)
+✔ entry scope: native http save, reload, download and manual restore at other entry (5841.067779ms)
+✔ entry scope: http without Web Locks refuses save and restore, saved drafts still export (1390.577986ms)
+✔ wall sync: newly uploaded and removed selection in two tabs, 320px (2475.823686ms)
+ℹ {"width":320,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-markdown-import.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /reading-chapters.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":28,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-markdown-import.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /reading-chapters.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":51,"external":0,"nonGET":0}
+✔ wall sync: newly uploaded and removed selection in two tabs, 1280px (2620.962828ms)
+ℹ {"width":1280,"cold":["GET /","GET /app.js","GET /article-backup.js","GET /article-markdown-import.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /reading-chapters.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp"],"coldRequests":28,"httpPaths":["GET /","GET /app.js","GET /article-backup.js","GET /article-markdown-import.js","GET /article-studio.js","GET /manga.css","GET /note-render.css","GET /note-render.js","GET /reading-chapters.js","GET /vendor/katex.min.js","GET /vendor/markdown-it.min.js","GET /vendor/prism-notes.min.js","GET /wall.js","GET /wallpapers/manga.webp","GET /wallpapers/night.webp","GET /wallpapers/sakura.webp","GET /wallpapers/summer.webp"],"httpRequests":51,"external":0,"nonGET":0}
+✔ wall sync: non-selected delete with unchanged preferences, stable focus and object URLs (1328.683563ms)
+✔ wall sync: no BroadcastChannel, reopening reconciles an unchanged selection (2407.999214ms)
+✔ wall sync: preferences quota after committed delete preserves stale preference until explicit default (2785.066813ms)
+✔ wall sync: transaction abort preserves existing image and retry; failed scan is not empty (2163.862833ms)
+✔ wall sync: startup without IndexedDB falls back without rewriting, manual default recovers (2110.255644ms)
+✔ wall sync: delayed settings and invalidation cannot supersede a newer explicit click (2387.506877ms)
+✔ wall sync: remote deletion during a delayed decode cannot revive the removed URL (2041.647542ms)
+✔ wall sync: overlapping upload and delete notifications converge without duplicate cards (1900.726075ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (1898.593312ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (2170.307204ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (1424.86371ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":7.5,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (620.980997ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (480.493729ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (760.720939ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (546.227974ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (1884.862391ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2036.151653ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (1221.569031ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1429.906275ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (1701.72368ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1846.61528ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (1514.997504ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (721.947309ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (968.015019ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (1849.417339ms)
+✔ read later: malformed protects stored bytes; public article remains readable (917.503177ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (744.85282ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (861.209421ms)
+✔ read later: quota protects stored bytes; public article remains readable (946.381428ms)
+✔ read later: no lock protects stored bytes; public article remains readable (855.338184ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px (1026.157234ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70591.863794

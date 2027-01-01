@@ -1,0 +1,81 @@
+{
+  "exactBaselineCommit": "75196b50ec2f34a2086614bd63d083e1127cfab9",
+  "tree": "2b64e1fa65ed003b01ff9e491519a5cbf1e14a28",
+  "exactOldOriginalCombinedTests": {
+    "coldRuns": 4,
+    "oldFileTestsPassed": 3,
+    "oldFileTestsFailed30s": 1
+  },
+  "instrumentedOldTest": {
+    "contexts": 32,
+    "pass": 31,
+    "fail": 1,
+    "positiveExample": {
+      "readerInitialSeedUTF16Units": null,
+      "writerInitialSeedUTF16Units": 934,
+      "readerBefore": [
+        "priv-20a",
+        "priv-20b",
+        "priv-20c",
+        "priv-20d"
+      ],
+      "writerBefore": [
+        "priv-20a",
+        "priv-20b",
+        "priv-20c",
+        "priv-20d"
+      ],
+      "writerReadback": true,
+      "readerAfter": [
+        "priv-20b",
+        "priv-20c",
+        "priv-20d"
+      ],
+      "writerAfter": [
+        "priv-20b",
+        "priv-20c",
+        "priv-20d"
+      ],
+      "recipientNativeEventCount": 1,
+      "recipientUiCount": "0 篇笔记",
+      "selected": "ZX_PRIVATE_TOPIC_20",
+      "selectedLabel": "已无记录：#ZX_PRIVATE_TOPIC_20"
+    },
+    "negativeExample": {
+      "readerInitialSeedUTF16Units": null,
+      "writerInitialSeedUTF16Units": null,
+      "readerBefore": [
+        "priv-20a",
+        "priv-20b",
+        "priv-20c",
+        "priv-20d"
+      ],
+      "writerBefore": [
+        "priv-20a",
+        "priv-20b",
+        "priv-20c",
+        "priv-20d"
+      ],
+      "writerReadback": true,
+      "readerAfter": [
+        "priv-20a",
+        "priv-20b",
+        "priv-20c",
+        "priv-20d"
+      ],
+      "writerAfter": [
+        "priv-20b",
+        "priv-20c",
+        "priv-20d"
+      ],
+      "recipientNativeEventCount": 0,
+      "recipientUiCount": "1 篇笔记",
+      "selected": "ZX_PRIVATE_TOPIC_20",
+      "selectedLabel": "#ZX_PRIVATE_TOPIC_20"
+    }
+  },
+  "relatedPopupCandidate393fd36": {
+    "coldProcessesPassed": 2,
+    "thirdProcessFailure": "unseeded new real file document returned null preflight"
+  }
+}

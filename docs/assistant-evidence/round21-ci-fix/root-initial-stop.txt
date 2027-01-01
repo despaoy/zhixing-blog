@@ -1,0 +1,1 @@
+Initial full run deliberately stopped at intermediate fixture revision after real cold file reload lost the entire storage area; no full result. Final test revision will preserve verification for HTTP and classify file capabilities.

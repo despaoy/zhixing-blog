@@ -1,0 +1,104 @@
+run 1
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (2596.470598ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2447.322064ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (834.250536ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1202.039318ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1708.376022ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9990.459705
+run 2
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (2837.738975ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (3150.529197ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (1631.408567ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1883.514982ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1967.380221ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12135.012821
+run 3
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3934.149964ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2652.89029ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (1240.423852ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1955.095583ms)
+ℹ {"entry":"file","scope":"isolated","nativeEvents":0,"writerPrivateCount":1,"readerRetainedBeforeOwnDelete":true,"bidirectionalNoMix":true,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1287.473778ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11737.380984
+run 4
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3266.42824ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2770.47251ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (839.536317ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1355.016198ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1144.922621ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10095.252459
+run 5
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3103.153806ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2823.702015ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (1499.431781ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1358.725597ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (2002.076165ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11955.001488

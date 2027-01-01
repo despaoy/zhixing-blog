@@ -1,0 +1,55 @@
+FRESH FILE ROUTE 1
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (1964.321514ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2756.439591
+FRESH FILE ROUTE 2
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (1913.821266ms)
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2555.235551
+FRESH FILE ROUTE 3
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (2083.628267ms)
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2744.191599
+FRESH FILE ROUTE 4
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (2405.582357ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3147.61403
+FRESH FILE ROUTE 5
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (1764.517151ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2589.982551

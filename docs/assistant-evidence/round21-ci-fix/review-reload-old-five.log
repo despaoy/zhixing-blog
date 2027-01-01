@@ -1,0 +1,50 @@
+run 1
+✔ read later: local file keyboard save, reload, restore and remove at 320px (1255.747607ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1870.005719
+run 2
+✔ read later: local file keyboard save, reload, restore and remove at 320px (1150.49362ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1631.372269
+run 3
+✔ read later: local file keyboard save, reload, restore and remove at 320px (1545.775827ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2082.062315
+run 4
+✔ read later: local file keyboard save, reload, restore and remove at 320px (1059.473918ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1518.201506
+run 5
+✔ read later: local file keyboard save, reload, restore and remove at 320px (1355.773538ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1986.800322

@@ -1,0 +1,55 @@
+run 1
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1318.243002ms)
+ℹ PROBE {"pre":[{"href":"file:///tmp/zx21-file-review-cfkC9V/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"1 篇笔记","seeded":{"notes":null,"wall":null},"lock":"function","focused":true,"vis":"visible"},{"href":"file:///tmp/zx21-file-review-cfkC9V/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"4 篇笔记","seeded":{"notes":934,"wall":"{\"id\":\"manga\",\"auto\":false}"},"lock":"function","focused":true,"vis":"visible"}],"writer":{"readback":true,"visible":"visible"},"post":[{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"0 篇笔记","uiIds":[],"selected":"ZX_PRIVATE_TOPIC_20","selectedLabel":"已无记录：#ZX_PRIVATE_TOPIC_20","events":[{"key":"zx-drafts","oldN":934,"newN":492,"newEqual":true,"actualIds":["priv-20b","priv-20c","priv-20d"],"eventURL":"file:///tmp/zx21-file-review-cfkC9V/dist/index.html#notebook","visible":"visible","mono":703.2000000001863,"after":{"count":"1 篇笔记","options":[["ZX_PRIVATE_TOPIC_20","#ZX_PRIVATE_TOPIC_20"]]}}],"vis":[]},{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"4 篇笔记","uiIds":["#post/priv-20a","#post/priv-20b","#post/priv-20c","#post/priv-20d"],"selected":"","selectedLabel":"全部标签","events":[],"vis":[]}],"failed":false}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1963.291155
+run 2
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1403.591798ms)
+ℹ PROBE {"pre":[{"href":"file:///tmp/zx21-file-review-vrOuIK/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"1 篇笔记","seeded":{"notes":null,"wall":null},"lock":"function","focused":true,"vis":"visible"},{"href":"file:///tmp/zx21-file-review-vrOuIK/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"4 篇笔记","seeded":{"notes":934,"wall":"{\"id\":\"manga\",\"auto\":false}"},"lock":"function","focused":true,"vis":"visible"}],"writer":{"readback":true,"visible":"visible"},"post":[{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"0 篇笔记","uiIds":[],"selected":"ZX_PRIVATE_TOPIC_20","selectedLabel":"已无记录：#ZX_PRIVATE_TOPIC_20","events":[{"key":"zx-drafts","oldN":934,"newN":492,"newEqual":true,"actualIds":["priv-20b","priv-20c","priv-20d"],"eventURL":"file:///tmp/zx21-file-review-vrOuIK/dist/index.html#notebook","visible":"visible","mono":782.8000000002794,"after":{"count":"1 篇笔记","options":[["ZX_PRIVATE_TOPIC_20","#ZX_PRIVATE_TOPIC_20"]]}}],"vis":[]},{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"4 篇笔记","uiIds":["#post/priv-20a","#post/priv-20b","#post/priv-20c","#post/priv-20d"],"selected":"","selectedLabel":"全部标签","events":[],"vis":[]}],"failed":false}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1921.881749
+run 3
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1186.928364ms)
+ℹ PROBE {"pre":[{"href":"file:///tmp/zx21-file-review-cHj7ZB/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"1 篇笔记","seeded":{"notes":null,"wall":null},"lock":"function","focused":true,"vis":"visible"},{"href":"file:///tmp/zx21-file-review-cHj7ZB/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"4 篇笔记","seeded":{"notes":934,"wall":"{\"id\":\"manga\",\"auto\":false}"},"lock":"function","focused":true,"vis":"visible"}],"writer":{"readback":true,"visible":"visible"},"post":[{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"0 篇笔记","uiIds":[],"selected":"ZX_PRIVATE_TOPIC_20","selectedLabel":"已无记录：#ZX_PRIVATE_TOPIC_20","events":[{"key":"zx-drafts","oldN":934,"newN":492,"newEqual":true,"actualIds":["priv-20b","priv-20c","priv-20d"],"eventURL":"file:///tmp/zx21-file-review-cHj7ZB/dist/index.html#notebook","visible":"visible","mono":629,"after":{"count":"1 篇笔记","options":[["ZX_PRIVATE_TOPIC_20","#ZX_PRIVATE_TOPIC_20"]]}}],"vis":[]},{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"4 篇笔记","uiIds":["#post/priv-20a","#post/priv-20b","#post/priv-20c","#post/priv-20d"],"selected":"","selectedLabel":"全部标签","events":[],"vis":[]}],"failed":false}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1730.567524
+run 4
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1525.59022ms)
+ℹ PROBE {"pre":[{"href":"file:///tmp/zx21-file-review-jNfyQ0/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"1 篇笔记","seeded":{"notes":null,"wall":null},"lock":"function","focused":true,"vis":"visible"},{"href":"file:///tmp/zx21-file-review-jNfyQ0/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"4 篇笔记","seeded":{"notes":934,"wall":"{\"id\":\"manga\",\"auto\":false}"},"lock":"function","focused":true,"vis":"visible"}],"writer":{"readback":true,"visible":"visible"},"post":[{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"0 篇笔记","uiIds":[],"selected":"ZX_PRIVATE_TOPIC_20","selectedLabel":"已无记录：#ZX_PRIVATE_TOPIC_20","events":[{"key":"zx-drafts","oldN":934,"newN":492,"newEqual":true,"actualIds":["priv-20b","priv-20c","priv-20d"],"eventURL":"file:///tmp/zx21-file-review-jNfyQ0/dist/index.html#notebook","visible":"visible","mono":946.3999999999069,"after":{"count":"1 篇笔记","options":[["ZX_PRIVATE_TOPIC_20","#ZX_PRIVATE_TOPIC_20"]]}}],"vis":[]},{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"4 篇笔记","uiIds":["#post/priv-20a","#post/priv-20b","#post/priv-20c","#post/priv-20d"],"selected":"","selectedLabel":"全部标签","events":[],"vis":[]}],"failed":false}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2035.63334
+run 5
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1395.319755ms)
+ℹ PROBE {"pre":[{"href":"file:///tmp/zx21-file-review-4UJja5/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"1 篇笔记","seeded":{"notes":null,"wall":null},"lock":"function","focused":true,"vis":"visible"},{"href":"file:///tmp/zx21-file-review-4UJja5/dist/index.html#notebook","origin":"file://","ids":["priv-20a","priv-20b","priv-20c","priv-20d"],"doc":"4 篇笔记","seeded":{"notes":934,"wall":"{\"id\":\"manga\",\"auto\":false}"},"lock":"function","focused":true,"vis":"visible"}],"writer":{"readback":true,"visible":"visible"},"post":[{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"0 篇笔记","uiIds":[],"selected":"ZX_PRIVATE_TOPIC_20","selectedLabel":"已无记录：#ZX_PRIVATE_TOPIC_20","events":[{"key":"zx-drafts","oldN":934,"newN":492,"newEqual":true,"actualIds":["priv-20b","priv-20c","priv-20d"],"eventURL":"file:///tmp/zx21-file-review-4UJja5/dist/index.html#notebook","visible":"visible","mono":768.5,"after":{"count":"1 篇笔记","options":[["ZX_PRIVATE_TOPIC_20","#ZX_PRIVATE_TOPIC_20"]]}}],"vis":[]},{"actualIds":["priv-20b","priv-20c","priv-20d"],"uiCount":"4 篇笔记","uiIds":["#post/priv-20a","#post/priv-20b","#post/priv-20c","#post/priv-20d"],"selected":"","selectedLabel":"全部标签","events":[],"vis":[]}],"failed":false}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2048.6236

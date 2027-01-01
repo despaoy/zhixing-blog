@@ -1,0 +1,100 @@
+RUN:1
+✔ topic filter: actual file entry and another tab changing the private vocabulary (4073.404011ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5269.894885
+RUN:2
+✔ topic filter: actual file entry and another tab changing the private vocabulary (2486.618601ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3448.233121
+RUN:3
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1492.853275ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2246.055367
+RUN:4
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1338.614421ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2024.217224
+RUN:5
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1540.654032ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2148.298659
+RUN:6
+✔ topic filter: actual file entry and another tab changing the private vocabulary (2741.342444ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3333.313931
+RUN:7
+✔ topic filter: actual file entry and another tab changing the private vocabulary (2157.115887ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3031.188821
+RUN:8
+✔ topic filter: actual file entry and another tab changing the private vocabulary (2003.423284ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2991.778304
+RUN:9
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1315.920056ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1895.731899
+RUN:10
+✔ topic filter: actual file entry and another tab changing the private vocabulary (1695.458515ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2300.472385

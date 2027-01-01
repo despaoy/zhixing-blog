@@ -1,0 +1,44 @@
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #0 (2699.363953ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #1 (1638.609264ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #2 (1338.149793ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #3 (1449.986569ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #4 (1293.278392ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #5 (1500.889872ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #6 (1482.389436ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #7 (1654.032736ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #8 (1335.705022ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #9 (1409.243436ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #10 (1359.20801ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #11 (1216.047858ms)
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #12 (1506.495744ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #13 (2080.755009ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #14 (1802.506531ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #15 (1399.812724ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #16 (1248.174675ms)
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px #17 (1201.011516ms)
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28542.036741

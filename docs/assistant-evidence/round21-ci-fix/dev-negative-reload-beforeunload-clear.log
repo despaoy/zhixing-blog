@@ -1,0 +1,40 @@
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (2147.435953ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3159.416334
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:174:2
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (2147.435953ms)
+  AssertionError [ERR_ASSERTION]: the app did not clear or overwrite old app keys during reload
+  + actual - expected
+  ... Skipped lines
+
+    [
+      [
+        'setItem',
+        'zx-read-later-v1',
+        '["rwkv-key"]'
+  ...
+      ],
+  +   [
+  +     'clear'
+  +   ]
+    ]
+
+      at TestContext.<anonymous> (<workspace>/round21fixb/dev-negative-reload-clear/tests/read-later.browser-cases.cjs:203:11)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'setItem', 'zx-read-later-v1', '["rwkv-key"]' ], [ 'removeItem', 'zx-read-later-v1' ], [ 'setItem', 'zx-read-later-v1', '["rwkv-key"]' ], [ 'clear' ] ],
+    expected: [ [ 'setItem', 'zx-read-later-v1', '["rwkv-key"]' ], [ 'removeItem', 'zx-read-later-v1' ], [ 'setItem', 'zx-read-later-v1', '["rwkv-key"]' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

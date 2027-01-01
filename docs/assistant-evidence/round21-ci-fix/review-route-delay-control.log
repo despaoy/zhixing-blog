@@ -1,0 +1,52 @@
+fixed full output
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px delayed 0 (3164.537495ms)
+ℹ ROUTE {"clicks":[{"target":"#later","hash":"#home","home":true,"shelf":false},{"target":"#post/rwkv-key","hash":"#later","home":false,"shelf":true}],"back":"#later"}
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px delayed 1 (2331.084292ms)
+ℹ ROUTE {"clicks":[{"target":"#later","hash":"#home","home":true,"shelf":false},{"target":"#post/rwkv-key","hash":"#later","home":false,"shelf":true}],"back":"#later"}
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6328.846856
+
+{"mode":"fixed","result":"PASSED_ACTUAL_SHELF_RETURN","contexts":2}
+old full output
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px delayed 0 (9694.075452ms)
+ℹ ROUTE {"clicks":[{"target":"#later","hash":"#home","home":true,"shelf":false},{"target":"#post/rwkv-key","hash":"#later","home":true,"shelf":false}],"back":"#articles"}
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px delayed 1 (8916.465573ms)
+ℹ ROUTE {"clicks":[{"target":"#later","hash":"#home","home":true,"shelf":false},{"target":"#post/rwkv-key","hash":"#later","home":true,"shelf":false}],"back":"#articles"}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19382.712566
+
+✖ failing tests:
+
+test at ../../../../../tmp/zx21-route-control-Y14Z2q/tests/read-later.browser-cases.cjs:192:37
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px delayed 0 (9694.075452ms)
+  page.waitForFunction: Timeout 8000ms exceeded.
+      at focused (/tmp/zx21-route-control-Y14Z2q/tests/read-later.browser-cases.cjs:16:27)
+      at TestContext.<anonymous> (/tmp/zx21-route-control-Y14Z2q/tests/read-later.browser-cases.cjs:204:68) {
+    name: 'TimeoutError',
+    log: []
+  }
+
+test at ../../../../../tmp/zx21-route-control-Y14Z2q/tests/read-later.browser-cases.cjs:192:37
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px delayed 1 (8916.465573ms)
+  page.waitForFunction: Timeout 8000ms exceeded.
+      at focused (/tmp/zx21-route-control-Y14Z2q/tests/read-later.browser-cases.cjs:16:27)
+      at TestContext.<anonymous> (/tmp/zx21-route-control-Y14Z2q/tests/read-later.browser-cases.cjs:204:68) {
+    name: 'TimeoutError',
+    log: []
+  }
+
+{"mode":"old","result":"REPRODUCED_STALE_DOM_MUTATION","contexts":2}

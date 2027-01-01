@@ -1,0 +1,5 @@
+{"name":"controlled-empty-store-no-phantom","kind":"test-control","status":"CONTROLLED_FALLBACK_PASSED","assertion":"all-prior-app-keys-unavailable-before-boot","passes":"1","fails":"0"}
+{"name":"controlled-empty-store-cannot-hide-reseed","kind":"test-control","status":"REJECTED_AS_EXPECTED","assertion":"null","passes":"0","fails":"1"}
+{"name":"file-product-deletes-bookmark-on-reload","kind":"product","status":"REJECTED_AS_EXPECTED","assertion":"removeItem","passes":"0","fails":"1"}
+{"name":"partial-preboot-loss-is-not-whole-scope-loss","kind":"test-control","status":"REJECTED_AS_EXPECTED","assertion":"'zx-read-later-v1': null","passes":"1","fails":"5"}
+{"name":"http-read-ignores-persisted-on-reload","kind":"product","status":"REJECTED_AS_EXPECTED","assertion":"locator.waitFor: Timeout 8000ms exceeded","passes":"0","fails":"1"}

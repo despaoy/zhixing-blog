@@ -1,0 +1,127 @@
+run 1
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (2831.573293ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2526.645236ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (1020.858052ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1805.854719ms)
+ℹ {"entry":"file","scope":"isolated","nativeEvents":0,"writerPrivateCount":1,"readerRetainedBeforeOwnDelete":true,"bidirectionalNoMix":true,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1133.825468ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (2014.006056ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (2007.797547ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1590.063782ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (1866.244333ms)
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17483.286022
+run 2
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3126.023092ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2810.731144ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (909.261713ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1510.122122ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1505.080553ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (1900.298346ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (2170.942296ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1237.010156ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (1928.243037ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17855.036146
+run 3
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3306.553597ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2141.886139ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (960.759937ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (896.278185ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1172.122543ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (1790.217963ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (3023.935834ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1827.087804ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (1564.675744ms)
+ℹ {"entry":"file","reloadScope":"all-prior-app-keys-unavailable-before-boot","sameDocumentSaveReadRemove":true,"originalNotesOrDraftsSeededOnReload":false,"verifiedNoPhantomShelf":true}
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17719.409514
+run 4
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3474.286364ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2704.019279ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (942.472573ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (1727.382785ms)
+ℹ {"entry":"file","scope":"isolated","nativeEvents":0,"writerPrivateCount":1,"readerRetainedBeforeOwnDelete":true,"bidirectionalNoMix":true,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1774.549263ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (2047.28834ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1568.074179ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1236.688433ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (819.585488ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17513.019042
+run 5
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (2923.018002ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2381.182706ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry, private deletion and retained history criteria (830.785826ms)
+ℹ {"entry":"file","mutation":"real same-page delete","privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (2160.819486ms)
+ℹ {"entry":"file","scope":"isolated","nativeEvents":0,"writerPrivateCount":1,"readerRetainedBeforeOwnDelete":true,"bidirectionalNoMix":true,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1741.761633ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","scope":"shared-event","nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (2771.348157ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (2426.527648ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1219.771492ms)
+✔ read later: local file keyboard save, return, remove and measured reload scope at 320px (1257.545288ms)
+ℹ {"entry":"file","reloadScope":"retained-all-app-keys","restoredActualBookmark":true,"sameDocumentSaveReadRemove":true}
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18592.313257

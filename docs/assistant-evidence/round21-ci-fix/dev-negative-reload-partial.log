@@ -1,0 +1,111 @@
+CONTROL PROCESS 1 (test-only partial store removal)
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (2370.894141ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3406.537411
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:176:2
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (2370.894141ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}',
+      'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]',
+  +   'zx-read-later-v1': null,
+  -   'zx-read-later-v1': '["rwkv-key"]',
+      'zx-theme': 'light',
+      'zx-wall-state': '{"id":"manga","auto":false}'
+    }
+
+      at TestContext.<anonymous> (<workspace>/round21fixb/dev-negative-reload-partial/tests/read-later.browser-cases.cjs:211:11)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]', 'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}', 'zx-wall-state': '{"id":"manga","auto":false}', 'zx-read-later-v1': null, 'zx-theme': 'light' },
+    expected: { 'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]', 'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}', 'zx-wall-state': '{"id":"manga","auto":false}', 'zx-read-later-v1': '["rwkv-key"]', 'zx-theme': 'light' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+CONTROL PROCESS 2 (test-only partial store removal)
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (1976.383922ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2660.655374
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:176:2
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (1976.383922ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}',
+      'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]',
+  +   'zx-read-later-v1': null,
+  -   'zx-read-later-v1': '["rwkv-key"]',
+      'zx-theme': 'light',
+      'zx-wall-state': '{"id":"manga","auto":false}'
+    }
+
+      at TestContext.<anonymous> (<workspace>/round21fixb/dev-negative-reload-partial/tests/read-later.browser-cases.cjs:211:11)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]', 'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}', 'zx-wall-state': '{"id":"manga","auto":false}', 'zx-read-later-v1': null, 'zx-theme': 'light' },
+    expected: { 'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]', 'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}', 'zx-wall-state': '{"id":"manga","auto":false}', 'zx-read-later-v1': '["rwkv-key"]', 'zx-theme': 'light' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+CONTROL PROCESS 3 (test-only partial store removal)
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (1984.571561ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2871.60848
+
+✖ failing tests:
+
+test at tests/read-later.browser-cases.cjs:176:2
+✖ read later: local file keyboard save, return, remove and measured reload scope at 320px (1984.571561ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}',
+      'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]',
+  +   'zx-read-later-v1': null,
+  -   'zx-read-later-v1': '["rwkv-key"]',
+      'zx-theme': 'light',
+      'zx-wall-state': '{"id":"manga","auto":false}'
+    }
+
+      at TestContext.<anonymous> (<workspace>/round21fixb/dev-negative-reload-partial/tests/read-later.browser-cases.cjs:211:11)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]', 'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}', 'zx-wall-state': '{"id":"manga","auto":false}', 'zx-read-later-v1': null, 'zx-theme': 'light' },
+    expected: { 'zx-drafts': '[{"id":"hidden21","title":"两份同名札记","body":"PRIVATE_BODY_21","category":"生活日常","summary":"摘要","tags":["PRIVATE_TAG_21"],"date":"2026-12-18","local":true}]', 'zx-article-drafts-v1': '{"version":1,"articles":[{"id":"pub-hidden21","revision":1,"title":"两份同名札记","body":"UNPUBLISHED_21","category":"技术学习","summary":"草稿","updated":"2026-01-02T00:00:00.000Z"}]}', 'zx-wall-state': '{"id":"manga","auto":false}', 'zx-read-later-v1': '["rwkv-key"]', 'zx-theme': 'light' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

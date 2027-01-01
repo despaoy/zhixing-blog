@@ -1,0 +1,82 @@
+{
+  "exactOldBody16Contexts": {
+    "passed": 15,
+    "failedWait8000ms": 1
+  },
+  "preseedProbe24Contexts": {
+    "passed": 22,
+    "failed": 2,
+    "retainedExample": {
+      "beforeActual": {
+        "zx-drafts": true,
+        "zx-article-drafts-v1": true,
+        "zx-wall-state": true,
+        "zx-read-later-v1": true,
+        "zx-theme": true
+      },
+      "beforeShelf": [],
+      "afterPreSeed": {
+        "zx-drafts": true,
+        "zx-article-drafts-v1": true,
+        "zx-wall-state": true,
+        "zx-read-later-v1": true,
+        "zx-theme": true
+      },
+      "afterFixtureWrites": [],
+      "afterActual": {
+        "zx-drafts": true,
+        "zx-article-drafts-v1": true,
+        "zx-wall-state": true,
+        "zx-read-later-v1": true,
+        "zx-theme": true
+      },
+      "afterShelf": [
+        "#post/rwkv-key"
+      ]
+    },
+    "allKeysUnavailableExample": {
+      "beforeActual": {
+        "zx-drafts": true,
+        "zx-article-drafts-v1": true,
+        "zx-wall-state": true,
+        "zx-read-later-v1": true,
+        "zx-theme": true
+      },
+      "beforeShelf": [
+        "#post/rwkv-key"
+      ],
+      "afterPreSeed": {
+        "zx-drafts": false,
+        "zx-article-drafts-v1": false,
+        "zx-wall-state": false,
+        "zx-read-later-v1": false,
+        "zx-theme": false
+      },
+      "afterFixtureWrites": [
+        "zx-drafts",
+        "zx-article-drafts-v1",
+        "zx-wall-state"
+      ],
+      "afterActual": {
+        "zx-drafts": true,
+        "zx-article-drafts-v1": true,
+        "zx-wall-state": true,
+        "zx-read-later-v1": false,
+        "zx-theme": true
+      },
+      "afterShelf": []
+    }
+  },
+  "frozenFinalReadLater": "c4a3b3dcbefa7ff02ce2cb61b7a11f42226925128e6a88f82ff4b76814c9172b",
+  "finalNative18Contexts": {
+    "sameDocumentPasses": 18,
+    "retainedAllKeys": 15,
+    "allKeysUnavailable": 3
+  },
+  "finalFiveFreshProcesses": {
+    "tests": 45,
+    "pass": 45,
+    "retainedAllKeys": 3,
+    "allKeysUnavailable": 2
+  }
+}

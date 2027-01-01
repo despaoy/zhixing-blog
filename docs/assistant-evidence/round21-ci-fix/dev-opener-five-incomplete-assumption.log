@@ -1,0 +1,195 @@
+FRESH PROCESS 1
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (7509.753882ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (3611.70071ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (1322.05132ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":12.9,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (728.988154ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (690.016832ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (713.477142ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (614.990573ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3080.832701ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (3017.123442ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (1065.240345ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1219.908535ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (3668.796446ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (3905.758619ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (1190.858556ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (970.059716ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1322.566387ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (1622.139749ms)
+✔ read later: malformed protects stored bytes; public article remains readable (793.366863ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (577.515322ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (645.369473ms)
+✔ read later: quota protects stored bytes; public article remains readable (841.348187ms)
+✔ read later: no lock protects stored bytes; public article remains readable (847.184703ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px (765.224427ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41775.318665
+FRESH PROCESS 2
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (4349.393606ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (2244.357611ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (1737.212793ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":9.4,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (1015.526708ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (944.406412ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (1074.441204ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (635.219573ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (2253.292846ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (2263.562589ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (873.235093ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1353.095339ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (1592.246835ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1511.866781ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (552.753252ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (858.628521ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (713.53682ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (1357.796475ms)
+✔ read later: malformed protects stored bytes; public article remains readable (875.586016ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (1089.632967ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (841.845352ms)
+✔ read later: quota protects stored bytes; public article remains readable (725.53826ms)
+✔ read later: no lock protects stored bytes; public article remains readable (886.251217ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px (982.317858ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32666.446644
+FRESH PROCESS 3
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (3573.038766ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (2336.690372ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (1894.877527ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":9.1,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (740.248506ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (659.675476ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (551.479519ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (519.559835ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (2031.019557ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (1461.80663ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (1545.245229ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1812.938325ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (2059.359203ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1794.146903ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (726.205503ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (751.340798ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1072.572662ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (1408.485092ms)
+✔ read later: malformed protects stored bytes; public article remains readable (1248.375404ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (1014.321705ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (1354.908045ms)
+✔ read later: quota protects stored bytes; public article remains readable (677.03423ms)
+✔ read later: no lock protects stored bytes; public article remains readable (643.034154ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px (980.190658ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31765.894717
+FRESH PROCESS 4
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (2976.266633ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (1735.267696ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (1748.980603ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":8.5,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (514.296229ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (1011.871753ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (953.590841ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (872.240816ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (2654.641853ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (1939.664153ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (890.957819ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (916.300715ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (1699.921992ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1838.981199ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (544.966811ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (653.683615ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (783.155507ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (1079.623688ms)
+✔ read later: malformed protects stored bytes; public article remains readable (510.365668ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (470.544452ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (625.213405ms)
+✔ read later: quota protects stored bytes; public article remains readable (676.658913ms)
+✔ read later: no lock protects stored bytes; public article remains readable (727.59961ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px (772.204189ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27222.382873
+FRESH PROCESS 5
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (2568.654009ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (1704.047015ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (1114.104754ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":11.3,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (600.120032ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (549.478482ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (491.609628ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (396.544664ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (1449.477182ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (1676.35344ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (847.779867ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1209.511038ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (1328.551939ms)
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (1348.207305ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (665.597619ms)
+✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (904.527452ms)
+✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (1185.887219ms)
+✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (1425.519545ms)
+✔ read later: malformed protects stored bytes; public article remains readable (600.361104ms)
+✔ read later: wrong shape protects stored bytes; public article remains readable (581.22084ms)
+✔ read later: read blocked protects stored bytes; public article remains readable (801.094506ms)
+✔ read later: quota protects stored bytes; public article remains readable (545.860659ms)
+✔ read later: no lock protects stored bytes; public article remains readable (575.411778ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px (748.701435ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23983.427083

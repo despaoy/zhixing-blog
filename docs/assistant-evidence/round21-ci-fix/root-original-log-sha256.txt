@@ -1,0 +1,15 @@
+0a4c28152dc5e543b792e131f59cc9f8f66eb4fee4faa250d4cdf3dc634dc5ef  docs/assistant-evidence/round21-ci-fix/dev-scope-only-cross-round.log
+f9a0a7beeb8b6d1798e7d849de0ba8b9c1008bba43774c7f912bd398eac6eb49  docs/assistant-evidence/round21-ci-fix/review-reload-probe.log
+a586a68ab12e29648cbb08ff9f1b634407ef3e09f20ba84ca6c1b3f94ae1af3b  docs/assistant-evidence/round21-ci-fix/remote-ci-failure-excerpt.log
+0c31cf91682638f382cc3672056a23c2c2ddcd5a681a1aa23a8de71b303f9e8d  docs/assistant-evidence/round21-ci-fix/review-opener-candidate-five.log
+9c54b46ae9e0a9778c5b656384eccfeb2664574945f5d85d2c85226e38c8c78c  docs/assistant-evidence/round21-ci-fix/dev-negative-reload-beforeunload-clear.log
+c652c4340e7188add2f5556228c04d94ce7e3eb86b91cf73b1a81bff154adae0  docs/assistant-evidence/round21-ci-fix/dev-reload-before-route-barrier-cross.log
+7dc556a239ff1517017d90a34df36a2dffadb293dcc35dbdcc7985987be58992  docs/assistant-evidence/round21-ci-fix/dev-negative-http-final.log
+984cfbe5422c90f877883a15ca1bebcf493aa3f357b663a45dbcf81011726a93  docs/assistant-evidence/round21-ci-fix/review-baseline-combined.log
+62e9c7fcdfee3bf5341d8bb84b667fcb72705663a3892fb8e3d28fb58ca8d3fc  docs/assistant-evidence/round21-ci-fix/dev-negative-actual.log
+3e56cf5b9b3e19fec5b2f879db72e10c190f339014f4d6680c31c7d4d695546d  docs/assistant-evidence/round21-ci-fix/review-repeat-file.log
+690d8c1000ebdeac283ad145c8e36f4155521c915b4db6849f1eb9c3ded8190b  docs/assistant-evidence/round21-ci-fix/review-inherited-file-probe.log
+c53b566929f63108ddc0cd278443036f478e261a3d3163454a91c4a4628aa963  docs/assistant-evidence/round21-ci-fix/review-reload-old-repeat.log
+06a4eadefd12cfbe5580f54de66e49d0ba6be8de64372e9d16e9744db311baab  docs/assistant-evidence/round21-ci-fix/dev-negative-reload-partial.log
+194a259fcd7124ef09fca5d4f6d5ec16db5ac3f5b3447eca02cbd48868aaa050  docs/assistant-evidence/round21-ci-fix/dev-negative-same.log
+fb987bf52b7b023b6beaf1dda99c8c6f08997204c0b29b046cf6e23929706fd1  docs/assistant-evidence/round21-ci-fix/review-file-event-probe.cjs

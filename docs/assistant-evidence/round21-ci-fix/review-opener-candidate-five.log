@@ -1,0 +1,76 @@
+run 1
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (6977.360645ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (3978.507732ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (804.665824ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (950.83144ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13971.5776
+run 2
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (3717.804076ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (3008.72843ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (1308.887431ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1474.360653ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10355.354316
+run 3
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (6626.712442ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (3327.536038ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✖ topic filter: actual file entry and related tab changing the private vocabulary (864.103141ms)
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1343.375056ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12895.755514
+
+✖ failing tests:
+
+test at tests/topic-filter.browser-cases.cjs:163:37
+✖ topic filter: actual file entry and related tab changing the private vocabulary (864.103141ms)
+  AssertionError [ERR_ASSERTION]: second page must share the original seeded storage; it never seeds notes
+  + actual - expected
+
+  + null
+  - '[{"id":"priv-20a","title":"priv-20a","body":"ZX_PRIVATE_BODY_20 合成关键词","category":"科研笔记","summary":"摘要","tags":["交叉研究","ZX_PRIVATE_TOPIC_20","交叉研究","<b data-fixture=\\"20\\">字面标签</b>","专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题","全部标签","","   "],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20b","title":"priv-20b","body":"合成关键词","category":"技术学习","summary":"摘要","tags":["交叉研究","二级主题"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20c","title":"priv-20c","body":"其他正文","category":"科研笔记","summary":"摘要","tags":["交叉研究"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20d","title":"priv-20d","body":"合成关键词","category":"科研笔记","summary":"摘要","tags":["交叉研究延伸"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}}]'
+
+      at TestContext.<anonymous> (<workspace>/round21fixb/candidate-393fd36/tests/topic-filter.browser-cases.cjs:174:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '[{"id":"priv-20a","title":"priv-20a","body":"ZX_PRIVATE_BODY_20 合成关键词","category":"科研笔记","summary":"摘要","tags":["交叉研究","ZX_PRIVATE_TOPIC_20","交叉研究","<b data-fixture=\\"20\\">字面标签</b>","专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题","全部标签","","   "],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20b","title":"priv-20b","body":"合成关键词","category":"技术学习","summary":"摘要","tags":["交叉研究","二级主题"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20c","title":"priv-20c","body":"其他正文","category":"科研笔记","summary":"摘要","tags":["交叉研究"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20d","title":"priv-20d","body":"合成关键词","category":"科研笔记","summary":"摘要","tags":["交叉研究延伸"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}}]',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

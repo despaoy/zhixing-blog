@@ -1,0 +1,18 @@
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (2297.886606ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 1280px (1948.935768ms)
+ℹ {"width":1280,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ topic filter: actual file entry and related tab changing the private vocabulary (907.209983ms)
+ℹ Native shared-area event observed before checking the rendered list (file).
+ℹ {"entry":"file","related":true,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+✔ topic filter: same HTTP origin and independent tab changing the private vocabulary (1035.713341ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ {"entry":"http","related":false,"sharedBeforeWrite":true,"nativeEvents":1,"privateHitsBefore":1,"privateHitsAfter":0,"postStartupRequests":0}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7052.643485

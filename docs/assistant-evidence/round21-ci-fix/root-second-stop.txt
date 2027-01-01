@@ -1,0 +1,1 @@
+Second full run stopped before completion after new real file fixture race: #later hash changed before actual shelf DOM, old home link could satisfy wait; final test must wait scoped mounted shelf and confirm back destination. No full result.

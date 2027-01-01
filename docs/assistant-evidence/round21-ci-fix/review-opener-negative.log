@@ -1,0 +1,4 @@
+{"control":"public-tag-mixes-private","result":"REJECTED_AS_EXPECTED","failCount":2,"assertion":"Expected values to be strictly equal"}
+{"control":"unexpected-network-on-private-change","result":"REJECTED_AS_EXPECTED","failCount":1,"assertion":"no requests from filter or in-document navigation"}
+{"control":"forget-selected-obsolete-tag","result":"REJECTED_AS_EXPECTED","failCount":2,"assertion":"ZX_PRIVATE_TOPIC_20"}
+{"control":"lost-private-storage-handler","result":"REJECTED_AS_EXPECTED","failCount":2,"assertion":"locator.waitFor: Timeout 30000ms exceeded.\n  Call log:\n  \u001b[2m  - waiting for locator('.empty"}

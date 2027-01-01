@@ -1,0 +1,33 @@
+CONTROL PROCESS 1 (test-only listener suppresses browser delivery)
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (3939.79704ms)
+ℹ {"entry":"file","scope":"shared-bytes-event-not-observed-in-window","observationMs":1500,"lateNativeEvents":0,"verifiedExplicitReturn":true,"postStartupRequests":0}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4662.567703
+CONTROL PROCESS 2 (test-only listener suppresses browser delivery)
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (3731.868561ms)
+ℹ {"entry":"file","scope":"shared-bytes-event-not-observed-in-window","observationMs":1500,"lateNativeEvents":0,"verifiedExplicitReturn":true,"postStartupRequests":0}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4437.564284
+CONTROL PROCESS 3 (test-only listener suppresses browser delivery)
+✔ topic filter: actual file entry and another tab (measured storage scope) changing the private vocabulary (3777.360089ms)
+ℹ {"entry":"file","scope":"shared-bytes-event-not-observed-in-window","observationMs":1500,"lateNativeEvents":0,"verifiedExplicitReturn":true,"postStartupRequests":0}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4539.795582

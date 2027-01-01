@@ -1,0 +1,23 @@
+✖ topic filter: same HTTP origin and independent tab changing the private vocabulary (33755.055039ms)
+ℹ Native shared-area event observed before checking the rendered list (http).
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36033.341792
+
+✖ failing tests:
+
+test at tests/topic-filter.browser-cases.cjs:163:37
+✖ topic filter: same HTTP origin and independent tab changing the private vocabulary (33755.055039ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.empty') to be visible[22m
+
+      at TestContext.<anonymous> (<workspace>/round21fixb/dev-no-topic-event/tests/topic-filter.browser-cases.cjs:186:29) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('.empty') to be visible" ]
+  }

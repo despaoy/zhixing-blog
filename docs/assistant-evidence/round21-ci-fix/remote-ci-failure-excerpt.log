@@ -1,0 +1,44 @@
+2027-01-01T02:08:32.5013370Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +75196b50ec2f34a2086614bd63d083e1127cfab9:refs/remotes/origin/assistant/handoff
+2027-01-01T02:08:33.2213665Z  * [new ref]         75196b50ec2f34a2086614bd63d083e1127cfab9 -> origin/assistant/handoff
+2027-01-01T02:08:33.2666148Z 75196b50ec2f34a2086614bd63d083e1127cfab9
+2027-01-01T02:08:37.0772589Z ℹ tests 55
+2027-01-01T02:08:37.0772842Z ℹ pass 55
+2027-01-01T02:08:37.0772968Z ℹ fail 0
+2027-01-01T02:08:37.0773174Z ℹ cancelled 0
+2027-01-01T02:08:37.0773312Z ℹ skipped 0
+2027-01-01T02:09:25.3205275Z Ran 6 tests in 24.951s
+2027-01-01T02:12:10.0995559Z ✖ topic filter: actual file entry and another tab changing the private vocabulary (30383.637345ms)
+2027-01-01T02:12:10.9447055Z ✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (847.462356ms)
+2027-01-01T02:12:11.7459713Z ✔ read later: real keyboard, identical titles, scoped context and unsave/return at 1280px (801.361808ms)
+2027-01-01T02:12:12.0694100Z ✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 320px (323.691203ms)
+2027-01-01T02:12:12.4052656Z ✔ read later: after removing last of 30 deep entries, neighboring link has visible keyboard focus at 1280px (335.399773ms)
+2027-01-01T02:12:12.8091105Z ✔ read later: stale removed/public-private collision IDs are never resolved and cleanup is explicit (403.93386ms)
+2027-01-01T02:12:13.4741304Z ✔ read later: real two-tab queued adds merge; same-ID intent is idempotent; shelf sync keeps focus (664.992304ms)
+2027-01-01T02:12:13.7922509Z ✔ read later: malformed protects stored bytes; public article remains readable (317.66201ms)
+2027-01-01T02:12:14.1088337Z ✔ read later: wrong shape protects stored bytes; public article remains readable (316.769502ms)
+2027-01-01T02:12:14.4596835Z ✔ read later: read blocked protects stored bytes; public article remains readable (349.716148ms)
+2027-01-01T02:12:14.8114053Z ✔ read later: quota protects stored bytes; public article remains readable (353.094182ms)
+2027-01-01T02:12:15.1269985Z ✔ read later: no lock protects stored bytes; public article remains readable (314.980019ms)
+2027-01-01T02:12:15.5051949Z ✔ read later: local file keyboard save, reload, restore and remove at 320px (378.350799ms)
+2027-01-01T02:12:15.5546337Z ℹ tests 185
+2027-01-01T02:12:15.5546680Z ℹ pass 184
+2027-01-01T02:12:15.5546800Z ℹ fail 1
+2027-01-01T02:12:15.5546923Z ℹ cancelled 0
+2027-01-01T02:12:15.5547081Z ℹ skipped 0
+2027-01-01T02:12:15.5550587Z ✖ topic filter: actual file entry and another tab changing the private vocabulary (30383.637345ms)
+2027-01-01T02:12:15.5610839Z ##[error]Process completed with exit code 1.
+2027-01-01T02:12:15.5549933Z ✖ failing tests:
+2027-01-01T02:12:15.5550041Z
+2027-01-01T02:12:15.5550189Z test at tests/topic-filter.browser-cases.cjs:145:2
+2027-01-01T02:12:15.5550587Z ✖ topic filter: actual file entry and another tab changing the private vocabulary (30383.637345ms)
+2027-01-01T02:12:15.5550882Z   locator.waitFor: Timeout 30000ms exceeded.
+2027-01-01T02:12:15.5551039Z   Call log:
+2027-01-01T02:12:15.5551195Z     - waiting for locator('.empty') to be visible
+2027-01-01T02:12:15.5551358Z
+2027-01-01T02:12:15.5551665Z       at TestContext.<anonymous> (/home/runner/work/zhixing-blog/zhixing-blog/tests/topic-filter.browser-cases.cjs:150:29) {
+2027-01-01T02:12:15.5551993Z     name: 'TimeoutError',
+2027-01-01T02:12:15.5552195Z     log: [ "  - waiting for locator('.empty') to be visible" ]
+2027-01-01T02:12:15.5552369Z   }
+2027-01-01T02:12:15.5610839Z ##[error]Process completed with exit code 1.
+2027-01-01T02:12:15.5697712Z Post job cleanup.
+2027-01-01T02:12:15.6237878Z [command]/usr/bin/git version

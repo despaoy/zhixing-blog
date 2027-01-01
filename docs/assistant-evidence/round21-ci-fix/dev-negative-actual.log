@@ -1,0 +1,30 @@
+✖ topic filter: actual file entry and related tab changing the private vocabulary (2386.459348ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5462.173282
+
+✖ failing tests:
+
+test at tests/topic-filter.browser-cases.cjs:163:37
+✖ topic filter: actual file entry and related tab changing the private vocabulary (2386.459348ms)
+  AssertionError [ERR_ASSERTION]: second page must share the original seeded storage; it never seeds notes
+  + actual - expected
+
+  + null
+  - '[{"id":"priv-20a","title":"priv-20a","body":"ZX_PRIVATE_BODY_20 合成关键词","category":"科研笔记","summary":"摘要","tags":["交叉研究","ZX_PRIVATE_TOPIC_20","交叉研究","<b data-fixture=\\"20\\">字面标签</b>","专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题","全部标签","","   "],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20b","title":"priv-20b","body":"合成关键词","category":"技术学习","summary":"摘要","tags":["交叉研究","二级主题"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20c","title":"priv-20c","body":"其他正文","category":"科研笔记","summary":"摘要","tags":["交叉研究"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20d","title":"priv-20d","body":"合成关键词","category":"科研笔记","summary":"摘要","tags":["交叉研究延伸"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}}]'
+
+      at TestContext.<anonymous> (<workspace>/round21fixb/dev-no-topic-event/tests/topic-filter.browser-cases.cjs:174:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '[{"id":"priv-20a","title":"priv-20a","body":"ZX_PRIVATE_BODY_20 合成关键词","category":"科研笔记","summary":"摘要","tags":["交叉研究","ZX_PRIVATE_TOPIC_20","交叉研究","<b data-fixture=\\"20\\">字面标签</b>","专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题专题","全部标签","","   "],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20b","title":"priv-20b","body":"合成关键词","category":"技术学习","summary":"摘要","tags":["交叉研究","二级主题"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20c","title":"priv-20c","body":"其他正文","category":"科研笔记","summary":"摘要","tags":["交叉研究"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}},{"id":"priv-20d","title":"priv-20d","body":"合成关键词","category":"科研笔记","summary":"摘要","tags":["交叉研究延伸"],"date":"2026-12-18","local":true,"extra":{"unchanged":true}}]',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

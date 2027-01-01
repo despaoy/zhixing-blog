@@ -1,0 +1,37 @@
+✔ read later: local file keyboard save, reload, restore and remove at 320px #0 (1778.163363ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #1 (1087.461266ms)
+✖ read later: local file keyboard save, reload, restore and remove at 320px #2 (8931.025376ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #3 (951.854778ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #4 (951.230933ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #5 (937.082144ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #6 (912.144629ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #7 (981.738724ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #8 (1207.927295ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #9 (1006.734021ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #10 (1319.902962ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #11 (1036.686556ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #12 (1435.958819ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #13 (1259.678833ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #14 (1379.377767ms)
+✔ read later: local file keyboard save, reload, restore and remove at 320px #15 (1362.075262ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27247.386555
+
+✖ failing tests:
+
+test at ../../../../../tmp/zx21-file-reload-repeat-tcgc7k/tests/read-later.browser-cases.cjs:154:38
+✖ read later: local file keyboard save, reload, restore and remove at 320px #2 (8931.025376ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('a.post[href="#post/rwkv-key"]') to be visible[22m
+
+      at TestContext.<anonymous> (/tmp/zx21-file-reload-repeat-tcgc7k/tests/read-later.browser-cases.cjs:157:78) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('a.post[href="#post/rwkv-key"]') to be visible` ]
+  }
