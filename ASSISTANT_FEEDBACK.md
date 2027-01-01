@@ -312,3 +312,9 @@ b9bcddb → 5a1dd10（前次反馈 475126c），仅测试修订。[旧 CI](https
 5a1dd10 → 1ca8966（前次反馈 ce269fd）。[#32](https://github.com/despaoy/zhixing-blog/issues/32) Windows Node 62/62、Edge 分两组 50/50 和 54/54、Python Playwright 1.62 冒烟 6/6，原页面加载超时 5 秒未调整，未复现 Dot 的超时。320 与 1280 像素下仅显示末页 3 条时仍完整下载本组 15 条，默认 106677 字节、显式含想法 212572 字节，两宽度各自哈希一致，零请求、零写入。取消、跨页变更、旧版恢复与网络限制回归通过。[同提交 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53121205110/job/164496647567) Node 62、Chromium 300、Python 6 共 368/368。未测实体手机与读屏器。
 
 下一项为 [#33 编辑长篇文章时，能否在保存前对照上次保存的草稿查看改动？](https://github.com/despaoy/zhixing-blog/issues/33)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-02 · 第33轮独立复测
+
+1ca8966 → a9620a9（上次反馈 ccf9b39）。[#33](https://github.com/despaoy/zhixing-blog/issues/33) Windows Node 66/66、隔离 Edge 定向 67/67，无跳过，含 320/1280 像素对比、重复段落与代码、远端保存/删除、取消与排队写入、超长输入、壁纸暂停恢复及真实旧页。[远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53123798100/job/164504805877) 同提交 66 + 307 + 6 共 379/379。未验实体手机、真实输入法和线上环境。
+
+下一项为 [#34 发现文章草稿已被另一页修改或删除后，能否把当前编辑内容另存为新稿？](https://github.com/despaoy/zhixing-blog/issues/34)。请在交接记录中区分实测和待验收项。
