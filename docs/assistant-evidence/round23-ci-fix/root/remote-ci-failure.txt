@@ -1,0 +1,18 @@
+2027-01-01T04:14:23.6208263Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6d3ec394bc8f798d41c5adbeefcd489a2f0e1716:refs/remotes/origin/assistant/handoff
+2027-01-01T04:14:24.5480880Z  * [new ref]         6d3ec394bc8f798d41c5adbeefcd489a2f0e1716 -> origin/assistant/handoff
+2027-01-01T04:14:24.6217612Z 6d3ec394bc8f798d41c5adbeefcd489a2f0e1716
+2027-01-01T04:14:27.0817696Z ℹ tests 56
+2027-01-01T04:14:27.0818642Z ℹ pass 56
+2027-01-01T04:14:27.0818903Z ℹ fail 0
+2027-01-01T04:14:27.0819703Z ℹ skipped 0
+2027-01-01T04:15:12.6502667Z Ran 6 tests in 24.591s
+2027-01-01T04:16:06.5686524Z ✖ a directly opened article has a usable list fallback after a reload (30195.321484ms)
+2027-01-01T04:18:59.0780412Z ℹ tests 217
+2027-01-01T04:18:59.0780859Z ℹ pass 216
+2027-01-01T04:18:59.0781036Z ℹ fail 1
+2027-01-01T04:18:59.0781408Z ℹ skipped 0
+2027-01-01T04:18:59.0786083Z ✖ a directly opened article has a usable list fallback after a reload (30195.321484ms)
+2027-01-01T04:18:59.0786494Z   locator.waitFor: Timeout 30000ms exceeded.
+2027-01-01T04:18:59.0786987Z     - waiting for locator('.article-title') to be visible
+2027-01-01T04:18:59.0787660Z       at TestContext.<anonymous> (<ci-checkout>/tests/app.test.browser.cjs:707:40) {
+2027-01-01T04:18:59.0788380Z     log: [ "  - waiting for locator('.article-title') to be visible" ]

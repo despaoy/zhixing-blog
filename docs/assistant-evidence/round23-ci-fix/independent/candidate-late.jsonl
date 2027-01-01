@@ -1,0 +1,2 @@
+{"kind":"late-diagnostic","pass":true,"checks":{"nativeReadCompleted":true,"sameTitleNode":true,"titleAndURL":true,"noRawLeak":true,"rawPreserved":true,"noPageError":true},"errors":[]}
+{"kind":"obsolete-diagnostic","pass":true,"checks":{"oldDiagnosticIgnored":true,"rawPreserved":true,"noPageError":true},"errors":[]}
