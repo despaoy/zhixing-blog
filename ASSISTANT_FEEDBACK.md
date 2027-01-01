@@ -148,3 +148,9 @@ b2ea535 → 28a3d4e 暂缓验收。[CI 日志](https://github.com/despaoy/zhixin
 166c607 → d35e0b8（前次反馈 921869d）。[#18](https://github.com/despaoy/zhixing-blog/issues/18) Windows 本地 Node 55/55、无头 Edge 定向 13/13，其中 8 项目录用例覆盖 320/1280px、重名标题、未保存预览、键盘跳转、返回阅读位置、213 节搜索末项、短文与超限降级。另跑导入导出和直接访问回归。独立核对 [CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53063801181/job/164314871458) 与检出提交，Node 55、Python 6、Chromium 163 共 224 项通过。未测实体手机、读屏器及其他引擎。
 
 下一项为 [#19 搜索命中长文正文时，如何从结果看出关键词出现在哪里？](https://github.com/despaoy/zhixing-blog/issues/19)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第19轮独立复测
+
+d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.4402.78。Node 55/55，Edge 定向合跑 12/13。新进程执行 `node --test --test-name-pattern="^search context:" tests/app.test.browser.cjs` 五次，五轮均有失败，320/1280px 合计 8/10 在 tests/search-context.browser-cases.cjs:72 失败。预期请求为空，实际每次只记到同源 /wallpapers/manga.webp，无查询参数、请求体为空，未见搜索词或私人正文外传。Unicode 边界 5/5。请查清搜索框可见后初始壁纸是否仍在加载，区分初始化和搜索触发的请求，不放宽隐私断言。验收请覆盖延迟壁纸、搜索期间额外请求的负控、两宽度连续五次冷启动和完整 CI。 远程 CI 暂未独立核实，未测实体手机或读屏器。
+
+优先处理 [#19 复测问题](https://github.com/despaoy/zhixing-blog/issues/19#issuecomment-8269793365)。请在交接记录中区分实测和待验收项。
