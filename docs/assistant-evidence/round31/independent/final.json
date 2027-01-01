@@ -1,0 +1,151 @@
+{
+  "dist_sha256": {
+    "app.js": "84f36625d428b7a92ebf38dd74dfca66e355754f2fd8c11f6c24c1bda31d908e",
+    "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-reference-check.js": "1172f710d5cbad5fff484c8b94873784508409b725a7630bb809f6633e91212a",
+    "article-studio.js": "7fc2488f66b7f6a74a5c8d9d156e73203d22777de477ec73accab625d20f75fb",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "index.html": "88d2abe234f273672284a7fb51cce04353909ed69d28718ed4c28b2cbb850e71",
+    "manga.css": "83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed",
+    "note-render.css": "6380c63b49223195871eb21d1ad7bcf75f3b63ae25c915a9ce6a8c9794e05db6",
+    "note-render.js": "4fa978560729f874022fd77e827208c959b9f964e0ea2af0711a47824d853213",
+    "reading-chapters.js": "ea292383f903216a580fb55cfa033e032084b86da95aa5d60eb1e852b5d70be1",
+    "vendor/README.md": "8b90cebd10487d11694b561b19967c41092af0f4c78f0b9542a7e498725c3f21",
+    "vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+    "vendor/licenses/entities.txt": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "vendor/licenses/katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "vendor/licenses/linkify-it.txt": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+    "vendor/licenses/markdown-it.txt": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "vendor/licenses/mdurl.txt": "6b6a356c4337e2446841f30f3cdf7e7023af8c5260b5e347c0f987b9f6aa2644",
+    "vendor/licenses/prismjs.txt": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+    "vendor/licenses/punycode.js.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/licenses/uc.micro.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+    "vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f",
+    "wall.js": "18c0748525326d51064e29155b433955111a680addbb9887192b308d72731fc4",
+    "wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+    "wallpapers/night.webp": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "wallpapers/sakura.webp": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16",
+    "wallpapers/summer.webp": "7d08ad4c90671f71cc477f711647c206c01421a813aca3a056993dabbf35308f"
+  },
+  "checks": [
+    {
+      "case": "groups + pure reads + keyboard 320",
+      "groups": 6,
+      "ordinary_rows": 8,
+      "reviewable_quotes": 7,
+      "filter_extra_requests": 0,
+      "filter_writes": 0,
+      "tabs_to_summary": 10,
+      "overflow_px": 0
+    },
+    {
+      "case": "native Back, Forward, Back 320",
+      "source": "zx-r31-public-a",
+      "restored_rows": 2,
+      "private_history_markers": 0
+    },
+    {
+      "case": "private-collection-invariant public surfaces 320",
+      "matching_hashes": {
+        "home": "dc7fd024b6bbff5b984e09f7c63a44a81aad0d206dc959a8916ec3f7f15a41d4",
+        "articles": "eec293782b4e9abd9675305f39954b53a1a179c2382ae99427e7c8d3d737b450",
+        "archive": "8f39e09f94c3833ba6704dcf248f94cb86b9458689e8c6682477b008cba14e18",
+        "post/zx-r31-public-a": "b802a8c2e01900e7420353b0d85591f18ef72e779f54d874298ddc96acdec798",
+        "later": "c7a425d2e9a13d8917bde2692c5f4645e073edcf20364af4abb4d9ef19d1a903"
+      },
+      "private_search_hits": 0
+    },
+    {
+      "case": "export → explicit clean-profile import → refresh 320",
+      "identical_bytes": 2660,
+      "sha256": "76ee5d5c0e99ee6679e9ada12b2a385eb3a04e5d6fbb8ebc8099b182305cca66",
+      "unknown_and_malformed_records_retained": 2
+    },
+    {
+      "case": "groups + pure reads + keyboard 1280",
+      "groups": 6,
+      "ordinary_rows": 8,
+      "reviewable_quotes": 7,
+      "filter_extra_requests": 0,
+      "filter_writes": 0,
+      "tabs_to_summary": 10,
+      "overflow_px": 0
+    },
+    {
+      "case": "native Back, Forward, Back 1280",
+      "source": "zx-r31-public-a",
+      "restored_rows": 2,
+      "private_history_markers": 0
+    },
+    {
+      "case": "private-collection-invariant public surfaces 1280",
+      "matching_hashes": {
+        "home": "ef9fbaa9302c3319b1ba13743f14c8a18c1e4e589940d8523cff096cb3f25fb7",
+        "articles": "eec293782b4e9abd9675305f39954b53a1a179c2382ae99427e7c8d3d737b450",
+        "archive": "8f39e09f94c3833ba6704dcf248f94cb86b9458689e8c6682477b008cba14e18",
+        "post/zx-r31-public-a": "b802a8c2e01900e7420353b0d85591f18ef72e779f54d874298ddc96acdec798",
+        "later": "c7a425d2e9a13d8917bde2692c5f4645e073edcf20364af4abb4d9ef19d1a903"
+      },
+      "private_search_hits": 0
+    },
+    {
+      "case": "export → explicit clean-profile import → refresh 1280",
+      "identical_bytes": 2660,
+      "sha256": "76ee5d5c0e99ee6679e9ada12b2a385eb3a04e5d6fbb8ebc8099b182305cca66",
+      "unknown_and_malformed_records_retained": 2
+    },
+    {
+      "case": "real public selection → private save; fresh catalogue rename/delist",
+      "real_generated_id_preserved": true,
+      "snapshot_before_after_sha256": "1150f3966101598d4289b215cdb215f915c6e6334f2117f794d788424c8db22d",
+      "source_before_delist": "zx-r31-retired",
+      "links_after_delist": 0
+    },
+    {
+      "case": "two identical notebook hashes retain independent review",
+      "entries": 2,
+      "back_source": "zx-r31-public-a",
+      "forward_source": "zx-r31-public-b"
+    },
+    {
+      "case": "IDB vs stale legacy + real two-tab insert/delete",
+      "selected_index_before": "0",
+      "selected_index_after": "1",
+      "rows_after_add": 3,
+      "rows_after_delete_last": 0,
+      "reader_writes": 0,
+      "old_copy_unchanged": true
+    },
+    {
+      "case": "unreadable legacy authority remains unreadable, not healthy-empty",
+      "writes": 0,
+      "preserved_bytes": 24
+    },
+    {
+      "case": "focused long disclosure after unrelated real cross-tab import",
+      "open": true,
+      "focus": "SUMMARY",
+      "full": 39914,
+      "page": "1",
+      "writes": 0
+    },
+    {
+      "case": "large pagination + keyboard expansion/deletion",
+      "page_sizes": [
+        12,
+        12,
+        1
+      ],
+      "unique_titles": 25,
+      "long_quote_utf8_bytes": 57032,
+      "thought_utf8_bytes": 5872,
+      "remaining_in_source": 24,
+      "focus_after_delete": "excerptSource",
+      "writes": 0
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "pass": true
+}

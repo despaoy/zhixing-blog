@@ -1,0 +1,28 @@
+✔ reading excerpt: private review, save/reopen and original position 320 false (5000.031628ms)
+ℹ {"width":320,"quiet":false,"before":23.65625,"after":23.65625,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 320 true (3235.953653ms)
+ℹ {"width":320,"quiet":true,"before":24.03125,"after":24.03125,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 1280 false (3699.831407ms)
+ℹ {"width":1280,"quiet":false,"before":23.5,"after":23.5,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 1280 true (3242.400057ms)
+ℹ {"width":1280,"quiet":true,"before":23.375,"after":23.375,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: literal Markdown, native math/code, cancellation and out-of-body selection (3969.75645ms)
+✔ reading excerpt: parked forward note protected; duplicate gesture and quote-only save (4726.360896ms)
+✔ reading excerpt: revisit parked extraction with font changes; earlier unrelated editor survives (2990.103561ms)
+✔ reading excerpt: single-page rescue file and confirmation; canonical local backup preserves versioned field (4334.227933ms)
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 320 (2963.928921ms)
+ℹ {"width":320,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+✔ excerpt review: exact same-title sources, old titles, mixed notes, literal thought and keyboard Back 1280 (3732.366384ms)
+ℹ {"width":1280,"notebookCount":9,"sourceCounts":[2,1],"ordinary":1,"requests":0,"mutations":0,"overflow":0,"backFocus":"excerptOriginal"}
+✔ excerpt review: unavailable, forged, incomplete, future versions retain literal quotes without a target (1604.053599ms)
+✔ excerpt review: two real selection saves, JSON export, fresh-profile import and reload (4924.597286ms)
+✔ excerpt review: large group pages and long texts are available in full on deliberate expansion (2119.715062ms)
+✔ excerpt review: live authority changes group membership without broadening to a namesake (2824.859561ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50410.916942

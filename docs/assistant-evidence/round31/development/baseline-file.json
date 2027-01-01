@@ -1,0 +1,39 @@
+{
+  "browser": "151.0.7922.34",
+  "entry": "file://dist/index.html#notebook",
+  "owner": {
+    "ordinaryAndExcerptCards": 3,
+    "sourcePanel": 0,
+    "individualPages": [
+      [
+        "合成的历史摘录 0",
+        "个人想法 0"
+      ],
+      [
+        "合成的历史摘录 2",
+        "个人想法 2"
+      ]
+    ],
+    "reviewRequests": 0,
+    "rawBytesUnchanged": true,
+    "horizontalOverflow": 0
+  },
+  "candidate": {
+    "ordinaryAndExcerptCards": 3,
+    "sourcePanel": 1,
+    "individualPages": [],
+    "groupQuotes": [
+      "合成的历史摘录 0",
+      "合成的历史摘录 2"
+    ],
+    "groupThoughts": [
+      "个人想法 0",
+      "个人想法 2"
+    ],
+    "original": "#post/point-dg",
+    "returnFocus": "excerptOriginal",
+    "reviewRequests": 0,
+    "rawBytesUnchanged": true,
+    "horizontalOverflow": 0
+  }
+}

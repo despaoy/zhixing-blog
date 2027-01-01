@@ -1,0 +1,32 @@
+[
+  {
+    "variant": "combine-by-saved-title",
+    "detected": true,
+    "expected": "not grouped by exact valid v1 IDs",
+    "actual": "AssertionError(\"not grouped by exact valid v1 IDs: [('一行 <b>仅文本</b>；\\\\n\\\\n机内专用Q31 原文 A1',), ('机内专用Q31 摘录 b1', '机内专用Q31 摘录 a2', '机内专用Q31 摘录 c1', '机内专用Q31 未知版本', '机内专用Q31 数据残片', '机内专用Q31 非规范来源')]\")"
+  },
+  {
+    "variant": "omit-last-row",
+    "detected": true,
+    "expected": "not grouped by exact valid v1 IDs",
+    "actual": "AssertionError(\"not grouped by exact valid v1 IDs: [('一行 <b>仅文本</b>；\\\\n\\\\n机内专用Q31 原文 A1',)]\")"
+  },
+  {
+    "variant": "replace-verbatim-thought",
+    "detected": true,
+    "expected": "personal thought whitespace/ownership changed",
+    "actual": "AssertionError(\"personal thought whitespace/ownership changed: '机内专用Q31 想法 A1\\\\n\\\\n末行'\")"
+  },
+  {
+    "variant": "hide-missing-message",
+    "detected": true,
+    "expected": "missing source not signalled",
+    "actual": "AssertionError('missing source not signalled')"
+  },
+  {
+    "variant": "touch-session-canary-on-view",
+    "detected": true,
+    "expected": "review produced history/storage/network side effect",
+    "actual": "AssertionError('review produced history/storage/network side effect')"
+  }
+]
