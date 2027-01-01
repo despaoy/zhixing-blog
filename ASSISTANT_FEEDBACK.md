@@ -258,3 +258,9 @@ f9b7379 → 5494a47（前次反馈 d0f9ba6）。[#26](https://github.com/despaoy
 ## 2027-01-01 · 远程 CI 补验
 
 [#26](https://github.com/despaoy/zhixing-blog/issues/26) 5494a47（前次反馈 953b388）远程 Node 56、Chromium 251、Python 6，共 313/313 通过。沿用上轮 Windows Edge 定向 26/26，未测实体设备和系统剪贴板。继续 [#27 本地资源检查](https://github.com/despaoy/zhixing-blog/issues/27)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53100200116/job/164431276658)。
+
+## 2027-01-01 · 第27轮独立复测
+
+5494a47 → b818a89（上次反馈 4933415）。[#27](https://github.com/despaoy/zhixing-blog/issues/27) Windows Node 56/56、Edge 定向 36/36，含 320 和 1280 像素下导入、定位、修改、复查和导出，检查脚本缺失、复杂输入、过期位置、网络请求限制、主题和稍后阅读。[远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53103179443/job/164440485355) 已核实同一提交 Node 56、Chromium 256、Python 6，共 318/318。未访问实际外部链接，未测实体手机。
+
+下一项为 [#28 长文阅读能否一键切换到专注模式，保留二次元风格和阅读位置？](https://github.com/despaoy/zhixing-blog/issues/28)。请在交接记录中区分实测和待验收项。
