@@ -1,7 +1,7 @@
 const initial=[
 {id:"point-dg",category:"科研笔记",title:"三维点云域泛化：从问题出发",date:"2026-12-18",summary:"为什么模型在合成点云上学得很好，却可能在真实扫描场景中失效？从域偏移、类别语义与评估协议出发梳理研究问题。",tags:["点云","领域泛化"],body:"## 从合成点云到真实扫描\n\n域泛化的目标是在训练阶段只使用源域数据，使模型能够泛化到未见过的目标域。对于点云分类，合成模型与真实扫描之间的差异可能来自采样密度、遮挡、噪声和形状分布。\n\n## 如何评估未见域\n\n首先需要建立可信的评估协议：固定数据划分，记录每个源域和目标域的表现，并通过多个随机种子判断变化是否稳定。不要在未见目标域上反复选择超参数。\n\n## 模型学到了什么\n\n一个值得思考的问题是：网络是否学到了对分类真正有效的几何信息，还是利用了源域中特有的统计规律？可以从类别条件下的特征分布、域可预测性和错误样本入手，为后续方法提供动机。"},
 {id:"rwkv-key",category:"科研笔记",title:"理解 RWKV 中的 Key 与特征聚合",date:"2026-12-18",summary:"从序列建模到三维视觉，理解 Key 在加权聚合中的作用，并思考跨域约束应当保留什么信息。",tags:["RWKV","特征表示"],body:"RWKV 将序列信息混合与通道特征变换结合起来。在点云视觉模型中，通常先将局部几何组织成 token，再进行全局信息交互。\n\nKey 与 Value 扮演不同的角色：前者参与决定信息聚合方式，后者承载被聚合的特征。不同 RWKV 版本的计算形式并不完全相同，具体机制应以对应实现为准。\n\n在域泛化任务中，不能仅凭某层特征的统计差异就判断其对分类有害。更合理的做法是结合类别条件、扰动实验和未见域上的实际收益进行诊断。"},
-{id:"lora",category:"技术学习",title:"LoRA 聚合中的一个矩阵问题",date:"2026-12-18",summary:"联邦微调中，分别平均低秩因子与先计算参数增量再平均并不总是等价。",tags:["LoRA","联邦学习"],body:"LoRA 将可训练权重增量写为 ΔW = BA，其中 A 和 B 是两个低秩因子。\n\n当多个客户端分别训练时，直接对 A、B 做平均再相乘，通常不等于对各客户端的 BA 做加权平均。原因在于前一种操作会引入来自不同客户端的交叉项。\n\n因此，聚合方法需要权衡更新精度、通信开销、秩约束与客户端异构性。仅提高聚合的代数精确性，也不必然保证在所有任务上提升实际准确率。"},
+{id:"lora",category:"技术学习",title:"LoRA 聚合中的一个矩阵问题",date:"2026-12-18",summary:"联邦微调中，分别平均低秩因子与先计算参数增量再平均并不总是等价。",tags:["LoRA","联邦学习"],body:"LoRA 将可训练权重增量写为 ΔW = BA，其中 A 和 B 是两个低秩因子。\n\n当多个客户端分别训练时，直接对 A、B 做平均再相乘，通常不等于对各客户端的 BA 做加权平均。原因在于前一种操作会引入来自不同客户端的交叉项。\n\n因此，聚合方法需要权衡更新精度、通信开销、秩约束与客户端异构性。仅提高聚合的代数精确性，也不必然保证在所有任务上提升实际准确率。\n\n用两个客户端的标量因子就能看出差别：\n\n```python\n# 每对数依次是 B、A\npairs = [(1, 4), (3, 2)]\nmean_ba = sum(b * a for b, a in pairs) / len(pairs)\nmean_b = sum(b for b, _ in pairs) / len(pairs)\nmean_a = sum(a for _, a in pairs) / len(pairs)\nprint(mean_ba, mean_b * mean_a)  # 5.0 6.0\n```"},
 {id:"reading",category:"日常思考",title:"如何真正读懂一篇科研论文",date:"2026-12-18",summary:"不止理解论文做了什么，也要追问为什么这样做，以及实验究竟能够说明什么。",tags:["科研方法","阅读"],body:"读论文时，我希望把注意力放在三个问题上：研究者观察到了什么问题？方法如何针对这个问题？实验能否支撑提出的解释？\n\n先梳理任务背景和动机，再画出方法的数据流，理解训练与测试阶段的不同。最后区分性能提升和机制证据：实验能够证明方法有效，并不意味着作者对原因的解释一定成立。\n\n把未理解的问题记下来，在合适的时候回头复习，比快速阅读更多论文更有价值。"}
 ];
 initial.unshift({id:"anime-sample",category:"动漫游戏",title:"留一份给热爱的收藏夹",date:"2026-12-18",summary:"喜欢的动画、游戏和音乐，值得留在自己的小小收藏里。",tags:["兴趣","收藏"],body:"这里可以记录看过的动画、玩过的游戏，以及它们带来的感受。也可以把喜欢的音乐、角色和画面整理在一起，方便日后回顾。\n\n这是一篇示例文章，等待你填入自己的收藏和故事。"},
@@ -704,10 +704,10 @@ function showRenderStatus(target,text){
  status.hidden=!text;
 }
 function showNoteBody(target,source,withChapters=false,publicArticle){
- const feedback={},headingStarts=publicArticle?[]:undefined;
+ const feedback={},headingStarts=publicArticle?[]:undefined,codeBlocks=publicArticle?[]:undefined;
  let text;
  try{
-  target.innerHTML=globalThis.ZXNote.render(source,feedback,headingStarts);
+  target.innerHTML=globalThis.ZXNote.render(source,feedback,headingStarts,codeBlocks);
   text=[feedback.math,feedback.longMath,feedback.code].filter(Boolean).join(" ");
   target.classList.toggle("source-only",false);
  }catch{
@@ -717,6 +717,7 @@ function showNoteBody(target,source,withChapters=false,publicArticle){
   if(withChapters)text+=" 纯文本模式没有章节目录，可用浏览器的页内查找定位。";
  }
  showRenderStatus(target,text);
+ if(codeBlocks?.length&&!target.classList.contains("source-only"))globalThis.ZXChapters?.mountCodeCopy?.(target,codeBlocks);
  if(withChapters)return globalThis.ZXChapters?.mount(target,source.length,publicArticle,headingStarts);
 }
 // A different tab can release its lock WHILE the native dialog is open. On a

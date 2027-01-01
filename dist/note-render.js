@@ -166,8 +166,16 @@
       tokens[i].attrSet("target", "_blank");
       return self.renderToken(tokens, i, options);
     };
+    // Only the public reader requests these payloads. Capture Markdown's actual
+    // block content before HTML escaping and Prism (which normalizes NBSP).
+    const indented = md.renderer.rules.code_block;
+    md.renderer.rules.code_block = (tokens,i,opts,env,self) => {
+      env.codeBlocks?.push(tokens[i].content);
+      return indented(tokens,i,opts,env,self);
+    };
     md.renderer.rules.fence = (tokens, i, opts, env) => {
       const { info, content } = tokens[i];
+      env.codeBlocks?.push(content);
       const language = languages.get(info.trim().split(/\s+/, 1)[0].toLowerCase());
       let html = esc(content);
       if (language && content.length <= MAX_HIGHLIGHT) {
@@ -187,13 +195,13 @@
   }
 
   globalThis.ZXNote = Object.freeze({
-    render(source, feedback = {}, headingStarts) {
+    render(source, feedback = {}, headingStarts, codeBlocks) {
       if (source.length > MAX_RICH_BODY) {
         feedback.whole = `正文超过排版上限（${MAX_RICH_BODY} 个 UTF-16 单元），整篇显示纯文本原文，未截断。缩短后会重新尝试排版。`;
         throw new RangeError("Use source view");
       }
       parser ||= makeParser();
-      return parser.render(source, { formulas: 0, scanLeft: MAX_SCAN, feedback, headingStarts });
+      return parser.render(source, { formulas: 0, scanLeft: MAX_SCAN, feedback, headingStarts, codeBlocks });
     }
   });
 })();

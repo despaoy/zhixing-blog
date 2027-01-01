@@ -1055,3 +1055,4 @@ require('./read-later.browser-cases.cjs')({test,assert,getBrowser:()=>browser,ge
 
 require('./article-legacy.browser-cases.cjs')({test,assert,isolated,go,getOrigin:()=>origin});
 require('./chapter-citations.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
+require('./code-copy.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});

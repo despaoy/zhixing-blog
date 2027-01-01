@@ -3,7 +3,75 @@
 (() => {
   "use strict";
   const pageSize = 40;
-  let copying=false; // One native write at a time, even across an in-tab route change.
+  // A single lane for chapter links AND code. A newer gesture supersedes the
+  // old confirmation, but cannot cancel a clipboard request already in flight.
+  let copying=false, generation=0;
+  async function writeText(text) {
+    const ticket=++generation;
+    if(copying)return "busy"; // never queue a later write without its own gesture
+    copying=true;
+    let result="failed";
+    try {
+      const write=navigator.clipboard?.writeText(text);
+      if(write && typeof write.then==="function"){await write;result="copied";}
+    }catch{ /* Permission, context or API failure: keep the manual route. */ }
+    finally{copying=false;}
+    return ticket===generation?result:"stale";
+  }
+
+  // No IDs, URLs or storage. Input values and generated chrome do not enter
+  // the selectable article text. Only one manual field for the whole reader.
+  function mountCodeCopy(body, payloads) {
+    const blocks=body.querySelectorAll("pre > code");
+    if(!blocks.length||blocks.length!==payloads.length)return; // fail closed on renderer drift
+    const status=document.createElement("span");
+    status.className="code-copy-status";status.setAttribute("role","status");
+    status.setAttribute("aria-atomic","true");body.after(status);
+    let active=null,field=null,manualButton=null,attempt=0;
+    for(const [i,code] of blocks.entries()){
+      const bar=document.createElement("div"),button=document.createElement("input");
+      bar.className="code-tools";button.type="button";button.className="code-copy";
+      button.value="复制代码";button.setAttribute("aria-label",`复制代码（第 ${i+1} 段）`);
+      bar.append(button);code.parentElement.before(bar);
+      button.onclick=async()=>{
+        // Some pointer/touch browsers do not focus a pressed native button.
+        // Establish the intended control now, never steal focus on a late denial.
+        if(document.activeElement!==button)button.focus({preventScroll:true});
+        if(manualButton===button){
+          manualButton=null;field.hidden=false;field.focus();field.select();return;
+        }
+        manualButton=null;
+        const ticket=++attempt,href=location.href;
+        if(active)delete active.dataset.message;
+        field?.remove();field=null;active=bar;status.textContent="";
+        bar.dataset.message="正在复制…";
+        const result=await writeText(payloads[i]);
+        if(ticket!==attempt||!bar.isConnected||location.href!==href)return;
+        if(result==="stale"){delete bar.dataset.message;return;}
+        const copied=result==="copied";
+        const message=copied?"已复制代码":result==="busy"?"上次复制尚未完成，可手动复制":"未能自动复制，可手动复制";
+        bar.dataset.message=message;status.textContent=`第 ${i+1} 段代码：${message}`;
+        if(copied)return;
+        field=document.createElement("textarea");field.className="code-manual";
+        field.readOnly=true;field.wrap="off";field.spellcheck=false;
+        field.setAttribute("aria-label",`第 ${i+1} 段代码，手动复制`);
+        field.value=payloads[i];
+        // Ctrl+A may leave the button focused while selecting the whole page.
+        // In that case both endpoints can lie OUTSIDE the article. Let the
+        // reader explicitly open the manual field with one more activation.
+        if(document.activeElement===button){
+          const sel=window.getSelection();
+          if(sel && !sel.isCollapsed && sel.rangeCount && sel.getRangeAt(0).intersectsNode(body)){
+            manualButton=button;field.hidden=true;
+            bar.dataset.message="未自动复制；再点复制代码可选中原码";
+            status.textContent=`第 ${i+1} 段代码：${bar.dataset.message}`;
+          }
+        }
+        bar.append(field);
+        if(!field.hidden&&document.activeElement===button){field.focus();field.select();}
+      };
+    }
+  }
   function label(node) {
     if (node.nodeType === Node.TEXT_NODE) return node.data;
     if (node.nodeName === "BR") return " ";
@@ -90,18 +158,13 @@
         const manual="第 "+entry.index+" 节，可手动复制"+hint;
         box.hidden=false;field.value=url;status.textContent=manual;
         box.scrollIntoView({block:"nearest"});
-        if(copying){status.textContent="上次复制尚未完成；"+manual;field.focus();field.select();return;}
-        copying=true;
-        try{
-          const write=navigator.clipboard?.writeText(url);
-          if(!write||typeof write.then!=="function")throw Error();
-          await write;
-          if(ticket===attempt)status.textContent="第 "+entry.index+" 节："+(web?"章节链接已复制":"站内片段已复制")+hint;
-        }catch{
-          if(ticket!==attempt)return;
-          status.textContent="未能自动复制；"+manual;
-          if(box.isConnected&&details.open&&document.activeElement===button){field.focus();field.select();}
-        }finally{copying=false;}
+        const href=location.href,result=await writeText(url);
+        if(ticket!==attempt||result==="stale"||!box.isConnected||location.href!==href)return;
+        if(result==="copied")status.textContent="第 "+entry.index+" 节："+(web?"章节链接已复制":"站内片段已复制")+hint;
+        else{
+          status.textContent=(result==="busy"?"上次复制尚未完成；":"未能自动复制；")+manual;
+          if(details.open&&document.activeElement===button){field.focus();field.select();}
+        }
       };
     }
     let previous = null, fromBody = null, opening = null, start = 0, matches = headings;
@@ -197,5 +260,5 @@
       const h=byKey.get(key);return h ? ()=>land(h) : null;
     };
   }
-  globalThis.ZXChapters = Object.freeze({mount});
+  globalThis.ZXChapters = Object.freeze({mount,mountCodeCopy});
 })();

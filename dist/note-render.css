@@ -67,3 +67,17 @@
 .chapter-panel .chapter-citable {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4em;overflow-wrap:anywhere}
 .chapter-panel .chapter-copy {width:auto;font-size:.82rem;color:var(--accent);padding-inline:.45em}
 .chapter-share {padding:.3rem .25rem .5rem;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+
+/* Keep controls outside the horizontally scrolling pre, including on phones. */
+.code-tools { display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.25rem .6rem;max-width:100%;user-select:none }
+.code-tools::after { content:attr(data-message);color:var(--muted);font-size:.82rem }
+.code-tools:not([data-message])::after { content:none }
+.code-copy { min-height:2.5rem;max-width:100%;padding:.25rem .7rem;border:1px solid var(--rule);border-radius:.45rem;
+  color:var(--ink);background:var(--paper);font:inherit;font-size:.87rem;cursor:pointer }
+.code-tools + pre { margin-top:.25rem }
+.code-manual { order:1;flex:1 1 100%;width:100%;min-width:0;max-width:100%;padding:.4rem;
+  background:var(--paper);color:var(--ink);font: .85rem/1.45 monospace;resize:vertical;user-select:text }
+/* A late failure must not insert an extra line in an ongoing article drag.
+   Returning to the button also makes its full manual field available again. */
+.code-tools:not(:focus-within) .code-manual { display:none }
+.code-copy-status { user-select:none;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap }
