@@ -1,7 +1,8 @@
 // #24: all profiles, manuscripts, old and new writes are synthetic/local.
 'use strict';
-const fs=require('node:fs'),crypto=require('node:crypto');
-const {readRaw,writeRaw,setQuota}=require('./draft-idb-probe.cjs');
+const fs=require('node:fs'),crypto=require('node:crypto'),os=require('node:os'),path=require('node:path');
+const {chromium}=require('playwright');
+const {readRaw,writeRaw}=require('./draft-idb-probe.cjs');
 const {installLegacy}=require('./legacy-dist.cjs');
 const key='zx-article-drafts-v1', kNote='zx-drafts';
 const item=(id,body)=>({id:'pub-'+id,title:'同名 🪴',category:'研究',summary:'摘要',body,revision:3,updated:'2026-12-21'});
@@ -18,7 +19,7 @@ async function install(p,cur,old){
 }
 const counts=(p,s)=>p.locator('#articleLegacyStatus').filter({hasText:s}).waitFor();
 async function both(p,cur,old){return [await readRaw(p,key)===cur,await local(p)===old];}
-module.exports=({test,assert,isolated,go})=>{
+module.exports=({test,assert,isolated,go,getOrigin})=>{
  test('article legacy: separate exact snapshots, cancel, only-add and chosen same-ID source as independent Markdown draft',async t=>{
   const {page:p,context}=await isolated(t);
   const shared=item('same','正文一致'),current={...item('conflict','当前稿'),x:1},only=item('current','只在当前');
@@ -85,18 +86,88 @@ module.exports=({test,assert,isolated,go})=>{
   assert.deepEqual(await both(p,c,second),[true,true]);
  });
  test('article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID',async t=>{
-  const {page:p}=await isolated(t),same=item('s','当前'),oldSide={...same,body:'旧版'},newRow=item('old',crypto.createHash('shake256',{outputLength:1300000}).update('synthetic-quota-24').digest('base64'));
-  // Set the actual quota before the first canonical write: Chromium can reserve
-  // headroom for a warm bucket and accept an already-granted small mutation.
-  const restore=await setQuota(p,256*1024);
-  const c=raw([same],'only current'),l=raw([oldSide,newRow],'old state');await install(p,c,l);await go(p,'#studio');await counts(p,'同 ID 冲突 1 篇');
+  const same=item('s','当前'),oldSide={...same,body:'旧版'};
+  // Below the legacy localStorage limit: distinct, hard-to-compress synthetic bytes.
+  const newRow=item('old',crypto.createHash('shake256',{outputLength:2350000}).update('synthetic-quota-24').digest('base64'));
+  const c=raw([same],'only current'),l=raw([oldSide,newRow],'old state');
+  // A warm renderer can reuse a prior quota reservation. Setting a cap before
+  // initial writes can also reject Edge's initial DB allocation, not the import.
+  // Persist both fixtures without a cap; close the *whole browser process*;
+  // reopen that same isolated profile before applying the real origin override.
+  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'zx-article-quota-'));
+  const launch=()=>chromium.launchPersistentContext(profile,{
+    executablePath:process.env.CHROMIUM_PATH||undefined,headless:true
+  });
+  let ctx;
+  t.after(async()=>{
+    try{await ctx?.close()}
+    finally{fs.rmSync(profile,{recursive:true,force:true,maxRetries:8,retryDelay:100})}
+  });
+  const open=async()=>{
+    ctx=await launch();const page=ctx.pages()[0]||await ctx.newPage();
+    await page.goto(getOrigin()+'/#about');return page;
+  };
+  const assertInitial=async p=>{
+    assert.deepEqual(await both(p,c,l),[true,true]);
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),kNote),'PRIVATE-NOTE-SENTINEL');
+  };
+  let p=await open();
+  await install(p,c,l);await assertInitial(p);
+  await ctx.close();ctx=null;
+  p=await open();await assertInitial(p);
+  await go(p,'#studio');await counts(p,'同 ID 冲突 1 篇');
   const chosen=(await dl(p,'articleLegacyBackup')).data;
-  await select(p,'articleImport',chosen);await p.locator('#articleImportApply').waitFor();
-  await p.locator('#articleImportApply').click();await p.locator('#articleBackupError').filter({hasText:'空间不足'}).waitFor({timeout:10000}).catch(async e=>{throw Error('Expected real storage refusal; status='+await p.locator('#articleBackupStatus').innerText()+' error='+await p.locator('#articleBackupError').innerText())});assert.deepEqual(await both(p,c,l),[true,true]);await restore();
+  assert.deepEqual(chosen,file([oldSide,newRow]));
+  const quota=await p.context().newCDPSession(p),origin=new URL(p.url()).origin;
+  const before=await quota.send('Storage.getUsageAndQuota',{origin});
+  assert.equal(before.overrideActive,false);
+  let limited,trace;
+  // Only observe native transaction completion/abort; never abort, throw,
+  // replace a result, supply a fake error, or change an IDB method's arguments.
+  await p.evaluate(k=>{
+    window.quotaTrace=[];
+    const transaction=IDBDatabase.prototype.transaction;
+    IDBDatabase.prototype.transaction=function(...args){
+      const tx=transaction.apply(this,args);
+      if(this.name===k+'-tx-v1'&&tx.mode==='readwrite'){
+        tx.addEventListener('complete',()=>quotaTrace.push({event:'complete'}),{once:true});
+        tx.addEventListener('abort',()=>quotaTrace.push({event:'abort',error:tx.error?.name||null}),{once:true});
+      }
+      return tx;
+    };
+  },key);
+  try{
+    await quota.send('Storage.overrideQuotaForOrigin',{origin,quotaSize:1});
+    limited=await quota.send('Storage.getUsageAndQuota',{origin});
+    assert.equal(limited.overrideActive,true);assert.equal(limited.quota,1);
+    // Preview is readable, and no mutation has happened yet.
+    await select(p,'articleImport',chosen);
+    await p.locator('#articleBackupStatus').filter({hasText:'预计新增 1 篇，重复 0 篇，冲突 1 篇'}).waitFor();
+    await assertInitial(p);assert.deepEqual(await p.evaluate(()=>quotaTrace),[]);
+    await p.locator('#articleImportApply').click();
+    await p.locator('#articleBackupError').filter({hasText:'空间不足'}).waitFor({timeout:12000}).catch(async e=>{
+      throw Error('Expected real storage refusal; status='+await p.locator('#articleBackupStatus').innerText()+' error='+await p.locator('#articleBackupError').innerText()+' native='+JSON.stringify(await p.evaluate(()=>quotaTrace)));
+    });
+    trace=await p.evaluate(()=>quotaTrace);
+    assert.deepEqual(trace,[{event:'abort',error:'QuotaExceededError'}]);
+    await assertInitial(p);
+  }finally{
+    await quota.send('Storage.overrideQuotaForOrigin',{origin});
+    const restored=await quota.send('Storage.getUsageAndQuota',{origin});
+    assert.equal(restored.overrideActive,false);
+    await quota.detach();
+  }
   await p.evaluate(()=>Object.defineProperty(navigator,'locks',{value:undefined,configurable:true}));
-  await select(p,'articleImport',chosen);await p.locator('#articleImportApply').click();await p.locator('#articleBackupError').filter({hasText:'缺少 Web Locks'}).waitFor();assert.deepEqual(await both(p,c,l),[true,true]);
-  await p.reload();await select(p,'articleImport',chosen);await p.locator('#articleImportApply').click();await p.locator('#articleBackupStatus').filter({hasText:'新增 1 篇，重复 0 篇，冲突 1 篇'}).waitFor();
-  const actual=JSON.parse(await readRaw(p,key));assert.deepEqual(actual.articles,[newRow,same]);assert.equal(actual.extension,'only current');assert.equal(await local(p),l);
+  await select(p,'articleImport',chosen);await p.locator('#articleImportApply').click();
+  await p.locator('#articleBackupError').filter({hasText:'缺少 Web Locks'}).waitFor();
+  assert.deepEqual(await p.evaluate(()=>quotaTrace),trace,'no-lock refusal must not start another write transaction');
+  await assertInitial(p);
+  await p.reload();await select(p,'articleImport',chosen);await p.locator('#articleImportApply').click();
+  await p.locator('#articleBackupStatus').filter({hasText:'导入完成（按最新草稿核对）：新增 1 篇，重复 0 篇，冲突 1 篇'}).waitFor();
+  const actual=JSON.parse(await readRaw(p,key));assert.deepEqual(actual.articles,[newRow,same]);
+  assert.equal(actual.extension,'only current');assert.equal(await local(p),l);
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k),kNote),'PRIVATE-NOTE-SENTINEL');
+  t.diagnostic(JSON.stringify({coldProfile:true,initialCanonicalBytes:Buffer.byteLength(c),initialLegacyBytes:Buffer.byteLength(l),currentSHA256:sha(c),legacySHA256:sha(l),backupSHA256:sha(chosen),initialUsage:before.usage,quotaBytes:limited.quota,nativeTransactions:trace,afterRetryRows:actual.articles.length}));
  });
  if(process.env.LEGACY_DIST)test('article legacy: genuine pre-transaction tab writes after retirement alongside true current authoring; recover both without merging',async t=>{
   const {page:newer,context}=await isolated(t),old=await context.newPage();await installLegacy(old,process.env.LEGACY_DIST);
