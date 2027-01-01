@@ -1,0 +1,7 @@
+BASE_HEAD 6aa25cf671f66634bd4d10e3c92370c9e89f6210
+BASE_TREE a326c70d9ba6f171f8f0c31f1feb0f02551053bc
+ tests/app.test.browser.cjs             |  2 +-
+ tests/article-legacy.browser-cases.cjs | 97 +++++++++++++++++++++++++++++-----
+ 2 files changed, 85 insertions(+), 14 deletions(-)
+dist unchanged: yes
+notes recovery test unchanged: yes

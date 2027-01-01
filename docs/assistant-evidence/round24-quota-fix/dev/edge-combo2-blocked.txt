@@ -1,0 +1,13 @@
+ℹ tests 2
+ℹ pass 0
+ℹ fail 2
+  browserType.launch: Target page, context or browser has been closed
+  [pid=24][err] [24:24:0101/140945.013392:FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)
+  [pid=24][err] [0101/140945.013657:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)
+    - [pid=24][err] [24:24:0101/140945.013392:FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)
+    - [pid=24][err] [0101/140945.013657:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)
+  browserType.launch: Target page, context or browser has been closed
+  [pid=24][err] [24:24:0101/140945.013392:FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)
+  [pid=24][err] [0101/140945.013657:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)
+    - [pid=24][err] [24:24:0101/140945.013392:FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)
+    - [pid=24][err] [0101/140945.013657:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)

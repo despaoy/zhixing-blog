@@ -1,0 +1,3 @@
+Only trailing whitespace/blank EOF lines normalized in generated logs, no substantive result changed. Original independent manifest c6157db4fbaaa735df76a5e15ebdc189d5ee4b2d662b380daa0d08ada110c15d
+independent/logs/negative-frozen.log: 77fb1a67506bdd7d61690588bfe4ef523d8a4efab0ac68f412849cf64dbb0da4 -> c9203d9bc7f8a45fd85686943ccf7bfb587f9bd4260c4a30df9656aa3df0f752
+independent/logs/mutant-omit-legacy.tap: 4ccc9e1fa64d0f7bd675d04c2695d4bb8b07171205e3219b8ac64121a0e03cb6 -> 825e37e25d753bb5b5834da7582ae2a2585565aba57c9d9bf4ed08e51cc0dea6

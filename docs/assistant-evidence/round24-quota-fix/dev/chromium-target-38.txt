@@ -1,0 +1,54 @@
+✔ article backup: actual JSON download transfers only draft source to an empty separate profile, edits persist (7224.334591ms)
+✔ article backup: duplicate and same-ID conflict import does not even normalize local storage bytes (1398.534622ms)
+✔ article backup: incorrect file, encoding, duplicate IDs, mixed schemas or damaged target produce actionable no-write errors (2008.448782ms)
+✔ article backup: real storage quota failure is atomic, preserves typed editor and private bytes, retry works after freeing test space (1128.151278ms)
+✔ article backup: rechecks actual Web Lock state; concurrent conflict, duplicate, deleted and unrelated rows stay safe (2192.504854ms)
+✔ article backup: cancelling or leaving a queued restore never writes; rapid back and real editor input survive (2812.082044ms)
+✔ article backup: returning from studio retains unsaved fields against original revision after another tab changes or deletes article (2563.890676ms)
+✔ article backup: missing Web Locks refuses restore and preserves previewed file and unsaved input (1450.8505ms)
+✔ article transaction: new/new while second writer sees old v1 bytes, 0 first (4164.21994ms)
+ℹ {"kind":"new/new","first":0,"rows":3,"revisions":[1,1,9],"storedBodies":["未覆盖的源稿 1","未覆盖的源稿 0","旧稿\r\n二行"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: new/new while second writer sees old v1 bytes, 1 first (6227.214359ms)
+ℹ {"kind":"new/new","first":1,"rows":3,"revisions":[1,1,9],"storedBodies":["未覆盖的源稿 0","未覆盖的源稿 1","旧稿\r\n二行"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: edit/edit while second writer sees old v1 bytes, 0 first (5303.638973ms)
+ℹ {"kind":"edit/edit","first":0,"rows":1,"revisions":[10],"storedBodies":["未覆盖的源稿 0"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":0,"puts":0}]}
+✔ article transaction: edit/edit while second writer sees old v1 bytes, 1 first (5624.628293ms)
+ℹ {"kind":"edit/edit","first":1,"rows":1,"revisions":[10],"storedBodies":["未覆盖的源稿 1"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":0,"puts":0},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: edit/import while second writer sees old v1 bytes, 0 first (5450.00441ms)
+ℹ {"kind":"edit/import","first":0,"rows":2,"revisions":[9,10],"storedBodies":["独立新增","未覆盖的源稿 0"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: edit/import while second writer sees old v1 bytes, 1 first (4807.762728ms)
+ℹ {"kind":"edit/import","first":1,"rows":2,"revisions":[10,9],"storedBodies":["未覆盖的源稿 0","独立新增"],"traces":[{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1},{"grants":1,"cached":0,"sets":0,"commits":1,"puts":1}]}
+✔ article transaction: bad canonical JSON can be downloaded exactly, no fallback to valid legacy, IDB failure refuses save (2978.105245ms)
+✔ article transaction: aggregate backup limit refuses one-byte overflow, existing oversized authority has exact raw recovery (9742.769341ms)
+✔ notes transaction: natural concurrent edit order A-B (8901.430248ms)
+✔ notes transaction: controlled stale cache edit order A-B (5165.338201ms)
+✔ notes transaction: controlled stale cache edit order B-A (4196.383117ms)
+✔ notes transaction: controlled stale cache same order A-B (5840.394126ms)
+✔ notes transaction: controlled stale cache same order B-A (4900.131014ms)
+✔ notes transaction: controlled stale cache import order A-B (6557.674454ms)
+✔ notes transaction: controlled stale cache import order B-A (8329.605766ms)
+✔ notes transaction: failed first migration leaves raw intact, clean retry retires exactly imported bytes (4021.021457ms)
+✔ notes transaction: retained different legacy recovery survives reopen; empty canonical store never resurrects it (5217.309598ms)
+✔ notes transaction: missing canonical record fails closed and exposes only labelled legacy raw recovery (1898.248702ms)
+✔ notes transaction: two individually valid payloads cannot grow the portable backup past 32 MiB (7550.039859ms)
+✔ notes transaction: malformed raw UTF-16 can be rescued without Unicode replacement (1710.825033ms)
+✔ legacy note recovery: raw equality, formatting-only difference, unknown fields and late same-count changes (2947.79698ms)
+✔ legacy note recovery: malformed or empty v1 stays separate; unpaired raw code units download losslessly (5691.834642ms)
+✔ legacy note recovery: exceptionally deep extension never hides either exact raw rescue (2684.598183ms)
+✔ legacy note recovery: inaccessible old storage and malformed current do not invent an empty or latest copy (2959.293319ms)
+✔ legacy note recovery: actual target quota, cancel, retry and no-lock opt-in keep both versions intact (15645.212896ms)
+✔ article legacy: separate exact snapshots, cancel, only-add and chosen same-ID source as independent Markdown draft (5687.438568ms)
+ℹ {"currentRawSHA256":"177e86f114497cb05cb8bd806aee5ad705a77b35046268e6a647424130627076","legacyRawSHA256":"846e734e4130dee9323f9a053f0b7b60ac4f28e1519105db767816fe5f71deb3","portableCurrentSHA256":"35a784f4e422fc27357b1c813a95ad245c8534f91dfb5bd14bc9e7007b1a3fd9","portableLegacySHA256":"84f02947167c6081282df5a78a380792e659168dccb3172ca4e99b6a1dcadf7a","preservedConflictRevision":3,"independentRevision":1}
+✔ article legacy: invalid JSON including lone surrogate preserves raw code units; canonical corruption does not adopt valid legacy (1687.608383ms)
+✔ article legacy: identical, formatting-only and inaccessible legacy stay distinct; never show stale old text in catalogue (3643.519367ms)
+✔ article legacy: delayed notification cannot silently download the wrong old revision (2219.451074ms)
+✔ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (15742.555514ms)
+ℹ {"coldProfile":true,"initialCanonicalBytes":263,"initialLegacyBytes":3133786,"currentSHA256":"8651aeeff2b2fc76fc17ef70b00cfbed7d395db0332240e1980fb494e8fb9a83","legacySHA256":"fbb236f2f85a629ff5c9f5aef5d9bf5f74d21924c93c5202588fd6ebe1ea0982","backupSHA256":"314f2634bdd9f51205ed71bb6cf35d0c82a8cd3f79a76ad84a874786d714ba57","initialUsage":3597,"quotaBytes":1,"nativeTransactions":[{"event":"abort","error":"QuotaExceededError"}],"afterRetryRows":2}
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189493.177756

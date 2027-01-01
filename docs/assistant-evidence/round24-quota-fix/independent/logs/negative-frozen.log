@@ -1,0 +1,74 @@
+warm 1 ✖ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (24900.946034ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25854.467661
+
+✖ failing tests:
+
+test at tests/article-legacy.browser-cases.cjs:88:2
+✖ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (24900.946034ms)
+  Error: Expected real storage refusal; status=导入完成（按最新草稿核对）：新增 1 篇，重复 0 篇，冲突 1 篇。未覆盖现有草稿。 error= native=[{"event":"complete"}]
+      at /tmp/synthetic-quota-negative-7c6fzr2e/tests/article-legacy.browser-cases.cjs:148:13
+      at async TestContext.<anonymous> (/tmp/synthetic-quota-negative-7c6fzr2e/tests/article-legacy.browser-cases.cjs:147:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+ample 1 ✖ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (23313.986001ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25238.222072
+
+✖ failing tests:
+
+test at tests/article-legacy.browser-cases.cjs:88:2
+✖ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (23313.986001ms)
+  Error: Expected real storage refusal; status=导入完成（按最新草稿核对）：新增 1 篇，重复 0 篇，冲突 1 篇。未覆盖现有草稿。 error= native=[{"event":"complete"}]
+      at /tmp/synthetic-quota-negative-mbhrx_9g/tests/article-legacy.browser-cases.cjs:149:13
+      at async TestContext.<anonymous> (/tmp/synthetic-quota-negative-mbhrx_9g/tests/article-legacy.browser-cases.cjs:148:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+omit-legacy 1 ✖ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (6833.414372ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7959.701628
+
+✖ failing tests:
+
+test at tests/article-legacy.browser-cases.cjs:88:2
+✖ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (6833.414372ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      true,
+  +   false
+  -   true
+    ]
+
+      at assertInitial (/tmp/synthetic-quota-negative-u_brrxm5/tests/article-legacy.browser-cases.cjs:111:12)
+      at async TestContext.<anonymous> (/tmp/synthetic-quota-negative-u_brrxm5/tests/article-legacy.browser-cases.cjs:115:76)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ true, false ],
+    expected: [ true, true ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

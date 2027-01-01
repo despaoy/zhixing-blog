@@ -1,0 +1,9 @@
+✔ article legacy: real quota abort and missing locks preserve both snapshots; retry restores only the eligible old ID (13238.16812ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15386.491593

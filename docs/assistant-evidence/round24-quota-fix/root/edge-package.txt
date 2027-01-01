@@ -1,0 +1,5 @@
+Official Microsoft repository: https://packages.microsoft.com/repos/edge/dists/stable/main/binary-amd64/Packages.gz
+Package filename: pool/main/m/microsoft-edge-stable/microsoft-edge-stable_159.0.4402.72-1_amd64.deb
+SHA256 from package index and downloaded byte verification: 1cb6ff43d6bb9cb388353a1bc905a04c758bcb22a82aae6e7f1cef5ed8e159ea (OK)
+Executable --version: Microsoft Edge 159.0.4402.72 unknown (Linux x64)
+Normal and specifically authorized escalated isolated test launch both fail before application UI: process_singleton_posix.cc:303 socket() failed: Operation not permitted. No Edge test was executed, no workaround circumventing sandbox attempted. User reported Windows Edge 159.0.4402.78 remains a different unverified environment.

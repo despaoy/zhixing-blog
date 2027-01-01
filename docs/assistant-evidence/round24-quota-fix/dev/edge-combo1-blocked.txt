@@ -1,0 +1,9 @@
+ℹ tests 2
+ℹ pass 0
+ℹ fail 2
+  browserType.launch: Target page, context or browser has been closed
+  [pid=24][err] [24:24:0101/140931.163619:FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)
+    - [pid=24][err] [24:24:0101/140931.163619:FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)
+  browserType.launch: Target page, context or browser has been closed
+  [pid=24][err] [24:24:0101/140931.163619:FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)
+    - [pid=24][err] [24:24:0101/140931.163619:FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)

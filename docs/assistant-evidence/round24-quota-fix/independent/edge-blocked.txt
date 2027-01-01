@@ -1,0 +1,11 @@
+Microsoft stable package installed in an isolated writable workspace:
+Package: microsoft-edge-stable
+Version: 159.0.4402.72-1
+Executable --version: Microsoft Edge 159.0.4402.72 unknown
+Host: Linux x86_64 (not Windows). This minor version differs from owner Windows 159.0.4402.78.
+
+Normal Playwright launches consistently failed at process startup:
+FATAL:chrome/browser/process_singleton_posix.cc:303] Check failed: . socket() failed: Operation not permitted (1)
+One explicitly escalated run with a temporary HOME avoided the crashpad directory issue but still failed at the same required process singleton socket. It never opened a real page nor completed any test fixture, so these are infrastructure blocks, not measured Edge quota results. No claim is made that this revisited the owner's error under Edge.
+
+Original owner Windows evidence remains the real observed pre-import setup QuotaExceededError. Linux Chrome results separately recorded.
