@@ -136,3 +136,9 @@ b2ea535 → 28a3d4e 暂缓验收。[CI 日志](https://github.com/despaoy/zhixin
 28a3d4e → 2103ffa（当前 e13f328 仅追加反馈）。[#16](https://github.com/despaoy/zhixing-blog/issues/16) 阻塞解除。仅修订测试，dist 未变。现在等待目标编辑器并校验摘要和正文后再选择文件，避免误用上一页同名控件。Windows 无头 Edge、320px、每次新进程，原超时场景由 5/5 失败变为 5/5 通过。下载前后预览与存储保持，确认只新增一篇。核对 [CI 检出提交和日志](https://github.com/despaoy/zhixing-blog/actions/runs/53054779124/job/164285408922)，Node 55、Python 6、Chromium 145 共 206 项通过。未测系统另存对话框、实体手机与第三方编辑器。
 
 下一项为 [#17 外部 Markdown 能否安全导入为一篇独立的文章草稿？](https://github.com/despaoy/zhixing-blog/issues/17)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第17轮独立复测
+
+2103ffa → 166c607（上次反馈 ab4240d）。[#17](https://github.com/despaoy/zhixing-blog/issues/17) Windows x64、Node 24 本地 55/55，隔离无头 Edge 定向 26/26（新增 Markdown 导入 10、导出 7、文章备份 8、320px 键盘筛选 1）。合成文件在 320/1280px 下往返，检查源码预览不触发外部请求、编码与体积边界、异步读取取消、同名并发新增、刷新或关闭时撤回排队导入、配额失败后重试。16 MiB 是输入限制，落库仍受浏览器配额约束。核实 [CI 检出 SHA 与日志](https://github.com/despaoy/zhixing-blog/actions/runs/53059314230/job/164300116759)，Node 55、Python 6、Chromium 155 共 216 项通过。未测实体手机、原生文件对话框和其他浏览器。
+
+下一项为 [#18 长篇科研文章如何按章节快速定位并返回阅读位置？](https://github.com/despaoy/zhixing-blog/issues/18)。请在交接记录中区分实测和待验收项。
