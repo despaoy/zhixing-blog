@@ -701,13 +701,33 @@ test('an intermediate hash skipped during rapid browsing is not claimed as the r
   assert.match(page.url(),/#articles$/);
 });
 
+async function directReader(page){
+  await page.waitForURL('**/#post/point-dg');
+  const heading=page.locator('.article-title');
+  await heading.waitFor();
+  assert.equal(await heading.textContent(),'三维点云域泛化：从问题出发');
+}
+async function fallbackAfterReload(page){
+  await page.reload();await directReader(page);
+  const back=page.locator('.back').first();
+  assert.equal(await back.getAttribute('href'),'#articles');
+  await back.click();
+  await page.waitForURL('**/#articles');
+  await page.getByRole('heading',{name:'全部文章',exact:true}).waitFor();
+  assert.equal(await page.locator('#posts a.post').count(),6);
+}
 test('a directly opened article has a usable list fallback after a reload',async t=>{
   const {page}=await isolated(t);
-  await go(page,'#post/point-dg'); await page.reload();
-  await page.locator('.article-title').waitFor();
-  await page.locator('.back').first().click();
-  await page.locator('#posts').waitFor();
-  assert.match(page.url(),/#articles$/);
+  await go(page,'#post/point-dg');
+  // goto(hash) alone is not evidence that the requested same-document
+  // navigation committed. Verify the actual article/address before reloading,
+  // and again after reload: never accidentally reload the previous home page.
+  await directReader(page);await fallbackAfterReload(page);
+});
+test('a cold public deep link opens the requested article and survives reload',async t=>{
+  const context=await browser.newContext();t.after(()=>context.close());
+  const page=await context.newPage();
+  await go(page,'#post/point-dg');await directReader(page);await fallbackAfterReload(page);
 });
 
 // Hold the real lock in a second tab, wait for a real pending writer, and
@@ -854,6 +874,110 @@ test('delayed cancel departure delivered after Back cannot revive discarded inpu
   assert.equal(await read(page),JSON.stringify([original]));
 });
 
+// Keep a REAL IDB write transaction alive. This never changes a record;
+// the independent readonly transactions cannot complete until release.
+async function holdNoteTransaction(holder,collection=key){
+  await holder.evaluate(k=>new Promise((resolve,reject)=>{
+      const req=indexedDB.open(k+'-tx-v1',1);req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const db=req.result,tx=db.transaction('data','readwrite'),store=tx.objectStore('data');
+        window.holdState={cycles:0,released:false,ended:false};
+        tx.oncomplete=()=>{holdState.ended=true;db.close()};
+        tx.onabort=()=>{db.close();reject(tx.error)};
+        function keep(){const g=store.get('raw');g.onsuccess=()=>{
+          holdState.cycles++;resolve();if(!holdState.released)keep();
+        }}
+        keep();
+      };
+    }),collection);
+
+}
+async function releaseNoteTransaction(holder){
+  await holder.evaluate(()=>{holdState.released=true});
+  await holder.waitForFunction(()=>holdState.ended);
+}
+test('public deep link, reload and list fallback work with a native private transaction still held',async t=>{
+  const {context,page:holder}=await isolated(t);
+  const secret='ZX_SYNTHETIC_PRIVATE_NOT_ARTICLE',raw=JSON.stringify([note('local-deep-link-secret',secret)]);
+  await writeRaw(holder,key,raw);
+  await holdNoteTransaction(holder);
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  // Observe real readonly completion events; the diagnostic must not replace
+  // the reader or change its focus after the private writer releases.
+  await page.addInitScript(k=>{
+    const orig=IDBDatabase.prototype.transaction;
+    window.noteReadProbe={issued:0,settled:0};
+    IDBDatabase.prototype.transaction=function(...args){
+      const tx=orig.apply(this,args);
+      if(this.name===k+'-tx-v1'&&tx.mode==='readonly'&&location.hash==='#post/point-dg'){
+        noteReadProbe.issued++;tx.addEventListener('complete',()=>noteReadProbe.settled++);
+      }
+      return tx;
+    };
+  },key);
+  try {
+    // Cold document, not a previous list's DOM. Catch the old architecture's
+    // real pending readonly dependency on the private writer without faking
+    // IDB or relying on a merely nonempty title.
+    await go(page,'#post/point-dg');await directReader(page);
+    await fallbackAfterReload(page);
+    const held=await holder.evaluate(()=>({...holdState}));
+    assert.ok(held.cycles>0&&!held.ended&&!held.released);
+    assert.equal(await page.locator('#posts a.post').count(),6);
+    assert.ok(!(await page.locator('main').innerText()).includes(secret));
+    assert.equal(await page.locator('#editor,#articleForm,[href="#post/local-deep-link-secret"]').count(),0);
+    // Begin normal public reader and keep its exact rendered DOM while the
+    // unrelated asynchronous note diagnostic returns after release.
+    await go(page,'#post/point-dg');await directReader(page);
+    await page.waitForFunction(()=>noteReadProbe.issued>0);
+    assert.equal(await page.evaluate(()=>noteReadProbe.settled),0);
+    await page.evaluate(()=>{window.publicReader=document.querySelector('.article-title');window.publicReader.setAttribute('tabindex','-1');window.publicReader.focus()});
+  } finally{await releaseNoteTransaction(holder)}
+  await page.waitForFunction(()=>noteReadProbe.settled===noteReadProbe.issued&&noteReadProbe.settled>0);
+  assert.equal(await page.evaluate(()=>document.querySelector('.article-title')===window.publicReader&&document.activeElement===window.publicReader),true);
+  assert.ok(!(await page.locator('main').innerText()).includes(secret));
+  assert.match(page.url(),/#post\/point-dg$/);assert.equal(await read(page),raw);
+  assert.deepEqual(errors,[]);
+});
+
+for(const type of ['note','article']){
+  test('private route waits for authority and survives same-hash native history entry change: '+type,async t=>{
+    const {context,page:holder}=await isolated(t),p=await context.newPage();
+    const notes=type==='note',collection=notes?key:'zx-article-drafts-v1',id=notes?'local-key-change':'pub-key-change';
+    const row=notes?note(id,'合成私人正文'):{id,title:'合成草稿正文',body:'合成旧稿',summary:'',category:'科研笔记',revision:1,updated:'2026-12-18T00:00:00Z'};
+    const raw=JSON.stringify(notes?[row]:{version:1,articles:[row]});
+    const hash=(notes?'#write/':'#compose/')+id;
+    await writeRaw(holder,collection,raw);await go(p,'#home');
+    await holdNoteTransaction(holder,collection);
+    try {
+      await p.evaluate(k=>{
+        const orig=IDBDatabase.prototype.transaction;
+        window.pendingPrivateRead=false;
+        IDBDatabase.prototype.transaction=function(...args){
+          const tx=orig.apply(this,args);
+          if(location.hash.startsWith('#write/')||location.hash.startsWith('#compose/')){
+            if(this.name===k+'-tx-v1'&&tx.mode==='readonly')pendingPrivateRead=true;
+          }
+          return tx;
+        };
+      },collection);
+      await go(p,hash);await p.waitForURL('**/'+hash);
+      await p.waitForFunction(()=>pendingPrivateRead);
+      const field=notes?'#body':'#articleSource';
+      assert.equal(await p.locator(field).count(),0,'private editor must not use stale data');
+      // A real same-URL pushState changes Navigation.currentEntry.key; it
+      // does not dispatch a hashchange. No synthetic navigation API involved.
+      const nav=await p.evaluate(()=>{
+        const before=navigation.currentEntry.key;history.pushState(history.state,'',location.href);
+        return [before,navigation.currentEntry.key];
+      });
+      assert.notEqual(nav[0],nav[1]);
+    }finally{await releaseNoteTransaction(holder)}
+    const source=p.locator(notes?'#body':'#articleSource');await source.waitFor();
+    assert.equal(await source.inputValue(),row.body);assert.equal(await readRaw(p,collection),raw);
+  });
+}
+
 // A real held IDB readwrite transaction keeps the new route's readonly
 // transaction pending. Do not infer privacy from the DOM after it settles.
 for(const area of ['note list','note editor','article editor']){
@@ -868,19 +992,7 @@ for(const area of ['note list','note editor','article editor']){
       await go(p,area==='note editor'?'#write/local-hold23':'#compose');
       await p.locator(field).fill(secret);await p.locator(field).focus();
     }
-    await holder.evaluate(k=>new Promise((resolve,reject)=>{
-      const req=indexedDB.open(k+'-tx-v1',1);req.onerror=()=>reject(req.error);
-      req.onsuccess=()=>{
-        const db=req.result,tx=db.transaction('data','readwrite'),store=tx.objectStore('data');
-        window.holdState={cycles:0,released:false,ended:false};
-        tx.oncomplete=()=>{holdState.ended=true;db.close()};
-        tx.onabort=()=>{db.close();reject(tx.error)};
-        function keep(){const g=store.get('raw');g.onsuccess=()=>{
-          holdState.cycles++;resolve();if(!holdState.released)keep();
-        }}
-        keep();
-      };
-    }),key);
+    await holdNoteTransaction(holder);
     try{
       await p.evaluate(k=>{
         const original=IDBDatabase.prototype.transaction;window.routeGate={opened:false,finished:false};

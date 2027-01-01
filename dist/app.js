@@ -800,10 +800,21 @@ async function route(refresh=false){
   el.innerHTML='<p class="muted" role="status">正在打开…</p>';showDraftNotice();
  }
  const readArticle=page==="studio"||page==="compose";
+ // Built-in articles and catalogue pages are independent of the notebook.
+ // Never leave a public route waiting for an unrelated IDB lock/open/read.
+ // An unknown post ID, however, may be a private note and must be resolved
+ // against its authority before anything is shown.
+ const readNotes=page==="write"||isNotebook(page)||(page==="post"&&!publicArticles.has(id));
  const navEntry=window.navigation?.currentEntry?.key;
  const articleSnapshot=readArticle?await globalThis.ZXArticleStudio.load():null;
- const noteSnapshot=readArticle||page==="later"?null:await readDrafts();
- if(ticket!==routeEpoch||hash!==(location.hash||"#home")||navEntry!==window.navigation?.currentEntry?.key)return;
+ const noteSnapshot=readNotes?await readDrafts():null;
+ if(ticket!==routeEpoch||hash!==(location.hash||"#home"))return;
+ if(navEntry!==window.navigation?.currentEntry?.key){
+  // The navigation entry can settle/change during an asynchronous read
+  // without a new hashchange. Do not mount a stale visit or strand the
+  // loading placeholder if no route superseded this one.
+  return route(refresh);
+ }
  ++noteReadEpoch;
  const outgoing=detached;detached=null;
  const key=refresh===true&&view?view.key:visitKey();
@@ -815,9 +826,9 @@ async function route(refresh=false){
  if(visitCache.size>64)visitCache.delete(visitCache.keys().next().value);
  activeEditor=null;
  studioController=null;
- view.page=page;
- if(page==="later"||page==="studio"||page==="compose")showDraftNotice();
- else reloadDrafts(noteSnapshot);
+ view.page=page;view.noteScoped=readNotes;
+ if(readNotes)reloadDrafts(noteSnapshot);
+ else showDraftNotice();
 
  if(listPages.includes(page)){
   listScope=isNotebook(page)?"private":"public";
@@ -857,7 +868,7 @@ async function route(refresh=false){
   if(from){view.studioFilters={...from.studioFilters};view.card=from.card;view.y=from.y}
  }
  const originView=visitCache.get(view.origin);
- const privateReader=page==="post"&&drafts.some(p=>p.id===id);
+ const privateReader=page==="post"&&readNotes&&drafts.some(p=>p.id===id);
  const returnHash=originView?({later:"#later",home:"#home",articles:"#articles",archive:"#archive",notebook:"#notebook",notearchive:"#notearchive"})[originView.page]:(privateReader?"#notebook":"#articles");
  const returnText=returnHash==="#later"?"返回稍后阅读":returnHash==="#notebook"?"返回私人笔记":returnHash==="#notearchive"?"返回私人归档":originView?.page==="home"?"返回首页文章区":originView?.page==="archive"?"返回归档":"返回文章列表";
  const backLink=`<a class="back" data-return href="${returnHash}"><span aria-hidden="true">←</span> ${returnText}</a>`;
@@ -1042,6 +1053,10 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   if(page==="later"&&previous?.origin===view.key)document.activeElement?.scrollIntoView({block:"nearest"});
   if(!known&&view.topicOrigin)document.getElementById("tagFilter").scrollIntoView({block:"nearest"});
  }
+ // Preserve the original storage-recovery notice, but make this diagnostic
+ // independent of public rendering. Its late result must never redraw a
+ // public reader or list, navigate, or expose stale private controls.
+ if(!readNotes&&!readArticle&&page!=="later")void refreshNotes();
 }
 let theme="light";try{theme=localStorage.getItem("zx-theme")||"light"}catch{};function setTheme(t){theme=t;document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("zx-theme",t)}catch{}}setTheme(theme);document.getElementById("theme").onclick=()=>setTheme(theme==="dark"?"light":"dark");window.addEventListener("hashchange",route);
 // A traversal between two visited entries with the SAME hash fires popstate
@@ -1056,6 +1071,7 @@ async function refreshNotes(){
  if(detached||!view||view.hash!==(location.hash||"#home")||articleView()||view.page==="later")return;
  const owner=view,ticket=++noteReadEpoch,before=await readDrafts();
  if(detached||ticket!==noteReadEpoch||owner!==view||view.hash!==(location.hash||"#home"))return;
+ if(!view.noteScoped){reloadDrafts(before);return}
  if(lastNoteSnapshot&&lastNoteSnapshot.raw===(before.stored??before.raw)&&lastNoteSnapshot.error===before.error&&lastNoteSnapshot.cleanup===noteStore.cleanupPending)return;
  if(!activeEditor){
   if(document.getElementById("posts")){reloadDrafts(before);if(listScope==="private"){refreshTagOptions();renderList()}}
