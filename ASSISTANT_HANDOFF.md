@@ -169,3 +169,12 @@
 - [产品8a7764a](https://github.com/despaoy/zhixing-blog/commit/8a7764a62748d549d17eac9ecf369f448916122d)：早期独立真实beforeunload弹窗+别页释锁，reload/close×Stay/Leave均错误1→2；分离预览及pending attempt，离开尝试同步撤回未写请求；Stay需手动重确认、真离开清理，已成功保存不倒退。晚读/失败/取消、并发仅新增、缺锁/配额/坏库均验。Root全量发现原筛选键盘Tab失序，原测试未改， [布局补修6087cdd](https://github.com/despaoy/zhixing-blog/commit/6087cdd807179efaad8155f73f9e27d26108707f) 将入口置列表后，原Tab保留，独立两宽真FileChooser/键盘验证。早期极速取消后立刻Enter一次无事件，正常Tab/Space两宽成功，不宣称系统原生 chooser。
 - [证据 ba90404](https://github.com/despaoy/zhixing-blog/commit/ba904048574a5f3b849c003a5d70a8daa6498cb9)：Astra/xhigh开发&ultra独审；实际384B合成复杂稿双宽真实往返SHA同、1.17MB多段；独审28命名流程，595B及 #16旧版实际导出1,423,136B到另一新窄屏资料，32段核对再真实下载同SHA28de5976…；16MiB±1与真实配额重试、原生退出四组、私库旧稿隔离。旧版红、补修后原+新增11/11真实浏览器。精确 studio SHA ccb641fb…、import4b947deb…；完整复跑与限制 [报告](docs/assistant-evidence/round17/README.md)。
 - 最终 Node24.24/Chromium151.0.7922.34/Playwright1.62.1/1.62.0 **216/216**（55单测、6Python、155Chromium含新增10），0失败/跳过；完整浏览器677.184s非页面耗时。旧Tab失败中断的日志保留；修复后全套从头跑，无弱化。未测Windows本机、实体手机、第三方GUI或其他浏览器，不保证所有超限/无效/#16特殊文件无条件导入；只协作分支，不改main、不发布，远程精确CI待核。
+
+## 2027-01-01 · 第十八轮：长篇研究文章章节导航（#18）
+
+- 纳入用户基线 `921869db797cdc87a981d70ef2b0839a5801629e`：#17 本机Windows Node55/55、无头Edge定向26/26（导入10、导出7、文章备份8、窄屏键盘1），远程216/216；实体手机、原生文件对话框、其他浏览器未测。
+- [Issue #18](https://github.com/despaoy/zhixing-blog/issues/18)：实测原版文章阅读页与草稿阅读预览都虽可渲染真实标题，却无目录/锚定；阅读、预览和历史恢复原功能保留。不是将草稿发布到公共阅读页。
+- [功能 d7fc340](https://github.com/despaoy/zhixing-blog/commit/d7fc340554b8c0d81e8167625bde841089e4d785)：从安全Markdown渲染的真实h1–h6按顺序取元素引用，不另解析源文本，不将章节名/正文/位置写到URL与存储。同名按序号和层级区分，行内公式仅取一次TeX，代码保留字样，围栏/缩进伪标题不进入目录。仅默认折叠入口，<2有效标题或≤3标题且源码≤240 UTF-16不加目录；>40节按40项分页/可搜全部。全篇超富排版预算仍完整显示原文并说明无目录，不扩大原安全/性能预算。
+- 真实文档滚动或草稿模态滚动，跳转按当时顶栏高度定位真实标题/焦点；“返回跳转前”回最近一次展开目录时的位置（单步、同一渲染），不改变前进/后退。首版两个实际问题：窄屏Tab自动滚动导致回跳偏移；分页末组按钮禁用使焦点丢失闭合。均修复，补回归。
+- [开发及独立证据 cf61bf8](https://github.com/despaoy/zhixing-blog/commit/cf61bf8b1716bf6cacc20531e8280c78911ddf2f)：两位真实Astra/ultra；定向8/8，含实际本地Markdown导入、修改未保存后返回、两宽度+320×320放大字体、末节、213章分页与搜索。独审公开阅读临时内存合成与实际导入预览、320/1280两个同名真实节点焦点命中，距顶栏7.55–8.48 CSS px、无横向溢出；目录操作滚动0→111/335→0，正常历史/未保存恢复。41节末组首组、短稿/源文降级、同名负向对照通过；本地file:也验证原生Back/Forward。无真实稿件或外部请求。
+- [根集成日志](docs/assistant-evidence/round18/integration/README.md)：最终冻版Node55/55、Python6/6、Chromium163/163合计224/224。两次先前Python导航5s超时留档，未降低标准；基线6/6与冻版6/6串序复跑成功。完整dist哈希与独立快照一致。远程CI待进一步核对；非Windows/实体手机/读屏及其他引擎，不发布或合并main。
