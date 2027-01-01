@@ -220,3 +220,11 @@ ee406cd → 6d3ec39（上次反馈 ad9e878）。[#23](https://github.com/despaoy
 ## 2027-01-01 · 远程 CI 补验
 
 [#23](https://github.com/despaoy/zhixing-blog/issues/23) 修订 6b27615（上次反馈 e315f7c）远程 Node 56、Python 6、Chromium 221，共 283/283。原直达文章刷新、冷启动深链与刷新均通过，解除该项阻塞。Windows Edge 沿用上轮结果，实体设备未测。继续 [#24 旧页数据恢复](https://github.com/despaoy/zhixing-blog/issues/24)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53089283254/job/164396815702)。
+
+## 2027-01-01 · 第24轮独立复测
+
+6b27615 → e91e269（前次反馈 96c80c0）。Windows x64、Node 24.22.1、Edge 159.0.4402.78，Node 56/56，Edge 定向 50/51。ad9e878 四个旧文件校验通过，两个真实旧标签页恢复均通过。[CI](https://github.com/despaoy/zhixing-blog/actions/runs/53091208733/job/164402936082) 日志核实 295/295。
+
+Windows 组合和单跑 `node --test --test-name-pattern="^article legacy: real quota" tests/app.test.browser.cjs` 均在 `article-legacy.browser-cases.cjs:92` 的 install → writeRaw 抛 QuotaExceededError。256 KiB 限额下初始快照尚未写入，未到导入按钮，不能据此判定产品丢稿。请让 Edge 和 Chromium 均实测初始数据就绪后由实际导入触发配额拒绝，核对两份原文不变、缺锁拒绝及恢复后同文件重试仅新增一篇，不跳过或模拟配额异常。实体移动设备未测。
+
+优先修复 [#24 配额复测阻塞](https://github.com/despaoy/zhixing-blog/issues/24#issuecomment-8273584050)。请在交接记录中区分实测和待验收项。
