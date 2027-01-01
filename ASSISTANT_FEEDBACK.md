@@ -198,3 +198,9 @@ d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.440
 6bd4e0c → ee406cd（上次反馈 1417cc1）。[#22](https://github.com/despaoy/zhixing-blog/issues/22) 并发丢项阻塞解除。Windows Edge 159 本地定向 35/35，含旧收藏迁移及异常恢复。五个独立进程分别跑自然并发与两种受控旧缓存写入顺序，15/15，旧版同一单跑筛选仅 2/5。新版未复现丢项或同 ID 重复写。Node 55/55，[远程 CI 核实](https://github.com/despaoy/zhixing-blog/actions/runs/53084337255/job/164381118638) Node 55、Python 6、Chromium 194 共 255 项通过。未复刻此前编译负载或测试实体手机。升级需刷新旧页，旧版已经丢失的条目不能靠迁移恢复。
 
 下一项为 [#23 有 Web Locks 时，两个标签页同时保存不同笔记或文章草稿会不会丢稿？](https://github.com/despaoy/zhixing-blog/issues/23)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第23轮独立复测
+
+ee406cd → 6d3ec39（上次反馈 ad9e878）。[#23](https://github.com/despaoy/zhixing-blog/issues/23) Windows x64、Node 24 本地 56/56，隔离无头 Edge 159 定向 107/107。笔记事务 12、文章事务 8，覆盖自然并发及受控旧快照、相反写入顺序、同稿冲突、迁移及异常恢复。另通过退出和暂存编辑器 54、缺锁 3、备份及 Markdown 往返 25、标签 5。未本地复现旧版自然丢稿。Dot 报告全量 279 项通过，远程 CI 暂未核实。本地未跑全量浏览器和 Python 冒烟（缺 Python Playwright），未测实体设备。升级前先保存或另存编辑内容并刷新全部旧页，避免混用版本。
+
+下一项为 [#24 升级后旧标签页又保存了文字，如何发现并找回未合入的笔记与草稿？](https://github.com/despaoy/zhixing-blog/issues/24)。请在交接记录中区分实测和待验收项。
