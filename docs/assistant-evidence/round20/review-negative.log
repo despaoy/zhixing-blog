@@ -1,0 +1,4 @@
+{"control":"substring","domains":"isolated loopback test copy","widths":[320,1280],"result":"REJECTED_AS_EXPECTED","signal":"Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    's20-01',\n    's20-02',\n+   's20-03',\n    's20-04'\n  ]\n"}
+{"control":"scope-mixed-vocabulary","domains":"isolated loopback test copy","widths":[320,1280],"result":"REJECTED_AS_EXPECTED","signal":"private text in public DOM: 内页限定_A20"}
+{"control":"extra-static-request","domains":"isolated loopback test copy","widths":[320,1280],"result":"REJECTED_AS_EXPECTED","signal":"filters should have no new requests\n+ actual - expected\n\n+ [\n+   '/manga.css',\n+   '/manga.css'\n+ ]\n- []\n"}
+{"control":"lost-visit-topic","domains":"isolated loopback test copy","widths":[320,1280],"result":"REJECTED_AS_EXPECTED","signal":"Expected values to be strictly equal:\n\n'' !== '点云'\n"}

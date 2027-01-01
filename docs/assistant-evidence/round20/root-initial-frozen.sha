@@ -1,0 +1,4 @@
+2c287f2e60e1e975c1e631c577a311da1b8eaff55062e083511df3a36829c18f  dist/app.js
+9db2bb97ccb329e9aeeaaf44c9b88dfdad0efc9072e2af01a9467a690f2b26d8  dist/manga.css
+6c3b2305b085a3192fd6c395f81c83709a28d7fe1e0c315fe4a2a9ef899db17d  tests/app.test.browser.cjs
+cce531b8e1dd090a5615e5a07095d2ce946130b33789b453dc7004c2b6a55ece  tests/topic-filter.browser-cases.cjs

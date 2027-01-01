@@ -1,0 +1,21 @@
+{
+  "base": "669a8f1a3753d0005add556f8dbe6e4097acf6ac",
+  "environment": "Linux headless Chrome 151.0.7922.34",
+  "entry": "file:// dist/index.html; isolated synthetic notes",
+  "publicList": {
+    "tagSelects": 0,
+    "tagButtons": 0
+  },
+  "private": {
+    "keyword": "点云",
+    "keywordMatches": [
+      "n-20a",
+      "n-20b"
+    ],
+    "exactTagFilterExists": false
+  },
+  "reader": {
+    "tagText": "#点云",
+    "actionableTagCount": 0
+  }
+}

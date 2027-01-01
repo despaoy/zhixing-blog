@@ -1,0 +1,1 @@
+Initial run stopped intentionally before full regression completion when review found new tag test left auto wallpaper enabled and startup request barrier less strict than #19. Not a full result. No assertions removed.

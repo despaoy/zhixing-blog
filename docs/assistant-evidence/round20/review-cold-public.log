@@ -1,0 +1,3 @@
+{"case":"cold-public-and-live-private-import","width":320,"status":"PASS","detail":{"emptyVsImportedPublicFingerprint":"identical, including tag option labels, values, count and article hrefs","realCrossTabStorage":true,"coldReload":true}}
+{"case":"cold-public-and-live-private-import","width":1280,"status":"PASS","detail":{"emptyVsImportedPublicFingerprint":"identical, including tag option labels, values, count and article hrefs","realCrossTabStorage":true,"coldReload":true}}
+summary {"mode":"candidate","chromium":"151.0.7922.34","playwright":"1.62.1","counts":[2,0]}
