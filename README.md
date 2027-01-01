@@ -95,6 +95,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 - `dist/index.html` — 网页入口和基础布局
 - `dist/app.js` — 文章、搜索、归档及本地笔记管理
+- `dist/excerpt-export.js` — 同一来源摘录的范围核对、隐私选择和本地 Markdown 下载
 - `dist/draft-store.js` — 两类写作数据的独立事务存储、迁移、取消及变化通知
 - `dist/article-backup.js` — 带类型和版本的文章草稿备份、导入预览与仅新增恢复
 - `dist/article-markdown-import.js` — 单篇本机 Markdown 源稿核对、取消与仅新增导入
@@ -117,6 +118,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ```bash
 node --check dist/app.js
+node --check dist/excerpt-export.js
 node --check dist/draft-store.js
 node --check dist/article-backup.js
 node --check dist/article-studio.js
