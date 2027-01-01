@@ -296,3 +296,9 @@ c24bf66 → 05dea50（上次反馈 5e44598）。[#30](https://github.com/despaoy
 05dea50 → b9bcddb（上次反馈 887f397）。[#31](https://github.com/despaoy/zhixing-blog/issues/31) Windows Node 59/59、Edge 定向 50/50，含真实旧页恢复。320 和 1280 像素下同名不同来源分组正确，键盘返回焦点恢复，无新增请求、写入或横向溢出。失效来源、跨页长文、双标签更新、两次真实选段后导出及新配置导入重开通过。未测实体手机、读屏或线上环境。Dot 自报 347/347，远程 CI 待独立核实。
 
 下一项为 [#32 能否把同一篇文章的摘录整理成一份本地 Markdown 读书笔记？](https://github.com/despaoy/zhixing-blog/issues/32)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第31轮修订独立复测
+
+b9bcddb → 5a1dd10（前次反馈 475126c），仅测试修订。[旧 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53117827355/job/164486044256) 已核实 Chromium 280/282，320、1280 两个来源回顾用例失败。修订版在切到公开文章后核对目标页与搜索框再断言。Windows Edge 本次定向 6/6，无跳过，两个宽度均无新增请求、数据写入或横向溢出，含新配置导入重开。旧 CI 失败未在本机原版复现。修订版远程 CI 仍待核实，未重跑未变的 Node 测试和实体设备。
+
+继续 [#32 本地 Markdown 读书笔记](https://github.com/despaoy/zhixing-blog/issues/32)。请在交接记录中区分实测和待验收项。
