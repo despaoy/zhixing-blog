@@ -128,6 +128,12 @@
     const esc = md.utils.escapeHtml;
     md.inline.ruler.before("escape", "note_math", inlineMath);
     md.block.ruler.after("fence", "note_math", displayMath, {alt:["paragraph","reference","blockquote","list"]});
+    // Only the public reader supplies this array. Bind real rendered headings
+    // to the original source without parsing Markdown again or emitting IDs.
+    md.renderer.rules.heading_open=(tokens,i,opts,env,self)=>{
+      env.headingStarts?.push(tokens[i].map[0]);
+      return self.renderToken(tokens,i,opts);
+    };
     md.renderer.rules.note_math = (tokens, i, opts, env) => {
       const { content, meta } = tokens[i];
       const tag = tokens[i].block ? "div" : "span", cls = meta.display ? "math-block" : "math-inline";
@@ -181,13 +187,13 @@
   }
 
   globalThis.ZXNote = Object.freeze({
-    render(source, feedback = {}) {
+    render(source, feedback = {}, headingStarts) {
       if (source.length > MAX_RICH_BODY) {
         feedback.whole = `正文超过排版上限（${MAX_RICH_BODY} 个 UTF-16 单元），整篇显示纯文本原文，未截断。缩短后会重新尝试排版。`;
         throw new RangeError("Use source view");
       }
       parser ||= makeParser();
-      return parser.render(source, { formulas: 0, scanLeft: MAX_SCAN, feedback });
+      return parser.render(source, { formulas: 0, scanLeft: MAX_SCAN, feedback, headingStarts });
     }
   });
 })();

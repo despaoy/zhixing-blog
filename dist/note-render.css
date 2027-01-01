@@ -64,3 +64,6 @@
   .proof-toolbar .chapter-nav { grid-column:1/-1;grid-row:2; }
   .chapter-panel li button { padding-inline-start:calc(.15rem + var(--level)*.32rem); }
 }
+.chapter-panel .chapter-citable {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4em;overflow-wrap:anywhere}
+.chapter-panel .chapter-copy {width:auto;font-size:.82rem;color:var(--accent);padding-inline:.45em}
+.chapter-share {padding:.3rem .25rem .5rem;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}

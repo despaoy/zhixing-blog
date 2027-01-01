@@ -1054,3 +1054,4 @@ require('./topic-filter.browser-cases.cjs')({test,assert,getBrowser:()=>browser,
 require('./read-later.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 
 require('./article-legacy.browser-cases.cjs')({test,assert,isolated,go,getOrigin:()=>origin});
+require('./chapter-citations.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});

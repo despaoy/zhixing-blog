@@ -1,5 +1,5 @@
 const initial=[
-{id:"point-dg",category:"科研笔记",title:"三维点云域泛化：从问题出发",date:"2026-12-18",summary:"为什么模型在合成点云上学得很好，却可能在真实扫描场景中失效？从域偏移、类别语义与评估协议出发梳理研究问题。",tags:["点云","领域泛化"],body:"域泛化的目标是在训练阶段只使用源域数据，使模型能够泛化到未见过的目标域。对于点云分类，合成模型与真实扫描之间的差异可能来自采样密度、遮挡、噪声和形状分布。\n\n首先需要建立可信的评估协议：固定数据划分，记录每个源域和目标域的表现，并通过多个随机种子判断变化是否稳定。不要在未见目标域上反复选择超参数。\n\n一个值得思考的问题是：网络是否学到了对分类真正有效的几何信息，还是利用了源域中特有的统计规律？可以从类别条件下的特征分布、域可预测性和错误样本入手，为后续方法提供动机。"},
+{id:"point-dg",category:"科研笔记",title:"三维点云域泛化：从问题出发",date:"2026-12-18",summary:"为什么模型在合成点云上学得很好，却可能在真实扫描场景中失效？从域偏移、类别语义与评估协议出发梳理研究问题。",tags:["点云","领域泛化"],body:"## 从合成点云到真实扫描\n\n域泛化的目标是在训练阶段只使用源域数据，使模型能够泛化到未见过的目标域。对于点云分类，合成模型与真实扫描之间的差异可能来自采样密度、遮挡、噪声和形状分布。\n\n## 如何评估未见域\n\n首先需要建立可信的评估协议：固定数据划分，记录每个源域和目标域的表现，并通过多个随机种子判断变化是否稳定。不要在未见目标域上反复选择超参数。\n\n## 模型学到了什么\n\n一个值得思考的问题是：网络是否学到了对分类真正有效的几何信息，还是利用了源域中特有的统计规律？可以从类别条件下的特征分布、域可预测性和错误样本入手，为后续方法提供动机。"},
 {id:"rwkv-key",category:"科研笔记",title:"理解 RWKV 中的 Key 与特征聚合",date:"2026-12-18",summary:"从序列建模到三维视觉，理解 Key 在加权聚合中的作用，并思考跨域约束应当保留什么信息。",tags:["RWKV","特征表示"],body:"RWKV 将序列信息混合与通道特征变换结合起来。在点云视觉模型中，通常先将局部几何组织成 token，再进行全局信息交互。\n\nKey 与 Value 扮演不同的角色：前者参与决定信息聚合方式，后者承载被聚合的特征。不同 RWKV 版本的计算形式并不完全相同，具体机制应以对应实现为准。\n\n在域泛化任务中，不能仅凭某层特征的统计差异就判断其对分类有害。更合理的做法是结合类别条件、扰动实验和未见域上的实际收益进行诊断。"},
 {id:"lora",category:"技术学习",title:"LoRA 聚合中的一个矩阵问题",date:"2026-12-18",summary:"联邦微调中，分别平均低秩因子与先计算参数增量再平均并不总是等价。",tags:["LoRA","联邦学习"],body:"LoRA 将可训练权重增量写为 ΔW = BA，其中 A 和 B 是两个低秩因子。\n\n当多个客户端分别训练时，直接对 A、B 做平均再相乘，通常不等于对各客户端的 BA 做加权平均。原因在于前一种操作会引入来自不同客户端的交叉项。\n\n因此，聚合方法需要权衡更新精度、通信开销、秩约束与客户端异构性。仅提高聚合的代数精确性，也不必然保证在所有任务上提升实际准确率。"},
 {id:"reading",category:"日常思考",title:"如何真正读懂一篇科研论文",date:"2026-12-18",summary:"不止理解论文做了什么，也要追问为什么这样做，以及实验究竟能够说明什么。",tags:["科研方法","阅读"],body:"读论文时，我希望把注意力放在三个问题上：研究者观察到了什么问题？方法如何针对这个问题？实验能否支撑提出的解释？\n\n先梳理任务背景和动机，再画出方法的数据流，理解训练与测试阶段的不同。最后区分性能提升和机制证据：实验能够证明方法有效，并不意味着作者对原因的解释一定成立。\n\n把未理解的问题记下来，在合适的时候回头复习，比快速阅读更多论文更有价值。"}
@@ -703,11 +703,11 @@ function showRenderStatus(target,text){
  if(status.textContent!==text)status.textContent=text;
  status.hidden=!text;
 }
-function showNoteBody(target,source,withChapters=false){
- const feedback={};
+function showNoteBody(target,source,withChapters=false,publicArticle){
+ const feedback={},headingStarts=publicArticle?[]:undefined;
  let text;
  try{
-  target.innerHTML=globalThis.ZXNote.render(source,feedback);
+  target.innerHTML=globalThis.ZXNote.render(source,feedback,headingStarts);
   text=[feedback.math,feedback.longMath,feedback.code].filter(Boolean).join(" ");
   target.classList.toggle("source-only",false);
  }catch{
@@ -717,7 +717,7 @@ function showNoteBody(target,source,withChapters=false){
   if(withChapters)text+=" 纯文本模式没有章节目录，可用浏览器的页内查找定位。";
  }
  showRenderStatus(target,text);
- if(withChapters)globalThis.ZXChapters?.mount(target,source.length);
+ if(withChapters)return globalThis.ZXChapters?.mount(target,source.length,publicArticle,headingStarts);
 }
 // A different tab can release its lock WHILE the native dialog is open. On a
 // leave attempt, withdraw only the queued write; keep the input for "stay".
@@ -875,12 +875,18 @@ async function route(refresh=false){
   }
  }
  const names={later:"稍后阅读",home:"首页",articles:"文章",projects:"项目",archive:"归档",about:"关于",write:"写私人笔记",post:"文章",notebook:"私人笔记",notearchive:"私人归档",studio:"文章草稿箱",compose:"编辑文章草稿"};
- let page="home",id;
+ let page="home",id,section=null,sectionTarget;
  try{
   const parts=(location.hash.slice(1)||"home").split("/");
+  // Parse the article independently: an obsolete/malformed chapter must not
+  // send the reader home or fall through into a private note with the same ID.
+  if(parts[0]==="post"&&parts.length>=3){
+   id=decodeURIComponent(parts[1]);page="post";section=parts.length===3?parts[2]:"";
+  }else{
   const decoded=parts.map(part=>decodeURIComponent(part));
   if(decoded.length<=2&&Object.prototype.hasOwnProperty.call(names,decoded[0])&&
     (decoded.length===1||["post","write","compose"].includes(decoded[0])))[page,id]=decoded;
+  }
  }catch{}
  // A real departure snapshots the outgoing form exactly once, before async
  // storage I/O. Never leave another scope's private text or clickable controls
@@ -898,7 +904,7 @@ async function route(refresh=false){
  // Never leave a public route waiting for an unrelated IDB lock/open/read.
  // An unknown post ID, however, may be a private note and must be resolved
  // against its authority before anything is shown.
- const readNotes=page==="write"||isNotebook(page)||(page==="post"&&!publicArticles.has(id));
+ const readNotes=page==="write"||isNotebook(page)||(page==="post"&&section===null&&!publicArticles.has(id));
  const navEntry=window.navigation?.currentEntry?.key;
  const articleSnapshot=readArticle?await globalThis.ZXArticleStudio.load():null;
  const noteSnapshot=readNotes?await readDrafts(true):null;
@@ -975,8 +981,8 @@ async function route(refresh=false){
  });
 if(listPages.includes(page)){mountList()}
 else if(page==="later"){el.innerHTML=`<section class="list-wrap"><div class="section-title"><h2 id="laterHeading" tabindex="-1">稍后阅读</h2><span id="laterCount"></span></div><p class="note-help">只保存你主动收藏的公开文章，仅限当前浏览器和站点，不记录阅读历史。</p>${laterStatus}<div id="laterEntries"></div></section>`;renderLater()}
-else if(page==="post"){let p=publicArticles.get(id)||drafts.find(x=>x.id===id);el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="reading-topics" id="readingTopics"></div>${p.local?"":laterButton(p)+laterStatus}</header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
-  mountReadingTopics(p);showNoteBody(document.getElementById("articleBody"),p.body,true);
+else if(page==="post"){let p=publicArticles.get(id)||(readNotes&&drafts.find(x=>x.id===id));el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="reading-topics" id="readingTopics"></div>${p.local?"":laterButton(p)+laterStatus}</header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
+  mountReadingTopics(p);sectionTarget=showNoteBody(document.getElementById("articleBody"),p.body,true,publicArticles.get(id));
   if(originView&&historyAPI)document.querySelectorAll("[data-return]").forEach(a=>a.onclick=e=>{
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    e.preventDefault();historyAPI.back();
@@ -1141,7 +1147,21 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   if(returningToShelf&&!card&&focusTarget)
    view.laterRestore={focus:focusTarget,card:view.card,index:Math.max(0,view.shelfIndex??0)};
  }
- if(returnNotice&&previous!==view)returnNotice.scrollIntoView({block:"nearest"});
+ // A fresh citation (including reload) requests a chapter. Traversal within
+ // this document, however, restores what was actually being read in that visit.
+ const citation=section!==null&&publicArticles.has(id),land=citation&&sectionTarget?.(section);
+ if(citation&&!land){
+  const title=el.querySelector(".article-title"),msg=document.createElement("p");
+  msg.className="note-help";msg.setAttribute("role","status");msg.textContent="引用的章节已不存在或已变更，已打开这篇文章的开头。";
+  title.after(msg);
+ }
+ if(citation&&!known){
+  if(land)land();
+  else {
+   const title=el.querySelector(".article-title");
+   title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0);title.scrollIntoView({block:"nearest"});
+  }
+ }else if(returnNotice&&previous!==view)returnNotice.scrollIntoView({block:"nearest"});
  else {
   window.scrollTo(0,view.y);
   if(page==="later"&&previous?.origin===view.key)document.activeElement?.scrollIntoView({block:"nearest"});
