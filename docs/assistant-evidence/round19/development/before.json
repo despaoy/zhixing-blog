@@ -1,0 +1,61 @@
+{
+  "chromium": "151.0.7922.34",
+  "sha256": {
+    "app.js": "753f720ef442570b310a273ab13a353c2d8fd4ebe7d129d31157a9b1696d0a4c",
+    "manga.css": "13d6b11790d8d457ae03904c2939bbe72ea0651a1e3104c84cdaa50363068e1f"
+  },
+  "observations": [
+    {
+      "scope": "articles",
+      "width": 320,
+      "search": "orbit+map[2]",
+      "count": 1,
+      "summary": "把午后的日常整理成一页。",
+      "keywordVisible": false,
+      "marks": [],
+      "widthOK": true,
+      "urlHash": "#articles"
+    },
+    {
+      "scope": "notebook",
+      "width": 320,
+      "search": "私人实验",
+      "count": 1,
+      "summary": "把午后的日常整理成一页。",
+      "keywordVisible": false,
+      "marks": [],
+      "widthOK": true,
+      "urlHash": "#notebook"
+    },
+    {
+      "width": 320,
+      "nonFileRequests": []
+    },
+    {
+      "scope": "articles",
+      "width": 1280,
+      "search": "orbit+map[2]",
+      "count": 1,
+      "summary": "把午后的日常整理成一页。",
+      "keywordVisible": false,
+      "marks": [],
+      "widthOK": true,
+      "urlHash": "#articles"
+    },
+    {
+      "scope": "notebook",
+      "width": 1280,
+      "search": "私人实验",
+      "count": 1,
+      "summary": "把午后的日常整理成一页。",
+      "keywordVisible": false,
+      "marks": [],
+      "widthOK": true,
+      "urlHash": "#notebook"
+    },
+    {
+      "width": 1280,
+      "nonFileRequests": []
+    }
+  ]
+}

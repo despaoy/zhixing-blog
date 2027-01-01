@@ -1,0 +1,24 @@
+{
+  "entry": "file://",
+  "chromium": "151.0.7922.34",
+  "runs": [
+    {
+      "width": 320,
+      "saveThroughEditor": true,
+      "privateContext": true,
+      "restoredQueryAndFocus": true,
+      "privateHitsOnPublicSearch": 0,
+      "outboundHttpAttempts": 0,
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "saveThroughEditor": true,
+      "privateContext": true,
+      "restoredQueryAndFocus": true,
+      "privateHitsOnPublicSearch": 0,
+      "outboundHttpAttempts": 0,
+      "pageErrors": []
+    }
+  ]
+}

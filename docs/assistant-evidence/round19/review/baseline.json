@@ -1,0 +1,353 @@
+{
+  "mode": "baseline",
+  "chromium": "151.0.7922.34",
+  "manifest": {
+    "app.js": "753f720ef442570b310a273ab13a353c2d8fd4ebe7d129d31157a9b1696d0a4c",
+    "article-backup.js": "9e72594e0c7be385753f07f219a097f39f89b51c42d096dcd7e146daa70f5383",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-studio.js": "535439e591be79b93779382a88d83259748e3c42b0e680cb2d05d23a324c9777",
+    "index.html": "4f62275bba2ec019293a04452ae4e3fd7c2039702df117639aff7143f3c76a3e",
+    "manga.css": "13d6b11790d8d457ae03904c2939bbe72ea0651a1e3104c84cdaa50363068e1f",
+    "note-render.css": "3a378b24f7d996ec77c025d7dfc83d0921dc6ef001f5f04c7dc47a42893d8950",
+    "note-render.js": "643da7688a377f733d1b9837ff3e6f6cf3fd6db9ca49cc46ceb9e1fec34b6ab5",
+    "reading-chapters.js": "81de0c1ab4b8401717a045cbfb1969b306b6624ffc380b02c879ade61fba87fd",
+    "vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+    "vendor/licenses/entities.txt": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "vendor/licenses/katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "vendor/licenses/linkify-it.txt": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+    "vendor/licenses/markdown-it.txt": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "vendor/licenses/mdurl.txt": "6b6a356c4337e2446841f30f3cdf7e7023af8c5260b5e347c0f987b9f6aa2644",
+    "vendor/licenses/prismjs.txt": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+    "vendor/licenses/punycode.js.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/licenses/uc.micro.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+    "vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f",
+    "vendor/README.md": "8b90cebd10487d11694b561b19967c41092af0f4c78f0b9542a7e498725c3f21",
+    "wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f",
+    "wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+    "wallpapers/night.webp": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "wallpapers/sakura.webp": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16",
+    "wallpapers/summer.webp": "7d08ad4c90671f71cc477f711647c206c01421a813aca3a056993dabbf35308f"
+  },
+  "viewports": [
+    {
+      "width": 320,
+      "height": 740,
+      "cases": [
+        {
+          "name": "plain summary / empty query",
+          "ok": true
+        },
+        {
+          "name": "mid-body Chinese source context",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 矩阵前 生态环线 矩阵后"
+        },
+        {
+          "name": "tail-body ASCII case preserved",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 末段前 MiXeD_Key 末段后"
+        },
+        {
+          "name": "fold expansion before supplementary chars",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 区前🙂𠮷MiXeD_Span𠮷🙂区后"
+        },
+        {
+          "name": "contextual final sigma intact",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 词尾 ΟΣ 终点"
+        },
+        {
+          "name": "literal formula punctuation",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: $F[i+1] = (x<y) ? a*b : c\\\\d;$"
+        },
+        {
+          "name": "inert HTML text never becomes element",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: <b data-example=\"r19\">literal&text</b> END"
+        },
+        {
+          "name": "metadata-only, category and legacy field bridge membership",
+          "ok": true,
+          "tested": 6
+        },
+        {
+          "name": "case-expanded term retains card",
+          "ok": true
+        },
+        {
+          "name": "long literal key: no card/page x-overflow, bounded snippet",
+          "ok": false,
+          "reason": "long source match not identifiable"
+        },
+        {
+          "name": "body and title overlap: attribute snippet to the body; cross-field phrase never gets a fake body hit",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 来源两边 BOTH_BODY_TITLE 正文中定界"
+        },
+        {
+          "name": "compact source context across dozens of blank lines, visible target in light/dark",
+          "ok": false,
+          "reason": "source missing"
+        },
+        {
+          "name": "rapid input clears result, no stale text or focus loss",
+          "ok": true,
+          "log": [
+            {
+              "q": "生态环线",
+              "count": 1,
+              "old": false,
+              "summary": true
+            },
+            {
+              "q": "NO_MATCH_review",
+              "count": 0,
+              "old": false,
+              "summary": false
+            },
+            {
+              "q": "mixed_key",
+              "count": 1,
+              "old": false,
+              "summary": true
+            },
+            {
+              "q": "",
+              "count": 5,
+              "old": false,
+              "summary": true
+            },
+            {
+              "q": "TAG_ONLY",
+              "count": 1,
+              "old": false,
+              "summary": true
+            }
+          ],
+          "focused": "search"
+        },
+        {
+          "name": "zero query-driven URL, state, or history entries",
+          "ok": true
+        },
+        {
+          "name": "list to reader / application return / browser back restores card/category/query",
+          "ok": true
+        },
+        {
+          "name": "home articles public scopes never include private or studio records",
+          "ok": true
+        },
+        {
+          "name": "private notebook context + return + clear",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 私前 SYNTH_PRIVATE_ONLY_19 私后"
+        },
+        {
+          "name": "scope switching retains its own query, studio store is valid and isolated",
+          "ok": true
+        },
+        {
+          "name": "new public navigation and archive cannot display private data",
+          "ok": true
+        },
+        {
+          "name": "immutable source stores, no query/marker in browsing entries",
+          "ok": true
+        },
+        {
+          "name": "requests: only known static local GET, no read errors",
+          "ok": true
+        }
+      ],
+      "syntheticFixtureBodyCodeUnits": 121682,
+      "synchronousInputAndForcedLayoutMs": {
+        "n": 30,
+        "p50": 1.1,
+        "p95": 2.1,
+        "max": 2.8
+      },
+      "uniqueStaticRequests": [
+        "/",
+        "/manga.css",
+        "/note-render.css",
+        "/vendor/markdown-it.min.js",
+        "/vendor/katex.min.js",
+        "/vendor/prism-notes.min.js",
+        "/note-render.js",
+        "/reading-chapters.js",
+        "/article-backup.js",
+        "/article-markdown-import.js",
+        "/article-studio.js",
+        "/app.js",
+        "/wall.js",
+        "/wallpapers/manga.webp"
+      ],
+      "blocked": [],
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 740,
+      "cases": [
+        {
+          "name": "plain summary / empty query",
+          "ok": true
+        },
+        {
+          "name": "mid-body Chinese source context",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 矩阵前 生态环线 矩阵后"
+        },
+        {
+          "name": "tail-body ASCII case preserved",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 末段前 MiXeD_Key 末段后"
+        },
+        {
+          "name": "fold expansion before supplementary chars",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 区前🙂𠮷MiXeD_Span𠮷🙂区后"
+        },
+        {
+          "name": "contextual final sigma intact",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 词尾 ΟΣ 终点"
+        },
+        {
+          "name": "literal formula punctuation",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: $F[i+1] = (x<y) ? a*b : c\\\\d;$"
+        },
+        {
+          "name": "inert HTML text never becomes element",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: <b data-example=\"r19\">literal&text</b> END"
+        },
+        {
+          "name": "metadata-only, category and legacy field bridge membership",
+          "ok": true,
+          "tested": 6
+        },
+        {
+          "name": "case-expanded term retains card",
+          "ok": true
+        },
+        {
+          "name": "long literal key: no card/page x-overflow, bounded snippet",
+          "ok": false,
+          "reason": "long source match not identifiable"
+        },
+        {
+          "name": "body and title overlap: attribute snippet to the body; cross-field phrase never gets a fake body hit",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 来源两边 BOTH_BODY_TITLE 正文中定界"
+        },
+        {
+          "name": "compact source context across dozens of blank lines, visible target in light/dark",
+          "ok": false,
+          "reason": "source missing"
+        },
+        {
+          "name": "rapid input clears result, no stale text or focus loss",
+          "ok": true,
+          "log": [
+            {
+              "q": "生态环线",
+              "count": 1,
+              "old": false,
+              "summary": true
+            },
+            {
+              "q": "NO_MATCH_review",
+              "count": 0,
+              "old": false,
+              "summary": false
+            },
+            {
+              "q": "mixed_key",
+              "count": 1,
+              "old": false,
+              "summary": true
+            },
+            {
+              "q": "",
+              "count": 5,
+              "old": false,
+              "summary": true
+            },
+            {
+              "q": "TAG_ONLY",
+              "count": 1,
+              "old": false,
+              "summary": true
+            }
+          ],
+          "focused": "search"
+        },
+        {
+          "name": "zero query-driven URL, state, or history entries",
+          "ok": true
+        },
+        {
+          "name": "list to reader / application return / browser back restores card/category/query",
+          "ok": true
+        },
+        {
+          "name": "home articles public scopes never include private or studio records",
+          "ok": true
+        },
+        {
+          "name": "private notebook context + return + clear",
+          "ok": false,
+          "reason": "selected correct card but original adjacent source text absent: 私前 SYNTH_PRIVATE_ONLY_19 私后"
+        },
+        {
+          "name": "scope switching retains its own query, studio store is valid and isolated",
+          "ok": true
+        },
+        {
+          "name": "new public navigation and archive cannot display private data",
+          "ok": true
+        },
+        {
+          "name": "immutable source stores, no query/marker in browsing entries",
+          "ok": true
+        },
+        {
+          "name": "requests: only known static local GET, no read errors",
+          "ok": true
+        }
+      ],
+      "syntheticFixtureBodyCodeUnits": 121682,
+      "synchronousInputAndForcedLayoutMs": {
+        "n": 30,
+        "p50": 1.1,
+        "p95": 1.5,
+        "max": 2.1
+      },
+      "uniqueStaticRequests": [
+        "/",
+        "/manga.css",
+        "/note-render.css",
+        "/vendor/markdown-it.min.js",
+        "/vendor/katex.min.js",
+        "/vendor/prism-notes.min.js",
+        "/note-render.js",
+        "/reading-chapters.js",
+        "/article-backup.js",
+        "/article-markdown-import.js",
+        "/article-studio.js",
+        "/app.js",
+        "/wall.js",
+        "/wallpapers/manga.webp"
+      ],
+      "blocked": [],
+      "errors": []
+    }
+  ],
+  "failureCount": 20
+}
