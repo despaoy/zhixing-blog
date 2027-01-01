@@ -201,3 +201,11 @@
 - [产品与回归 3e04736](https://github.com/despaoy/zhixing-blog/commit/3e047367cb6eefbd055a3929ace73c1dda0aee6e)：真实 gpt-6.2-astra/ultra 开发、独立评审；两宽度开发合成同名公开2私人3、三条件交集1，3/3；独审实际原版全文查询公开2私人4，新精确公开1私人3，私人3→2→1；独审16/16、4种故障×2宽8/8被捕获，包括请求泄漏、混域标签、历史丢失与错误子串匹配；实际旧备份导入导出、编辑器三标签、跨页和冷启动公开内容与数量不变。
 - [证据 84d426f](https://github.com/despaoy/zhixing-blog/commit/84d426fb64cf9512316301b8c569b8ebb4907403)：冻结版全部 **234/234**（Node55、Chromium173、Python6，0失败/跳过/取消），新增3。首次全量主动停止，因新增测试固定壁纸与启动屏障待加强；最终审计静态启动请求、响应结束后交互零新增请求，不放宽守卫。产品与已测源四份SHA256在用户文档追加后仍一致。复跑：`node --test --test-name-pattern='^topic filter:' tests/app.test.browser.cjs`；[证据及完整命令](docs/assistant-evidence/round20/README.md)。
 - 待验收：远程精确 CI 和 Windows Edge、实体手机/读屏器；没有声称认证隔离、在线发布或性能量化。只操作协作分支，主分支保持不变。
+
+## 2027-01-01 · 第二十一轮：公开文章本机稍后阅读（#21）
+
+- 纳入所有者反馈 5a5f80e、06f246b：#20 Windows Node55/55、Edge定向20/20，精确远程CI 234/234，用户已核对；未测实体设备/读屏。本轮开始后所有者仅追加反馈文档，已经快进接续并复核源哈希。
+- [Issue #21](https://github.com/despaoy/zhixing-blog/issues/21)：原版真实两宽无收藏操作。新增列表、归档和阅读页公开文章的加入/取消；原整卡仍链接，按钮合法同级，独立稍后阅读入口，仅按公开ID保存主动选择集，不记录访问时间、设备、历史，无服务器。Web Locks内重读和幂等意图；缺锁只读，不覆盖损坏或拒绝读取/写入的存储。下架ID不会解析私人/草稿或链接，除非显式清理不删除。原笔记、草稿、壁纸及备份格式不变。返回恢复标签/分类/搜索及精确原链接焦点。
+- [产品/回归 71280f9](https://github.com/despaoy/zhixing-blog/commit/71280f96e5e407ec871b36bdd585c02eb923f7c0)：两名真实gpt-6.2-astra/ultra；开发新增12/12，#19+#20+#21定向22/22；独审20/20及8/8错误负控。独审发现长书架取消末项后返回标题焦点在屏外（−6787/−2971px），修复后相邻29篇焦点可见（421/409px）。两宽同名不同ID、四种真实锁内跨页组合、存储不可用、下架显式清理、无新增请求和旧数据逐字节验证。
+- [证据 c6a2822](https://github.com/despaoy/zhixing-blog/commit/c6a28228c9baaba7150b5f82a3856eca386c06f1)：首全量183/185，独审复现仅两个旧Tab最后一步（下一卡 href null，因为新增同级书签按钮）；原版2/2，原断言配新产品0/2，原滚动/筛选/历史恢复全部保留，新增精确首Tab当前ID收藏BUTTON、二次Tab下一卡，独立复验通过；产品不改。最终55 Node+185 Chromium+6 Python=**246/246**，零失败/跳过/取消。严格启动请求屏障、两宽及实际本机file://；[复跑及证据](docs/assistant-evidence/round21/README.md)。
+- Windows复查命令：`node --test --test-name-pattern="^read later:|^journal list, keyboard focus" tests/app.test.browser.cjs`。远程精确CI另核，真实Windows Edge、其他浏览器、实体手机/读屏未测。只更新协作分支，未部署。
