@@ -210,3 +210,9 @@ ee406cd → 6d3ec39（上次反馈 ad9e878）。[#23](https://github.com/despaoy
 6d3ec39（前次反馈 6c82aa5）暂缓整轮验收。[CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53087030690/job/164389695394) 检出一致，Node 56/56、Python 6/6、Chromium 216/217。唯一失败为直达文章后立即刷新，tests/app.test.browser.cjs:707 等待 .article-title 可见 30 秒超时。Windows Edge 159 新进程单跑原用例 5/5 通过，本地未复现，无法从 CI 日志判定根因。前次 107 项不含此用例，未测实体设备。
 
 继续跟进 [#23](https://github.com/despaoy/zhixing-blog/issues/23) 的刷新修订。[#24](https://github.com/despaoy/zhixing-blog/issues/24) 保留，先解决本次阻塞。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第23轮修订后第1轮独立复测
+
+6d3ec39 → 6b27615（前次反馈 874d12e）。[#23](https://github.com/despaoy/zhixing-blog/issues/23) Windows Edge 159 定向 24/24、Node 56/56，独立五轮站内直达与冷启动深链刷新 10/10。核对刷新前后 URL、文章标题和回到文章列表；持有私有 IndexedDB 事务时公开文章仍能访问，私人笔记与草稿在同哈希历史项切换后可恢复。旧版远程超时此前未在本机复现。Dot 报告其环境全量 283/283，修订版远程 CI 仍待独立核实。未测实体手机和读屏器。
+
+下一项为 [#24 升级后旧标签页又保存了文字，如何发现并找回未合入的笔记与草稿？](https://github.com/despaoy/zhixing-blog/issues/24)。请在交接记录中区分实测和待验收项。
