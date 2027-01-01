@@ -1,0 +1,32 @@
+[
+  {
+    "nonshippingMutation": "unconfirmed clipboard result",
+    "check": "copy receipt: success after fulfillment only; no navigation",
+    "detected": true,
+    "assertion": "premature success"
+  },
+  {
+    "nonshippingMutation": "include current search",
+    "check": "scope: private filters and unrelated URL query excluded from public share",
+    "detected": true,
+    "assertion": "Expected values to be strictly equal: + actual - expected  + '?s=private-needle'"
+  },
+  {
+    "nonshippingMutation": "reset progress on traversal",
+    "check": "history: distinct visits, progress and cold reload at 320",
+    "detected": true,
+    "assertion": "{\"back\":6445,\"progressed\":6840,\"at\":6445}"
+  },
+  {
+    "nonshippingMutation": "suppress missing-section notice",
+    "check": "route parsing: malformed public selector returns same public post; unfamiliar IDs stay public-only",
+    "detected": true,
+    "assertion": "no notice: not-a-section  false !== true "
+  },
+  {
+    "nonshippingMutation": "reverse same-named destination",
+    "check": "same-name Chinese and TeX: separate public links, target visible and keyboard reading at 320",
+    "detected": true,
+    "assertion": "Expected values to be strictly equal: + actual - expected  + 'duplicate first。'"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "math": {
+    "hash": "#post/public-synthetic/s1-ab61c8170fd43bd7",
+    "display": "math-inline",
+    "text": "y=x2y = x^2"
+  },
+  "source": {
+    "hash": "#post/public-synthetic/s1-86e13fdbb5d39639",
+    "display": "math-inline math-source",
+    "text": "$y = x^2$"
+  },
+  "cross": {
+    "stale": true,
+    "landed": false
+  }
+}

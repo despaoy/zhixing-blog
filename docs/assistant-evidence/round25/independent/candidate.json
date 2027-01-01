@@ -1,0 +1,229 @@
+{
+  "checks": [
+    "stock: public catalogue to real article to fresh link at 1280",
+    "same-name Chinese and TeX: separate public links, target visible and keyboard reading at 1280",
+    "history: distinct visits, progress and cold reload at 1280",
+    "stock: public catalogue to real article to fresh link at 320",
+    "same-name Chinese and TeX: separate public links, target visible and keyboard reading at 320",
+    "history: distinct visits, progress and cold reload at 320",
+    "copy receipt: success after fulfillment only; no navigation",
+    "manual fallback via keyboard: reject",
+    "manual fallback via keyboard: throw",
+    "manual fallback via keyboard: missing",
+    "delayed denial after navigation never exposes private or stale controls",
+    "actual local saved note and unsaved article draft have no share actions",
+    "scope: private filters and unrelated URL query excluded from public share",
+    "route parsing: malformed public selector returns same public post; unfamiliar IDs stay public-only",
+    "obsolete citations: duplicate insertion, reorder, delete or rename never selects wrong section",
+    "no heading or source-only: stale citation remains in correct article"
+  ],
+  "problems": [],
+  "detail": {
+    "productSha256": {
+      "app.js": "ca56758c9fdec5e77fc0a868696f7478f5a3f7546c80cb38a03c7d1b27f0d086",
+      "reading-chapters.js": "97f6a0e42dd5a16644af83d0be87ce98f7260f91b6c07aa2c9c92943fa3b4684",
+      "note-render.css": "71e9f9da768ed62de843a9a9d0d8fe6409444f2026a7e879a1e3b19f0086e9d5",
+      "note-render.js": "9a791f16822d3bf6345bc6f73917ecf073e6f2f1a86fb42aa34533ced3235042"
+    },
+    "chromium": "151.0.7922.34",
+    "stock1280": {
+      "heads": 3,
+      "hash": "#post/point-dg/s1-585e193c13c7deea",
+      "hit": {
+        "tag": "H2",
+        "y": 430,
+        "top": 298,
+        "bottom": 336,
+        "bar": 0,
+        "viewport": 800,
+        "wide": false,
+        "hit": true
+      }
+    },
+    "duplicates1280": {
+      "links": [
+        "#post/public-synthetic/s1-3eab22632f0efdcf",
+        "#post/public-synthetic/s1-5fca0617b50fea01",
+        "#post/public-synthetic/s1-4a8ade6b4737284b",
+        "#post/public-synthetic/s1-86bb4c8ffb29c5bf"
+      ],
+      "hits": [
+        {
+          "tag": "H2",
+          "y": 1781,
+          "top": 54,
+          "bottom": 93,
+          "bar": 45,
+          "viewport": 800,
+          "wide": false,
+          "hit": true
+        },
+        {
+          "tag": "H2",
+          "y": 3035,
+          "top": 54,
+          "bottom": 91,
+          "bar": 45,
+          "viewport": 800,
+          "wide": false,
+          "hit": true
+        },
+        {
+          "tag": "H2",
+          "y": 4288,
+          "top": 53,
+          "bottom": 91,
+          "bar": 45,
+          "viewport": 800,
+          "wide": false,
+          "hit": true
+        },
+        {
+          "tag": "H2",
+          "y": 5541,
+          "top": 53,
+          "bottom": 92,
+          "bar": 45,
+          "viewport": 800,
+          "wide": false,
+          "hit": true
+        }
+      ]
+    },
+    "history1280": {
+      "normalVisit": 460,
+      "anchorAt": 4288,
+      "anchorProgress": 4683,
+      "back": 4683,
+      "prior": 460,
+      "reload": 4289
+    },
+    "stock320": {
+      "heads": 3,
+      "hash": "#post/point-dg/s1-585e193c13c7deea",
+      "hit": {
+        "tag": "H2",
+        "y": 842,
+        "top": 54,
+        "bottom": 92,
+        "bar": 45,
+        "viewport": 660,
+        "wide": false,
+        "hit": true
+      }
+    },
+    "duplicates320": {
+      "links": [
+        "#post/public-synthetic/s1-3eab22632f0efdcf",
+        "#post/public-synthetic/s1-5fca0617b50fea01",
+        "#post/public-synthetic/s1-4a8ade6b4737284b",
+        "#post/public-synthetic/s1-86bb4c8ffb29c5bf"
+      ],
+      "hits": [
+        {
+          "tag": "H2",
+          "y": 2479,
+          "top": 54,
+          "bottom": 93,
+          "bar": 45,
+          "viewport": 660,
+          "wide": false,
+          "hit": true
+        },
+        {
+          "tag": "H2",
+          "y": 4463,
+          "top": 53,
+          "bottom": 91,
+          "bar": 45,
+          "viewport": 660,
+          "wide": false,
+          "hit": true
+        },
+        {
+          "tag": "H2",
+          "y": 6445,
+          "top": 53,
+          "bottom": 91,
+          "bar": 45,
+          "viewport": 660,
+          "wide": false,
+          "hit": true
+        },
+        {
+          "tag": "H2",
+          "y": 8427,
+          "top": 53,
+          "bottom": 92,
+          "bar": 45,
+          "viewport": 660,
+          "wide": false,
+          "hit": true
+        }
+      ]
+    },
+    "history320": {
+      "normalVisit": 460,
+      "anchorAt": 6445,
+      "anchorProgress": 6840,
+      "back": 6840,
+      "prior": 460,
+      "reload": 6445
+    },
+    "fulfilled": {
+      "success": true,
+      "clean": true
+    },
+    "manualreject": {
+      "selectable": true,
+      "success": false,
+      "systemClipboard": false
+    },
+    "manualthrow": {
+      "selectable": true,
+      "success": false,
+      "systemClipboard": false
+    },
+    "manualmissing": {
+      "selectable": true,
+      "success": false,
+      "systemClipboard": false
+    },
+    "private": {
+      "notesChapters": 2,
+      "linkControls": 0,
+      "forgedPublicRouteRejected": true
+    },
+    "malformed": [
+      "not-a-section",
+      "%E0%A4%A",
+      "__proto__",
+      "constructor",
+      "x/not-valid",
+      ""
+    ],
+    "obsolete": {
+      "insert": "still correct",
+      "reorder": "still correct",
+      "sameInsert": "still correct",
+      "deleted": "same-article fallback",
+      "renamed": "same-article fallback"
+    },
+    "boundaries": {
+      "none": {
+        "headings": 0,
+        "shareControls": 0
+      },
+      "source": {
+        "headings": 0,
+        "shareControls": 0
+      },
+      "single": {
+        "headings": 1,
+        "shareControls": 1
+      }
+    },
+    "externalRequests": [],
+    "pageErrors": []
+  }
+}

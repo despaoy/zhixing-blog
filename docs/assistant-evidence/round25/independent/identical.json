@@ -1,0 +1,19 @@
+{
+  "freshLinks": [
+    "#post/public-synthetic/s1-4a8ade6b4737284b-d0b3c4aba00c28a5-1",
+    "#post/public-synthetic/s1-4a8ade6b4737284b-d0b3c4aba00c28a5-2"
+  ],
+  "physicalSections": [
+    2,
+    3
+  ],
+  "oldLinksRejectedFor": [
+    "peersMoved",
+    "peerGone"
+  ],
+  "opensCorrectArticle": true,
+  "shortPublicSection": {
+    "title": "单页短注",
+    "readable": true
+  }
+}

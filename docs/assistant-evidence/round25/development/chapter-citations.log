@@ -1,0 +1,21 @@
+✔ chapter citations: actual public UI, cold entry, refresh and per-visit progress at 320 (8525.346033ms)
+ℹ {"width":320,"entry":{"gap":7.6,"y":9577},"reload":{"gap":7.6,"y":9577},"readY":9815,"yA":9917,"yB":14289}
+✔ chapter citations: actual public UI, cold entry, refresh and per-visit progress at 1280 (7373.129809ms)
+ℹ {"width":1280,"entry":{"gap":7.3,"y":3921},"reload":{"gap":7.3,"y":3921},"readY":4159,"yA":4261,"yB":5806}
+✔ chapter citations: published point-dg card to second chapter without a catalogue fixture (1195.349769ms)
+✔ chapter citations: same-name insert, reorder, edit, delete and identical-pair ambiguity (16242.904804ms)
+✔ chapter citations: denied, unavailable or unconfirmed copies give an operative manual selection (11480.243757ms)
+✔ chapter citations: overlapping native attempts cannot confirm the wrong manual field (4994.916183ms)
+✔ chapter citations: section URLs never resolve private notebook records or expose draft-only text (3860.203463ms)
+✔ chapter citations: malformed or missing section stays on the public article, even in source fallback (6614.097034ms)
+✔ chapter citations: MathML and literal-TeX readers resolve the same real Markdown heading/source (7513.392754ms)
+✔ chapter citations: nested distribution retains public path only, without current query or credentials (2832.60142ms)
+✔ chapter citations: file preview offers only a portable fragment, never its local path (2530.745083ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77216.159127

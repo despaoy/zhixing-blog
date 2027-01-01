@@ -1,0 +1,20 @@
+✖ chapter citations: same-name insert, reorder, edit, delete and identical-pair ambiguity (12418.782614ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14615.279551
+
+✖ failing tests:
+
+test at tests/chapter-citations.browser-cases.cjs:79:2
+✖ chapter citations: same-name insert, reorder, edit, delete and identical-pair ambiguity (12418.782614ms)
+  page.waitForFunction: Timeout 4000ms exceeded.
+      at landed (tests/chapter-citations.browser-cases.cjs:45:11)
+      at TestContext.<anonymous> (tests/chapter-citations.browser-cases.cjs:88:19) {
+    name: 'TimeoutError',
+    log: []
+  }

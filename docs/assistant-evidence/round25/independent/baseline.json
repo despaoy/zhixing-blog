@@ -1,0 +1,31 @@
+{
+  "baseline": "fbb30f8787db6e384fc3ddba333e2efcb9a20c54",
+  "browser": "151.0.7922.34",
+  "realHeadings": {
+    "anime-sample": 0,
+    "life-sample": 0,
+    "point-dg": 0,
+    "rwkv-key": 0,
+    "lora": 0,
+    "reading": 0
+  },
+  "fixtureBefore": {
+    "hash": "#post/public-synthetic",
+    "history": 9
+  },
+  "fixtureAfter": {
+    "hash": "#post/public-synthetic",
+    "history": 9,
+    "focused": "相同标题",
+    "marker": "duplicate second。",
+    "copyUI": 0,
+    "writeCount": 0
+  },
+  "unsupportedExtraPath": {
+    "hash": "#post/public-synthetic/section/example",
+    "article": false,
+    "crumb": "个人博客 / 首页"
+  },
+  "errors": [],
+  "externalRequests": []
+}

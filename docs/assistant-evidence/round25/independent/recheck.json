@@ -1,0 +1,7 @@
+{
+  "candidateDistTree": "804381b8b562dbc28e839197d1ccf44ec9edfa86",
+  "firstRunPassed": 15,
+  "remaining": "history: distinct visits, progress and cold reload at 320",
+  "observed": "locator.waitFor: Timeout 2500ms exceeded. Call log:   - waiting for locator('#articleBody') to be visible ",
+  "change": "Wait for the About heading after navigating (not any heading). Normal action and navigation timeouts; assertions about real routing, pixel restoration and privacy unchanged."
+}

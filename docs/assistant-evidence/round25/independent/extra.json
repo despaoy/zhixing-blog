@@ -1,0 +1,15 @@
+{
+  "file": {
+    "fragment": "#post/point-dg/s1-585e193c13c7deea",
+    "withoutPathOrSearch": true,
+    "explicitPublicBaseHint": true
+  },
+  "race": {
+    "oldSuccessAfterNewRequest": "second selectable URL remains; old automatic write is serialized, no second success",
+    "writesToBrowserStores": 0,
+    "scrollBefore": 2280,
+    "scrollAfter": 2280,
+    "historyEntriesBefore": 2,
+    "historyEntriesAfter": 2
+  }
+}
