@@ -20,17 +20,37 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   const entries=[[notes,privateRaw],[studio,draftRaw],['zx-wall-state',wall],...(saved!==undefined?[[key,saved]]:[])];
   const ctx=await getBrowser().newContext({viewport:{width,height:720},storageState:file?undefined:{cookies:[],origins:[{origin,localStorage:entries.map(([name,value])=>({name,value}))}]}});
   ctx.setDefaultTimeout(8000);t.after(()=>ctx.close());
-  const journal=[],errors=[];
-  ctx.on('request',r=>journal.push(r));ctx.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
+  const journal=[],errors=[],fileWrites=[];
+  ctx.on('request',r=>journal.push(r));ctx.on('page',p=>{
+   p.on('pageerror',e=>errors.push(e.message));
+   if(file)p.on('console',msg=>{
+    const prefix='ZX21_FILE_STORAGE_WRITE:';
+    if(msg.text().startsWith(prefix))fileWrites.push(JSON.parse(msg.text().slice(prefix.length)));
+   });
+  });
   await ctx.route(u=>u.origin!==origin&&u.protocol!=='file:',r=>r.abort());
   if(!file)await ctx.route(origin+'/app.js',async r=>{
    const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace('const categories=',()=> 'initial.unshift(...'+JSON.stringify(publicRows)+');\nconst categories=')});
   });
   await ctx.addInitScript(({entries,file})=>{
-   if(file&&location.protocol==='file:'&&localStorage.getItem('zx-wall-state')===null)for(const [k,v]of entries)localStorage.setItem(k,v);
+   if(file&&location.protocol==='file:'){
+    // Capture all previous app keys before ANY fixture writes. file reload
+    // may enter an empty browser-defined storage area, not lose only a
+    // bookmark. Never silently reseed the previous notes/drafts on reload.
+    const keys=['zx-drafts','zx-article-drafts-v1','zx-wall-state','zx-read-later-v1','zx-theme'];
+    window.laterFileBeforeBoot=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]));
+    if(location.hash==='#home')for(const [k,v]of entries){if(localStorage.getItem(k)===null)localStorage.setItem(k,v)}
+    // Wallpaper is test-only startup setup; fix auto:false for a newly
+    // empty scope as well, but never inject an older library.
+    if(localStorage.getItem('zx-wall-state')===null)localStorage.setItem('zx-wall-state','{"id":"manga","auto":false}');
+   }
    window.laterTestWrites=[];
    for(const method of ['setItem','removeItem','clear']){
-    const orig=Storage.prototype[method];Storage.prototype[method]=function(...a){laterTestWrites.push([method,...a]);return orig.apply(this,a)};
+    const orig=Storage.prototype[method];Storage.prototype[method]=function(...a){
+     if(file&&location.protocol==='file:'&&(method==='clear'||['zx-drafts','zx-article-drafts-v1','zx-read-later-v1'].includes(a[0])))
+      console.debug('ZX21_FILE_STORAGE_WRITE:'+JSON.stringify([method,...a]));
+     laterTestWrites.push([method,...a]);return orig.apply(this,a);
+    };
    }
   },{entries,file});
   let cursor=0;
@@ -60,7 +80,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   async function open(hash){const p=await ctx.newPage();await load(p,()=>p.goto(start+'#'+hash));return p}
   async function sameStores(p){assert.deepEqual(await p.evaluate(([n,s])=>[localStorage.getItem(n),localStorage.getItem(s)],[notes,studio]),[privateRaw,draftRaw])}
   const writes=p=>p.evaluate(()=>laterTestWrites);
-  return {open,load,quiet,sameStores,writes};
+  return {open,load,quiet,sameStores,writes,fileWrites};
  }
  for(const width of [320,1280])test('read later: real keyboard, identical titles, scoped context and unsave/return at '+width+'px',async t=>{
   const f=await fixture(t,{width}),p=await f.open('articles'),a=pub[0].id,b=pub[1].id;
@@ -151,11 +171,53 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   if(mode==='read blocked'||mode==='quota')await p.evaluate(()=>window.restoreLater());
   assert.equal(await stored(p),saved);await link(p,a).click();await p.locator('.article-title').waitFor();await f.sameStores(p);f.quiet();
  });
- test('read later: local file keyboard save, reload, restore and remove at 320px',async t=>{
+ test('read later: local file keyboard save, return, remove and measured reload scope at 320px',async t=>{
   const f=await fixture(t,{file:true,width:320}),p=await f.open('home'),id='rwkv-key';
-  await press(p,button(p,id),'Space');await state(p,id,true);await press(p,p.locator('[data-nav=later]'),'Enter');
-  await link(p,id).waitFor();await f.load(p,()=>p.reload());await link(p,id).waitFor();await state(p,id,true);
-  await press(p,button(p,id),'Space');await link(p,id).waitFor({state:'detached'});assert.equal(await stored(p),null);
-  assert.equal(new URL(p.url()).protocol,'file:');await f.sameStores(p);f.quiet();
+  const add=async()=>{
+   await press(p,button(p,id),'Space');await state(p,id,true);assert.equal(await stored(p),JSON.stringify([id]));
+   await press(p,p.locator('[data-nav=later]'),'Enter');
+   // The old home card has the same href. Wait for the actual target route
+   // and its focused heading before activating the genuinely shelved link.
+   await focused(p,'#laterHeading');
+   assert.equal(new URL(p.url()).hash,'#later');
+   await p.locator('#laterEntries a.post[href="#post/'+id+'"]').waitFor();
+  };
+  assert.ok(Object.values(await p.evaluate(()=>laterFileBeforeBoot)).every(v=>v===null),'actual first file document starts empty before fixtures');
+  // Actual file same-document save/read/remove/Back are unconditional,
+  // regardless of how this browser handles a document-level reload.
+  await add();await press(p,link(p,id),'Enter');await focused(p,'.article-title');
+  await press(p,button(p,id),'Enter');await state(p,id,false);assert.equal(await stored(p),null);
+  const fileBack=p.locator('a[data-return]').first();assert.equal(await fileBack.getAttribute('href'),'#later');
+  await press(p,fileBack,'Enter');await focused(p,'#laterHeading');
+  assert.equal(await p.locator('#laterCount').innerText(),'0 篇文章');
+  await press(p,p.locator('[data-nav=home]'),'Enter');await button(p,id).waitFor();
+  await add();await f.sameStores(p);
+  const expected={[notes]:privateRaw,[studio]:draftRaw,'zx-wall-state':wall,[key]:JSON.stringify([id]),'zx-theme':'light'};
+  assert.deepEqual(await p.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(expected)),expected);
+  const initialWrites=[['setItem',key,JSON.stringify([id])],['removeItem',key],['setItem',key,JSON.stringify([id])]];
+  assert.deepEqual(f.fileWrites,initialWrites);
+  await f.load(p,()=>p.reload());
+  const observed=await p.evaluate(()=>laterFileBeforeBoot);
+  if(Object.values(observed).every(v=>v===null)){
+   // The whole prior store, including private/draft/theme/wall keys, is not
+   // visible before any application script. This is not bookmark-only loss.
+   // No phantom shelf item or disguised re-seed; the inaccessible store's
+   // persistence elsewhere cannot be inferred from this empty document.
+   assert.equal(await p.locator('a.post').count(),0);
+   assert.equal(await p.locator('#laterCount').innerText(),'0 篇文章');
+   assert.deepEqual(await p.evaluate(([n,s,k])=>[localStorage.getItem(n),localStorage.getItem(s),localStorage.getItem(k)],[notes,studio,key]),[null,null,null]);
+   assert.deepEqual(f.fileWrites,initialWrites,'the app did not clear or overwrite old app keys during reload');
+   t.diagnostic(JSON.stringify({entry:'file',reloadScope:'all-prior-app-keys-unavailable-before-boot',sameDocumentSaveReadRemove:true,
+    originalNotesOrDraftsSeededOnReload:false,verifiedNoPhantomShelf:true}));
+  }else{
+   // Any partially present store still must preserve ALL previous bytes,
+   // including the actual saved ID. Do not excuse a bookmark-only loss.
+   assert.deepEqual(observed,expected);
+   await link(p,id).waitFor();await state(p,id,true);
+   await press(p,button(p,id),'Space');await link(p,id).waitFor({state:'detached'});assert.equal(await stored(p),null);
+   assert.deepEqual(f.fileWrites,[...initialWrites,['removeItem',key]]);await f.sameStores(p);
+   t.diagnostic(JSON.stringify({entry:'file',reloadScope:'retained-all-app-keys',restoredActualBookmark:true,sameDocumentSaveReadRemove:true}));
+  }
+  assert.equal(new URL(p.url()).protocol,'file:');f.quiet();
  });
 };

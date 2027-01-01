@@ -20,7 +20,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  const raw=JSON.stringify(privateRows);
  const titles=p=>p.locator('#posts h3').allTextContents();
  const checkFocus=(p,css)=>p.waitForFunction(sel=>document.activeElement?.matches(sel),css);
- async function setup(t,entry,width){
+ async function setup(t,entry,width,firstPage){
   const origin=getOrigin();
   const file=pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
   const local=entry==='file',wall=JSON.stringify({id:'manga',auto:false});
@@ -29,6 +29,19 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   t.after(()=>ctx.close());
   const requests=[],visited=[],errors=[];
   ctx.on('request',r=>requests.push(r));
+  ctx.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
+  // The observer is installed before either document starts. It records the
+  // actual browser event, never dispatches an event or reloads the app.
+  await ctx.addInitScript(()=>{
+   window.topicStorageEvents=[];window.topicStorageBefore=[];
+   window.addEventListener('storage',event=>{
+    if(event.key==='zx-drafts'){
+     topicStorageBefore.push(document.querySelector('#tagFilter')?.value);
+     topicStorageEvents.push({trusted:event.isTrusted,shared:event.storageArea===localStorage,url:event.url,
+      old:event.oldValue,next:event.newValue});
+    }
+   });
+  });
   await ctx.route(url=>url.protocol!=='file:'&&url.origin!==origin,r=>r.abort());
   if(!local)await ctx.route(origin+'/app.js',async r=>{
    const app=await r.fetch();
@@ -36,12 +49,19 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
     'initial.unshift(...'+JSON.stringify(publicRows)+');\nconst categories=')});
   });
   const page=await ctx.newPage();
-  page.on('pageerror',e=>errors.push(e.message));
   page.on('framenavigated',f=>{if(f===page.mainFrame())visited.push(f.url())});
-  if(local)await ctx.addInitScript(({raw,wall})=>{
-   if(localStorage.getItem('zx-drafts')===null)localStorage.setItem('zx-drafts',raw);
-   if(localStorage.getItem('zx-wall-state')===null)localStorage.setItem('zx-wall-state',wall);
-  },{raw,wall});
+  // Seed only the first real file document, not a new independently opened
+  // tab or an about:blank document (which may not share a file storage area).
+  if(local){
+   // All actual file entries use a fixed wallpaper, even if this browser
+   // gives the second independent document a separate storage area.
+   await ctx.addInitScript(wall=>{
+    if(location.protocol==='file:'&&localStorage.getItem('zx-wall-state')===null)localStorage.setItem('zx-wall-state',wall);
+   },wall);
+   await page.addInitScript(raw=>{
+    if(location.protocol==='file:'&&localStorage.getItem('zx-drafts')===null)localStorage.setItem('zx-drafts',raw);
+   },raw);
+  }
   const start=local?file:origin+'/',wallURL=new URL('wallpapers/manga.webp',start).href;
   let cut;
   async function ready(doc){
@@ -57,15 +77,16 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    for(const name of ['manga.css','note-render.css'])assets.set(new URL(name,start).href,'stylesheet');
    for(const name of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters',
     'article-backup','article-markdown-import','article-studio','app','wall'])assets.set(new URL(name+'.js',start).href,'script');
-   for(const r of requests){
+   const boot=requests.slice(cut??0);
+   for(const r of boot){
     assert.equal(r.method(),'GET');assert.equal(r.postData(),null);
     assert.equal(assets.get(r.url()),r.resourceType(),'unknown startup request: '+r.url());
     const res=await r.response();assert.ok(res?.ok(),'startup response: '+r.url());assert.equal(await res.finished(),null);
    }
-   assert.ok(requests.some(r=>r.url()===wallURL&&r.resourceType()==='image'));
+   assert.ok(boot.some(r=>r.url()===wallURL&&r.resourceType()==='image'));
    cut=requests.length;
   }
-  await page.goto(start+(local?'#notebook':'#articles'));await ready(page);
+  await page.goto(start+'#'+(firstPage??(local?'notebook':'articles')));await ready(page);
   function quiet(){
    assert.deepEqual(errors,[]);
    assert.deepEqual(requests.slice(cut).map(r=>r.url()),[],'no requests from filter or in-document navigation');
@@ -76,7 +97,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    }
    for(const visit of visited){
     const url=new URL(visit);assert.equal(url.search,'');
-    assert.ok(['#articles','#notebook','#home','#archive','#post/pub-20a','#post/priv-20a'].includes(url.hash),url.hash);
+    assert.ok(['#articles','#notebook','#home','#archive','#post/pub-20a','#post/priv-20a','#write'].includes(url.hash),url.hash);
    }
   }
   return {ctx,page,quiet,ready,start};
@@ -142,18 +163,145 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   assert.equal(await p.evaluate(()=>localStorage.getItem('zx-drafts')),raw);
   quiet();t.diagnostic(JSON.stringify({width,publicTagHits:2,privateTagHits:3,tagCategoryBodyHits:1,zeroHits:0,postStartupRequests:0}));
  });
- test('topic filter: actual file entry and another tab changing the private vocabulary',async t=>{
-  const {ctx,page:p,quiet,ready,start}=await setup(t,'file',320);
-  const other=await ctx.newPage();await other.goto(start+'#notebook');await ready(other);await p.bringToFront();
+ const changed=JSON.stringify(privateRows.slice(1));
+ const storage=p=>p.evaluate(()=>localStorage.getItem('zx-drafts'));
+ const events=p=>p.evaluate(()=>topicStorageEvents);
+ const selectOnly=async p=>{
   const select=p.locator('#tagFilter');await select.selectOption(privateOnly);await select.focus();
-  const changed=JSON.stringify(privateRows.slice(1));await other.evaluate(value=>localStorage.setItem('zx-drafts',value),changed);
+  assert.deepEqual(await titles(p),['priv-20a']);await checkFocus(p,'#tagFilter');
+  return select;
+ };
+ async function checkMissing(p,select,retainedFocus){
   await p.locator('.empty').waitFor();assert.equal(await select.inputValue(),privateOnly);
-  assert.ok((await select.locator('option:checked').textContent()).includes('已无记录'));await checkFocus(p,'#tagFilter');
-  await p.locator('#clearFilters').click();assert.ok(!(await select.locator('option').allTextContents()).includes('#'+privateOnly));
+  assert.ok((await select.locator('option:checked').textContent()).includes('已无记录'));
+  if(retainedFocus)await checkFocus(p,'#tagFilter');
+  assert.equal(await p.locator('#count').textContent(),'0 篇笔记');
+ }
+ async function clearAndPublic(p,select,entry){
+  const clear=p.locator('#clearFilters');await clear.focus();await p.keyboard.press('Enter');
+  assert.equal(await select.inputValue(),'');assert.ok(!(await select.locator('option').allTextContents()).includes('#'+privateOnly));
+  assert.deepEqual(await titles(p),privateRows.slice(1).map(r=>r.title));await checkFocus(p,'#search');
   await p.locator('[data-nav=articles]').click();await p.getByRole('heading',{name:'全部文章',exact:true}).waitFor();
-  assert.deepEqual(await p.locator('#count').allTextContents(),['6 篇文章']);
-  assert.ok(!(await p.locator('#content').innerHTML()).includes(privateOnly));
-  assert.equal(await p.evaluate(()=>localStorage.getItem('zx-drafts')),changed);
-  assert.equal(new URL(p.url()).protocol,'file:');quiet();
+  assert.deepEqual(await p.locator('#count').allTextContents(),[entry==='file'?'6 篇文章':'9 篇文章']);
+  assert.ok(!(await p.locator('#content').innerHTML()).includes(privateOnly));assert.ok(!(await p.locator('#content').innerHTML()).includes(privateBody));
+  assert.equal(await storage(p),changed);assert.equal(new URL(p.url()).protocol,entry+':');
+ }
+ async function removeHere(p){
+  await p.getByRole('link',{name:'写私人笔记',exact:true}).click();
+  const remove=p.locator('#draftManager [data-delete="priv-20a"]');
+  p.once('dialog',d=>d.accept());await remove.click();await remove.waitFor({state:'detached'});
+  assert.equal(await storage(p),changed);
+  await p.goBack();await p.getByRole('heading',{name:'我的私人笔记',exact:true}).waitFor();
+ }
+ // File entry independently proves list filtering and actual UI mutation
+ // even on engines that place independent file documents in separate stores.
+ test('topic filter: actual file entry, private deletion and retained history criteria',async t=>{
+  const {page:p,quiet}=await setup(t,'file',320,'notebook');
+  const select=await selectOnly(p);
+  await removeHere(p);await checkMissing(p,select,false);
+  assert.deepEqual(await events(p),[],'own writes do not fire a cross-document storage event');
+  await clearAndPublic(p,select,'file');quiet();
+  t.diagnostic(JSON.stringify({entry:'file',mutation:'real same-page delete',privateHitsBefore:1,privateHitsAfter:0,postStartupRequests:0}));
+ });
+ // File URL localStorage scopes are browser-defined (even with an opener).
+ // Never retry for a shared scope or populate the second page with the first
+ // page's notes. An actual shared-area event MUST drive the original UI
+ // assertions; a genuinely isolated file area MUST preserve both stores.
+ // Standard HTTP same-origin independent tabs unconditionally exercise the
+ // full shared-area path, not a capability branch.
+ for(const entry of ['file','http'])test('topic filter: '+(entry==='file'?'actual file entry and another tab (measured storage scope)':'same HTTP origin and independent tab')+' changing the private vocabulary',async t=>{
+  const {ctx,page:p,quiet,ready,start}=await setup(t,entry,320,'notebook');
+  quiet();
+  const other=await ctx.newPage();await other.goto(start+'#notebook');await ready(other);
+  assert.equal(other.url(),start+'#notebook');assert.equal(await storage(p),raw);
+  assert.equal(await other.evaluate(()=>localStorage.getItem('zx-wall-state')),JSON.stringify({id:'manga',auto:false}));
+  assert.deepEqual(await events(p),[],'second page startup did not write private notes');
+  const otherBefore=await storage(other);
+  // Only the first page received the synthetic notes. Matching bytes in
+  // this new document are evidence of sharing; null means no such store.
+  if(entry==='http')assert.equal(otherBefore,raw,'standard same-origin pages must share the original store');
+  else assert.ok(otherBefore===raw||otherBefore===null,'unexpected bytes in unseeded second file page');
+  await p.bringToFront();
+  const select=await selectOnly(p);
+  // Capture the app's UI after its already-registered storage handler, so
+  // even a late real event on the original focused list cannot hide a redraw
+  // failure behind our later navigation.
+  await p.evaluate(()=>{
+   window.topicRenderedEvents=[];
+   window.addEventListener('storage',event=>{
+    if(event.key==='zx-drafts'&&location.hash==='#notebook')topicRenderedEvents.push({
+     before:topicStorageBefore.at(-1),selection:document.querySelector('#tagFilter')?.value,
+     count:document.querySelector('#count')?.textContent,
+     missing:!!document.querySelector('#posts .empty'),
+     focus:document.activeElement?.id
+    });
+   });
+  });
+  const originalRendered={before:privateOnly,selection:privateOnly,count:'0 篇笔记',missing:true,focus:'tagFilter'};
+  if(otherBefore===raw){
+   assert.deepEqual(await titles(other),privateRows.map(r=>r.title));
+   await other.evaluate(value=>localStorage.setItem('zx-drafts',value),changed);
+   if(entry==='http')await p.waitForFunction(()=>topicStorageEvents.length>0);
+   else{
+    // For file URLs only, this bounded predicate observes a browser
+    // capability; it is not the old UI wait and does not manufacture an event
+    // or assert anything about events after the observation window.
+    try{await p.waitForFunction(()=>topicStorageEvents.length>0,null,{timeout:1500})}
+    catch(error){if(error.name!=='TimeoutError')throw error}
+   }
+   const seen=await p.evaluate(()=>({events:topicStorageEvents,stored:localStorage.getItem('zx-drafts')}));
+   if(seen.events.length){
+    assert.deepEqual(seen.events,[{trusted:true,shared:true,url:other.url(),old:raw,next:changed}]);
+    t.diagnostic('Native shared-area event observed before checking the rendered list ('+entry+').');
+    await checkMissing(p,select,true);
+    assert.deepEqual(await p.evaluate(()=>topicRenderedEvents),[originalRendered]);
+    assert.equal(await storage(other),changed);
+    await clearAndPublic(p,select,entry);quiet();
+    t.diagnostic(JSON.stringify({entry,scope:'shared-event',nativeEvents:1,privateHitsBefore:1,privateHitsAfter:0,postStartupRequests:0}));
+    return;
+   }
+   assert.equal(entry,'file','HTTP must deliver a native event');
+   if(seen.stored===changed){
+    // Shared bytes are observable, but no event was observed in the focused
+    // window. Verify explicit route read/Back; do NOT claim cross-tab redraw.
+    await p.locator('[data-nav=articles]').click();await p.getByRole('heading',{name:'全部文章',exact:true}).waitFor();
+    await p.goBack();await p.getByRole('heading',{name:'我的私人笔记',exact:true}).waitFor();
+    await checkMissing(p,select,false);assert.equal(await storage(other),changed);
+    await clearAndPublic(p,select,'file');
+    // Late native events while the original focused list was open must have
+    // rendered correctly as well; capture separately from route reload.
+    for(const observed of (await p.evaluate(()=>topicRenderedEvents)).filter(o=>o.before===privateOnly)){
+     assert.equal(observed.selection,privateOnly);assert.equal(observed.count,'0 篇笔记');assert.equal(observed.missing,true);
+    }
+    quiet();
+    t.diagnostic(JSON.stringify({entry,scope:'shared-bytes-event-not-observed-in-window',observationMs:1500,
+     lateNativeEvents:(await events(p)).length,verifiedExplicitReturn:true,postStartupRequests:0}));
+    return;
+   }
+   assert.equal(seen.stored,raw,'unshared file writer must not overwrite reader bytes');
+   assert.equal(await storage(other),changed);
+  }else{
+   assert.equal(entry,'file');assert.deepEqual(await titles(other),[]);
+   assert.equal(await other.locator('#count').textContent(),'0 篇笔记');
+  }
+  {
+   assert.equal(entry,'file');
+   const isolated=JSON.stringify([{...privateRows[1],id:'isolated-20',title:'隔离区合成样本',tags:['隔离标签']}]);
+   // Write a DIFFERENT synthetic record in the genuinely empty other area,
+   // not a copy of the first page's fixture; both directions stay separate.
+   await other.evaluate(value=>localStorage.setItem('zx-drafts',value),isolated);
+   await other.locator('[data-nav=home]').click();await other.getByRole('heading',{name:'最近文章',exact:true}).waitFor();
+   await other.locator('[data-nav=notebook]').click();await other.getByRole('heading',{name:'我的私人笔记',exact:true}).waitFor();
+   assert.deepEqual(await titles(other),['隔离区合成样本']);assert.equal(await storage(other),isolated);
+   await p.bringToFront();
+   assert.deepEqual(await titles(p),['priv-20a']);assert.equal(await select.inputValue(),privateOnly);
+   await checkFocus(p,'#tagFilter');assert.equal(await storage(p),raw);assert.deepEqual(await events(p),[]);
+   // Also actually delete from the original file page, proving a separate
+   // area is not incorrectly treated as the receiver of a remote delete.
+   await removeHere(p);await checkMissing(p,select,false);await clearAndPublic(p,select,'file');
+   assert.equal(await storage(other),isolated);assert.deepEqual(await titles(other),['隔离区合成样本']);
+   assert.deepEqual(await events(p),[]);assert.deepEqual(await events(other),[]);quiet();
+   t.diagnostic(JSON.stringify({entry,scope:'isolated',nativeEvents:0,writerPrivateCount:1,readerRetainedBeforeOwnDelete:true,bidirectionalNoMix:true,postStartupRequests:0}));
+  }
  });
 };
