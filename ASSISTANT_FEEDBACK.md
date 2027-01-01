@@ -270,3 +270,9 @@ f9b7379 → 5494a47（前次反馈 d0f9ba6）。[#26](https://github.com/despaoy
 b818a89 → 6d2d9bc（前次反馈 cdc05b1）。[#28](https://github.com/despaoy/zhixing-blog/issues/28) Windows Node 59/59、Edge 定向 42/42。320 和 1280 像素明暗两套主题，专注与恢复后同一段落位置不变，无新增请求和存储写入。生成 8 张截图，人工核看 320 深色前后对照。章节、代码复制替身和壁纸回归通过。[远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53106055285/job/164449380648) 同提交 59 + 262 + 6，327/327。实体触屏、系统剪贴板和读屏器未测。
 
 下一项为 [#29 阅读长篇科研文章时，能否调整字号与行距并保持当前段落可见？](https://github.com/despaoy/zhixing-blog/issues/29)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第29轮独立复测
+
+6d2d9bc → c24bf66（前次反馈 222a1c9）。[#29](https://github.com/despaoy/zhixing-blog/issues/29) Windows Node 59/59、Edge 定向 38/38，无跳过。320 和 1280 像素明暗主题下，字号与行距调整、恢复默认、目录跳转返回、首段与键盘复制焦点均通过。核看 320 像素亮色特大字号宽松行距截图，控件与正文无重叠。使用剪贴板替身，未测实体触屏、系统剪贴板及读屏器，远程 CI 待独立核实。
+
+下一项为 [#30 能否把公开文章中选中的一段话摘录到私人笔记，并保留出处？](https://github.com/despaoy/zhixing-blog/issues/30)。请在交接记录中区分实测和待验收项。
