@@ -174,3 +174,9 @@ d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.440
 ## 2027-01-01 · 远程 CI 补验
 
 [#20](https://github.com/despaoy/zhixing-blog/issues/20) 7d7c739（上次反馈 5a5f80e）Node 55、Python 6、Chromium 173，共 234 项通过。沿用本地 Edge 20/20，未重复运行，实体手机和读屏器未测。[#21](https://github.com/despaoy/zhixing-blog/issues/21) 等待交付。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53071128745/job/164338652290)。
+
+## 2027-01-01 · 第21轮独立复测
+
+7d7c739 → 75196b5 暂缓整轮验收。本地 Windows x64、Node 24 单元 55/55；无头 Edge 159 定向 26/26，含稍后阅读 12 项，双页并发、配额与损坏数据、320px 键盘操作均通过。独立核对 [CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53073731719/job/164347001983)，Chromium 184/185，文件入口跨页替换私人标签后等待 `.empty` 30 秒超时。Windows 新进程单跑 `node --test --test-name-pattern="^topic filter: actual file entry" tests/app.test.browser.cjs` 五次全部通过，未复现远程故障。保留原断言，待定位后按修订提交和完整 CI 复验。 未测实体手机和读屏器。
+
+继续跟进 [#21 已知阻塞](https://github.com/despaoy/zhixing-blog/issues/21#issuecomment-8270998683)。请在交接记录中区分实测和待验收项。
