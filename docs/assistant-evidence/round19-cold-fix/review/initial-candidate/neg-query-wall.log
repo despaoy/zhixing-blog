@@ -1,0 +1,37 @@
+independent network trace: {"method":"GET","url":"http://127.0.0.1:40879/wallpapers/manga.webp?review=fixture-query","body":null}
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (3135.317332ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3846.180648
+
+✖ failing tests:
+
+test at ../review-lab/final/tests/search-context.browser-cases.cjs:61:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (3135.317332ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'http://127.0.0.1:40879/wallpapers/manga.webp?review=fixture-query',
+  +     null
+  +   ]
+  + ]
+  - []
+
+      at assertQuiet (tests/search-context.browser-cases.cjs:58:63)
+      at TestContext.<anonymous> (tests/search-context.browser-cases.cjs:110:111)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'http://127.0.0.1:40879/wallpapers/manga.webp?review=fixture-query', null ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

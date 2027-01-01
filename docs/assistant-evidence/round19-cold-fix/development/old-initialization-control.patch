@@ -1,0 +1,33 @@
+--- a/tests/search-context.browser-cases.cjs
++++ b/tests/search-context.browser-cases.cjs
+@@ -12,6 +12,15 @@
+  };
+  for(const width of [320,1280])test('search context: scoped literal excerpts, replacement, return and clear at '+width+'px',async t=>{
+   const {context,page}=await isolated(t); await page.setViewportSize({width,height:720});
++  // Deterministic OLD-boundary diagnostic, not the production test or a search mutation.
++  // Suppress only CSS prewarming of the default image, so Chromium cannot satisfy
++  // the real startup decoder from a fetch already completed by the stylesheet.
++  await page.route('**/manga.css',async route=>{
++   const r=await route.fetch();await route.fulfill({response:r,body:(await r.text())+'\n:root{--wall:none}'});
++  });
++  await page.route('**/wall.js',async route=>{
++   const r=await route.fetch();await route.fulfill({response:r,body:'window.releaseRealWallBootstrap=()=>{'+(await r.text())+'\n};'});
++  });
+   const pub=docs('public'),priv=docs('local'),privateRaw=JSON.stringify([priv]);
+   await page.route('**/app.js',async route=>{
+    const response=await route.fetch();await route.fulfill({response,body:(await response.text()).replace('const categories=',()=>
+@@ -25,6 +34,14 @@
+   // Start after initial static assets. Search, render and history must not
+   // transmit anything (including same-origin requests), even while typing.
+   page.on('request',r=>requests.push([r.url(),r.postData()]));
++  // Do not type, click or navigate between installing the OLD empty-array guard
++  // and recording the pending restore. No fixture fetches a wallpaper itself.
++  console.log('visible, before release:',width,await page.evaluate(()=>({
++   input:document.querySelector('#search').value,status:document.querySelector('#wallStatus').textContent
++  })));
++  await page.evaluate(()=>window.releaseRealWallBootstrap());
++  await page.waitForFunction(()=>document.querySelector('#wallStatus').textContent==='当前壁纸：漫画手账');
++  console.log('after restore, still before any search:',width,requests.map(([u,body])=>[new URL(u).pathname,new URL(u).search,body]));
+   await page.evaluate(()=>{window.searchWrites=[];for(const name of ['setItem','removeItem','clear']){
+    const original=Storage.prototype[name];Storage.prototype[name]=function(...args){window.searchWrites.push(name);return original.apply(this,args)};
+   }});

@@ -1,0 +1,39 @@
+[
+  {
+    "seq": 1,
+    "kind": "startup-src-assignment",
+    "stack": [
+      "    at Image.set [as src] (<anonymous>:13:61)",
+      "    at decodeImage (http://127.0.0.1:32789/wall.js:226:15)",
+      "    at selectWall (http://127.0.0.1:32789/wall.js:325:36)",
+      "    at http://127.0.0.1:32789/wall.js:537:68",
+      "    at http://127.0.0.1:32789/wall.js:562:5"
+    ],
+    "inputs": 0
+  },
+  {
+    "seq": 2,
+    "kind": "legacy listener installed"
+  },
+  {
+    "seq": 3,
+    "kind": "at old boundary",
+    "visible": true,
+    "inputs": 0,
+    "started": true
+  },
+  {
+    "seq": 4,
+    "kind": "request",
+    "url": "http://127.0.0.1:32789/wallpapers/manga.webp",
+    "method": "GET",
+    "body": null,
+    "resource": "image"
+  },
+  {
+    "seq": 5,
+    "kind": "wall completed without interaction",
+    "inputs": 0,
+    "active": ""
+  }
+]

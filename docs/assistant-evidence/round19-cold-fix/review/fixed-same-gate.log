@@ -1,0 +1,12 @@
+controlled startup: {"width":320,"srcStack":["    at Image.set [as src] (<anonymous>:13:61)","    at decodeImage (http://127.0.0.1:36605/wall.js:226:15)","    at selectWall (http://127.0.0.1:36605/wall.js:325:36)","    at http://127.0.0.1:36605/wall.js:537:68","    at http://127.0.0.1:36605/wall.js:562:5"],"atAssignment":0,"beforeRelease":0,"afterDownload":0,"url":"http://127.0.0.1:36605/wallpapers/manga.webp","method":"GET","body":null}
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (3347.868654ms)
+controlled startup: {"width":1280,"srcStack":["    at Image.set [as src] (<anonymous>:13:61)","    at decodeImage (http://127.0.0.1:36605/wall.js:226:15)","    at selectWall (http://127.0.0.1:36605/wall.js:325:36)","    at http://127.0.0.1:36605/wall.js:537:68","    at http://127.0.0.1:36605/wall.js:562:5"],"atAssignment":0,"beforeRelease":0,"afterDownload":0,"url":"http://127.0.0.1:36605/wallpapers/manga.webp","method":"GET","body":null}
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (2589.508419ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6535.10965

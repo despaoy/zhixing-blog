@@ -1,0 +1,12 @@
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (3007.471628ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (2158.677007ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (1585.91748ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":4.9,"displayUnits":91,"elements":2}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7556.605397

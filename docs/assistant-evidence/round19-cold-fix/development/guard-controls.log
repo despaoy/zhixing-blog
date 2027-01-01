@@ -1,0 +1,12 @@
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (2018.305314ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (1063.458071ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (1342.185074ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (779.606236ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6215.293008

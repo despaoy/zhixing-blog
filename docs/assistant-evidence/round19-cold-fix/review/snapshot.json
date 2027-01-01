@@ -1,0 +1,30 @@
+{
+  "parent": "6867a360f641d9ffddb8230eb686acd3635c4357",
+  "parentTree": "f48484fbf381da9191280a8f163de1ff687b353a",
+  "parentDistTree": "1d62f731b3fb02641741979fa476f763b3ba1dae",
+  "parentTestsTree": "4a8cf5f47ffb3f47b26f5a95cdeaf2019d40fbac",
+  "node": "v24.24.0",
+  "playwright": "1.62.1",
+  "chromiumHeadlessShell": "151.0.7922.34",
+  "platform": "Linux x64",
+  "manifestRule": "SHA-256 of UTF-8 sorted tracked paths records: <lowercase file SHA-256>, two ASCII spaces, path relative to repository root, newline. Excludes evidence and temporary runner.",
+  "distFiles": 26,
+  "trackedDistAndTestFiles": 49,
+  "unchangedDistSHA256": "fb138f3ec5bb3a2648256b76e566151de7079ad20a019eab66361e27956c37a3",
+  "parentDistAndTestsSHA256": "44d00db49772556900e3eaff1ff356004e338f04423293487b9416601e40ec28",
+  "finalDistAndTestsSHA256": "ffed0603872c6e06553812940f285db592a96003b2bf67451cc7d9ed57e681b2",
+  "changedFiles": [
+    {
+      "path": "tests/app.test.browser.cjs",
+      "parentSHA256": "cc94cd45df6853bfa0422096a9fcaebc621dbd359a66d705c94c2b152572de67",
+      "testedSHA256": "1804a24da6477051f07f875a4bfc3619cbb75dbb10bbd223cfcf103a0fe31ce3",
+      "testedGitBlob": "e006b1bf356140bae72bddba0313bb90b6f42c62"
+    },
+    {
+      "path": "tests/search-context.browser-cases.cjs",
+      "parentSHA256": "062d9757fe1140820df43de7857f0a6e6862a8f0ba580731b789696d4148c050",
+      "testedSHA256": "4ddaa19bdd7a20e919990b625c295e1d6b84cbfe78cce445043b211724214d84",
+      "testedGitBlob": "21e7eca6662a7f7a9a5248190ddfc82db448ef6f"
+    }
+  ]
+}

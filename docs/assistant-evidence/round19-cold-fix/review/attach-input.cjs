@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs');
+const [,,source,target]=process.argv;
+let s=fs.readFileSync(source,'utf8');
+const start=s.indexOf("require('./search-context.browser-cases.cjs')");
+if(start<0)throw Error('missing search registration');
+const head=s.slice(0,start),end=s.slice(start),needle="getBrowser:()=>browser,";
+if(end.split(needle).length!==2)throw Error('registration was changed');
+const inject="getBrowser:()=>({newContext:async options=>{const ctx=await browser.newContext(options);await require(process.env.REVIEW_HELPER)(ctx,origin);return ctx}}),";
+fs.writeFileSync(target,head+end.replace(needle,inject));

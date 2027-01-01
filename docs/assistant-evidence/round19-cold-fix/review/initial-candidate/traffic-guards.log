@@ -1,0 +1,11 @@
+✔ search traffic guard: searchbox is visible before the delayed default wallpaper finishes (1015.052962ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (555.080578ms)
+✔ search traffic guard: an input-triggered same-path wallpaper GET must fail the real zero-request assertion (874.004284ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2986.667024

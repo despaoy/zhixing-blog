@@ -1,0 +1,14 @@
+--- a/tests/search-context.browser-cases.cjs
++++ b/tests/search-context.browser-cases.cjs
+@@ -175,9 +175,9 @@
+    else {await page.goto(origin+'/#notebook');await ready()}
+    const box=page.getByRole('searchbox',{name:'搜索私人笔记'});await box.waitFor();
+    const before=cursor();assertQuiet(before);
+-   await box.evaluate((el,url)=>el.addEventListener('input',()=>void fetch(url,{cache:'no-store'}),{once:true}),wallURL);
++   await box.evaluate((el,url)=>el.addEventListener('input',()=>{const image=new Image();image.crossOrigin='anonymous';image.src=url;el.after(image)},{once:true}),wallURL);
+    [extra]=await Promise.all([page.waitForRequest(wallURL),box.fill('只在本机的轨迹')]);
+-   assert.equal(extra.method(),'GET');assert.equal(extra.postData(),null);assert.equal(await card(page).count(),1);
++   assert.equal(extra.resourceType(),'image');assert.equal(extra.method(),'GET');assert.equal(extra.postData(),null);assert.equal(await card(page).count(),1);
+    if(pending){assert.notEqual(extra,original);assert.equal(await page.locator('#wallStatus').textContent(),'')}
+    assert.throws(()=>assertQuiet(pending?before:undefined),e=>{
+     assert.deepEqual(e.actual,[[wallURL,null]]);assert.deepEqual(e.expected,[]);return true;

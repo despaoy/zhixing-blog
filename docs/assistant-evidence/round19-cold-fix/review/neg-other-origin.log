@@ -1,0 +1,34 @@
+independent network trace: {"method":"GET","url":"http://127.0.0.2:36859/review-fixture","body":null}
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (3733.430528ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4766.411484
+
+✖ failing tests:
+
+test at ../review-lab/final2/tests/search-context.browser-cases.cjs:65:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (3733.430528ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'http://127.0.0.2:36859/review-fixture'
+  + ]
+  - []
+
+      at assertQuiet (tests/search-context.browser-cases.cjs:61:11)
+      at TestContext.<anonymous> (tests/search-context.browser-cases.cjs:114:111)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'http://127.0.0.2:36859/review-fixture' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

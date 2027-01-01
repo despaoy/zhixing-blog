@@ -1,0 +1,60 @@
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (3307.341421ms)
+✖ search context: scoped literal excerpts, replacement, return and clear at 1280px (2375.43038ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6311.522063
+
+✖ failing tests:
+
+test at ../review-lab/base/tests/search-context.browser-cases.cjs:13:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (3307.341421ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'http://127.0.0.1:32789/wallpapers/manga.webp',
+  +     null
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (tests/search-context.browser-cases.cjs:72:40)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'http://127.0.0.1:32789/wallpapers/manga.webp', null ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../review-lab/base/tests/search-context.browser-cases.cjs:13:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 1280px (2375.43038ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'http://127.0.0.1:32789/wallpapers/manga.webp',
+  +     null
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (tests/search-context.browser-cases.cjs:72:40)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'http://127.0.0.1:32789/wallpapers/manga.webp', null ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

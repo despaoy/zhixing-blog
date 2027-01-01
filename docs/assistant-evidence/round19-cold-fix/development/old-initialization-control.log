@@ -1,0 +1,64 @@
+visible, before release: 320 { input: '', status: '' }
+after restore, still before any search: 320 [ [ '/wallpapers/manga.webp', '', null ] ]
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (2732.066333ms)
+visible, before release: 1280 { input: '', status: '' }
+after restore, still before any search: 1280 [ [ '/wallpapers/manga.webp', '', null ] ]
+✖ search context: scoped literal excerpts, replacement, return and clear at 1280px (1920.358428ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5358.062166
+
+✖ failing tests:
+
+test at tests/search-context.browser-cases.cjs:13:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 320px (2732.066333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'http://127.0.0.1:39335/wallpapers/manga.webp',
+  +     null
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (tests/search-context.browser-cases.cjs:89:40)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'http://127.0.0.1:39335/wallpapers/manga.webp', null ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/search-context.browser-cases.cjs:13:32
+✖ search context: scoped literal excerpts, replacement, return and clear at 1280px (1920.358428ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'http://127.0.0.1:39335/wallpapers/manga.webp',
+  +     null
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (tests/search-context.browser-cases.cjs:89:40)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'http://127.0.0.1:39335/wallpapers/manga.webp', null ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
