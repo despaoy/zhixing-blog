@@ -6,7 +6,7 @@
   const backup = globalThis.ZXArticleBackup;
   const fail = text => { throw Error(text); };
   const corrupt = "草稿库格式异常，未写入或替换原数据。";
-  const conflict = "这篇文章草稿已在其他标签页修改或删除。你的输入还在；请先复制，再打开最新草稿。";
+  const conflict = "这篇文章草稿已在其他标签页修改或删除。你的输入还在；请对照未保存修改，可另存为独立新稿或导出当前正文。";
   const store = globalThis.ZXDraftStore.create(KEY);
   const unavailable = "无法读取本机文章草稿，未修改数据。请保留输入，恢复存储访问后重试。";
   const writeFailed = "未能读取或写入本机草稿，可能是存储暂不可用或空间不足。输入仍保留，可以复制后重试。";
@@ -37,7 +37,11 @@
   }
   // Editor optimistic concurrency covers the entire stored record (including
   // future extension fields); portable backup equality uses only its seven keys.
-  const same = (a,b) => a && b && JSON.stringify(a) === JSON.stringify(b);
+  const same = (a,b) => a === b || (!!a && !!b && JSON.stringify(a) === JSON.stringify(b));
+  const changedAgain = "原稿在本次核对后再次变化，未新增或改写任何草稿。请返回编辑，重新打开对照再决定。";
+  // Only the new ID crosses the same-tab route change; never persist a
+  // receipt, a title, or the relationship between these local manuscripts.
+  let createdCopyId;
   function locked(operation,signal) {
     if (!navigator.locks?.request) fail("当前入口缺少 Web Locks，无法安全写入。请先复制未保存的文字或导出当前正文（Markdown），不要关闭编辑页。仍可读取的已保存草稿，可在原入口另开草稿箱导出 JSON。按 README 启动本机服务后，用支持 Web Locks 的浏览器打开 http://127.0.0.1:8000，再手动导入备份。");
     return signal ? navigator.locks.request(KEY,{signal},operation) : navigator.locks.request(KEY,operation);
@@ -67,16 +71,26 @@
       return result;
     },signal);
   }
-  function save(base,fields,live,attempt) {
+  function save(base,fields,live,attempt,review) {
     return changeStore(live, db => {
       if (base && !same(db.articles.find(a => a.id === base.id), base)) fail(conflict);
+      // Recheck precisely the reviewed source row inside the transaction which
+      // appends the copy. Other articles may have changed meanwhile.
+      if (review && (base || !same(db.articles.find(a => a.id === review.id) ?? null, review.row))) fail(changedAgain);
       let id = base?.id;
-      if (!id) do {
-        id = "pub-" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2));
-      } while (db.articles.some(a => a.id === id));
+      if (!id) {
+        for (let i=0; i<16; i++) {
+          const next = "pub-" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2));
+          if (next !== review?.id && !db.articles.some(a => a.id === next)) { id=next; break; }
+        }
+        if (!id) fail("未能分配新的草稿编号，本次未写入。返回编辑后可重试或导出当前正文。");
+      }
       const article = { ...base, id, ...fields, revision: (base?.revision || 0) + 1, updated: new Date().toISOString() };
       if (!Number.isSafeInteger(article.revision)) fail(corrupt);
-      return {db:{ ...db, articles: [article, ...db.articles.filter(a => a.id !== id)] },result:article};
+      // Past this synchronous callback the transaction may already be committing
+      // when Escape arrives: only advertise cancellation while the work is queued.
+      attempt.writing=true;
+      return {db:{ ...db, articles: [article, ...(base ? db.articles.filter(a => a.id !== id) : db.articles)] },result:article};
     },attempt.controller?.signal,()=>{attempt.committed=true});
   }
   const byId = id => document.getElementById(id);
@@ -104,6 +118,8 @@
     const scopeHelp = `<p id="articleScope" class="note-help">当前入口：<strong>${esc(entry)}</strong>。这里只显示当前浏览器资料在此入口可读取的草稿。</p>
       <details id="articleScopeHelp"><summary>换了入口，找不到原来的草稿？</summary><p>看不到原稿不代表它已删除。请在原浏览器资料中打开原文件或原网址，在「文章草稿」中导出文章草稿 JSON；再到新入口选择该文件，核对篇数后点「确认仅新增」。私人笔记须单独备份。</p></details>`;
     const expectedHash = location.hash;
+    const justForked = page === "compose" && !!id && createdCopyId === id;
+    createdCopyId = undefined;
     const bind = options => backup.bind({readStore,changeStore,downloadData,...options});
     // Distinguish raw recovery of the current source from an explicitly labeled
     // old upgrade copy. Neither is a seven-field portable import.
@@ -249,7 +265,7 @@
           const rows = articles.filter(a => (filters.category === null || a.category === filters.category) &&
             (!q || containsQuery(a,q)));
           count.textContent = `显示 ${rows.length} / ${articles.length} 篇本机文章草稿`;
-          target.innerHTML = rows.length ? rows.map(a => `<a class="post studio-row" href="#compose/${a.id}"><span class="tag">未发布</span> <span class="tag">${esc(label(a.category))}</span><h3>${esc(a.title)}</h3><p>${esc(a.summary || a.body.slice(0,100))}</p></a>`).join("") :
+          target.innerHTML = rows.length ? rows.map(a => `<a class="post studio-row" href="#compose/${a.id}"><span class="tag">未发布</span> <span class="tag">${esc(label(a.category))}</span><h3>${esc(a.title)}</h3><p>${esc(a.summary || a.body.slice(0,100))}</p><small class="draft-id">本机编号：${esc(a.id)}</small></a>`).join("") :
             `<p class="muted">${articles.length ? "没有符合当前条件的文章草稿。可修改关键词或清空筛选。" : "这个入口还没有已保存的文章草稿。"}</p>`;
         }
         if (focused) ([...target.children].find(a => a.getAttribute("href") === focused) || search).focus({preventScroll:true});
@@ -290,7 +306,7 @@
     }
     const compareModule=globalThis.ZXArticleCompare;
     el.innerHTML = `${goStudio}<section class="page editor studio-page"><div class="folio-label">MANUSCRIPT · 本机</div>
-      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2><p class="muted">${note} 保存完成后，刷新可继续编辑。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。关闭或刷新可能丢失输入，手机上不一定会提醒。</p>${scopeHelp}
+      <h2>${base ? "编辑文章草稿" : "新建文章草稿"}</h2>${base ? `<p class="note-help draft-id">本机编号：${esc(base.id)}</p>` : ""}<p class="muted">${note} 保存完成后，刷新可继续编辑。未保存时切到列表，输入只暂留在当前标签页；请返回编辑并保存。关闭或刷新可能丢失输入，手机上不一定会提醒。</p>${scopeHelp}
       <form id="articleForm" autocomplete="off"><label for="articleTitle">文章标题</label><input id="articleTitle" maxlength="100" required>
       <label for="articleCategory">分类</label><input id="articleCategory" maxlength="100" placeholder="例如：生活随笔（可选）">
       <label for="articleSummary">摘要</label><input id="articleSummary" maxlength="200" placeholder="一句话概括（可选）">
@@ -327,15 +343,18 @@
       disposed = true; delete visit.articleInput; comparison?.dispose();
       if (pending && !pending.committed) pending.controller?.abort();
     }
-    const exit = guardEditorExit(form, () => !disposed && !pending?.committed && (!!pending || dirty()), () => {
-      if (!pending) return;
+    function withdraw() {
+      if (pending?.review && pending.writing) return false;
+      if (!pending || pending.committed) return;
       const attempt = pending; pending = null; attempt.controller?.abort();
       disable(false); status.textContent = "已撤回排队的保存。若留在本页，输入仍在；请再次点击保存。"; exit.sync();
-    }, discard);
+      if (attempt.review) comparison?.failed("已撤回独立新稿的保存，输入仍在。请返回编辑再核对。");
+    }
+    const exit = guardEditorExit(form, () => !disposed && !pending?.committed && (!!pending || dirty()), withdraw, discard);
     const live = () => !disposed && form.isConnected && location.hash === expectedHash;
     const markdown = byId("articleMarkdown"), check = byId("articleCheckRefs");
     globalThis.ZXArticleRefCheck?.bind(fields.body, () => live() && !pending);
-    comparison=compareModule?.bind({fields,base:()=>base,candidate,canOpen:()=>live()&&!pending,verify:verifyComparison,restored:suspended?.position});
+    comparison=compareModule?.bind({fields,base:()=>base,candidate,canOpen:()=>live()&&!pending,verify:verifyComparison,same,saveCopy:persist,withdraw,restored:suspended?.position});
     const disable = value => { for (const f of [...Object.values(fields), submit, preview, markdown, check, byId("articleCompare")]) if(f) f.disabled = value; };
     markdown.onclick = () => {
       if (!live() || pending) return;
@@ -373,18 +392,22 @@
         discard(); exit.stop(); fill(base);
       }
     };
-    form.onsubmit = async e => {
-      e.preventDefault();
-      if (pending || disposed) return;
-      const data = candidate();
-      if (!data.title || !data.body.trim()) { report("请填写文章标题和正文。"); return; }
-      const attempt = pending = {committed:false,controller:typeof AbortController==="function"?new AbortController():null};
+    form.onsubmit = e => { e.preventDefault(); void persist(candidate()); };
+    async function persist(data,review) {
+      if (pending || !live()) return;
+      const reject = message => { report(message); if (review) comparison.failed(message); };
+      if (review && (base?.id !== review.id || !same(data,candidate()))) {
+        reject("编辑内容与本次对照不再一致，本次未写入。请返回编辑再核对。"); return;
+      }
+      if (!data.title || !data.body.trim()) { reject("请填写文章标题和正文。"); return; }
+      const attempt = pending = {review,committed:false,controller:typeof AbortController==="function"?new AbortController():null};
       const current = () => pending === attempt && live();
       report(""); status.textContent = "正在保存文章草稿…"; disable(true); exit.sync();
       try {
-        const saved = await save(base,data,current,attempt);
+        const saved = await save(review ? null : base,data,current,attempt,review);
         if (!saved || !current()) return;
-        if (!base) {
+        if (review || !base) {
+          if (review) createdCopyId = saved.id;
           discard(); exit.stop();
           visit.savedRoute = "#compose/" + saved.id;
           location.replace(visit.savedRoute);
@@ -392,16 +415,16 @@
           base = saved; origText = fields.body.value; fields.title.value = saved.title; clean = values(); status.textContent = "文章草稿已保存到当前入口，未发布。"; void refresh();
         }
       } catch (err) {
-        if (current()) { status.textContent = ""; report(err.message || "保存失败，输入仍保留。"); }
+        if (current()) { status.textContent = ""; reject(err.message || "保存失败，输入仍保留。"); }
       } finally { if (current()) { pending = null; disable(false); exit.sync(); } }
-    };
-    status.textContent = base ? "当前为已保存的本机草稿。修改后请再次保存。" : "新建草稿尚未保存。";
+    }
+    status.textContent = justForked && base ? "已另存为独立新稿，现在打开的就是新增稿。本机编号："+base.id+"。原稿未改动；可按编号在草稿箱和 JSON 备份中核对。" : base ? "当前为已保存的本机草稿。修改后请再次保存。" : "新建草稿尚未保存。";
     if (initialError) report(initialError);
     let epoch = 0, checkEpoch = 0;
     function comparisonState(db,row,stale,message) {
       if(!db)return {readable:false,message:message || unavailable};
       if(!base)return {readable:true,message:"新稿尚无已保存基准，以下与空白新稿对照。"};
-      if(stale)return {readable:true,message:"基准已变化："+(row?"其他页面已修改原稿。":"原稿已从本机库删除。")+"以下仅与本页载入的旧稿对照，不是库中最新版。未覆盖原稿，当前输入仍保留。"};
+      if(stale)return {readable:true,review:{id:base.id,row:row ?? null},message:"基准已变化："+(row?"其他页面已修改原稿。":"原稿已从本机库删除。")+"以下仅与本页载入的旧稿对照，不是库中最新版。未覆盖原稿，当前输入仍保留。"};
       return {readable:true,message:"已核对本机库：载入的原稿（版本 "+base.revision+"）在核对时仍一致。保存时会再次核验。"};
     }
     async function verifyComparison() {

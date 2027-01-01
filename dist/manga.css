@@ -136,3 +136,6 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 #articleDiffRows pre{margin:.15rem 0 .4rem;min-height:1em;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;unicode-bidi:plaintext}
 #articleDiffRows small{color:var(--muted)}
 #articleDiffPager{scroll-margin-top:5rem}
+
+/* Local draft identifiers also remain legible when two titles match. */
+.draft-id,#studioStatus{overflow-wrap:anywhere}
