@@ -1,0 +1,135 @@
+{
+  "browser": "151.0.7922.34",
+  "dist": {
+    "app.js": "b5c8f94d541371990894b9a64270a1f25db9f72e7558e9d01fbc402d4ca19d84",
+    "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-studio.js": "6d4e8b5fd870a2ada9cf442facb10b47b303fce327a281d15afccfce0762dd13",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "index.html": "9e7a004288829b35fb057dff6e27d0421f79c58c24ef5bab1b55bbceb8650ce0",
+    "manga.css": "83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed",
+    "note-render.css": "ef7ebed73866c24358eb7dca7c44a42c0f0686d2277d6ab57e94bd46bbc75dda",
+    "note-render.js": "9847539fbfb00f793adb809ff4f0ec4017197ec4412074aaf14cd2c22d395270",
+    "reading-chapters.js": "a4cc0718d3b74faa42be64501feb4744d71fe20e766152a599225b91d84043bd",
+    "vendor/README.md": "8b90cebd10487d11694b561b19967c41092af0f4c78f0b9542a7e498725c3f21",
+    "vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+    "vendor/licenses/entities.txt": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "vendor/licenses/katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "vendor/licenses/linkify-it.txt": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+    "vendor/licenses/markdown-it.txt": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "vendor/licenses/mdurl.txt": "6b6a356c4337e2446841f30f3cdf7e7023af8c5260b5e347c0f987b9f6aa2644",
+    "vendor/licenses/prismjs.txt": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+    "vendor/licenses/punycode.js.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/licenses/uc.micro.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+    "vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f",
+    "wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f",
+    "wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+    "wallpapers/night.webp": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "wallpapers/sakura.webp": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16",
+    "wallpapers/summer.webp": "7d08ad4c90671f71cc477f711647c206c01421a813aca3a056993dabbf35308f"
+  },
+  "rejected": 10,
+  "cases": [
+    {
+      "mutation": "post-Prism DOM loses NBSP",
+      "case": "320",
+      "file": "reading-chapters.js",
+      "before": "await writeText(payloads[i])",
+      "after": "await writeText(code.textContent)",
+      "rejected": true,
+      "expectedReason": "clipboard mismatch",
+      "error": "AssertionError(('clipboard mismatch', [{'utf16': 65, 'lf': 0, 'tailLF': 0, 'sha256': '93f2531b107c6fc05282e542746498a6ad2ed263290cfb46cc52fac9df5411c0'}, {'utf16': 61, 'lf': 4, 'tailLF': 2, 'sha256': '7e5fba0847d54b6b58d1446e184f520fa225d3c6ba4935b97e0e1f3b3c68e09d'}, {'utf16': 61, 'lf': 4, 'tailLF': 2, 'sha256': '15c00d430e071ee21eebb2c47527264477"
+    },
+    {
+      "mutation": "trimEnd removes trailing whitespace/newlines",
+      "case": "320",
+      "file": "reading-chapters.js",
+      "before": "await writeText(payloads[i])",
+      "after": "await writeText(payloads[i].trimEnd())",
+      "rejected": true,
+      "expectedReason": "clipboard mismatch",
+      "error": "AssertionError(('clipboard mismatch', [{'utf16': 65, 'lf': 0, 'tailLF': 0, 'sha256': '65370fba772e4fe7cba9f608037fffb81042f64cdaf916f650925576e0757331'}, {'utf16': 57, 'lf': 2, 'tailLF': 0, 'sha256': 'f1abcab1a4e139e23bd45326cb366efd3d7c6d9ebc1d38c9fa59656f4e74b887'}], [{'utf16': 65, 'lf': 0, 'tailLF': 0, 'sha256': '65370fba772e4fe7cba9f608037fffb8"
+    },
+    {
+      "mutation": "first block used instead of clicked neighbor",
+      "case": "1280",
+      "file": "reading-chapters.js",
+      "before": "await writeText(payloads[i])",
+      "after": "await writeText(payloads[0])",
+      "rejected": true,
+      "expectedReason": "clipboard mismatch",
+      "error": "AssertionError(('clipboard mismatch', [{'utf16': 65, 'lf': 0, 'tailLF': 0, 'sha256': '4b8ddbe64d4a7e13649261ec564d2cc1ce0c2805a814758b6c5df79280b5aca0'}, {'utf16': 61, 'lf': 4, 'tailLF': 2, 'sha256': '7e5fba0847d54b6b58d1446e184f520fa225d3c6ba4935b97e0e1f3b3c68e09d'}, {'utf16': 61, 'lf': 4, 'tailLF': 2, 'sha256': '7e5fba0847d54b6b58d1446e184f520fa2"
+    },
+    {
+      "mutation": "read-only recovery grabs post-Prism DOM",
+      "case": "no",
+      "file": "reading-chapters.js",
+      "before": "field.value=payloads[i]",
+      "after": "field.value=code.textContent",
+      "rejected": true,
+      "expectedReason": "manual not current full logical code",
+      "error": "AssertionError(('manual not current full logical code', 'no', {'which': 'TEXTAREA', 'readonly': True, 'value': '\\tconst label = \" 空格和中文💻<&>\";\\n', 'start': 0, 'end': 30, 'range': '\\tconst label = \" 空格和中文💻<&>\";\\n'}, {'utf16': 30, 'lf': 1, 'tailLF': 1, 'sha256': '157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e'}))"
+    },
+    {
+      "mutation": "remove write exclusion",
+      "case": "code-chapter",
+      "file": "reading-chapters.js",
+      "before": "if(copying)return \"busy\"",
+      "after": "if(false)return \"busy\"",
+      "rejected": true,
+      "expectedReason": "clipboard mismatch",
+      "error": "AssertionError(('clipboard mismatch', [{'utf16': 61, 'lf': 4, 'tailLF': 2, 'sha256': '7e5fba0847d54b6b58d1446e184f520fa225d3c6ba4935b97e0e1f3b3c68e09d'}, {'utf16': 65, 'lf': 0, 'tailLF': 0, 'sha256': '5bcafb369460987b6994541ecb927117cca19ba5ed513a950bcdfcd864f59d36'}], [{'utf16': 61, 'lf': 4, 'tailLF': 2, 'sha256': '7e5fba0847d54b6b58d1446e184f520f"
+    },
+    {
+      "mutation": "remove generation check across chapter/code",
+      "case": "chapter-code",
+      "file": "reading-chapters.js",
+      "before": "return ticket===generation?result:\"stale\"",
+      "after": "return result",
+      "rejected": true,
+      "expectedReason": "stale success on either component",
+      "error": "AssertionError(('stale success on either component', ['第 2 节：章节链接已复制', '第 3 段代码：上次复制尚未完成，可手动复制']))"
+    },
+    {
+      "mutation": "report success without a recipient thenable",
+      "case": "void",
+      "file": "reading-chapters.js",
+      "before": "if(write && typeof write.then===\"function\"){await write;result=\"copied\";}",
+      "after": "if(true){await write;result=\"copied\";}",
+      "rejected": true,
+      "expectedReason": "已复制",
+      "error": "AssertionError(['第 3 段代码：已复制代码'])"
+    },
+    {
+      "mutation": "left focus alone shows textarea inside live article drag",
+      "case": "pointer320",
+      "file": "note-render.css",
+      "before": ".code-tools:not(:focus-within) .code-manual { display:none }",
+      "after": ".code-tools:not(:focus-within) .code-manual { display:block }",
+      "rejected": true,
+      "expectedReason": "late denial changed selected text",
+      "error": "AssertionError(('late denial changed selected text', \"'选择起点。\\\\n\\\\n\\\\tpass\\\\n选择终点。'\", \"'选择起点。\\\\n\\\\n\\\\tpass\\\\n选择终点。'\", \"'选择起点。\\\\n\\\\n\\\\n\\\\tpass\\\\n选择终点。'\", 'BODY'))"
+    },
+    {
+      "mutation": "check selection endpoints only, missing whole-document Ctrl+A",
+      "case": "selectAll320",
+      "file": "reading-chapters.js",
+      "before": "sel.getRangeAt(0).intersectsNode(body)",
+      "after": "(body.contains(sel.anchorNode)||body.contains(sel.focusNode))",
+      "rejected": true,
+      "expectedReason": "Ctrl+A whole-document selection stolen",
+      "error": "AssertionError(('Ctrl+A whole-document selection stolen', 631, 227, 'code-copy', 'code-manual'))"
+    },
+    {
+      "mutation": "expose controls in private proofs",
+      "case": "private",
+      "file": "app.js",
+      "before": "codeBlocks=publicArticle?[]:undefined",
+      "after": "codeBlocks=[]",
+      "rejected": true,
+      "expectedReason": "AssertionError",
+      "error": "AssertionError()"
+    }
+  ]
+}

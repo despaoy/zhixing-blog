@@ -1,0 +1,606 @@
+{
+  "browser": "151.0.7922.34",
+  "assets": {
+    "app.js": "b5c8f94d541371990894b9a64270a1f25db9f72e7558e9d01fbc402d4ca19d84",
+    "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-studio.js": "6d4e8b5fd870a2ada9cf442facb10b47b303fce327a281d15afccfce0762dd13",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "index.html": "9e7a004288829b35fb057dff6e27d0421f79c58c24ef5bab1b55bbceb8650ce0",
+    "manga.css": "83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed",
+    "note-render.css": "ef7ebed73866c24358eb7dca7c44a42c0f0686d2277d6ab57e94bd46bbc75dda",
+    "note-render.js": "9847539fbfb00f793adb809ff4f0ec4017197ec4412074aaf14cd2c22d395270",
+    "reading-chapters.js": "a4cc0718d3b74faa42be64501feb4744d71fe20e766152a599225b91d84043bd",
+    "vendor/README.md": "8b90cebd10487d11694b561b19967c41092af0f4c78f0b9542a7e498725c3f21",
+    "vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+    "vendor/licenses/entities.txt": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "vendor/licenses/katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "vendor/licenses/linkify-it.txt": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+    "vendor/licenses/markdown-it.txt": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "vendor/licenses/mdurl.txt": "6b6a356c4337e2446841f30f3cdf7e7023af8c5260b5e347c0f987b9f6aa2644",
+    "vendor/licenses/prismjs.txt": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+    "vendor/licenses/punycode.js.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/licenses/uc.micro.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+    "vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f",
+    "wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f",
+    "wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+    "wallpapers/night.webp": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "wallpapers/sakura.webp": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16",
+    "wallpapers/summer.webp": "7d08ad4c90671f71cc477f711647c206c01421a813aca3a056993dabbf35308f"
+  },
+  "passed": 22,
+  "failed": {},
+  "cases": {
+    "builtin": {
+      "routes": [
+        [
+          "#post/anime-sample",
+          0,
+          0
+        ],
+        [
+          "#post/life-sample",
+          0,
+          0
+        ],
+        [
+          "#post/point-dg",
+          0,
+          0
+        ],
+        [
+          "#post/rwkv-key",
+          0,
+          0
+        ],
+        [
+          "#post/lora",
+          1,
+          1
+        ],
+        [
+          "#post/reading",
+          0,
+          0
+        ]
+      ],
+      "existingPublicLink": "post/point-dg/s1-585e193c13c7deea"
+    },
+    "real320": {
+      "w": 320,
+      "route": "#articles → #post/lora",
+      "payload": {
+        "utf16": 227,
+        "lf": 6,
+        "tailLF": 1,
+        "sha256": "2d1b56710b8183a78008f34b6ed4748160ae6f9c271617f96709e14fc90a1ef2"
+      },
+      "arithmetic": [
+        5,
+        6
+      ]
+    },
+    "real1280": {
+      "w": 1280,
+      "route": "#articles → #post/lora",
+      "payload": {
+        "utf16": 227,
+        "lf": 6,
+        "tailLF": 1,
+        "sha256": "2d1b56710b8183a78008f34b6ed4748160ae6f9c271617f96709e14fc90a1ef2"
+      },
+      "arithmetic": [
+        5,
+        6
+      ]
+    },
+    "320": {
+      "w": 320,
+      "rows": [
+        {
+          "block": 0,
+          "payload": {
+            "utf16": 61,
+            "lf": 4,
+            "tailLF": 2,
+            "sha256": "7e5fba0847d54b6b58d1446e184f520fa225d3c6ba4935b97e0e1f3b3c68e09d"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 1,
+          "payload": {
+            "utf16": 61,
+            "lf": 4,
+            "tailLF": 2,
+            "sha256": "15c00d430e071ee21eebb2c47527264477b7075835d42234896e258d1448e707"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 2,
+          "payload": {
+            "utf16": 30,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 3,
+          "payload": {
+            "utf16": 39,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "1a09e1d6541deacd7232374f32b01c769c7691f37629c99c28b95dbe26d4c612"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 4,
+          "payload": {
+            "utf16": 15,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "3225d76130dbf32b435561714e155a27dea14c094d516fbd6173761a925e10c4"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 5,
+          "payload": {
+            "utf16": 0,
+            "lf": 0,
+            "tailLF": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 6,
+          "payload": {
+            "utf16": 12161,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "7b1fa1ff6f0c6d5a0156ea055ef85d56e9fc2b9503348092911c8a4dbaf5010d"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 7,
+          "payload": {
+            "utf16": 17,
+            "lf": 0,
+            "tailLF": 0,
+            "sha256": "3c1d97a628eb2aa40491bb1ab1e1b2e0b5390c25a93bc619d3ae7e49dcf73627"
+          },
+          "width": 80,
+          "height": 40
+        }
+      ],
+      "keyboardOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selection": {
+        "utf16": 252,
+        "lf": 20,
+        "tailLF": 0,
+        "sha256": "843098e42cad0bfd7fd5b9a85dee7c7a8fa299c6d78e8d64300a65a61c81d8fe"
+      },
+      "longCodeWidthScroll": [
+        259,
+        105385
+      ],
+      "labels": [
+        [
+          0,
+          "复制代码（第 1 段）",
+          "复制代码"
+        ],
+        [
+          1,
+          "复制代码（第 2 段）",
+          "复制代码"
+        ],
+        [
+          2,
+          "复制代码（第 3 段）",
+          "复制代码"
+        ],
+        [
+          3,
+          "复制代码（第 4 段）",
+          "复制代码"
+        ],
+        [
+          4,
+          "复制代码（第 5 段）",
+          "复制代码"
+        ],
+        [
+          5,
+          "复制代码（第 6 段）",
+          "复制代码"
+        ],
+        [
+          6,
+          "复制代码（第 7 段）",
+          "复制代码"
+        ],
+        [
+          7,
+          "复制代码（第 8 段）",
+          "复制代码"
+        ]
+      ],
+      "prismTokens": 27,
+      "legacyCitation": "post/round26-copy-lab/s1-96dd002d7a9f65bf"
+    },
+    "1280": {
+      "w": 1280,
+      "rows": [
+        {
+          "block": 0,
+          "payload": {
+            "utf16": 61,
+            "lf": 4,
+            "tailLF": 2,
+            "sha256": "7e5fba0847d54b6b58d1446e184f520fa225d3c6ba4935b97e0e1f3b3c68e09d"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 1,
+          "payload": {
+            "utf16": 61,
+            "lf": 4,
+            "tailLF": 2,
+            "sha256": "15c00d430e071ee21eebb2c47527264477b7075835d42234896e258d1448e707"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 2,
+          "payload": {
+            "utf16": 30,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 3,
+          "payload": {
+            "utf16": 39,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "1a09e1d6541deacd7232374f32b01c769c7691f37629c99c28b95dbe26d4c612"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 4,
+          "payload": {
+            "utf16": 15,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "3225d76130dbf32b435561714e155a27dea14c094d516fbd6173761a925e10c4"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 5,
+          "payload": {
+            "utf16": 0,
+            "lf": 0,
+            "tailLF": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 6,
+          "payload": {
+            "utf16": 12161,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "7b1fa1ff6f0c6d5a0156ea055ef85d56e9fc2b9503348092911c8a4dbaf5010d"
+          },
+          "width": 80,
+          "height": 40
+        },
+        {
+          "block": 7,
+          "payload": {
+            "utf16": 17,
+            "lf": 0,
+            "tailLF": 0,
+            "sha256": "3c1d97a628eb2aa40491bb1ab1e1b2e0b5390c25a93bc619d3ae7e49dcf73627"
+          },
+          "width": 80,
+          "height": 40
+        }
+      ],
+      "keyboardOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selection": {
+        "utf16": 252,
+        "lf": 20,
+        "tailLF": 0,
+        "sha256": "843098e42cad0bfd7fd5b9a85dee7c7a8fa299c6d78e8d64300a65a61c81d8fe"
+      },
+      "longCodeWidthScroll": [
+        717,
+        105385
+      ],
+      "labels": [
+        [
+          0,
+          "复制代码（第 1 段）",
+          "复制代码"
+        ],
+        [
+          1,
+          "复制代码（第 2 段）",
+          "复制代码"
+        ],
+        [
+          2,
+          "复制代码（第 3 段）",
+          "复制代码"
+        ],
+        [
+          3,
+          "复制代码（第 4 段）",
+          "复制代码"
+        ],
+        [
+          4,
+          "复制代码（第 5 段）",
+          "复制代码"
+        ],
+        [
+          5,
+          "复制代码（第 6 段）",
+          "复制代码"
+        ],
+        [
+          6,
+          "复制代码（第 7 段）",
+          "复制代码"
+        ],
+        [
+          7,
+          "复制代码（第 8 段）",
+          "复制代码"
+        ]
+      ],
+      "prismTokens": 27,
+      "legacyCitation": "post/round26-copy-lab/s1-96dd002d7a9f65bf"
+    },
+    "no": {
+      "mode": "no",
+      "payload": {
+        "utf16": 30,
+        "lf": 1,
+        "tailLF": 1,
+        "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+      },
+      "readonlySelected": true,
+      "selection": [
+        0,
+        30
+      ],
+      "feedback": [
+        "第 3 段代码：未能自动复制，可手动复制"
+      ]
+    },
+    "absent": {
+      "mode": "absent",
+      "payload": {
+        "utf16": 30,
+        "lf": 1,
+        "tailLF": 1,
+        "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+      },
+      "readonlySelected": true,
+      "selection": [
+        0,
+        30
+      ],
+      "feedback": [
+        "第 3 段代码：未能自动复制，可手动复制"
+      ]
+    },
+    "throw": {
+      "mode": "throw",
+      "payload": {
+        "utf16": 30,
+        "lf": 1,
+        "tailLF": 1,
+        "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+      },
+      "readonlySelected": true,
+      "selection": [
+        0,
+        30
+      ],
+      "feedback": [
+        "第 3 段代码：未能自动复制，可手动复制"
+      ]
+    },
+    "void": {
+      "mode": "void",
+      "payload": {
+        "utf16": 30,
+        "lf": 1,
+        "tailLF": 1,
+        "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+      },
+      "readonlySelected": true,
+      "selection": [
+        0,
+        30
+      ],
+      "feedback": [
+        "第 3 段代码：未能自动复制，可手动复制"
+      ]
+    },
+    "code-code": {
+      "order": "code-code",
+      "writesBeforeResolve": 1,
+      "writesAfterRetry": 2,
+      "staleSuccess": false
+    },
+    "chapter-code": {
+      "order": "chapter-code",
+      "writesBeforeResolve": 1,
+      "writesAfterRetry": 2,
+      "staleSuccess": false
+    },
+    "code-chapter": {
+      "order": "code-chapter",
+      "writesBeforeResolve": 1,
+      "writesAfterRetry": 2,
+      "staleSuccess": false
+    },
+    "code-route": {
+      "order": "code-route",
+      "writesBeforeResolve": 1,
+      "writesAfterRetry": 2,
+      "staleSuccess": false
+    },
+    "selectAll320": {
+      "width": 320,
+      "before": {
+        "utf16": 631,
+        "lf": 43,
+        "tailLF": 0,
+        "sha256": "c57da2d38f35b1cd5af0077a9d381c4ff4a07f3263452a2e74530446b0261b57"
+      },
+      "after": {
+        "utf16": 631,
+        "lf": 43,
+        "tailLF": 0,
+        "sha256": "c57da2d38f35b1cd5af0077a9d381c4ff4a07f3263452a2e74530446b0261b57"
+      },
+      "endpointsInside": [
+        false,
+        false
+      ],
+      "retryFullManual": true
+    },
+    "selectAll1280": {
+      "width": 1280,
+      "before": {
+        "utf16": 631,
+        "lf": 43,
+        "tailLF": 0,
+        "sha256": "c57da2d38f35b1cd5af0077a9d381c4ff4a07f3263452a2e74530446b0261b57"
+      },
+      "after": {
+        "utf16": 631,
+        "lf": 43,
+        "tailLF": 0,
+        "sha256": "c57da2d38f35b1cd5af0077a9d381c4ff4a07f3263452a2e74530446b0261b57"
+      },
+      "endpointsInside": [
+        false,
+        false
+      ],
+      "retryFullManual": true
+    },
+    "private": {
+      "surfaces": [
+        "unsaved article proof",
+        "live note preview",
+        "saved private reader",
+        "public catalogue"
+      ],
+      "implicitWrites": 0
+    },
+    "noPrism": {
+      "missingLocalPrism": true,
+      "markupTokens": 0,
+      "payload": {
+        "utf16": 30,
+        "lf": 1,
+        "tailLF": 1,
+        "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+      }
+    },
+    "many": {
+      "codeBlocks": 160,
+      "ordinalsChecked": [
+        1,
+        80,
+        160
+      ]
+    },
+    "pointer320": {
+      "width": 320,
+      "pointerRange": "选择起点。\n\n\tpass\n选择终点。",
+      "pending": true,
+      "afterLateDenial": true,
+      "afterSuccess": true
+    },
+    "pointer1280": {
+      "width": 1280,
+      "pointerRange": "选择起点。\n\n\tpass\n选择终点。",
+      "pending": true,
+      "afterLateDenial": true,
+      "afterSuccess": true
+    },
+    "overBudget": {
+      "case": "overBudget",
+      "controls": 0,
+      "raw": {
+        "utf16": 131083,
+        "lf": 2,
+        "tailLF": 0,
+        "sha256": "14e9e9e7af3be01a54dba21aaa24ef4cdaf2be3fc2a2fea8572f0fdd041aec8a"
+      }
+    },
+    "inlineOnly": {
+      "case": "inlineOnly",
+      "controls": 0,
+      "raw": {
+        "utf16": 37,
+        "lf": 4,
+        "tailLF": 0,
+        "sha256": "fa722ab83dc92aec7f7b33d361004cf58e757df0abb1d9300b843780f5136c78"
+      }
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "baselineCommit": "5077a4b39f2dfbb69a8754e0df47a48636ef3cae",
+  "baselineTree": "efcdcf1bc1cc7c103c3f5d078f554dd97180e760",
+  "distTree": "804381b8b562dbc28e839197d1ccf44ec9edfa86",
+  "browser": "151.0.7922.34",
+  "assets": {
+    "app.js": "ca56758c9fdec5e77fc0a868696f7478f5a3f7546c80cb38a03c7d1b27f0d086",
+    "article-backup.js": "5bc2c16bf2e2566ea52e4fc6227aa613a1c1437485186399ddb53a9729a2c40e",
+    "article-markdown-import.js": "4b947deb2768647ff568d1c52b18ea6e933ac056340e6f54858817e6d68a1e2c",
+    "article-studio.js": "6d4e8b5fd870a2ada9cf442facb10b47b303fce327a281d15afccfce0762dd13",
+    "draft-store.js": "8c05720c028ade813ee188f70dc2f0c0c300d084ab804c6b450f583d56c82b02",
+    "index.html": "9e7a004288829b35fb057dff6e27d0421f79c58c24ef5bab1b55bbceb8650ce0",
+    "manga.css": "83fc0e2aa92ea2202c52712a1fa89bf9fd012bb2ff54b5a9fb3413b1ce33e1ed",
+    "note-render.css": "71e9f9da768ed62de843a9a9d0d8fe6409444f2026a7e879a1e3b19f0086e9d5",
+    "note-render.js": "9a791f16822d3bf6345bc6f73917ecf073e6f2f1a86fb42aa34533ced3235042",
+    "reading-chapters.js": "97f6a0e42dd5a16644af83d0be87ce98f7260f91b6c07aa2c9c92943fa3b4684",
+    "vendor/README.md": "8b90cebd10487d11694b561b19967c41092af0f4c78f0b9542a7e498725c3f21",
+    "vendor/katex.min.js": "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8",
+    "vendor/licenses/entities.txt": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "vendor/licenses/katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "vendor/licenses/linkify-it.txt": "95e3f7f0e81e9b4940cdfaa1956aaff5e4dfd2fb1565041e7c78eb9a606f23e3",
+    "vendor/licenses/markdown-it.txt": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "vendor/licenses/mdurl.txt": "6b6a356c4337e2446841f30f3cdf7e7023af8c5260b5e347c0f987b9f6aa2644",
+    "vendor/licenses/prismjs.txt": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
+    "vendor/licenses/punycode.js.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/licenses/uc.micro.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+    "vendor/markdown-it.min.js": "d8cd5e99cbd1d729ca6baf67f749bccf02dcddd3e894edb7b4b302c6c45f8224",
+    "vendor/prism-notes.min.js": "04c4ae94bddf77a0e344789e21db26c0d8ddfcd133d38657324fa6993e794f5f",
+    "wall.js": "ca1b2d39e9ac31dab9c077bfd3943fb75f7cb3d947a1a263579481797e84ac0f",
+    "wallpapers/manga.webp": "500d03a8f8afa10eef877dc348a4f13c452f8f92bf9fabcabe4597b70cce573c",
+    "wallpapers/night.webp": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "wallpapers/sakura.webp": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16",
+    "wallpapers/summer.webp": "7d08ad4c90671f71cc477f711647c206c01421a813aca3a056993dabbf35308f"
+  },
+  "evidence": {
+    "realBuiltin": {
+      "routes": [
+        [
+          "#post/anime-sample",
+          0,
+          0
+        ],
+        [
+          "#post/life-sample",
+          0,
+          0
+        ],
+        [
+          "#post/point-dg",
+          0,
+          0
+        ],
+        [
+          "#post/rwkv-key",
+          0,
+          0
+        ],
+        [
+          "#post/lora",
+          0,
+          0
+        ],
+        [
+          "#post/reading",
+          0,
+          0
+        ]
+      ],
+      "existingPublicLink": "post/point-dg/s1-585e193c13c7deea"
+    },
+    "publicFixture": [
+      {
+        "width": 320,
+        "blocks": 8,
+        "inline": 2,
+        "mathML": 2,
+        "explicitBlockControls": 0,
+        "selection": {
+          "utf16": 252,
+          "lf": 20,
+          "tailLF": 0,
+          "sha256": "843098e42cad0bfd7fd5b9a85dee7c7a8fa299c6d78e8d64300a65a61c81d8fe"
+        },
+        "expected": [
+          {
+            "utf16": 61,
+            "lf": 4,
+            "tailLF": 2,
+            "sha256": "7e5fba0847d54b6b58d1446e184f520fa225d3c6ba4935b97e0e1f3b3c68e09d"
+          },
+          {
+            "utf16": 61,
+            "lf": 4,
+            "tailLF": 2,
+            "sha256": "15c00d430e071ee21eebb2c47527264477b7075835d42234896e258d1448e707"
+          },
+          {
+            "utf16": 30,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+          },
+          {
+            "utf16": 39,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "1a09e1d6541deacd7232374f32b01c769c7691f37629c99c28b95dbe26d4c612"
+          },
+          {
+            "utf16": 15,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "3225d76130dbf32b435561714e155a27dea14c094d516fbd6173761a925e10c4"
+          },
+          {
+            "utf16": 0,
+            "lf": 0,
+            "tailLF": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "utf16": 12161,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "7b1fa1ff6f0c6d5a0156ea055ef85d56e9fc2b9503348092911c8a4dbaf5010d"
+          },
+          {
+            "utf16": 17,
+            "lf": 0,
+            "tailLF": 0,
+            "sha256": "3c1d97a628eb2aa40491bb1ab1e1b2e0b5390c25a93bc619d3ae7e49dcf73627"
+          }
+        ],
+        "renderedBlock2": {
+          "utf16": 30,
+          "lf": 1,
+          "tailLF": 1,
+          "sha256": "a1fd97e120a2e304a57643b19b8632c970a4d31d883f5611176c2ce97ebeff3a"
+        },
+        "nbspPreservedByPrismDOM": false,
+        "publicFixtureKey": "post/round26-copy-lab/s1-96dd002d7a9f65bf",
+        "writesFromCode": 0
+      },
+      {
+        "width": 1280,
+        "blocks": 8,
+        "inline": 2,
+        "mathML": 2,
+        "explicitBlockControls": 0,
+        "selection": {
+          "utf16": 252,
+          "lf": 20,
+          "tailLF": 0,
+          "sha256": "843098e42cad0bfd7fd5b9a85dee7c7a8fa299c6d78e8d64300a65a61c81d8fe"
+        },
+        "expected": [
+          {
+            "utf16": 61,
+            "lf": 4,
+            "tailLF": 2,
+            "sha256": "7e5fba0847d54b6b58d1446e184f520fa225d3c6ba4935b97e0e1f3b3c68e09d"
+          },
+          {
+            "utf16": 61,
+            "lf": 4,
+            "tailLF": 2,
+            "sha256": "15c00d430e071ee21eebb2c47527264477b7075835d42234896e258d1448e707"
+          },
+          {
+            "utf16": 30,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "157fdb0eb7fed00b37ec24bc6177fac23f57e72d03ca0c9ee4a4b10ab686233e"
+          },
+          {
+            "utf16": 39,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "1a09e1d6541deacd7232374f32b01c769c7691f37629c99c28b95dbe26d4c612"
+          },
+          {
+            "utf16": 15,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "3225d76130dbf32b435561714e155a27dea14c094d516fbd6173761a925e10c4"
+          },
+          {
+            "utf16": 0,
+            "lf": 0,
+            "tailLF": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "utf16": 12161,
+            "lf": 1,
+            "tailLF": 1,
+            "sha256": "7b1fa1ff6f0c6d5a0156ea055ef85d56e9fc2b9503348092911c8a4dbaf5010d"
+          },
+          {
+            "utf16": 17,
+            "lf": 0,
+            "tailLF": 0,
+            "sha256": "3c1d97a628eb2aa40491bb1ab1e1b2e0b5390c25a93bc619d3ae7e49dcf73627"
+          }
+        ],
+        "renderedBlock2": {
+          "utf16": 30,
+          "lf": 1,
+          "tailLF": 1,
+          "sha256": "a1fd97e120a2e304a57643b19b8632c970a4d31d883f5611176c2ce97ebeff3a"
+        },
+        "nbspPreservedByPrismDOM": false,
+        "publicFixtureKey": "post/round26-copy-lab/s1-96dd002d7a9f65bf",
+        "writesFromCode": 0
+      }
+    ]
+  }
+}

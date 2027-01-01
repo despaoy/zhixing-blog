@@ -1,0 +1,17 @@
+✔ code copy: exact per-block public reader payload, layout and selection at 320 (4224.276542ms)
+ℹ {"width":320,"blocks":7,"UTF8":[36,36,13,18,12346,0,30],"tabs":5}
+✔ code copy: exact per-block public reader payload, layout and selection at 1280 (2560.327833ms)
+ℹ {"width":1280,"blocks":7,"UTF8":[36,36,13,18,12346,0,30],"tabs":5}
+✔ code copy: shipped LoRA Python example from catalogue without article injection (1249.927928ms)
+✔ code copy: missing, denied, thrown or unconfirmed write leaves exact selected manual field (2666.739882ms)
+✔ code copy: later block, later route and late rejection never confirm or refocus the wrong block (2537.327694ms)
+✔ code copy: chapter and code share one outstanding writer in both directions (1192.635311ms)
+✔ code copy: no public action on private readers, source fallback, inline code or proofs (1204.090418ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17822.229975

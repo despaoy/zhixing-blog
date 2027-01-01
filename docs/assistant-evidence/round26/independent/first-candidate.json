@@ -1,0 +1,57 @@
+{
+  "browser": "151.0.7922.34",
+  "assets": {
+    "app.js": "ecf1b944c3abb0e1293c08ac263d6366c1000c8d1b212275ba9f4a7dafa22384",
+    "note-render.js": "9847539fbfb00f793adb809ff4f0ec4017197ec4412074aaf14cd2c22d395270",
+    "note-render.css": "bd16e68c62bd413e95ff061fe8b506e57cb007982f70e3cddc9d40cc9c1e76af",
+    "reading-chapters.js": "f1f3aef5850c7dce388015a45012f46d39b4193186cd7db5347e8dac2b7c6b92"
+  },
+  "primaryPasses": [
+    "1280",
+    "320",
+    "absent",
+    "builtin",
+    "chapter-code",
+    "code-chapter",
+    "code-code",
+    "code-route",
+    "inlineOnly",
+    "no",
+    "overBudget",
+    "private",
+    "real1280",
+    "real320",
+    "throw",
+    "void"
+  ],
+  "extraPasses": [
+    "chapter-code",
+    "code-chapter",
+    "many",
+    "noPrism"
+  ],
+  "reopenedBeforeFinal": {
+    "pointer320": "AssertionError(('late denial stole reader selection', {'which': 'BODY', 'readonly': False, 'value': None, 'start': None, 'end': None, 'range': '选择起点。\\n\\n\\n\\tpass\\n选择终点。'}))",
+    "pointer1280": "AssertionError(('late denial stole reader selection', {'which': 'BODY', 'readonly': False, 'value': None, 'start': None, 'end': None, 'range': '选择起点。\\n\\n\\n\\tpass\\n选择终点。'}))"
+  },
+  "exactPointerDifferenceAt320": {
+    "pointer320": "AssertionError(('late denial changed selected text', \"'选择起点。\\\\n\\\\n\\\\tpass\\\\n选择终点。'\", \"'选择起点。\\\\n\\\\n\\\\tpass\\\\n选择终点。'\", \"'选择起点。\\\\n\\\\n\\\\n\\\\tpass\\\\n选择终点。'\", 'BODY'))"
+  },
+  "preliminaryMutationsRejected": 8,
+  "intermediateRecheck": {
+    "assets": {
+      "app.js": "b5c8f94d541371990894b9a64270a1f25db9f72e7558e9d01fbc402d4ca19d84",
+      "note-render.js": "9847539fbfb00f793adb809ff4f0ec4017197ec4412074aaf14cd2c22d395270",
+      "note-render.css": "8ea78279e2bd6207723d5565ea1d3785fb1d9e6ee75366e3b2677d3298e4362b",
+      "reading-chapters.js": "81caa5b128ae96e7b48196f5db0e00e689f9ecbb9029ee89ea14e2640dba490e"
+    },
+    "pointerPassed": [
+      "pointer1280",
+      "pointer320"
+    ],
+    "keyboardReopened": {
+      "selectAll320": "AssertionError(('Ctrl+A whole-document selection stolen', 631, 227, 'code-copy', 'code-manual'))",
+      "selectAll1280": "AssertionError(('Ctrl+A whole-document selection stolen', 631, 227, 'code-copy', 'code-manual'))"
+    }
+  }
+}

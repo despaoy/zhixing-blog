@@ -1,0 +1,26 @@
+[
+  {
+    "case": "old-production-no-action",
+    "test": "exact per-block public reader payload, layout and selection at 320",
+    "reason": "0 !== 7",
+    "exit": 1
+  },
+  {
+    "case": "copy-rendered-text",
+    "test": "exact per-block public reader payload, layout and selection at 320",
+    "reason": "unexpected code payload",
+    "exit": 1
+  },
+  {
+    "case": "drop-terminal-LF-in-manual",
+    "test": "missing, denied, thrown or unconfirmed",
+    "reason": "unexpected code payload",
+    "exit": 1
+  },
+  {
+    "case": "first-block-every-time",
+    "test": "exact per-block public reader payload, layout and selection at 320",
+    "reason": "unexpected code payload",
+    "exit": 1
+  }
+]

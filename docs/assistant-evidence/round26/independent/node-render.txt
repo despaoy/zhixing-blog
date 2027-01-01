@@ -1,0 +1,18 @@
+✔ currency, escaped dollars and code spans do not become formula delimiters (13.560555ms)
+✔ code fences, indented blocks, and unsupported languages preserve code text (10.517455ms)
+✔ unclosed display, invalid TeX and denied commands show source, not partial math (5.118121ms)
+✔ plain-text limits bound typesetting but keep the original available (9.46778ms)
+✔ link destinations and fence info never become arbitrary attributes (2.289043ms)
+✔ multiline Markdown code spans win over interior display delimiters (3.998496ms)
+✔ unfinished TeX escapes stay literal without consuming code or following emphasis (1.758515ms)
+✔ standalone display arithmetic wins over list markers; currency does not steal a math opener (1.732778ms)
+✔ repeated Markdown-code probes share one per-note budget, reset on the next render (28.36896ms)
+✔ per-render budget explanations distinguish eligible formulas, per-block highlighting, and whole-note fallback (2990.652916ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3374.308868
