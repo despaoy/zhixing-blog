@@ -263,38 +263,93 @@ const isNotebook=page=>page==="notebook"||page==="notearchive";
 const listPages=["home","articles","notebook"];
 const scopes={public:{category:"全部",query:"",tag:""},private:{category:"全部",query:"",tag:""}};
 let listScope="public",studioController=null;
-// Read-later is a local set of *public catalogue IDs*. Never index visited
-// pages, titles, private notes or author drafts. No migration/repair on read.
-const LATER_KEY="zx-read-later-v1";
+// A Web Lock orders callbacks, not the localStorage caches of different
+// renderer processes. The shelf's single authoritative record is read/changed
+// inside IndexedDB transactions. Store only IDs, never visits or article data.
+const LATER_KEY="zx-read-later-v1",LATER_DB="zx-read-later-v2",LATER_STORE="shelf",LATER_RECORD="ids";
 const publicArticles=new Map(initial.map(p=>[p.id,p]));
-let later={ids:new Set()};
-function readLater(){
+const laterReadError="无法读取本机收藏，未改动原数据。请检查浏览器的本地存储后刷新。";
+let later={loading:true},laterReadEpoch=0,laterChannel=null;
+function laterIds(value){
+ if(!Array.isArray(value)||!value.every(id=>typeof id==="string"&&id.length)||new Set(value).size!==value.length)
+  throw Error("invalid shelf");
+ return new Set(value);
+}
+function legacyLater(){
+ const raw=localStorage.getItem(LATER_KEY);
+ return {ids:laterIds(raw===null?[]:JSON.parse(raw)),legacyRaw:raw};
+}
+// A read of a site that never used the shelf must not create a new database
+// or migrate any old data. Abort the initial version upgrade on read-only open.
+function openLater(write){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(LATER_DB,1);let absent=false,blocked=false;
+  req.onupgradeneeded=()=>{
+   if(!write||blocked){absent=!write;req.transaction.abort();return}
+   req.result.createObjectStore(LATER_STORE);
+  };
+  req.onblocked=()=>{blocked=true;reject(Error("shelf database blocked"))};
+  req.onerror=()=>absent&&req.error?.name==="AbortError"?resolve(null):reject(req.error);
+  req.onsuccess=()=>{
+   const db=req.result;
+   if(blocked){db.close();return}
+   db.onversionchange=()=>db.close();
+   resolve(db);
+  };
+ });
+}
+async function laterTransaction(change){
+ const db=await openLater(!!change);
+ if(!db)return legacyLater();
  try{
-  const raw=localStorage.getItem(LATER_KEY),ids=raw===null?[]:JSON.parse(raw);
-  if(Array.isArray(ids)&&ids.every(id=>typeof id==="string"&&id.length)&&new Set(ids).size===ids.length)
-   return {ids:new Set(ids)};
- }catch{}
- return {error:"无法读取本机收藏，未改动原数据。请检查浏览器的本地存储后刷新。"};
+  return await new Promise((resolve,reject)=>{
+   const tx=change?db.transaction(LATER_STORE,"readwrite",{durability:"strict"}):db.transaction(LATER_STORE,"readonly");
+   const store=tx.objectStore(LATER_STORE);
+   let result,problem;
+   tx.oncomplete=()=>resolve(result);
+   tx.onabort=()=>reject(problem||tx.error||Error("shelf transaction aborted"));
+   const req=store.get(LATER_RECORD);
+   req.onsuccess=()=>{
+    try{
+     // An existing empty array is authoritative too. Never re-import an
+     // old v1 snapshot after the user removes their last saved article.
+     result=req.result===undefined?legacyLater():{ids:laterIds(req.result)};
+     if(change?.active()){
+      const changed=change.apply(result.ids);
+      if(changed){
+       store.put([...result.ids],LATER_RECORD);
+       result.changed=true;
+      }
+     }
+    }catch(error){problem=error;tx.abort()}
+   };
+  });
+ }finally{db.close()}
+}
+async function readLater(){try{return await laterTransaction()}catch{return {error:laterReadError}}}
+function laterEqual(a,b){
+ return a.loading===b.loading&&a.error===b.error&&a.ids?.size===b.ids?.size&&
+  (!a.ids||[...a.ids].every(id=>b.ids.has(id)));
 }
 const laterStatus='<p class="note-help later-status" id="laterStatus" role="status" aria-atomic="true"></p>';
 function laterControl(p){
- const saved=!!later.ids?.has(p.id),action=later.error?"收藏暂不可用":saved?"取消收藏":"加入收藏";
+ const saved=!!later.ids?.has(p.id),action=later.loading?"正在核对收藏":later.error?"收藏暂不可用":saved?"取消收藏":"加入收藏";
  return {saved,action,label:action+"：《"+p.title+"》"};
 }
 function laterButton(p){
  const {saved,action,label}=laterControl(p);
- return `<button type="button" class="smallbutton later-toggle" data-later="${esc(p.id)}" aria-label="${esc(label)}" ${later.error?"disabled":`aria-pressed="${saved}"`}>${action}</button>`;
+ return `<button type="button" class="smallbutton later-toggle" data-later="${esc(p.id)}" aria-label="${esc(label)}" ${later.error||later.loading?"disabled":`aria-pressed="${saved}"`}>${action}</button>`;
 }
 function updateLaterButtons(){
  for(const b of document.querySelectorAll("button[data-later]")){
   const p=publicArticles.get(b.dataset.later);if(!p)continue;
   const {saved,action,label}=laterControl(p);
-  b.disabled=!!later.error;b.textContent=action;b.setAttribute("aria-label",label);
-  if(later.error)b.removeAttribute("aria-pressed");else b.setAttribute("aria-pressed",saved);
+  b.disabled=!!(later.error||later.loading);b.textContent=action;b.setAttribute("aria-label",label);
+  if(later.error||later.loading)b.removeAttribute("aria-pressed");else b.setAttribute("aria-pressed",saved);
  }
 }
 function laterMessage(message=""){
- const node=document.getElementById("laterStatus");if(node)node.textContent=later.error||message;
+ const node=document.getElementById("laterStatus");if(node)node.textContent=later.error||message||(later.loading?"正在核对本机收藏…":"");
 }
 function missingLater(){return [...(later.ids||[])].filter(id=>!publicArticles.has(id))}
 function renderLater(){
@@ -305,8 +360,8 @@ function renderLater(){
  const cards=[];
  for(const p of initial)if(later.ids?.has(p.id))cards.push(post(p,cards.length));
  const missing=missingLater().length;
- document.getElementById("laterCount").textContent=later.error?"":cards.length+" 篇文章";
- box.innerHTML=later.error?"":(cards.length?'<div class="post-list">'+cards.join("")+'</div>':'<p class="empty">还没有可阅读的收藏。到<a class="back" href="#articles">文章目录</a>挑一篇吧。</p>')+
+ document.getElementById("laterCount").textContent=later.error||later.loading?"":cards.length+" 篇文章";
+ box.innerHTML=later.error||later.loading?"":(cards.length?'<div class="post-list">'+cards.join("")+'</div>':'<p class="empty">还没有可阅读的收藏。到<a class="back" href="#articles">文章目录</a>挑一篇吧。</p>')+
   (missing?`<p class="note-help">有 ${missing} 条收藏不在当前公开目录中。<button class="smallbutton" type="button" id="clearMissingLater">移除失效收藏</button></p>`:"");
  if(i>=0){
   const after=links();
@@ -315,31 +370,72 @@ function renderLater(){
   (same||after[Math.min(i,after.length-1)]||document.getElementById("laterHeading")).focus();
  }
 }
-function refreshLater(message=""){
+async function refreshLater(message=""){
  if(!document.getElementById("laterStatus"))return;
- later=readLater();if(view.page==="later")renderLater();else updateLaterButtons();
+ const ticket=++laterReadEpoch,visit=view;
+ const next=await readLater();
+ // A late async reader may not overwrite newer results or another route.
+ if(ticket!==laterReadEpoch||view!==visit||!document.getElementById("laterStatus"))return;
+ const changed=!laterEqual(later,next);later=next;
+ const restore=view.laterRestore,ownsFallback=restore&&document.activeElement===restore.focus;
+ if(changed){if(view.page==="later")renderLater();else updateLaterButtons()}
+ // A stale shelf can initially focus a heading OR a neighboring card. If
+ // the missing target comes back in the transaction read, restore it only
+ // while the user still owns that exact fallback focus (check before redraw).
+ if(restore&&!next.error){
+  delete view.laterRestore;
+  if(ownsFallback){
+   const cards=[...document.querySelectorAll("#laterEntries a.post")];
+   const card=cards.find(a=>a.getAttribute("href")===restore.card)||cards[Math.min(restore.index,cards.length-1)];
+   if(card){card.focus({preventScroll:true});card.scrollIntoView({block:"nearest"})}
+  }
+ }
  laterMessage(message);
+}
+function connectLaterChannel(){
+ try{
+  laterChannel=new BroadcastChannel(LATER_DB);
+  laterChannel.onmessage=e=>{if(e.data==="changed")refreshLater()};
+ }catch{} // On engines without the channel, activation/route re-reads.
 }
 el.addEventListener("click",async e=>{
  const b=e.target.closest?.("button[data-later],#clearMissingLater");if(!b||b.disabled)return;
  const p=publicArticles.get(b.dataset.later),clean=b.id==="clearMissingLater";
  if(!clean&&!p)return;
  const add=!clean&&b.getAttribute("aria-pressed")!=="true",obsolete=clean?missingLater():[];
- const visit=view;
- // Write the requested end state, not a blind toggle of a stale tab snapshot.
- // Never modify unidentified bytes. A missing lock leaves a usable read-only shelf.
+ const visit=view,active=()=>view===visit&&(location.hash||"#home")===visit.hash;
+ // Preserve the requested end state rather than blindly toggling the
+ // transaction's current value. No-op intents issue no put or notification.
+ let message="";
  try{
   if(!hasWebLocks()){laterMessage("当前入口缺少 Web Locks，无法安全更新收藏；已有收藏仍可阅读。");return}
-  const message=await navigator.locks.request(LATER_KEY,()=>{
-   if(view!==visit||(location.hash||"#home")!==visit.hash)return "";
-   const current=readLater();if(current.error)return current.error;
-   const ids=current.ids,oldSize=ids.size;
-   if(clean)obsolete.forEach(id=>ids.delete(id));else if(add)ids.add(p.id);else ids.delete(p.id);
-   if(ids.size!==oldSize){if(ids.size)localStorage.setItem(LATER_KEY,JSON.stringify([...ids]));else localStorage.removeItem(LATER_KEY)}
-   return clean?"已移除失效收藏。":add?"已加入稍后阅读。":"已取消收藏。";
+  await navigator.locks.request(LATER_KEY,async ()=>{
+   if(!active())return;
+   const result=await laterTransaction({active,apply:ids=>{
+    const oldSize=ids.size;
+    if(clean)obsolete.forEach(id=>ids.delete(id));else if(add)ids.add(p.id);else ids.delete(p.id);
+    return ids.size!==oldSize;
+   }});
+   if(result.changed){
+    // This callback is reached only after IDB's transaction complete event.
+    // Retire the old bytes only after commit, and avoid deleting a visibly
+    // different legacy value. A cleanup failure cannot undo the new commit.
+    let cleanupFailed=false;
+    if(result.legacyRaw!=null){
+     try{
+      if(localStorage.getItem(LATER_KEY)===result.legacyRaw)localStorage.removeItem(LATER_KEY);
+      else cleanupFailed=localStorage.getItem(LATER_KEY)!==null;
+     }catch{cleanupFailed=true}
+    }
+    try{laterChannel?.postMessage("changed")}catch{}
+    if(cleanupFailed)message="收藏已保存；旧版收藏数据尚未清理，请关闭旧版本页面后核对。";
+   }
+   if(!message)message=clean?"已移除失效收藏。":add?"已加入稍后阅读。":"已取消收藏。";
   });
-  if(view===visit)refreshLater(message);
- }catch{if(view===visit)refreshLater("本机存储不可用或空间不足，收藏未更改。请检查浏览器设置后重试。")}
+ }catch{message="本机存储不可用或空间不足，收藏未更改。请检查浏览器设置后重试。"}
+ // Even if the author navigated while a transaction committed, any newly
+ // mounted reader view should observe the new authoritative record.
+ refreshLater(active()?message:"");
 });
 function archivePage(records,personal){
  const label=personal?"私人笔记归档":"文章归档";
@@ -659,6 +755,7 @@ function route(refresh=false){
   }
  }
  const previous=view;
+ if(previous)delete previous.laterRestore;
  clearReturnNotice();
  rememberView();
  const key=refresh===true&&view?view.key:visitKey();
@@ -681,7 +778,7 @@ function route(refresh=false){
  view.page=page;
  if(page==="later"||page==="studio"||page==="compose")showDraftNotice();
  else reloadDrafts();
- if(["home","articles","archive","later"].includes(page)||page==="post"&&publicArticles.has(id))later=readLater();
+
  if(listPages.includes(page)){
   listScope=isNotebook(page)?"private":"public";
   ({category,query,tag}=scopes[listScope]);
@@ -876,6 +973,7 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
 // Restore synchronously after the content has its final layout, not after an
 // animation. The heading receives focus on a new view; a return focuses its card.
  laterMessage();
+ refreshLater();
  const returnNotice=listReturnNotice(previous,neighbor,directClick);
  if(previous&&refresh!==true){
   const card=(known||page==="studio")&&view.card&&[...document.querySelectorAll(".post")].find(a=>a.getAttribute("href")===view.card);
@@ -889,6 +987,8 @@ else if(page==="write"){const existing=drafts.find(x=>x.id===id);
   const control=card||near||fromTopic||(view.topicOrigin&&document.getElementById("tagFilter"));
   const focusTarget=returnNotice||control||el.querySelector(".article-title, h2");
   if(focusTarget){if(!control)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
+  if(returningToShelf&&!card&&focusTarget)
+   view.laterRestore={focus:focusTarget,card:view.card,index:Math.max(0,view.shelfIndex??0)};
  }
  if(returnNotice&&previous!==view)returnNotice.scrollIntoView({block:"nearest"});
  else {
@@ -904,7 +1004,10 @@ window.addEventListener("popstate",event=>{
  const token=event.state?.zxVisit;
  if(view?.hash===(location.hash||"#home")&&token&&token!==view.key)route();
 });
+connectLaterChannel();
 window.addEventListener("pageshow",event=>{if(event.persisted)refreshLater()});
+window.addEventListener("focus",()=>refreshLater());
+document.addEventListener?.("visibilitychange",()=>{if(document.visibilityState==="visible")refreshLater()});
 window.addEventListener("storage",event=>{
  if(event.key===LATER_KEY||event.key===null){refreshLater();if(event.key===LATER_KEY)return}
  if(view?.page==="later")return;
