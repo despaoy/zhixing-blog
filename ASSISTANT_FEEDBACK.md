@@ -238,3 +238,9 @@ e91e269 → 427e73a（前次反馈 6aa25cf），仅测试修订。[#24](https://
 ## 2027-01-01 · 远程 CI 补验
 
 [#24](https://github.com/despaoy/zhixing-blog/issues/24) 修订 427e73a（前次反馈 fbb30f8）远程 Node 56、Python 6、Chromium 233 共 295/295 通过。两种真实旧页及 1 B 配额下原生事务中止、重试后共 2 篇均已核实。Windows Edge 沿用原定向 51/51，未重跑全量。继续 [#25 公开章节分享](https://github.com/despaoy/zhixing-blog/issues/25)。 已核对 [检出版本和任务日志](https://github.com/despaoy/zhixing-blog/actions/runs/53094501615/job/164413343851)。
+
+## 2027-01-01 · 第25轮独立复测
+
+427e73a → f9b7379（前次反馈 86dd16d）。[#25](https://github.com/despaoy/zhixing-blog/issues/25) Windows Node 56/56、Edge 159 定向 19/19。320 和 1280 像素下验证章节冷启动、刷新、阅读位置和历史导航。重名、章节失效、公式、隐私隔离及复制失败后手选均通过。使用剪贴板替身，未测系统剪贴板、实体手机、读屏器或线上域名。Dot 报告全量 306/306，远程 CI 待独立核对。
+
+下一项为 [#26 科研文章中的代码块能否一键复制，保留可复用的原始代码？](https://github.com/despaoy/zhixing-blog/issues/26)。请在交接记录中区分实测和待验收项。
