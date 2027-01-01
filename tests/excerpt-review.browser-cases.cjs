@@ -6,6 +6,14 @@ module.exports=({test,assert,getBrowser,getOrigin,note,selectBackup})=>{
  const collection=[a,b].map((id,i)=>({...note(id,same),local:false,body:'## 观测\n\n'+(i?'乙':'甲')+'：第一条采样记录。\n\n第二条采样记录。'}));
  const n=(id,source,title,quote,thought='')=>({...note(id,'笔记 '+id),body:thought,excerpt:{v:1,articleId:source,title,text:quote}});
  const fixtures=[n('local-one',a,savedTitle,secret+'<img src=https://test.invalid/f>','**想法甲**'),note('local-ordinary',same),n('local-two',b,same,secret+'乙'),n('local-three',a,same,secret+'甲二','第二次想法'),n('local-lost','no-longer-here',same,secret+'已下架'),n('local-fake','https://test.invalid/no',same,secret+'伪链接'),n('local-missing1','',same,secret+'缺来源甲'),n('local-missing2','',same,secret+'缺来源乙'),{...n('local-next',a,same,secret+'未来版本'),excerpt:{v:2,articleId:a,title:same,text:secret+'未来版本'}}];
+ // A hashchange is dispatched asynchronously. Both lists have #search and
+ // #count, so neither URL alone nor a generic h2 proves the requested list
+ // owns the DOM yet. Wait for the destination's unique visible heading.
+ const headings={'#notebook':'我的私人笔记','#articles':'全部文章','#home':'最近文章','#archive':'文章归档','#later':'稍后阅读','#studio':'文章草稿箱','#write':'写一篇笔记'};
+ async function atPage(p,hash,heading=headings[hash]){
+  await p.waitForURL(url=>url.hash===hash);
+  await p.locator('#content').getByRole('heading',{name:heading,exact:true,level:2}).waitFor();
+ }
  async function session(t,width,rows=fixtures,first='#notebook'){
   const origin=getOrigin(),raw=JSON.stringify(rows),ctx=await getBrowser().newContext({viewport:{width,height:800},storageState:{cookies:[],origins:[{origin,localStorage:[{name:key,value:raw},{name:'zx-wall-state',value:JSON.stringify({id:'manga',auto:false})}]}]}});
   t.after(()=>ctx.close());
@@ -23,13 +31,14 @@ module.exports=({test,assert,getBrowser,getOrigin,note,selectBackup})=>{
    }
   });
   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(origin+'/'+first);await p.waitForFunction(()=>document.querySelector('#content h2')&&document.querySelector('#wallStatus')?.textContent==='当前壁纸：漫画手账');
+  await p.goto(origin+'/'+first);await atPage(p,first,first.startsWith('#post/')?same:headings[first]);
+  await p.waitForFunction(()=>document.querySelector('#wallStatus')?.textContent==='当前壁纸：漫画手账');
   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
   t.after(()=>assert.deepEqual(errors,[]));return {ctx,p,requests,raw};
  }
  const picker=p=>p.getByRole('combobox',{name:'来源文章',exact:true}),row=p=>p.locator('#excerptReviewRows .excerpt-review-row');
  async function open(p){
-  const summary=p.locator('#excerptReview summary');await summary.focus();await summary.press('Enter');
+  const summary=p.locator('#excerptReview summary');await summary.waitFor();await summary.focus();await summary.press('Enter');
   await picker(p).locator('option').first().waitFor({state:'attached'});await p.keyboard.press('Tab');assert.ok(await picker(p).evaluate(e=>e===document.activeElement));
  }
  async function choose(p,label){
@@ -58,10 +67,17 @@ module.exports=({test,assert,getBrowser,getOrigin,note,selectBackup})=>{
   await choose(p,b);assert.deepEqual(await row(p).locator('blockquote').allTextContents(),[fixtures[2].excerpt.text]);assert.equal(await row(p).locator('.excerpt-thought').innerText(),'尚未填写想法。');
   assert.equal(await p.locator('#excerptOriginal').getAttribute('href'),'#post/'+b);
   const changes=await snap(p);assert.equal(changes.w,old.w);assert.deepEqual(changes.l,old.l);assert.deepEqual(changes.s,old.s);
-  await p.locator('[data-nav="articles"]').click();await p.locator('#search').fill(secret);
+  await p.locator('[data-nav="articles"]').click();await atPage(p,'#articles');
+  const search=p.getByRole('searchbox',{name:'搜索文章',exact:true});
+  assert.equal(await search.inputValue(),'','private filter must not carry into public search');
+  assert.equal(await p.locator('#count').textContent(),(collection.length+6)+' 篇文章');
+  await search.fill(secret);assert.equal(await search.inputValue(),secret);
   assert.equal(await p.locator('#count').textContent(),'0 篇文章');
+  assert.equal(await p.locator('#posts a.post').count(),0);
+  assert.equal(await p.locator('#excerptReview,.excerpt-review-row').count(),0);
+  assert.doesNotMatch(await p.locator('#content').innerHTML(),/PRIVATE-R31|想法甲|local-one|共 2 条摘录/);
   for(const route of ['home','archive','later','studio']){
-   await p.locator('[data-nav='+route+']').click();await p.waitForFunction(()=>document.querySelector('#content h2'));
+   await p.locator('[data-nav='+route+']').click();await atPage(p,'#'+route);
    assert.equal(await p.locator('#excerptReview,.excerpt-review-row').count(),0);
    assert.doesNotMatch(await p.locator('#content').innerHTML(),/PRIVATE-R31|想法甲|local-one|共 2 条摘录/);
   }
@@ -96,9 +112,9 @@ module.exports=({test,assert,getBrowser,getOrigin,note,selectBackup})=>{
   assert.equal(original.filter(n=>n.excerpt?.articleId===a).length,2);
   const dest=await session(t,320,[],'#write'),q=dest.p;
   const prompt=await selectBackup(q,json,true);assert.match(prompt,/新增 3/);
-  await q.locator('[data-nav=notebook]').click();await open(q);await choose(q,a);
+  await q.locator('[data-nav=notebook]').click();await atPage(q,'#notebook');await open(q);await choose(q,a);
   assert.deepEqual(await row(q).locator('.excerpt-thought').allTextContents(),['重读的想法','初读的想法']);
-  await q.reload();await open(q);await choose(q,a);assert.equal(await row(q).count(),2);
+  await q.reload();await atPage(q,'#notebook');await open(q);await choose(q,a);assert.equal(await row(q).count(),2);
   assert.deepEqual(await row(q).locator('blockquote').allTextContents(),original.filter(r=>r.excerpt).map(r=>r.excerpt.text));
   assert.deepEqual(JSON.parse(await readRaw(q,key)),original);
  });
@@ -115,6 +131,8 @@ module.exports=({test,assert,getBrowser,getOrigin,note,selectBackup})=>{
   const other=await ctx.newPage();await other.goto(getOrigin()+'/#write');
   await other.locator('#title').fill('外页普通笔记');await other.locator('#body').fill('无关更新');
   await other.locator('#editor button[type=submit]').click();
+  await other.waitForURL(url=>url.hash.startsWith('#post/'));
+  await other.locator('.article-title').filter({hasText:'外页普通笔记'}).waitFor();
   await p.locator('#posts .post').filter({hasText:'外页普通笔记'}).waitFor();
   assert.ok(await toggle.evaluate(e=>e===document.activeElement&&e.parentElement.open));
   assert.equal(await row(p).last().locator('.excerpt-thought').textContent(),group[13].body);
