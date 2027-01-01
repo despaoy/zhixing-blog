@@ -117,7 +117,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    await p.evaluate(()=>new Promise(d=>requestAnimationFrame(()=>requestAnimationFrame(d))));
    const allow=new Map([[start,'document'],[wallURL,'image']]);
    for(const css of ['manga','note-render'])allow.set(new URL(css+'.css',start).href,'stylesheet');
-   for(const js of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters','draft-store','article-backup','article-markdown-import','article-studio','app','wall'])
+   for(const js of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters','draft-store','article-backup','article-markdown-import','article-reference-check','article-studio','app','wall'])
     allow.set(new URL(js+'.js',start).href,'script');
    const requests=journal.slice(from);
    for(const r of requests){

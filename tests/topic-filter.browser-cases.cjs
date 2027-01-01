@@ -73,7 +73,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    const assets=new Map([[start,'document'],[wallURL,'image']]);
    for(const name of ['manga.css','note-render.css'])assets.set(new URL(name,start).href,'stylesheet');
    for(const name of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters',
-    'draft-store','article-backup','article-markdown-import','article-studio','app','wall'])assets.set(new URL(name+'.js',start).href,'script');
+    'draft-store','article-backup','article-markdown-import','article-reference-check','article-studio','app','wall'])assets.set(new URL(name+'.js',start).href,'script');
    const boot=requests.slice(cut??0);
    for(const r of boot){
     assert.equal(r.method(),'GET');assert.equal(r.postData(),null);
