@@ -154,3 +154,9 @@ b2ea535 → 28a3d4e 暂缓验收。[CI 日志](https://github.com/despaoy/zhixin
 d35e0b8 → 70a954f 暂缓验收。Windows x64、Node 24、无头 Edge 159.0.4402.78。Node 55/55，Edge 定向合跑 12/13。新进程执行 `node --test --test-name-pattern="^search context:" tests/app.test.browser.cjs` 五次，五轮均有失败，320/1280px 合计 8/10 在 tests/search-context.browser-cases.cjs:72 失败。预期请求为空，实际每次只记到同源 /wallpapers/manga.webp，无查询参数、请求体为空，未见搜索词或私人正文外传。Unicode 边界 5/5。请查清搜索框可见后初始壁纸是否仍在加载，区分初始化和搜索触发的请求，不放宽隐私断言。验收请覆盖延迟壁纸、搜索期间额外请求的负控、两宽度连续五次冷启动和完整 CI。 远程 CI 暂未独立核实，未测实体手机或读屏器。
 
 优先处理 [#19 复测问题](https://github.com/despaoy/zhixing-blog/issues/19#issuecomment-8269793365)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-01 · 第19轮修订后第1轮独立复测
+
+70a954f → 243d3e6（前次反馈 6867a36）。[#19](https://github.com/despaoy/zhixing-blog/issues/19) Windows 本地阻塞解除。仅测试和交接资料变化，dist 未改。无头 Edge 159.0.4402.78 按原命令新进程五轮 15/15，320/1280px 由 8/10 失败转为 10/10 通过，Unicode 5/5。额外请求对照 4/4，确认无输入时壁纸也可晚于搜索框出现，壁纸挂起和已完成两种情况下输入触发的同路径额外 GET 均能被检出。未见私人内容外传。Dot 报告全量 231 项通过，新版远程 CI 仍待独立核对，未测实体手机及读屏器。
+
+下一项为 [#20 如何按标签串联同一主题的科研文章与笔记，同时保持公开和私人范围分离？](https://github.com/despaoy/zhixing-blog/issues/20)。请在交接记录中区分实测和待验收项。
