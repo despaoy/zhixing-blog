@@ -35,7 +35,7 @@
 node --test tests/*.test.cjs
 node --test --test-name-pattern="^bibliography:|^note links:|^note link traffic:|^reading appearance:|^reading appearance traffic:|^reading type:|^reading excerpt:|^search context:|^search traffic guard:" tests/app.test.browser.cjs
 $env:READING_TYPE_TRACE="1"
-1..3 | ForEach-Object { node --test --test-name-pattern="at 320 (dark|light)|decoded image|split 200 header|trace delayed sakura|same-path GET with restore (settled|pending)" tests/app.test.browser.cjs }
+1..3 | ForEach-Object { node --test --test-name-pattern="^reading appearance: same visible paragraph.*at 320 (dark|light)|^reading type: character.*at 320 (dark|light)|^reading appearance traffic:|^reading type: trace delayed sakura" tests/app.test.browser.cjs }
 $env:READING_WALL_LAYERS="1"
 node --test --test-name-pattern="painted but wrong|decoded image|split 200 header|trace delayed sakura" tests/app.test.browser.cjs
 ```
