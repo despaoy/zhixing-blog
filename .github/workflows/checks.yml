@@ -21,6 +21,7 @@ jobs:
           node --check dist/article-backup.js
           node --check dist/article-markdown-import.js
           node --check dist/reading-chapters.js
+          node --check dist/article-versions.js
           node --check dist/article-compare.js
           node --check dist/article-studio.js
           node --check dist/wall.js
