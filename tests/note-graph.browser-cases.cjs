@@ -38,6 +38,9 @@ module.exports=({test,assert,isolated,go,note,read,origin,title,seedRows,upload,
   await p.keyboard.press('Escape');await graph(p).waitFor({state:'hidden'});assert.equal(await focusId(p),'noteGraphLaunch');
   const returned=(await tpos(p)).y;assert.ok(Math.abs(returned-at.y)<=2);assert.equal(await read(p),raw);
   t.diagnostic('6 one-hop leaves (2 broken); 3 recenter operations, history entries added 0; scrollY '+at.y+' → '+returned);
+  await p.locator('#articleBody p').nth(35).evaluate(e=>e.scrollIntoView({block:'center'}));const mid=await tpos(p);
+  const bounds=await p.locator('#noteGraphTop').boundingBox();assert.ok(bounds.y>=0 && bounds.y+bounds.height<650,'launcher stays next to the reading position');
+  await open(p);await enter(p,jump(p,T));await p.keyboard.press('Escape');assert.equal(await focusId(p),'noteGraphTop');assert.ok(Math.abs((await tpos(p)).y-mid.y)<=2);
   assert.equal(await p.locator('[data-note-jump=out]').count(),2);assert.equal(await p.locator('[data-note-jump=in]').count(),3);
  });
  test('note neighborhood: high-degree is bounded and searchable; isolate and unsupported dialog retain text path',async t=>{

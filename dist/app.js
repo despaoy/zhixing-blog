@@ -1256,6 +1256,13 @@ else if(page==="post"){let p=(!linkRoute&&publicArticles.get(id))||privateNote;e
   if(publicArticles.get(id)===p)globalThis.ZXArticlePrint?.bind(el.querySelector("[data-article-print]"),()=>p);
   if(p.local){mountExcerpt(body,reviewExcerpt(p));mountPrivateLinks(p)}
   readerControls=globalThis.ZXChapters?.mountAppearance?.(body,publicArticles.get(id)===p?text=>startExcerpt(p,text):null);
+  // Keep the existing private graph trigger in reach while reading a long
+  // paragraph; if the optional sticky toolbar is unavailable it stays up top.
+  const graphLaunch=p.local&&document.getElementById("noteGraphTop"),typePanel=body.parentElement.querySelector("#readerTypePanel");
+  if(graphLaunch&&!graphLaunch.hidden&&typePanel){
+   graphLaunch.className="reader-type-toggle";graphLaunch.textContent="关系图";
+   graphLaunch.setAttribute("aria-label","查看局部关系图");typePanel.before(graphLaunch);
+  }
   if(originView&&historyAPI)document.querySelectorAll("[data-return]").forEach(a=>a.onclick=e=>{
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    e.preventDefault();historyAPI.back();
