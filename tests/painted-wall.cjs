@@ -59,10 +59,12 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
  const ctx=await browser.newContext({viewport,deviceScaleFactor,reducedMotion:motion,serviceWorkers:'block',storageState:{cookies:[],origins:[{origin,localStorage:[{name:'zx-theme',value:scheme},{name:'zx-article-drafts-v1',value:'[]'}]}]}});
  const gate=Promise.withResolvers(),cssSeen=Promise.withResolvers(),allowed=assets(wall),violations=[],consumers=[];
  const target='/wallpapers/'+wall+'.webp',wallURL=origin+target,records=new Map();
+ const defaultFinished=Promise.withResolvers();
  let ref,phase='navigation';
  const timings=()=>ref.evaluate(url=>performance.getEntriesByName(url,'resource').map(e=>({
   initiator:e.initiatorType,status:e.responseStatus,bytes:e.decodedBodySize,end:e.responseEnd>0})),wallURL);
  if(splitDecode){
+  ctx.on('requestfinished',r=>{if(r.url()===origin+'/wallpapers/manga.webp')defaultFinished.resolve(r)});
   ctx.on('request',r=>{if(r.url()===wallURL)records.set(r,{source:'unknown',status:null,end:null})});
   ctx.on('response',res=>{const q=records.get(res.request());if(q)q.status=res.status()});
   for(const event of ['requestfinished','requestfailed'])ctx.on(event,r=>{const q=records.get(r);if(q)q.end=event});
@@ -105,11 +107,11 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
    // while the unrelated CSS response is still held; RT is diagnostic only.
    await ref.waitForFunction(src=>document.documentElement.style.getPropertyValue('--wall')==='url("'+src+'")',target.slice(1));
    const shipped=await readFile(path.join(root,'wallpapers',bytes+'.webp'));
-   async function verifyResponse(r){
+   async function verifyResponse(r,known=shipped){
     const response=await r.response();
     assert.ok(response&&response.request()===r&&response.status()===200,'reference image must return its own 200');
     assert.equal(await response.finished(),null,'reference image response must finish');
-    assert.ok((await response.body()).equals(shipped),'reference response bytes differ from known wallpaper');
+    assert.ok((await response.body()).equals(known),'reference response bytes differ from known wallpaper');
    }
    const img=[...records.keys()][0];assert.equal(records.get(img)?.source,'document','expected independent detached image');
    await bounded(verifyResponse(img),30000,'independent detached response did not finish');
@@ -134,7 +136,8 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
    await ref.evaluate(()=>document.documentElement.style.setProperty('--wall','none'));
    const empty=await distinct(ref,[png],'removing the wallpaper must change the known image',visiblyDifferent);
    await ref.evaluate(()=>document.documentElement.style.removeProperty('--wall'));
-   await ref.waitForFunction(timing,origin+'/wallpapers/manga.webp');
+   const defaultRequest=await bounded(defaultFinished.promise,30000,'independent default wallpaper did not finish');
+   await verifyResponse(defaultRequest,await readFile(path.join(root,'wallpapers/manga.webp')));
    await distinct(ref,[empty,png],'default wallpaper must differ from both empty and saved frames',visiblyDifferent);
    assert.deepEqual(violations,[]);return {png,layout,viewport};
   }
