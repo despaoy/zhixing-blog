@@ -2,6 +2,8 @@
 // All notes and wallpaper choices are synthetic in a fresh profile. The shipped
 // router, renderer, shelf, wallpaper manager, fonts and assets are not mocked.
 const fs=require('node:fs/promises'),path=require('node:path');
+const {assets,staticGet,join,quiet:assertQuiet}=require('./static-traffic.cjs');
+const {paintedWall}=require('./painted-wall.cjs');
 const {readRaw}=require('./draft-idb-probe.cjs');
 module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  const id='paper-demo',title='采样笔记：用一段曲线核对读数',anchor='逐点比较前，先对齐采样时刻。观察同一条曲线，可以把采样误差和读数变化区分开来。';
@@ -10,17 +12,17 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  const make=(name,n)=>'## '+name+'\n\n'+Array.from({length:n},(_,i)=>'观察 '+(i+1)+'：'+prose).join('\n\n');
  const text=[make('记录与假设',10),make('先固定采样条件',10),'## 对照同一组读数\n\n'+anchor+'\n\n$$\n\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i\n$$\n\n~~~python\n'+code+'~~~\n\n核对均值后，再返回单个观测值，备注偏差从哪一次测量开始。',make('重复测量',10),make('复核记录',8)].join('\n\n');
  const paint=p=>p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
- async function session(t,width,dark=false,source=text){
+ async function session(t,width,dark=false,source=text,{beforeNavigation,deferReady=false}={}){
   const origin=getOrigin(),wall=dark?'night':'sakura',priv=JSON.stringify([note('not-public','合成的未公开样本')]);
   const ctx=await getBrowser().newContext({viewport:{width,height:760},reducedMotion:dark?'reduce':'no-preference',storageState:{cookies:[],origins:[{origin,localStorage:[
    {name:'zx-theme',value:dark?'dark':'light'},{name:'zx-wall-state',value:JSON.stringify({id:wall,auto:false,interval:10,excluded:['summer']})},{name:'zx-drafts',value:priv},
    {name:'zx-article-drafts-v1',value:'[]'}
   ]}]}});t.after(()=>ctx.close());
-  const journal=[],unexpected=[],errors=[],allowed=new Set(['/',...['manga','note-render','article-print'].map(f=>'/'+f+'.css'),...['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','article-bibliography','note-render','article-print','reading-chapters','draft-store','article-backup','article-markdown-import','article-reference-check','article-compare','article-versions','article-studio','excerpt-export','note-links','app','wall'].map(f=>'/'+f+'.js'),'/wallpapers/manga.webp','/wallpapers/'+wall+'.webp']);
+  const journal=[],unexpected=[],errors=[],allowed=assets(wall);
   ctx.on('request',r=>journal.push(r));
   await ctx.route('**/*',async r=>{
    const u=new URL(r.request().url());
-   if(u.origin!==origin||!allowed.has(u.pathname)||u.search||r.request().method()!=='GET'||r.request().postData()!==null){unexpected.push(r.request().method()+' '+u.pathname);return r.abort()}
+   if(!staticGet(r.request(),origin,allowed)){unexpected.push(r.request().method()+' '+u.pathname);return r.abort()}
    if(u.pathname!=='/app.js')return r.continue();
    const response=await r.fetch(),pub={...note(id,title),body:source};delete pub.local;
    await r.fulfill({response,body:(await response.text()).replace('const categories=',()=>'initial.unshift('+JSON.stringify(pub)+');\nconst categories=')});
@@ -33,22 +35,30 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    Object.defineProperty(navigator,'clipboard',{value:{writeText:s=>{clipWrites.push(s);return Promise.resolve()}}});
   });
   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(origin+'/#articles');await p.locator('#search').fill(title);await p.locator('#posts .post').click();await p.locator('.reader-toggle').waitFor();
-  const wallPath='/wallpapers/'+wall+'.webp';
-  await p.waitForFunction(({wallPath,origin})=>document.documentElement.style.getPropertyValue('--wall')==='url("'+wallPath.slice(1)+'")'&&
-   performance.getEntriesByName(origin+wallPath).some(e=>e.responseEnd>0&&e.decodedBodySize>0),{wallPath,origin});
-  await paint(p);
-  for(const r of journal.slice()){const response=await r.response();assert.ok(response?.ok());assert.equal(await response.finished(),null)}
+  await beforeNavigation?.(ctx,origin);
+  // The article is usable while wall.js or the actual restore is pending.
+  await p.goto(origin+'/#articles',{waitUntil:'commit'});await p.locator('#search').fill(title);await p.locator('#posts .post').click();await p.locator('.reader-toggle').waitFor();
+  const wallURL=origin+'/wallpapers/'+wall+'.webp';
+  const ready=async()=>{
+   await p.waitForLoadState('load');await paintedWall(p,getBrowser(),origin,wall);
+   await join(journal);
+   for(const r of journal){
+    assert.ok(staticGet(r,origin,allowed),'unexpected startup request: '+r.url());
+    assert.equal(r.resourceType(),allowed.get(new URL(r.url()).pathname),'unexpected startup request type');
+   }
+   return journal.length;
+  };
   t.after(()=>{assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[])});
-  return {p,ctx,origin,journal};
+  const start=deferReady?null:await ready();
+  return {p,ctx,origin,journal,wallURL,ready,start};
  }
  const state=p=>p.evaluate(()=>[location.href,history.length,history.state,JSON.stringify({...localStorage}),document.documentElement.style.getPropertyValue('--wall'),appearWrites.length]);
  async function stores(p){return Promise.all(['zx-drafts','zx-article-drafts-v1'].map(k=>readRaw(p,k)))}
  const screenshotDir=process.env.READING_APPEARANCE_SCREENSHOTS;
  async function shot(p,name){if(screenshotDir){await fs.mkdir(screenshotDir,{recursive:true});await p.screenshot({path:path.join(screenshotDir,name+'.png')})}}
  for(const width of [320,1280])for(const dark of [false,true])test('reading appearance: same visible paragraph, clipboard, keyboard and list at '+width+' '+(dark?'dark':'light'),async t=>{
-  const {p,origin,journal}=await session(t,width,dark),theme=dark?'dark':'light',bar=p.locator('.chapter-nav'),toggle=p.locator('.reader-toggle'),summary=bar.locator('summary'),para=p.getByText(anchor,{exact:true});
-  const records=await stores(p),snapshot=await state(p),n=journal.length;
+  const {p,origin,journal,start}=await session(t,width,dark),theme=dark?'dark':'light',bar=p.locator('.chapter-nav'),toggle=p.locator('.reader-toggle'),summary=bar.locator('summary'),para=p.getByText(anchor,{exact:true});
+  const records=await stores(p),snapshot=await state(p);
   await summary.focus();await p.keyboard.press('Tab');assert.equal(await toggle.evaluate(e=>e===document.activeElement),true);
   await summary.press('Enter');await bar.getByRole('button',{name:/^第 3 节/}).press('Enter');
   const xy=()=>para.evaluate(e=>{
@@ -58,14 +68,14 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   await toggle.focus();await paint(p);const before=await xy();assert.ok(before.present&&before.fits,JSON.stringify(before));
   const base=await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundImage);
   await shot(p,theme+'-'+width+'-standard');await p.keyboard.press('Enter');await paint(p);
-  assert.equal(await toggle.innerText(),'恢复外观');assert.ok(await toggle.evaluate(e=>e===document.activeElement));
+  assertQuiet(journal,start);assert.equal(await toggle.innerText(),'恢复外观');assert.ok(await toggle.evaluate(e=>e===document.activeElement));
   const quiet=await xy();assert.deepEqual(quiet,before);await shot(p,theme+'-'+width+'-quiet');
   const styles=await p.evaluate(()=>[getComputedStyle(document.body).backgroundImage,getComputedStyle(document.querySelector('.reading-head')).animationName,getComputedStyle(document.querySelector('.reading-sheet')).backgroundImage]);
   assert.notEqual(styles[0],base);assert.equal(styles[1],'none');assert.equal(styles[2],'none');
   await p.keyboard.press('Space');await paint(p);const restored=await xy();assert.deepEqual(restored,before);
   assert.equal(await toggle.innerText(),'专注阅读');assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundImage),base);
   if(dark)assert.equal(await p.locator('.reading-head').evaluate(e=>getComputedStyle(e).animationName),'none');
-  assert.deepEqual(await state(p),snapshot);assert.deepEqual(await stores(p),records);assert.equal(journal.length,n,'no new request starts across both transitions');
+  assert.deepEqual(await state(p),snapshot);assert.deepEqual(await stores(p),records);assertQuiet(journal,start);
   await p.keyboard.press('Enter');await p.locator('.code-copy').press('Space');await p.getByRole('status').filter({hasText:'已复制代码'}).waitFor();
   await summary.press('Enter');await bar.locator('.chapter-copy').nth(2).press('Enter');
   const url=await bar.locator('.chapter-share input').inputValue();assert.ok(url.startsWith(origin+'/#post/'+id+'/s1-'));
@@ -74,8 +84,75 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   assert.equal(await p.evaluate(()=>document.activeElement.textContent),'重复测量');
   await bar.locator('.chapter-back').press('Enter');assert.ok(await p.locator('html[data-quiet-reader]').count());
   await p.locator('.reading-end a.back').press('Enter');await p.locator('#search').waitFor();assert.equal(await p.locator('html[data-quiet-reader],.reader-toggle').count(),0);
-  assert.equal(await p.locator('#search').inputValue(),title);assert.deepEqual(await stores(p),records);
+  assert.equal(await p.locator('#search').inputValue(),title);assert.deepEqual(await stores(p),records);assertQuiet(journal,start);
   t.diagnostic(JSON.stringify({width,theme,before,quiet,restored,newRequests:0,storageWrites:0}));
+ });
+ // Hold the actual saved-wall restore until the user could already operate the
+ // reader. No control was activated when the real GET finally STARTS.
+ test('reading appearance traffic: late saved night restore starts after the visible reader, before either toggle',async t=>{
+  const gate=Promise.withResolvers();
+  try{
+   const {p,journal,ready,wallURL}=await session(t,320,true,text,{deferReady:true,beforeNavigation:(ctx,origin)=>
+    ctx.route(origin+'/wall.js',async route=>{await gate.promise;await route.fallback()})});
+   const n=journal.length;
+   assert.ok(!journal.some(r=>r.url()===wallURL));assert.equal(await p.locator('.reader-toggle').innerText(),'专注阅读');
+   const started=p.waitForRequest(wallURL);gate.resolve();const restore=await started;
+   assert.equal(restore.method(),'GET');assert.equal(restore.resourceType(),'image');assert.equal(restore.postDataBuffer(),null);
+   const stable=await ready();assert.ok(journal.slice(n,stable).includes(restore));
+   await p.locator('.reader-toggle').press('Enter');await paint(p);assertQuiet(journal,stable);
+   await p.keyboard.press('Space');await paint(p);assertQuiet(journal,stable);
+  }finally{gate.resolve()}
+ });
+ // This control deliberately makes the detached verifier use CORS, while
+ // leaving the body's real no-CORS CSS fetch and both original image bytes
+ // intact. Browsers may share one fetch in the normal configuration instead.
+ test('reading appearance traffic: decoded image is not a painted CSS background',async t=>{
+  const gate=Promise.withResolvers();let cssStarted;
+  try{
+   const {p,ready,journal,wallURL,origin}=await session(t,320,true,text,{deferReady:true,beforeNavigation:async(ctx,origin)=>{
+    await ctx.addInitScript(()=>{const NativeImage=Image;
+     window.Image=class extends NativeImage{constructor(...a){super(...a);this.crossOrigin='anonymous'}};
+    });
+    cssStarted=ctx.waitForEvent('request',{predicate:async r=>r.url()===origin+'/wallpapers/night.webp'&&await r.headerValue('referer')===origin+'/manga.css',timeout:10000});
+    await ctx.route(origin+'/wallpapers/night.webp',async route=>{
+     if(await route.request().headerValue('referer')===origin+'/manga.css')await gate.promise;
+     await route.fallback();
+    });
+   }});
+   await p.waitForFunction(url=>document.documentElement.style.getPropertyValue('--wall').includes('night.webp') &&
+    performance.getEntriesByName(url).some(e=>e.initiatorType==='img'&&e.decodedBodySize>0),wallURL);
+   const cssRequest=await cssStarted;
+   assert.equal(cssRequest.resourceType(),'image');assert.ok(journal.includes(cssRequest));
+   // The OLD positive conditions and a real paint both pass even with the CSS
+   // response intentionally withheld. The CSS consumer has no night pixels.
+   await paint(p);
+   const mismatch=Promise.withResolvers(),proof=paintedWall(p,getBrowser(),origin,'night',mismatch.resolve);
+   await Promise.race([mismatch.promise,proof.then(()=>{throw Error('reported saved night pixels before CSS response')})]);
+   gate.resolve();await proof;const from=await ready();
+   await p.locator('.reader-toggle').press('Enter');await paint(p);assertQuiet(journal,from);
+   await p.keyboard.press('Space');await paint(p);assertQuiet(journal,from);
+  }finally{gate.resolve()}
+ });
+ // Pending and settled: same path, same method and no payload. A new request
+ // caused by the real control must fail, even when an earlier restore matches.
+ for(const pending of [true,false])test('reading appearance traffic: reject toggle-triggered same-path GET with restore '+(pending?'pending':'settled'),async t=>{
+  const gate=Promise.withResolvers(),seen=Promise.withResolvers();let first;
+  try{
+   const {p,journal,wallURL,start}=await session(t,1280,true,text,{deferReady:pending,beforeNavigation:pending?(ctx,origin)=>
+    ctx.route(origin+'/wallpapers/night.webp',async route=>{
+     if(!first){first=route.request();seen.resolve();await gate.promise}await route.fallback();
+    }):undefined});
+   if(pending)await seen.promise;
+   const toggle=p.locator('.reader-toggle'),from=pending?journal.length:start;
+   if(!pending){await toggle.press('Enter');await paint(p)} // inject on RESTORE as well as on entry
+   assertQuiet(journal,from);
+   await toggle.evaluate((el,url)=>el.addEventListener('click',()=>void fetch(url,{cache:'no-store'}),{once:true}),wallURL);
+   const [extra]=await Promise.all([p.waitForRequest(r=>r.url()===wallURL&&r.resourceType()==='fetch'),toggle.press('Space')]);
+   assert.equal(extra.method(),'GET');assert.equal(extra.postDataBuffer(),null);
+   assert.throws(()=>assertQuiet(journal,from),e=>{assert.deepEqual(e.actual,[['GET','fetch',wallURL]]);return true});
+   if(pending){assert.notEqual(extra,first);assert.equal(await p.locator('#wallStatus').textContent(),'')}
+   const res=await extra.response();assert.ok(res.ok());assert.equal(await res.finished(),null);
+  }finally{gate.resolve()}
  });
  for(const [kind,source] of [['headingless','第一段\n\n第二段'],['source fallback','测'.repeat(131073)]])test('reading appearance: '+kind+' and route teardown',async t=>{
   const {p,origin}=await session(t,320,false,source);
