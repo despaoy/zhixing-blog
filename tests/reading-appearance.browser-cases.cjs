@@ -3,7 +3,8 @@
 // router, renderer, shelf, wallpaper manager, fonts and assets are not mocked.
 const fs=require('node:fs/promises'),path=require('node:path');
 const {assets,staticGet,join,quiet:assertQuiet}=require('./static-traffic.cjs');
-const {paintedWall}=require('./painted-wall.cjs');
+const {readerTrace}=require('./reader-request-trace.cjs');
+const {paintedWall,paintedBytes}=require('./painted-wall.cjs');
 const {readRaw}=require('./draft-idb-probe.cjs');
 module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  const id='paper-demo',title='采样笔记：用一段曲线核对读数',anchor='逐点比较前，先对齐采样时刻。观察同一条曲线，可以把采样误差和读数变化区分开来。';
@@ -12,7 +13,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  const make=(name,n)=>'## '+name+'\n\n'+Array.from({length:n},(_,i)=>'观察 '+(i+1)+'：'+prose).join('\n\n');
  const text=[make('记录与假设',10),make('先固定采样条件',10),'## 对照同一组读数\n\n'+anchor+'\n\n$$\n\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i\n$$\n\n~~~python\n'+code+'~~~\n\n核对均值后，再返回单个观测值，备注偏差从哪一次测量开始。',make('重复测量',10),make('复核记录',8)].join('\n\n');
  const paint=p=>p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
- async function session(t,width,dark=false,source=text,{beforeNavigation,deferReady=false}={}){
+ async function session(t,width,dark=false,source=text,{beforeNavigation,deferReady=false,traceRequests=false}={}){
   const origin=getOrigin(),wall=dark?'night':'sakura',priv=JSON.stringify([note('not-public','合成的未公开样本')]);
   const ctx=await getBrowser().newContext({viewport:{width,height:760},reducedMotion:dark?'reduce':'no-preference',storageState:{cookies:[],origins:[{origin,localStorage:[
    {name:'zx-theme',value:dark?'dark':'light'},{name:'zx-wall-state',value:JSON.stringify({id:wall,auto:false,interval:10,excluded:['summer']})},{name:'zx-drafts',value:priv},
@@ -35,6 +36,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    Object.defineProperty(navigator,'clipboard',{value:{writeText:s=>{clipWrites.push(s);return Promise.resolve()}}});
   });
   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));
+  const trace=traceRequests?await readerTrace(ctx,p,origin,allowed,journal):null;
   await beforeNavigation?.(ctx,origin);
   // The article is usable while wall.js or the actual restore is pending.
   await p.goto(origin+'/#articles',{waitUntil:'commit'});await p.locator('#search').fill(title);await p.locator('#posts .post').click();await p.locator('.reader-toggle').waitFor();
@@ -50,7 +52,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   };
   t.after(()=>{assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[])});
   const start=deferReady?null:await ready();
-  return {p,ctx,origin,journal,wallURL,ready,start};
+  return {p,ctx,origin,journal,wallURL,ready,start,trace};
  }
  const state=p=>p.evaluate(()=>[location.href,history.length,history.state,JSON.stringify({...localStorage}),document.documentElement.style.getPropertyValue('--wall'),appearWrites.length]);
  async function stores(p){return Promise.all(['zx-drafts','zx-article-drafts-v1'].map(k=>readRaw(p,k)))}
@@ -139,6 +141,8 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  test('reading appearance traffic: a painted but wrong shipped wallpaper cannot satisfy night',async t=>{
   const {p,origin}=await session(t,1280,true,text,{deferReady:true,beforeNavigation:(ctx,origin)=>
    ctx.route(origin+'/wallpapers/night.webp',route=>route.fulfill({path:path.join(__dirname,'../dist/wallpapers/sakura.webp'),contentType:'image/webp'}))});
+  await p.waitForFunction(()=>document.querySelector('#wallStatus')?.textContent==='当前壁纸：深夜小屋');
+  await paintedBytes(p,getBrowser(),origin+'/wallpapers/night.webp','sakura');
   const wrong=Error('observed nonmatching gutter');
   await assert.rejects(paintedWall(p,getBrowser(),origin,'night',sample=>{
    assert.equal(sample.ok,false);throw wrong;

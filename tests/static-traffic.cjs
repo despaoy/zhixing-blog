@@ -11,9 +11,9 @@ function staticGet(r,origin,files){
  const u=new URL(r.url());
  return r.url()===origin+u.pathname && files.has(u.pathname) && r.method()==='GET' && r.postDataBuffer()===null;
 }
-function quiet(journal,from){
+function quiet(journal,from,displayURL=url=>url){
  assert.ok(Number.isInteger(from)&&from>=0);
- assert.deepEqual(journal.slice(from).map(r=>[r.method(),r.resourceType(),r.url()]),[],'no new request starts');
+ assert.deepEqual(journal.slice(from).map(r=>[r.method(),r.resourceType(),displayURL(r.url())]),[],'no new request starts');
 }
 // No idle heuristic. Include starts delivered during a previous response join.
 async function join(journal){

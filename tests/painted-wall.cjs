@@ -16,6 +16,10 @@ async function paintedWall(page,browser,origin,wall,onMismatch){
   getComputedStyle(document.body).backgroundImage.includes('url("'+wallURL+'")') &&
   performance.getEntriesByName(wallURL,'resource').some(e=>e.responseEnd>0 && e.decodedBodySize>0),
   {wall,wallPath,wallURL});
+ return paintedBytes(page,browser,wallURL,wall,onMismatch);
+}
+async function paintedBytes(page,browser,wallURL,wall,onMismatch){
+ const wallPath='wallpapers/'+wall+'.webp';
  const css=await page.evaluate(()=>{const s=getComputedStyle(document.body);return Object.fromEntries(
   ['backgroundImage','backgroundSize','backgroundAttachment','backgroundPosition','backgroundRepeat','backgroundColor'].map(k=>[k,s[k]]))});
  // Non-overlay native scrollbars can change the CSS viewport width. Match
@@ -47,4 +51,4 @@ async function paintedWall(page,browser,origin,wall,onMismatch){
  }while(Date.now()<until);
  assert.fail('saved '+wall+' wallpaper was not painted in the empty reader gutter: '+JSON.stringify(sample));
 }
-module.exports={paintedWall};
+module.exports={paintedWall,paintedBytes};
