@@ -1,5 +1,6 @@
 // #39: only generated notes, isolated profiles and a loopback static server.
 'use strict';
+const {observe,kind,monitor}=require('./note-link-traffic.cjs');
 const fs=require('node:fs'),{writeRaw,waitQueue}=require('./draft-idb-probe.cjs');
 module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>{
  async function isolated(t){
@@ -96,8 +97,8 @@ module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>
   await establish(p,dst);const n=(await rows(p)).find(n=>n.id===bad.id);assert.deepEqual(n,bad);await origin(p,bad);await msg(p,'无法识别');
  });
  test('note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes',async t=>{
-  const {context,page:p}=await isolated(t);await seedRows(p,[srcM,dstM]);const requests=[];
-  context.on('request',r=>requests.push([r.method(),r.url(),r.postData()]));
+  const {context,page:p}=await isolated(t);const audit=await monitor(context,p);
+  await seedRows(p,[srcM,dstM]);
   await origin(p,src);await out(p).click();await title(p,dst.title);await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await p.emulateMedia({media:'print'});
   assert.equal(await p.locator('#content').isVisible(),false);assert.equal(await p.locator('#articlePrintSheet').count(),0);await p.emulateMedia({media:'screen'});
   await p.locator('[data-nav=articles]').click();await p.locator('#tagFilter').waitFor();assert.ok(!(await p.locator('#tagFilter').textContent()).includes(src.tags[0]));await p.locator('#search').fill(src.title);assert.equal(await p.locator('#posts .post').count(),0);
@@ -109,7 +110,30 @@ module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>
   assert.equal(await readFile(p,'#articleMarkdown'),'PUBLIC39正文');
   await p.locator('#articleSave').click();await p.waitForURL('**/#compose/pub-*');await go(p,'#studio');
   const file=await readFile(p,'#articleExport');assert.ok(!file.includes(src.id)&&!file.includes(src.title)&&!file.includes('noteLinks'));
-  assert.ok(requests.every(([method,url,body])=>method==='GET'&&new URL(url).hostname==='127.0.0.1'&&!new URL(url).search&&!body));
+  const {unexpected,browserUI}=await audit.check();
+  assert.deepEqual(unexpected,[],'unexpected traffic (redacted source and request shape)');
+  t.diagnostic('Attributed browser UI events (not site requests): '+JSON.stringify(browserUI));
+ });
+ // Real Request objects, including same-origin exfiltration by query or path.
+ // Fulfill locally before any of these synthetic probes can reach a server.
+ test('note link traffic: site page, child frame and separate page requests cannot escape the context guard',async t=>{
+  const {context,page:p}=await isolated(t),origin=new URL(p.url()).origin;
+  await context.route('**/*',r=>r.fulfill({status:200,contentType:'text/plain',body:'fixture'}));
+  const q=await context.newPage();await q.goto(origin+'/');
+  await p.evaluate(()=>{const f=document.createElement('iframe');f.id='traffic-child';document.body.append(f)});
+  const child=p.frames().find(f=>f.parentFrame()),foreign='http://127.0.0.1:'+(new URL(origin).port==='43111'?'43112':'43111');
+  for(const [from,url,options] of [[p,origin+'/app.js?synthetic',{}],[child,origin+'/invented-path',{}],
+    [q,foreign+'/app.js',{}],[p,origin+'/app.js',{method:'POST',body:'synthetic'}]]){
+   const request=context.waitForEvent('request',r=>r.url()===url);
+   await from.evaluate(([url,init])=>fetch(url,init).then(()=>{},()=>{}),[url,options]);
+   assert.equal(await kind(observe(await request,p),origin),'unexpected');
+  }
+ });
+ test('note link traffic: an attempted loopback WebSocket is caught even without an HTTP request event',async t=>{
+  const {context,page:p}=await isolated(t),audit=await monitor(context,p);
+  const url=p.url().replace(/^http/,'ws')+'synthetic-test';
+  await p.evaluate(url=>new Promise(done=>{const ws=new WebSocket(url);ws.onclose=done}),url);
+  assert.deepEqual((await audit.check()).unexpected,['unexpected WebSocket']);
  });
  test('note links: missing checker stops import without touching authority or exact export',async t=>{
   const {page:p}=await isolated(t);await seedRows(p,[srcM,dstM]);const raw=await read(p);

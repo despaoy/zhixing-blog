@@ -1,5 +1,6 @@
 // #19: only generated fixtures, loopback and a fresh browser profile. No public
 // catalogue fixture hook, renderer invocation or note indexing service is needed.
+const {assets:staticAssets,staticGet}=require('./static-traffic.cjs');
 module.exports=({test,assert,getBrowser,getOrigin,go,note,read})=>{
  const formula='\\sum_{k=0}^{2} a[k]', code='x[i++] !== "$&"', tag='<b data-fixture="星">字面示例</b>';
  const card=p=>p.locator('#posts .post'),snippet=p=>card(p).locator('p');
@@ -43,13 +44,10 @@ module.exports=({test,assert,getBrowser,getOrigin,go,note,read})=>{
    // Give the applied CSS a paint, then join the actual observed HTTP bodies
    // (including any separate CSS/background request), not an arbitrary delay.
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
-   const scripts=['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','article-bibliography','note-render','article-print','reading-chapters',
-    'draft-store','article-backup','article-markdown-import','article-reference-check','article-compare','article-versions','article-studio','excerpt-export','note-links','app','wall'];
-   const assets=new Map([['/','document'],['/manga.css','stylesheet'],['/note-render.css','stylesheet'],['/article-print.css','stylesheet'],
-    ...scripts.map(s=>['/'+s+'.js','script']),['/wallpapers/manga.webp','image'],[wallPath,'image']]);
+   const assets=staticAssets(wall);
    for(const r of journal){
     const u=new URL(r.url());
-    assert.equal(u.origin,origin);assert.equal(u.search,'');assert.equal(r.postData(),null);assert.equal(r.method(),'GET');
+    assert.ok(staticGet(r,origin,assets),'unexpected startup request: '+r.url());
     assert.equal(assets.get(u.pathname),r.resourceType(),'unexpected startup request: '+r.url());
     const res=await r.response();assert.ok(res?.ok(),'startup response: '+r.url());assert.equal(await res.finished(),null);
    }
