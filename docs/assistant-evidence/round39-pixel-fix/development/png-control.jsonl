@@ -1,0 +1,3 @@
+{"label":"re-encoded","bytesEqual":false,"pixels":{"ok":true,"changed":null}}
+{"label":"one red level","bytesEqual":false,"pixels":{"ok":true,"changed":{"x":3,"y":79,"channel":0,"expected":32,"actual":33}}}
+{"label":"two red levels","bytesEqual":false,"pixels":{"ok":false,"reason":"exceeded a single RGB level in the entire gutter","first":null,"at":{"x":3,"y":79,"channel":0,"expected":32,"actual":34}}}
