@@ -1,0 +1,2 @@
+# #41 根线程整合验证
+开发与独立验证冻结 #41 app.js SHA256 806429b5ca1edb7a190e325f5f9462062cb4930f9b3e9463896af96838efc0d9、note-links.js ae82f742313109d2ca2027e10f4d4c868a85ea0f385270044d9ff78ad7a66d43；整合顺接 #39 999b6bc 后保留其 note-render.css 86c9f1bb6b6b248a2afa8cd32455ea4cd1cf8a3624b96f4769f88d839f129b20。精确整合dist cd13b3d0cc9ebf98e7e294743f4d78bb1e112d67、tests 39a0f4cd8560a5035b9135503b84b75057fcefdd。JS语法通过，整合全Node87/87、真实Chromium注册专项6/6、Python浏览器冒烟6/6（全无失败；Node和专项零跳过）。开发和独立分别6/6和10/10（同 app/links，前一轮CSS不同），不要累加当作完整CI。完整远程CI待实际，Windows原生、实体手机/辅助技术、物理打印及线上未验。
