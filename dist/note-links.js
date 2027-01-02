@@ -335,7 +335,7 @@
   const body=node("div"),status=node("p"),listPane=node("div"),work=node("section");
   status.id="repairStatus";status.tabIndex=-1;status.setAttribute("role","status");
   body.append(status,listPane,work);box.append(body);
-  let items=[],opaque=0,job=null,busy=false,confirmed=false,buttons=new Map(),selection=null,when=null;
+  let items=[],opaque=0,job=null,busy=false,confirmed=false,buttons=new Map(),selection=null,when=null,startY=0;
   const size=8,keyOf=j=>JSON.stringify([j.source.id,meta(j.source).key,j.edge.id,j.edge.key]);
   const edgeLabel=j=>"原目标编号："+j.edge.id+" · 原身份："+j.edge.key;
   const message=s=>{status.textContent=s};
@@ -348,7 +348,7 @@
    const info=node("p",read().error?"暂时无法读取笔记，不能核对关联。":
     (items.length?"断链 "+items.length+" 条 · 第 "+(state.page+1)+" / "+pages+" 页":"没有发现失效的关联。")+
     (opaque?" 有 "+opaque+" 篇笔记的关联格式无法识别，未计入、未改动。":""));
-   listPane.append(info);if(!items.length)return;
+   listPane.append(info);if(!items.length){if(restore)scrollFocus(summary);return}
    const ul=node("ul");ul.id="repairRows";listPane.append(ul);
    for(const row of items.slice(size*state.page,size*(1+state.page))){
     const li=node("li"),k=keyOf(row),check=button("查看来源",()=>{
@@ -356,7 +356,10 @@
      state.anchor="open:"+k;open(row.source,state.anchor,message);
     }),fix=button("处理这条关联",()=>{if(live()&&!job)begin(row)});
     buttons.set("open:"+k,check);buttons.set("fix:"+k,fix);
-    li.append(node("strong",reasons[row.why]),node("p","来源："+label(row.source)),node("p",edgeLabel(row)),check," ",fix);ul.append(li);
+    const details=node("div");details.id="repair-row-"+ul.childElementCount;
+    details.append(node("strong",reasons[row.why]),node("p","来源："+label(row.source)),node("p",edgeLabel(row)));
+    for(const b of [check,fix])b.setAttribute("aria-describedby",details.id);
+    li.append(details,check," ",fix);ul.append(li);
    }
    if(pages>1){
     const turn=(step)=>{state.page+=step;draw();(buttons.get(step>0?"next":"prev")?.disabled?buttons.get(step>0?"prev":"next"):buttons.get(step>0?"next":"prev"))?.focus()};
@@ -368,30 +371,40 @@
   function finish(msg,back=true){
    const former=job;job=selection=null;confirmed=busy=false;when=null;work.replaceChildren();work.hidden=true;listPane.hidden=false;
    refresh();message(msg);
-   if(back)scrollFocus(buttons.get("fix:"+(former&&keyOf(former)))||status);
+   if(back){
+    const trigger=buttons.get("fix:"+(former&&keyOf(former)));
+    if(trigger){scrollFocus(trigger);window.scrollTo(0,startY)}else status.focus();
+   }
   }
   function stop(){
    if(busy&&!cancel())return;
    finish("已取消，未修改关联。");
   }
   function begin(row){
-   job=row;selection=null;confirmed=false;message("");listPane.hidden=true;work.hidden=false;work.replaceChildren();
+   startY=window.scrollY;job=row;selection=null;confirmed=false;message("");listPane.hidden=true;work.hidden=false;work.replaceChildren();
    const heading=node("h3","处理一条断链");heading.tabIndex=-1;
    work.append(heading,node("p","来源："+label(row.source)),node("p",edgeLabel(row)+" · "+reasons[row.why]));
    const ql=node("label","查找新目标（标题、分类或完整编号）"),q=node("input");q.id="repairQuery";q.type="search";ql.htmlFor=q.id;
    const pl=node("label","选择本机笔记（同名请核对编号）"),pick=node("select");pick.id="repairTarget";pl.htmlFor=pick.id;
    const info=node("p"),next=button("预览更换目标",()=>preview(selection)),drop=button("预览解除关联",()=>preview(null));
-   const back=button("取消",stop);let present=[];
+   const back=button("取消",stop);let present=[],page=0;
+   const turn=step=>{page+=step;choices();(step>0?(after.disabled?before:after):(before.disabled?after:before)).focus()};
+   const before=button("上一组目标",()=>turn(-1)),after=button("下一组目标",()=>turn(1)),pager=node("div");pager.append(before," ",after);
    function choices(){
     const needle=q.value.trim().toLowerCase(),matches=fields().filter(n=>n.id!==row.source.id&&meta(n)!==false&&
       (!needle||[n.id,n.title,n.category].some(s=>s.toLowerCase().includes(needle))));
-    present=matches.slice(0,40);selection=null;
+    // A substring may match more than one page. An exact ID is offered
+    // first, never selected; paging also reaches IDs with unusual whitespace.
+    const exact=matches.findIndex(n=>n.id===q.value);if(exact>0)matches.unshift(matches.splice(exact,1)[0]);
+    const pages=Math.max(1,Math.ceil(matches.length/40));page=Math.max(0,Math.min(pages-1,page));
+    present=matches.slice(40*page,40*(page+1));selection=null;
+    pager.hidden=pages===1;before.disabled=!page;after.disabled=page+1===pages;
     pick.replaceChildren(new Option("请选择，不会自动连接",""));
     for(const [i,n] of present.entries())pick.add(new Option(label(n),String(i)));
-    info.textContent=matches.length>40?"仅显示前 40 篇，请输入完整编号缩小范围。":matches.length+" 篇可选。";
+    info.textContent=matches.length+" 篇可选。"+(pages>1?" 第 "+(page+1)+" / "+pages+" 组，可翻页或输入完整编号查找。":"");
     next.disabled=true;
    }
-   q.oninput=choices;pick.onchange=()=>{
+   q.oninput=()=>{page=0;choices()};pick.onchange=()=>{
     selection=pick.value===""?null:present[Number(pick.value)];next.disabled=!selection;
    };
    // Keep an explicit choice only while its snapshot still exists unmodified.
@@ -400,7 +413,7 @@
     if(i>=0){pick.value=String(i);selection=old;next.disabled=false}
     else message("所选目标已变化或不在列表，请重新选择。");
    }};
-   work.append(ql,q,pl,pick,info,next," ",drop," ",back);choices();heading.focus();
+   work.append(ql,q,pl,pick,info,pager," ",next," ",drop," ",back);choices();heading.focus();
   }
   function preview(dst){
    if(!live()||!job||busy)return;
