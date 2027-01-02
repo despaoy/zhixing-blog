@@ -79,23 +79,23 @@
   const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
   const blank={title:"",category:"",summary:"",body:""};
   const endName={"\n":"LF","\r\n":"CRLF","\r":"CR","":"无换行"};
-    function side(label,x) {
-      const box=el("div","");
-      let detail=x.line ? "第 "+x.line+" 行 · "+endName[x.eol] : "";
-      if(x.value==="")detail+=(detail?" · ":"")+(x.line?"空行":"空值");
-      else if(/^\s+$/u.test(x.value))detail+=(detail?" · ":"")+"仅空白";
-      box.append(el("small",label+(detail?" · "+detail:"")),el("pre",x.value));
-      return box;
-    }
+  function side(label,x) {
+    const box=el("div","");
+    let detail=x.line ? "第 "+x.line+" 行 · "+endName[x.eol] : "";
+    if(x.value==="")detail+=(detail?" · ":"")+(x.line?"空行":"空值");
+    else if(/^\s+$/u.test(x.value))detail+=(detail?" · ":"")+"仅空白";
+    box.append(el("small",label+(detail?" · "+detail:"")),el("pre",x.value));
+    return box;
+  }
   function renderRows(rows,offset,before,after){
-      const frag=document.createDocumentFragment();
-      for(const r of rows.slice(offset,offset+PAGE)){
-        const li=el("li","");li.dataset.kind=r.kind;
-        li.append(el("strong",r.field+" · "+names[r.kind]));
-        if(r.before)li.append(side(before,r.before));
-        if(r.after)li.append(side(after,r.after));
-        frag.append(li);
-      }
+    const frag=document.createDocumentFragment();
+    for(const r of rows.slice(offset,offset+PAGE)){
+      const li=el("li","");li.dataset.kind=r.kind;
+      li.append(el("strong",r.field+" · "+names[r.kind]));
+      if(r.before)li.append(side(before,r.before));
+      if(r.after)li.append(side(after,r.after));
+      frag.append(li);
+    }
     return frag;
   }
   function bind({fields,base,candidate,verify,canOpen,same,saveCopy,withdraw,restored}) {

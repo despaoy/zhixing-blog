@@ -28,7 +28,7 @@
   const ledger=()=>store ||= globalThis.ZXDraftStore.create(KEY,{hasLegacy:false});
   const trigger='<button type="button" class="smallbutton" id="articleVersions">本机版本 · 保留与回看</button>';
   const btn=(id,title)=>'<button type="button" class="smallbutton" id="'+id+'">'+title+'</button>';
-  const markup=`<dialog class="studio-proof" id="versionDialog" aria-labelledby="versionHeading">
+  const markup=`<dialog class="studio-proof article-diff" id="versionDialog" aria-labelledby="versionHeading">
     <div class="proof-toolbar"><b id="versionHeading">本机文章版本</b>${btn("versionClose","返回，不再操作")}</div>
     <div class="diff-sheet version-sheet"><p>版本只存在当前浏览器资料和入口。每份都完整保留标题、分类、摘要、Markdown 正文，以及备注、时间、版本编号和所载入原稿的编号、修订号。不会自动保留、合并、发布或清理。</p>
     <p>版本不随文章草稿 JSON 导出；清除站点数据会丢失。要带走内容，请先恢复为独立新稿，再导出草稿 JSON（不含版本备注和时间）。每份按完整 JSON 的 UTF-8 字节计，整个版本库上限 32 MiB；实际磁盘用量和可用空间由浏览器决定。</p>
@@ -61,7 +61,7 @@
     const id=s=>document.getElementById(s),button=id("articleVersions"),dialog=id("versionDialog"),pick=id("versionPick"),scope=id("versionScope"),query=id("versionQuery"),
       review=id("versionReview"),status=id("versionStatus"),receipt=id("versionNew"),keep=id("versionCapture"),inspect=id("versionInspect"),copy=id("versionRestore"),note=id("versionNote");
     const compare=globalThis.ZXArticleCompare;
-    let rows=[],chosen=null,current=null,result=null,ready=false,offset=0,group=0,chunk=0,attempt=null,ticket=0,unsub,pos,composing=false,done=false,editorId=null;
+    let rows=[],chosen=null,current=null,result=null,ready=false,offset=0,group=0,chunk=0,attempt=null,ticket=0,unsub,lifetime,pos,composing=false,done=false,editorId=null;
     const here=()=>dialog.open&&dialog.isConnected&&live();
     const announce=s=>status.textContent=s;
     const draft=()=>editor?.();
@@ -171,7 +171,7 @@
       if(!dialog.open)return;
       if(focus && attempt?.writing){announce("正在提交，待本机存储确认后显示结果。");return;}
       attempt?.controller.abort();attempt=null;++ticket;unsub?.();unsub=null;
-      window.removeEventListener("pagehide",dispose);window.removeEventListener("beforeunload",withdraw);
+      lifetime?.abort();lifetime=null;
       dialog.close();document.dispatchEvent(new Event("zx-article-review"));clearReview();rows=[];ready=false;pick.replaceChildren();query.value=note.value="";
       if(focus&&live()){if(pos&&refocus)refocus(pos);else button.focus({preventScroll:true});}pos=null;
     }
@@ -183,7 +183,19 @@
       scope.value=source?"this":"all";id("versionMake").hidden=!editor;id("versionScopeBox").hidden=!source;
       ready=false;offset=0;clearReview();announce("");controls(false);id("versionSpace").textContent="正在读取本机版本…";
       dialog.showModal();dialog.scrollTop=0;document.dispatchEvent(new Event("zx-article-review"));
-      window.addEventListener("pagehide",dispose,{once:true});window.addEventListener("beforeunload",withdraw);
+      // Invalidate on the first SPA departure, not only when the router finally
+      // replaces this DOM. A rapid Back can otherwise revive a queued write.
+      lifetime=new AbortController();const opts={signal:lifetime.signal};
+      const left=e=>{
+        if(e.type==="navigate"){
+          if(e.downloadRequest!=null)return;
+          if(!e.destination.sameDocument||e.navigationType==="reload"){withdraw();return;}
+        }
+        if(e.type==="hashchange"&&e.newURL===location.href&&here())return;
+        dispose();
+      };
+      window.navigation?.addEventListener("navigate",left,opts);window.addEventListener("hashchange",left,opts);
+      window.addEventListener("pagehide",dispose,opts);window.addEventListener("beforeunload",withdraw,opts);
       unsub=ledger().subscribe(()=>{if(here())void refresh();});void refresh();
     };
     query.oninput=scope.onchange=()=>{if(!attempt){clearReview();offset=0;render("");announce("");}};
