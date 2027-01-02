@@ -1,0 +1,10 @@
+{"type":"environment","version":"151.0.7922.34","node":"v24.24.0","playwright":"1.62.1","mode":"baseline"}
+{"name":"deferred-native-toggle separates permanent paragraph from populated report","pass":true,"held":{"open":true,"rows":0,"oldReady":true,"status":true,"work":false},"ready":{"open":true,"rows":4,"oldReady":true,"status":true,"work":false},"real":{"trusted":true,"type":"toggle"},"missingOneDetectedWithFirstRowStillPresent":true}
+{"name":"native summary open and departure in one task; real Back preserves what user chose","pass":true,"changed":{"before":false,"after":true,"sameTaskToggleEvents":0},"back":{"open":false,"rows":0,"oldReady":true,"status":true,"work":false},"parkedInputExact":true,"privateBytesExact":true}
+{"name":"native summary close and departure in one task; real Back preserves what user chose","pass":true,"changed":{"before":true,"after":false,"sameTaskToggleEvents":0},"back":{"open":true,"rows":4,"oldReady":true,"status":true,"work":false},"parkedInputExact":true,"privateBytesExact":true}
+{"name":"two actual public and private search inputs share an ID, results must follow mounted public scope","pass":true,"during":{"hash":"#articles","scope":"搜索私人笔记","oldNegative":true,"rows":1,"hasPrivate":true},"mountedPublicSearchHits":0,"checked":["#home","#archive","#about","#post/point-dg"],"syntheticPanelDetected":true}
+{"name":"empty list is not loader, permanent status, or unreadable storage","pass":true,"loading":{"text":"正在打开…","rows":0,"boxes":0},"explicitEmpty":true,"explicitReadError":true}
+{"name":"real pending article editor transaction: outgoing private text and stale confirm gone before destination is ready","pass":true,"readerIssuedBeforeRelease":true,"readerSettledBeforeRelease":false,"privateControlsPending":0,"staleClickUnchanged":true,"actualEditorMounted":true}
+{"name":"stale detached confirm cannot act after same visit is remounted","pass":true,"staleUnchanged":true,"explicitFreshRemovedExactlyOne":true}
+{"name":"real queued write cancelled on public departure, no resurrected confirm","pass":true,"pendingBefore":1,"pendingAfter":0,"privateBytesExact":true}
+{"pass":8,"fail":0}

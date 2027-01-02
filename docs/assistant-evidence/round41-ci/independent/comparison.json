@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "probesObserved": 8,
+    "disclosure": [
+      {
+        "userSelectedOpen": true,
+        "restoredOpen": false,
+        "rows": 0,
+        "pass": false
+      },
+      {
+        "userSelectedOpen": false,
+        "restoredOpen": true,
+        "rows": 4,
+        "pass": false
+      }
+    ],
+    "correctRestorations": 0,
+    "total": 2
+  },
+  "candidate": {
+    "probesObserved": 8,
+    "disclosure": [
+      {
+        "userSelectedOpen": true,
+        "restoredOpen": true,
+        "rows": 4,
+        "pass": true
+      },
+      {
+        "userSelectedOpen": false,
+        "restoredOpen": false,
+        "rows": 0,
+        "pass": true
+      }
+    ],
+    "correctRestorations": 2,
+    "total": 2
+  }
+}
