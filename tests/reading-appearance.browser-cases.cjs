@@ -144,8 +144,11 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
     }):undefined});
    if(pending)await seen.promise;
    const toggle=p.locator('.reader-toggle'),from=pending?journal.length:start;
-   if(!pending){await toggle.press('Enter');await paint(p)} // inject on RESTORE as well as on entry
-   assertQuiet(journal,from);
+   // First operate the unmodified button. Never reset this cursor: all these
+   // authentic actions were quiet even when the native decode remained held.
+   await toggle.press('Enter');await paint(p);assertQuiet(journal,from);
+   if(pending){await toggle.press('Space');await paint(p);assertQuiet(journal,from)}
+   // Inject on entry while pending and on restore when settled.
    await toggle.evaluate((el,url)=>el.addEventListener('click',()=>void fetch(url,{cache:'no-store'}),{once:true}),wallURL);
    const [extra]=await Promise.all([p.waitForRequest(r=>r.url()===wallURL&&r.resourceType()==='fetch'),toggle.press('Space')]);
    assert.equal(extra.method(),'GET');assert.equal(extra.postDataBuffer(),null);

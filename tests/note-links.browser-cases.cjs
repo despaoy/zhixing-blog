@@ -97,7 +97,12 @@ module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>
   await establish(p,dst);const n=(await rows(p)).find(n=>n.id===bad.id);assert.deepEqual(n,bad);await origin(p,bad);await msg(p,'无法识别');
  });
  test('note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes',async t=>{
-  const {context,page:p}=await isolated(t);const audit=await monitor(context,p);
+  const {context,page:p}=await isolated(t);
+  // This is a download/surface-scope test, not the separate carousel timer
+  // test. Slow native runs must not mix an unrelated automatic wallpaper swap
+  // into the bounded static inventory.
+  await p.evaluate(()=>localStorage.setItem('zx-wall-state',JSON.stringify({id:'manga',auto:false})));
+  await p.reload();const audit=await monitor(context,p);
   await seedRows(p,[srcM,dstM]);
   await origin(p,src);await out(p).click();await title(p,dst.title);await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await p.emulateMedia({media:'print'});
   assert.equal(await p.locator('#content').isVisible(),false);assert.equal(await p.locator('#articlePrintSheet').count(),0);await p.emulateMedia({media:'screen'});
