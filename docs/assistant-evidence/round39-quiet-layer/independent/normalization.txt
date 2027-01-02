@@ -1,0 +1,1 @@
+Trimmed trailing horizontal whitespace in a reproduction comment only; runtime behavior and evidence outcomes unchanged. Original manifest retained.
