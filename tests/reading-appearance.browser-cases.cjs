@@ -3,6 +3,7 @@
 // router, renderer, shelf, wallpaper manager, fonts and assets are not mocked.
 const fs=require('node:fs/promises'),path=require('node:path');
 const {createHash}=require('node:crypto');
+const {PNG}=require('playwright-core/lib/utilsBundle');
 const {assets,staticGet,join,fixturePath,quiet:assertQuiet}=require('./static-traffic.cjs');
 const {readerTrace}=require('./reader-request-trace.cjs');
 const {makeReference,paintedWall,paintedBytes}=require('./painted-wall.cjs');
@@ -105,9 +106,23 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   assertQuiet(journal,start);assert.equal(await toggle.innerText(),'恢复外观');assert.ok(await toggle.evaluate(e=>e===document.activeElement));
   const quiet=await xy();assert.deepEqual(quiet,before);await shot(p,theme+'-'+width+'-quiet');
   const styles=await p.evaluate(()=>[getComputedStyle(document.body).backgroundImage,getComputedStyle(document.querySelector('.reading-head')).animationName,getComputedStyle(document.querySelector('.reading-sheet')).backgroundImage]);
-  assert.notEqual(styles[0],base);assert.equal(styles[1],'none');assert.equal(styles[2],'none');
+  assert.equal(styles[0],base,'quiet mode must not replace the wallpaper image');assert.equal(styles[1],'none');assert.equal(styles[2],'none');
+  // At the actual scrolled chapter, verify the opaque desk at all four
+  // viewport corners, not just a computed pseudo-element color. Stay inside
+  // clientWidth in case a system scrollbar reserves space on the right.
+  const cw=await p.evaluate(()=>document.documentElement.clientWidth),desk=dark?[25,27,30,255]:[233,231,225,255];
+  const deskPixels=async()=>{
+   const png=PNG.sync.read(await p.screenshot({scale:'css'}));let matches=0,total=0;
+   for(const x0 of [1,cw-5])for(const y0 of [8,png.height-136]){
+    for(let y=y0;y<y0+128;y++)for(let x=x0;x<x0+4;x++){
+     const at=(y*png.width+x)*4;++total;if(desk.every((v,i)=>png.data[at+i]===v))matches++;
+    }
+   }return {matches,total};
+  };
+  assert.deepEqual(await deskPixels(),{matches:2048,total:2048});
   await p.keyboard.press('Space');await paint(p);const restored=await xy();assert.deepEqual(restored,before);
   assert.equal(await toggle.innerText(),'专注阅读');assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundImage),base);
+  assert.ok((await deskPixels()).matches<2048,'restoring appearance must uncover the wallpaper again');
   if(dark)assert.equal(await p.locator('.reading-head').evaluate(e=>getComputedStyle(e).animationName),'none');
   assert.deepEqual(await state(p),snapshot);assert.deepEqual(await stores(p),records);assertQuiet(journal,start);
   await p.keyboard.press('Enter');await p.locator('.code-copy').press('Space');await p.getByRole('status').filter({hasText:'已复制代码'}).waitFor();

@@ -99,7 +99,13 @@
 .reader-toggle:hover { border-color:var(--ink) }
 [data-quiet-reader] { --quiet-desk:#e9e7e1;--quiet-page:#fffefa;--quiet-ink:#272b31;--quiet-line:#d1cfc8 }
 [data-quiet-reader][data-theme=dark] { --quiet-desk:#191b1e;--quiet-page:#23262b;--quiet-ink:#e9e9e6;--quiet-line:#515459 }
-[data-quiet-reader] body { background-image:linear-gradient(var(--quiet-desk),var(--quiet-desk)),var(--wall) }
+/* The canvas keeps manga.css's original wallpaper layer, even while a
+   restore is pending. Paint only a solid screen underneath the document:
+   redeclaring the image here made Edge request the same URL from this sheet. */
+@media screen {
+  [data-quiet-reader] body::before { content:"";position:fixed;inset:0;z-index:-1;
+    pointer-events:none;background-color:var(--quiet-desk) }
+}
 [data-quiet-reader] .reading-sheet { --paper:var(--quiet-page);--ink:var(--quiet-ink);--rule:var(--quiet-line);
   background:var(--paper);border-color:var(--rule);box-shadow:none }
 [data-quiet-reader] .reading-head { animation:none }
