@@ -23,3 +23,11 @@ test('wall gutter: both delayed-sakura Windows deviations together still fail',(
  assert.deepEqual(wallPixels(ref,actual),{ok:false,reason:'exceeded a single RGB level in the entire gutter',
   first:{x:0,y:0,channel:1,expected:185,actual:184},at:{x:1,y:0,channel:0,expected:202,actual:203}});
 });
+
+test('wall gutter: both decoded-night Windows green deviations together still fail',()=>{
+ const ref=sample(),g1=(1*width+0)*4+1,g2=(2*width+0)*4+1;
+ ref.data[g1]=42;ref.data[g2]=41;
+ const actual={...ref,data:Buffer.from(ref.data)};actual.data[g1]=41;actual.data[g2]=40;
+ assert.deepEqual(wallPixels(ref,actual),{ok:false,reason:'exceeded a single RGB level in the entire gutter',
+  first:{x:0,y:1,channel:1,expected:42,actual:41},at:{x:0,y:2,channel:1,expected:41,actual:40}});
+});
