@@ -105,7 +105,7 @@ test at tests/article-bibliography.browser-cases.cjs:165:3
   locator.textContent: Timeout 7000ms exceeded.
   Call log:
     - waiting for locator('#articlePrintSheet header')
-  
+
       at TestContext.<anonymous> (<checkout>/tests/article-bibliography.browser-cases.cjs:176:65) {
     name: 'TimeoutError',
     log: [ "  - waiting for locator('#articlePrintSheet header')" ]
