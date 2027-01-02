@@ -1,0 +1,172 @@
+[
+  {
+    "label": "internal document",
+    "want": "browser-ui",
+    "actual": "browser-ui"
+  },
+  {
+    "label": "internal CSS/JS",
+    "want": "browser-ui",
+    "actual": "browser-ui"
+  },
+  {
+    "label": "internal icon nested in hub",
+    "want": "browser-ui",
+    "actual": "browser-ui"
+  },
+  {
+    "label": "site known CSS",
+    "want": "site-static",
+    "actual": "site-static"
+  },
+  {
+    "label": "site known script",
+    "want": "site-static",
+    "actual": "site-static"
+  },
+  {
+    "label": "site same edge icon",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "site known edge js",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "unknown no frame edge resource",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "site ancestor edge",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "site-opened popup",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "known internal document but redirected",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "worker edge",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "edge internal POST",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "edge internal body (empty buffer)",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "unrelated internal host",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "chrome is not edge",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "lookalike edge host",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "edge internal credentials",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "edge port",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "same origin unexpected path",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "another origin port",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "loopback different hostname",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "site query",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "bare query marker",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "url userinfo",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "unknown scheme",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "site POST static path",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "site GET with record",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "request type mismatch",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "external GET",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "original site frame masquerading as hub",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "formerly site-owned page with closed opener",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "site-frame snapshot remains site after navigation",
+    "want": "unexpected",
+    "actual": "unexpected"
+  },
+  {
+    "label": "later-resolved previously site-owned page",
+    "want": "unexpected",
+    "actual": "unexpected"
+  }
+]

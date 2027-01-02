@@ -1,0 +1,75 @@
+{
+  "version": "151.0.7922.34",
+  "results": [
+    {
+      "key": "reading:same-image",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "no new request starts across both transitions\n\n25 !== 24\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/reading-appearance.browser-cases.cjs:68:94)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 3214,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              689.4,
+              914.7
+            ],
+            [
+              "night.webp",
+              "img",
+              1809.8,
+              1861.1
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 3548,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              689.4,
+              914.7
+            ],
+            [
+              "night.webp",
+              "img",
+              1809.8,
+              1861.1
+            ]
+          ]
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

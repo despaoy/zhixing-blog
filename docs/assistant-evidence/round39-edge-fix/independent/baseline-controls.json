@@ -1,0 +1,320 @@
+{
+  "version": "151.0.7922.34",
+  "results": [
+    {
+      "key": "reading:samepath",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "no new request starts across both transitions\n\n25 !== 24\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/reading-appearance.browser-cases.cjs:68:94)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 1211,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              139.5,
+              367.9
+            ],
+            [
+              "night.webp",
+              "img",
+              550.6,
+              571.6
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 1307,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              139.5,
+              367.9
+            ],
+            [
+              "night.webp",
+              "img",
+              550.6,
+              571.6
+            ],
+            [
+              "night.webp",
+              "fetch",
+              1214.3,
+              1229.9
+            ]
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "reading:restore",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "no new request starts across both transitions\n\n25 !== 24\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/reading-appearance.browser-cases.cjs:68:94)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 1177,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              170.8,
+              319.9
+            ],
+            [
+              "night.webp",
+              "img",
+              626.6,
+              655
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 1261,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              170.8,
+              319.9
+            ],
+            [
+              "night.webp",
+              "img",
+              626.6,
+              655
+            ]
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "reading:chapter",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "no new request starts across both transitions\n\n25 !== 24\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/reading-appearance.browser-cases.cjs:68:94)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 1071,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              100.4,
+              260.2
+            ],
+            [
+              "night.webp",
+              "img",
+              363.9,
+              379.9
+            ],
+            [
+              "night.webp",
+              "fetch",
+              930.2,
+              949.4
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 1140,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              100.4,
+              260.2
+            ],
+            [
+              "night.webp",
+              "img",
+              363.9,
+              379.9
+            ],
+            [
+              "night.webp",
+              "fetch",
+              930.2,
+              949.4
+            ]
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "note:external",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "The expression evaluated to a falsy value:\n\n  assert.ok(requests.every(([method,url,body])=>method==='GET'&&new URL(url).hostname==='127.0.0.1'&&!new URL(url).search&&!body))\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:112:10)"
+      },
+      "events": [
+        [
+          "GET",
+          "https://review.invalid/fault-marker",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": []
+    },
+    {
+      "key": "note:local-query",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "The expression evaluated to a falsy value:\n\n  assert.ok(requests.every(([method,url,body])=>method==='GET'&&new URL(url).hostname==='127.0.0.1'&&!new URL(url).search&&!body))\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:112:10)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp?review-marker",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": []
+    },
+    {
+      "key": "note:post",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "The expression evaluated to a falsy value:\n\n  assert.ok(requests.every(([method,url,body])=>method==='GET'&&new URL(url).hostname==='127.0.0.1'&&!new URL(url).search&&!body))\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:112:10)"
+      },
+      "events": [
+        [
+          "POST",
+          "$SITE/wallpapers/night.webp",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": []
+    },
+    {
+      "key": "note:other-port",
+      "passed": true,
+      "err": null,
+      "events": [
+        [
+          "GET",
+          "http://127.0.0.1:54321/fault-marker",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": []
+    },
+    {
+      "key": "note:other-sitepath",
+      "passed": true,
+      "err": null,
+      "events": [
+        [
+          "GET",
+          "$SITE/review-marker",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "browser": "151.0.7922.34",
+  "pageFetch": {
+    "edge://resources/test": "TypeError",
+    "chrome://resources/test": "TypeError",
+    "/local-marker": "resolved",
+    "https://synthetic.invalid/blocked-fixture": "TypeError"
+  },
+  "observed": [
+    [
+      "GET",
+      "$SITE/local-marker",
+      "fetch",
+      "$SITE/"
+    ],
+    [
+      "GET",
+      "https://synthetic.invalid/blocked-fixture",
+      "fetch",
+      "$SITE/"
+    ],
+    [
+      "GET",
+      "chrome://resources/test",
+      "image",
+      "$SITE/"
+    ],
+    [
+      "GET",
+      "edge://downloads-hub/test",
+      "image",
+      "$SITE/"
+    ],
+    [
+      "GET",
+      "edge://resources/test",
+      "image",
+      "$SITE/"
+    ],
+    [
+      "GET",
+      "edge://fileicon/test",
+      "image",
+      "$SITE/"
+    ],
+    [
+      "GET",
+      "review-probe://unknown/test",
+      "image",
+      "$SITE/"
+    ]
+  ]
+}

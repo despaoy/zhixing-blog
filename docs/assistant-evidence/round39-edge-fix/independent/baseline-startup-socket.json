@@ -1,0 +1,186 @@
+{
+  "version": "151.0.7922.34",
+  "results": [
+    {
+      "key": "note:socket",
+      "passed": true,
+      "err": null,
+      "events": [],
+      "signals": [
+        {
+          "kind": "websocket",
+          "url": "$WS_SITE/review-marker"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "reading:startup-pending",
+      "passed": true,
+      "err": null,
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "auxiliary-startup",
+          "t": 935
+        },
+        {
+          "kind": "auxiliary-complete",
+          "t": 1418
+        },
+        {
+          "kind": "toggle",
+          "time": 1751,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              193.9,
+              488.2
+            ],
+            [
+              "night.webp",
+              "img",
+              826.4,
+              853.6
+            ],
+            [
+              "night.webp",
+              "img",
+              952.3,
+              1414
+            ],
+            [
+              "night.webp",
+              "css",
+              953.6,
+              997.4
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 1812,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              193.9,
+              488.2
+            ],
+            [
+              "night.webp",
+              "img",
+              826.4,
+              853.6
+            ],
+            [
+              "night.webp",
+              "img",
+              952.3,
+              1414
+            ],
+            [
+              "night.webp",
+              "css",
+              953.6,
+              997.4
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 1945,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              193.9,
+              488.2
+            ],
+            [
+              "night.webp",
+              "img",
+              826.4,
+              853.6
+            ],
+            [
+              "night.webp",
+              "img",
+              952.3,
+              1414
+            ],
+            [
+              "night.webp",
+              "css",
+              953.6,
+              997.4
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 2341,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              193.9,
+              488.2
+            ],
+            [
+              "night.webp",
+              "img",
+              826.4,
+              853.6
+            ],
+            [
+              "night.webp",
+              "img",
+              952.3,
+              1414
+            ],
+            [
+              "night.webp",
+              "css",
+              953.6,
+              997.4
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "{\"width\":1280,\"theme\":\"dark\",\"before\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"quiet\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"restored\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"newRequests\":0,\"storageWrites\":0}"
+      ]
+    }
+  ]
+}

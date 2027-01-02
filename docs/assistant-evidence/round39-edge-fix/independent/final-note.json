@@ -1,0 +1,167 @@
+{
+  "version": "151.0.7922.34",
+  "results": [
+    {
+      "key": "note:socket",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "unexpected traffic (redacted source and request shape)\n+ actual - expected\n\n+ [\n+   'unexpected WebSocket'\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:123:10)"
+      },
+      "events": [],
+      "signals": [],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "note:ok",
+      "passed": true,
+      "err": null,
+      "events": [],
+      "signals": [],
+      "notes": [
+        "Attributed browser UI events (not site requests): []"
+      ],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "note:edge-all",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "unexpected traffic (redacted source and request shape)\n+ actual - expected\n\n+ [\n+   {\n+     body: false,\n+     internalHost: 'downloads-hub',\n+     method: 'GET',\n+     query: false,\n+     redirect: false,\n+     resource: 'image',\n+     scheme: 'edge:',\n+     source: 'site page'\n+   },\n+   {\n+     body: false,\n+     internalHost: 'resources',\n+     method: 'GET',\n+     query: false,\n+     redirect: false,\n+     resource: 'image',\n+     scheme: 'edge:',\n+     source: 'site page'\n+   },\n+   {\n+     body: false,\n+     internalHost: 'fileicon',\n+     method: 'GET',\n+     query: false,\n+     redirect: false,\n+     resource: 'image',\n+     scheme: 'edge:',\n+     source: 'site page'\n+   },\n+   {\n+     body: false,\n+     internalHost: null,\n+     method: 'GET',\n+     query: false,\n+     redirect: false,\n+     resource: 'image',\n+     scheme: 'review-check:',\n+     source: 'site page'\n+   }\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:123:10)"
+      },
+      "events": [
+        [
+          "GET",
+          "edge://downloads-hub/review-marker",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "edge://resources/review-marker",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "edge://fileicon/review-marker",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "review-check://unknown/review-marker",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "note:post",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "unexpected traffic (redacted source and request shape)\n+ actual - expected\n\n+ [\n+   {\n+     body: true,\n+     internalHost: null,\n+     method: 'POST',\n+     query: false,\n+     redirect: false,\n+     resource: 'fetch',\n+     scheme: 'http:',\n+     source: 'site page'\n+   }\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:123:10)"
+      },
+      "events": [
+        [
+          "POST",
+          "$SITE/wallpapers/night.webp",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "note:local-query",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "unexpected traffic (redacted source and request shape)\n+ actual - expected\n\n+ [\n+   {\n+     body: false,\n+     internalHost: null,\n+     method: 'GET',\n+     query: true,\n+     redirect: false,\n+     resource: 'fetch',\n+     scheme: 'http:',\n+     source: 'site page'\n+   }\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:123:10)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp?review-marker",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "note:other-port",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "unexpected traffic (redacted source and request shape)\n+ actual - expected\n\n+ [\n+   {\n+     body: false,\n+     internalHost: null,\n+     method: 'GET',\n+     query: false,\n+     redirect: false,\n+     resource: 'fetch',\n+     scheme: 'http:',\n+     source: 'site page'\n+   }\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:123:10)"
+      },
+      "events": [
+        [
+          "GET",
+          "http://127.0.0.1:54321/fault-marker",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "note:other-sitepath",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "unexpected traffic (redacted source and request shape)\n+ actual - expected\n\n+ [\n+   {\n+     body: false,\n+     internalHost: null,\n+     method: 'GET',\n+     query: false,\n+     redirect: false,\n+     resource: 'fetch',\n+     scheme: 'http:',\n+     source: 'site page'\n+   }\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:123:10)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/review-marker",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "note:external",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "unexpected traffic (redacted source and request shape)\n+ actual - expected\n\n+ [\n+   {\n+     body: false,\n+     internalHost: null,\n+     method: 'GET',\n+     query: false,\n+     redirect: false,\n+     resource: 'fetch',\n+     scheme: 'https:',\n+     source: 'site page'\n+   }\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/note-links.browser-cases.cjs:123:10)"
+      },
+      "events": [
+        [
+          "GET",
+          "https://review.invalid/fault-marker",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": [],
+      "localSocketUpgrades": []
+    }
+  ]
+}

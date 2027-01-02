@@ -1,0 +1,14 @@
+✔ reading appearance traffic: late saved night restore starts after the visible reader, before either toggle (6698.542484ms)
+✔ reading appearance traffic: decoded image is not a painted CSS background (2411.165535ms)
+✔ reading appearance traffic: reject toggle-triggered same-path GET with restore pending (2742.914043ms)
+✔ reading appearance traffic: reject toggle-triggered same-path GET with restore settled (3549.810486ms)
+✔ note link traffic: site page, child frame and separate page requests cannot escape the context guard (1519.21461ms)
+✔ note link traffic: an attempted loopback WebSocket is caught even without an HTTP request event (2235.467613ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20736.803318

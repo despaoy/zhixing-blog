@@ -1,0 +1,11 @@
+test_accessible_dialog_and_narrow_layout (__main__.BlogSmoke.test_accessible_dialog_and_narrow_layout) ... ok
+test_corrupt_notes_preserved_after_save_attempt (__main__.BlogSmoke.test_corrupt_notes_preserved_after_save_attempt) ... ok
+test_initial_image_requests_and_wallpaper_focus (__main__.BlogSmoke.test_initial_image_requests_and_wallpaper_focus) ... ok
+test_malformed_hash_and_prototype_names (__main__.BlogSmoke.test_malformed_hash_and_prototype_names) ... ok
+test_two_tabs_preserve_independent_notes (__main__.BlogSmoke.test_two_tabs_preserve_independent_notes) ... ok
+test_wallpaper_upload_reload_and_remove (__main__.BlogSmoke.test_wallpaper_upload_reload_and_remove) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 31.876s
+
+OK

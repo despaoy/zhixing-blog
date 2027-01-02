@@ -1,0 +1,19 @@
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark (4068.251453ms)
+ℹ {"width":320,"theme":"dark","before":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 dark (3135.270365ms)
+ℹ {"width":1280,"theme":"dark","before":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ bibliography: pointer at sticky edge returns to the exact reading line after focus settles (4580.051961ms)
+✔ bibliography: a delayed first pointer focus frame cannot move a restored occurrence (4219.080067ms)
+ℹ [{"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":0,"released":0,"settled":{"scroll":6744,"focused":true}},{"gap":-7,"origin":6752,"before":{"scroll":6752,"focused":true},"fired":true,"count":0,"released":0,"settled":{"scroll":6752,"focused":true}}]
+✔ bibliography: a delayed first keyboard focus frame cannot move a restored occurrence (4207.952815ms)
+ℹ [{"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6744,"focused":true}},{"gap":-7,"origin":6752,"before":{"scroll":6752,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6752,"focused":true}}]
+✔ note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes (3703.475437ms)
+ℹ Attributed browser UI events (not site requests): []
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24725.093718

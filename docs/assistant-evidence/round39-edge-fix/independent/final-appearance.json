@@ -1,0 +1,807 @@
+{
+  "version": "151.0.7922.34",
+  "results": [
+    {
+      "key": "reading:1280",
+      "passed": true,
+      "err": null,
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 3457,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              277.9,
+              531.8
+            ],
+            [
+              "night.webp",
+              "img",
+              1248.9,
+              1280
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 3634,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              277.9,
+              531.8
+            ],
+            [
+              "night.webp",
+              "img",
+              1248.9,
+              1280
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 3915,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              277.9,
+              531.8
+            ],
+            [
+              "night.webp",
+              "img",
+              1248.9,
+              1280
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 4330,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              277.9,
+              531.8
+            ],
+            [
+              "night.webp",
+              "img",
+              1248.9,
+              1280
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "{\"width\":1280,\"theme\":\"dark\",\"before\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"quiet\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"restored\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"newRequests\":0,\"storageWrites\":0}"
+      ],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:320",
+      "passed": true,
+      "err": null,
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 3555,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              326.5,
+              484.2
+            ],
+            [
+              "night.webp",
+              "img",
+              716,
+              787.4
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 3957,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              326.5,
+              484.2
+            ],
+            [
+              "night.webp",
+              "img",
+              716,
+              787.4
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 4421,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              326.5,
+              484.2
+            ],
+            [
+              "night.webp",
+              "img",
+              716,
+              787.4
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 5058,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              326.5,
+              484.2
+            ],
+            [
+              "night.webp",
+              "img",
+              716,
+              787.4
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "{\"width\":320,\"theme\":\"dark\",\"before\":{\"y\":2916,\"x\":31,\"top\":144.5625,\"width\":261,\"height\":91.171875,\"bar\":86.234375,\"present\":true,\"fits\":true},\"quiet\":{\"y\":2916,\"x\":31,\"top\":144.5625,\"width\":261,\"height\":91.171875,\"bar\":86.234375,\"present\":true,\"fits\":true},\"restored\":{\"y\":2916,\"x\":31,\"top\":144.5625,\"width\":261,\"height\":91.171875,\"bar\":86.234375,\"present\":true,\"fits\":true},\"newRequests\":0,\"storageWrites\":0}"
+      ],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:light1280",
+      "passed": true,
+      "err": null,
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/sakura.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 3293,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              280.9,
+              547.6
+            ],
+            [
+              "sakura.webp",
+              "img",
+              803.8,
+              829.8
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 3441,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              280.9,
+              547.6
+            ],
+            [
+              "sakura.webp",
+              "img",
+              803.8,
+              829.8
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 3612,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              280.9,
+              547.6
+            ],
+            [
+              "sakura.webp",
+              "img",
+              803.8,
+              829.8
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 4728,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              280.9,
+              547.6
+            ],
+            [
+              "sakura.webp",
+              "img",
+              803.8,
+              829.8
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "{\"width\":1280,\"theme\":\"light\",\"before\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"quiet\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"restored\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"newRequests\":0,\"storageWrites\":0}"
+      ],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:light320",
+      "passed": true,
+      "err": null,
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/sakura.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 3236,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              399.1,
+              655.2
+            ],
+            [
+              "sakura.webp",
+              "img",
+              1025.2,
+              1082.6
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 3486,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              399.1,
+              655.2
+            ],
+            [
+              "sakura.webp",
+              "img",
+              1025.2,
+              1082.6
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 3805,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              399.1,
+              655.2
+            ],
+            [
+              "sakura.webp",
+              "img",
+              1025.2,
+              1082.6
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 4437,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              399.1,
+              655.2
+            ],
+            [
+              "sakura.webp",
+              "img",
+              1025.2,
+              1082.6
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "{\"width\":320,\"theme\":\"light\",\"before\":{\"y\":2916,\"x\":31,\"top\":144.5625,\"width\":261,\"height\":91.171875,\"bar\":86.234375,\"present\":true,\"fits\":true},\"quiet\":{\"y\":2916,\"x\":31,\"top\":144.5625,\"width\":261,\"height\":91.171875,\"bar\":86.234375,\"present\":true,\"fits\":true},\"restored\":{\"y\":2916,\"x\":31,\"top\":144.5625,\"width\":261,\"height\":91.171875,\"bar\":86.234375,\"present\":true,\"fits\":true},\"newRequests\":0,\"storageWrites\":0}"
+      ],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:startup-pending",
+      "passed": true,
+      "err": null,
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "auxiliary-startup",
+          "t": 825
+        },
+        {
+          "kind": "auxiliary-complete",
+          "t": 1261
+        },
+        {
+          "kind": "toggle",
+          "time": 1523,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              208.1,
+              416.2
+            ],
+            [
+              "night.webp",
+              "img",
+              680.5,
+              745.8
+            ],
+            [
+              "night.webp",
+              "img",
+              840.3,
+              1246.3
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 1621,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              208.1,
+              416.2
+            ],
+            [
+              "night.webp",
+              "img",
+              680.5,
+              745.8
+            ],
+            [
+              "night.webp",
+              "img",
+              840.3,
+              1246.3
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 1720,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              208.1,
+              416.2
+            ],
+            [
+              "night.webp",
+              "img",
+              680.5,
+              745.8
+            ],
+            [
+              "night.webp",
+              "img",
+              840.3,
+              1246.3
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 1993,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              208.1,
+              416.2
+            ],
+            [
+              "night.webp",
+              "img",
+              680.5,
+              745.8
+            ],
+            [
+              "night.webp",
+              "img",
+              840.3,
+              1246.3
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "{\"width\":1280,\"theme\":\"dark\",\"before\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"quiet\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"restored\":{\"y\":1677,\"x\":280.359375,\"top\":103.578125,\"width\":719.28125,\"height\":30.390625,\"bar\":45.21875,\"present\":true,\"fits\":true},\"newRequests\":0,\"storageWrites\":0}"
+      ],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:samepath",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'fetch',\n+     'http://127.0.0.1:45909/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/reading-appearance.browser-cases.cjs:71:3)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 2148,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              224.1,
+              919
+            ],
+            [
+              "night.webp",
+              "img",
+              1207.7,
+              1239.8
+            ]
+          ]
+        }
+      ],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:same-image",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'image',\n+     'http://127.0.0.1:45909/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/reading-appearance.browser-cases.cjs:71:3)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 1793,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              639.6,
+              843.1
+            ],
+            [
+              "night.webp",
+              "img",
+              1012.9,
+              1033.2
+            ]
+          ]
+        }
+      ],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:restore",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'fetch',\n+     'http://127.0.0.1:45909/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/reading-appearance.browser-cases.cjs:78:87)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 4417,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              333.6,
+              987.5
+            ],
+            [
+              "night.webp",
+              "img",
+              1285.5,
+              1331.4
+            ]
+          ]
+        },
+        {
+          "kind": "toggle",
+          "time": 4524,
+          "quiet": false,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              333.6,
+              987.5
+            ],
+            [
+              "night.webp",
+              "img",
+              1285.5,
+              1331.4
+            ]
+          ]
+        }
+      ],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:chapter",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'fetch',\n+     'http://127.0.0.1:45909/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+        "where": "at Array.<anonymous> ($ROOT/tests/reading-appearance.browser-cases.cjs:71:3)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "fetch",
+          "$SITE/"
+        ]
+      ],
+      "signals": [
+        {
+          "kind": "toggle",
+          "time": 2493,
+          "quiet": true,
+          "wall": [
+            [
+              "manga.webp",
+              "css",
+              504.5,
+              660.3
+            ],
+            [
+              "night.webp",
+              "img",
+              1573.9,
+              1606.1
+            ],
+            [
+              "night.webp",
+              "fetch",
+              2275,
+              2312.7
+            ]
+          ]
+        }
+      ],
+      "notes": [],
+      "localSocketUpgrades": []
+    },
+    {
+      "key": "reading:wrong-bytes",
+      "passed": false,
+      "err": {
+        "type": "AssertionError",
+        "msg": "saved night wallpaper was not painted in the empty reader gutter",
+        "where": "at async ready ($ROOT/tests/reading-appearance.browser-cases.cjs:43:37)"
+      },
+      "events": [
+        [
+          "GET",
+          "$SITE/wallpapers/manga.webp",
+          "image",
+          "$SITE/"
+        ],
+        [
+          "GET",
+          "$SITE/wallpapers/night.webp",
+          "image",
+          "$SITE/"
+        ]
+      ],
+      "signals": [],
+      "notes": [],
+      "localSocketUpgrades": []
+    }
+  ]
+}

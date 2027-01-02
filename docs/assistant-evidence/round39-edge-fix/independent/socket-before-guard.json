@@ -1,0 +1,23 @@
+{
+  "version": "151.0.7922.34",
+  "results": [
+    {
+      "key": "note:socket",
+      "passed": true,
+      "err": null,
+      "events": [],
+      "signals": [
+        {
+          "kind": "websocket",
+          "url": "$WS_SITE/review-marker"
+        }
+      ],
+      "notes": [
+        "Attributed browser UI events (not site requests): []"
+      ],
+      "localSocketUpgrades": [
+        "/review-marker"
+      ]
+    }
+  ]
+}

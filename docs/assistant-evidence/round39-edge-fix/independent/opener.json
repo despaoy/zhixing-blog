@@ -1,0 +1,30 @@
+{
+  "Chromium": "151.0.7922.34",
+  "results": [
+    {
+      "flags": "",
+      "windowReference": true,
+      "DOMopener": true,
+      "PWopener": true,
+      "popupFired": true
+    },
+    {
+      "flags": "noopener",
+      "windowReference": false,
+      "DOMopener": false,
+      "PWopener": true,
+      "popupFired": true
+    },
+    {
+      "flags": "noreferrer",
+      "windowReference": false,
+      "DOMopener": false,
+      "PWopener": true,
+      "popupFired": true
+    }
+  ],
+  "nested": {
+    "openerIdentifiedBeforeClose": true,
+    "openerNullAfterClose": true
+  }
+}

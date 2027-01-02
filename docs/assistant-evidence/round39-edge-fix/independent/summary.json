@@ -1,0 +1,121 @@
+{
+  "version": "151.0.7922.34",
+  "actions": [
+    {
+      "case": "note:socket",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "accept"
+    },
+    {
+      "case": "note:ok",
+      "expected": "accept",
+      "candidate": "accept",
+      "baseline": "accept"
+    },
+    {
+      "case": "note:edge-all",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": null
+    },
+    {
+      "case": "note:post",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "reject"
+    },
+    {
+      "case": "note:local-query",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "reject"
+    },
+    {
+      "case": "note:other-port",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "accept"
+    },
+    {
+      "case": "note:other-sitepath",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "accept"
+    },
+    {
+      "case": "note:external",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "reject"
+    },
+    {
+      "case": "reading:1280",
+      "expected": "accept",
+      "candidate": "accept",
+      "baseline": "accept"
+    },
+    {
+      "case": "reading:320",
+      "expected": "accept",
+      "candidate": "accept",
+      "baseline": "accept"
+    },
+    {
+      "case": "reading:light1280",
+      "expected": "accept",
+      "candidate": "accept",
+      "baseline": null
+    },
+    {
+      "case": "reading:light320",
+      "expected": "accept",
+      "candidate": "accept",
+      "baseline": null
+    },
+    {
+      "case": "reading:startup-pending",
+      "expected": "accept",
+      "candidate": "accept",
+      "baseline": "accept"
+    },
+    {
+      "case": "reading:samepath",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "reject"
+    },
+    {
+      "case": "reading:same-image",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "reject"
+    },
+    {
+      "case": "reading:restore",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "reject"
+    },
+    {
+      "case": "reading:chapter",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "reject"
+    },
+    {
+      "case": "reading:wrong-bytes",
+      "expected": "reject",
+      "candidate": "reject",
+      "baseline": "accept"
+    }
+  ],
+  "classifier": {
+    "checked": 34,
+    "matched": 34
+  },
+  "totals": {
+    "normalOrStartup": 6,
+    "deliberateFaults": 12
+  }
+}
