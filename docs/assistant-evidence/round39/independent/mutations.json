@@ -1,0 +1,44 @@
+{
+  "productionSha": "3fcba43d9081ce8e216f0b3e6caa12c8116c3376db90ff2b6f9bb1aa4dea1c7d",
+  "productionPass": true,
+  "detected": 9,
+  "total": 9,
+  "items": [
+    {
+      "name": "matchIDWithoutIncarnation",
+      "detectedBy": "different incarnation"
+    },
+    {
+      "name": "showQuarantinedOutgoing",
+      "detectedBy": "quarantined outgoing"
+    },
+    {
+      "name": "showQuarantinedInbound",
+      "detectedBy": "quarantined inbound"
+    },
+    {
+      "name": "ignoreConcurrentSourceChange",
+      "detectedBy": "stale source"
+    },
+    {
+      "name": "ignoreConcurrentTargetChange",
+      "detectedBy": "stale target"
+    },
+    {
+      "name": "restorePreviouslyExistingId",
+      "detectedBy": "target deleted since preview"
+    },
+    {
+      "name": "forgetPreviewConflict",
+      "detectedBy": "persistent preview exclusion after repair"
+    },
+    {
+      "name": "skipImportQuarantine",
+      "detectedBy": "racing target quarantined"
+    },
+    {
+      "name": "unlinkOtherIncarnations",
+      "detectedBy": "remove only the chosen incarnation"
+    }
+  ]
+}

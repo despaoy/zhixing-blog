@@ -1,0 +1,211 @@
+{
+  "browser": "151.0.7922.34",
+  "revision": "b1c7bf077e7a9f0dddaf9b7959a9f0636902b708",
+  "tests": [
+    {
+      "name": "01-explicit-choice-and-atomic-pair/320",
+      "ms": 7467,
+      "pass": true,
+      "observed": {
+        "twins": [
+          "同名-PRIVATE39 · 生活日常 · 2027-01-01 · 编号：local-fixture-39-ident-a",
+          "同名-PRIVATE39 · 生活日常 · 2027-01-01 · 编号：local-fixture-39-ident-b",
+          "同名-PRIVATE39 · 生活日常 · 2027-01-01 · 编号：local-fixture-39-ident-c"
+        ],
+        "rawInitiallyIdentical": true,
+        "selectedTarget": "local-fixture-39-ident-b",
+        "twoWay": true,
+        "backupBytes": 28979,
+        "viewport": [
+          320,
+          320
+        ]
+      }
+    },
+    {
+      "name": "02-source-backlink-cycle-exact-history/320",
+      "ms": 5892,
+      "pass": true,
+      "observed": {
+        "historyDepth": 3,
+        "sourceRows": [
+          "查看来源：来源-PRIVATE39 · 生活日常 · 2027-01-01 · 编号：local-fixture-39-source",
+          "查看来源：同名-PRIVATE39 · 生活日常 · 2027-01-01 · 编号：local-fixture-39-ident-c"
+        ],
+        "roundTripYs": [
+          [
+            7729,
+            7729
+          ],
+          [
+            7929,
+            7929
+          ],
+          [
+            7740,
+            7740
+          ]
+        ],
+        "originalScroll": 7740,
+        "focusRestored": true
+      }
+    },
+    {
+      "name": "02-source-backlink-cycle-exact-history/1280",
+      "ms": 7899,
+      "pass": true,
+      "observed": {
+        "historyDepth": 3,
+        "sourceRows": [
+          "查看来源：来源-PRIVATE39 · 生活日常 · 2027-01-01 · 编号：local-fixture-39-source",
+          "查看来源：同名-PRIVATE39 · 生活日常 · 2027-01-01 · 编号：local-fixture-39-ident-c"
+        ],
+        "roundTripYs": [
+          [
+            3602,
+            3602
+          ],
+          [
+            3713,
+            3713
+          ],
+          [
+            3613,
+            3613
+          ]
+        ],
+        "originalScroll": 3613,
+        "focusRestored": true
+      }
+    },
+    {
+      "name": "03-live-rename-delete-and-recreate-with-identical-title",
+      "ms": 8543,
+      "pass": true,
+      "observed": {
+        "renamedAcrossTabs": true,
+        "oldId": "local-fixture-39-ident-b",
+        "newIdDifferent": true,
+        "newHasNoBacklink": true,
+        "retainsDeadTarget": true
+      }
+    },
+    {
+      "name": "04-stale-private-input+forward-branch-protection",
+      "ms": 9674,
+      "pass": true,
+      "observed": {
+        "forwardEntries": 1,
+        "staleTextRetained": true,
+        "storedNewerBody": true
+      }
+    },
+    {
+      "name": "05-explicit-selection-vs-competing-real-write-in-lock-queue",
+      "ms": 7550,
+      "pass": true,
+      "observed": {
+        "queueBeforeRelease": 2,
+        "staleEdge": false
+      }
+    },
+    {
+      "name": "06-clean-restore+same-token-id-conflict-quarantine+idempotence",
+      "ms": 7001,
+      "pass": true,
+      "observed": {
+        "cleanReceipt": "导入完成：新增 4 篇，重复 0 篇，冲突 0 篇。重复和冲突的笔记均已跳过，现有笔记未被覆盖。",
+        "conflict": "导入完成：新增 3 篇，重复 0 篇，冲突 1 篇，新增笔记中有 2 条关联因目标冲突或未获准恢复而暂停。重复和冲突的笔记均已跳过，现有笔记未被覆盖。",
+        "again": "导入完成：新增 0 篇，重复 3 篇，冲突 1 篇。重复和冲突的笔记均已跳过，现有笔记未被覆盖。",
+        "repeatByteIdentical": true,
+        "edgeDisabled": true
+      }
+    },
+    {
+      "name": "07-racing-import-will-not-resurrect-previewed-target",
+      "ms": 10237,
+      "pass": true,
+      "observed": {
+        "queue": 2,
+        "targetNotResurrected": true,
+        "sourceQuarantined": true
+      }
+    },
+    {
+      "name": "08-actual-old38-and-pretransaction-writers/unknown-field-preservation",
+      "ms": 7998,
+      "pass": true,
+      "observed": {
+        "old38RealEdit": true,
+        "olderV1OnlyInLegacy": true,
+        "canonicalUnaffected": true,
+        "hasManualRecovery": true
+      }
+    },
+    {
+      "name": "09-public-scopes-search-actual-pdf-json-md-restrictions",
+      "ms": 8051,
+      "pass": true,
+      "observed": {
+        "privateCtrlP": {
+          "bytes": 43052,
+          "digest": "6898655fc015bb2b84dab59cb7de1f3fca62e207e8796434de7a1ab719af9ac1",
+          "marker": "private",
+          "visiblePrintSheet": false
+        },
+        "publicScopes": [
+          "#home",
+          "#articles",
+          "#archive",
+          "#later",
+          "#post/rwkv-key",
+          "#post/<synthetic-private-id>/section/not-valid",
+          "#studio"
+        ],
+        "publicPaper": {
+          "bytes": 242812,
+          "digest": "7d34a11b79e3f24b4b910438fb4bef1e934cc86abeb63f2b7b354fed23f03faa",
+          "marker": "RWKV",
+          "visiblePrintSheet": true
+        },
+        "draftPaper": {
+          "bytes": 62423,
+          "digest": "5883854eb66e7805d323cf3cc1cd0a1548b8b04c127fe1b06e34dec6ea3a8e0b",
+          "marker": "SYNTHETIC-D39-ARTICLE",
+          "visiblePrintSheet": true
+        },
+        "exports": {
+          "markdownBytes": 54,
+          "markdownSha": "7c9415a228fab032127c69819b1e6ad1862bdd1fdc5166948168df0587e6be84",
+          "articleJsonBytes": 275,
+          "articleRecords": 1,
+          "articleFields": [
+            "id",
+            "title",
+            "category",
+            "summary",
+            "body",
+            "revision",
+            "updated"
+          ],
+          "privateStoreUnchanged": true
+        },
+        "network": {
+          "requests": 23,
+          "outsideOrigin": 0,
+          "queryOrUpload": 0
+        }
+      }
+    },
+    {
+      "name": "10-reload-private-link-does-not-fall-through-or-recover-from-url",
+      "ms": 3637,
+      "pass": true,
+      "observed": {
+        "opaqueUrl": "#notelink",
+        "stateOnlyOpaque": true,
+        "reloadFailsClosed": true
+      }
+    }
+  ]
+}

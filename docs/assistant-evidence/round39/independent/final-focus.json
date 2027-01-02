@@ -1,0 +1,18 @@
+{
+  "revision": "b1c7bf077e7a9f0dddaf9b7959a9f0636902b708",
+  "browser": "151.0.7922.34",
+  "totalSources": 81,
+  "pageSize": 40,
+  "keyboardForwardReturnOnSecondPage": true,
+  "exactFocusAfterRemoteWrites": [
+    "BUTTON:查看来源：同名-PRIVATE39 · 生活日常 · 2027-01-01 · 编号：local-p39-44",
+    "BUTTON:下一组来源",
+    "SUMMARY:选择另一篇本机笔记建立关联",
+    "INPUT:noteLinkQuery"
+  ],
+  "selectionAfterRefresh": [
+    2,
+    8
+  ],
+  "pageErrors": []
+}

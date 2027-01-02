@@ -1,0 +1,9 @@
+{
+  "newBuild": "b1c7bf077e7a9f0dddaf9b7959a9f0636902b708",
+  "importWasPerformedEntirelyIn": "9861b55e3",
+  "receipt": "导入完成：新增 1 篇，重复 0 篇，冲突 1 篇。重复和冲突的笔记均已跳过，现有笔记未被覆盖。",
+  "oldClientCouldNotQuarantine": true,
+  "sourceAndTargetShareOriginallyBackedUpIdentity": true,
+  "linkedToRemainingLocalRevision": true,
+  "recommendation": "Close/refresh older tabs before importing linked backups; the old writer cannot preserve a conflict it did not record."
+}

@@ -1,0 +1,50 @@
+{
+  "privateCtrlP": {
+    "bytes": 43052,
+    "digest": "45e5af0a0593d72cf92042c35434cb1c2b1f1c9232fdb1fd8553da301fd74ddc",
+    "marker": "private",
+    "visiblePrintSheet": false
+  },
+  "publicScopes": [
+    "#home",
+    "#articles",
+    "#archive",
+    "#later",
+    "#post/rwkv-key",
+    "#post/<synthetic-private-id>/section/not-valid",
+    "#studio"
+  ],
+  "publicPaper": {
+    "bytes": 242812,
+    "digest": "f9b9d869226a9b8bb4d96a78ea8d7b87da41b9909369be5c8799f1cfb478d8c2",
+    "marker": "RWKV",
+    "visiblePrintSheet": true
+  },
+  "draftPaper": {
+    "bytes": 62423,
+    "digest": "dce3eeba73c2a640a779e08ec973393ff685d367a7016c8e28591833c2cc7c60",
+    "marker": "SYNTHETIC-D39-ARTICLE",
+    "visiblePrintSheet": true
+  },
+  "exports": {
+    "markdownBytes": 54,
+    "markdownSha": "7c9415a228fab032127c69819b1e6ad1862bdd1fdc5166948168df0587e6be84",
+    "articleJsonBytes": 275,
+    "articleRecords": 1,
+    "articleFields": [
+      "id",
+      "title",
+      "category",
+      "summary",
+      "body",
+      "revision",
+      "updated"
+    ],
+    "privateStoreUnchanged": true
+  },
+  "network": {
+    "requests": 22,
+    "outsideOrigin": 0,
+    "queryOrUpload": 0
+  }
+}

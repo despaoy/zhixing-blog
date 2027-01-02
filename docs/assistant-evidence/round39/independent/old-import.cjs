@@ -1,0 +1,7 @@
+// A version boundary, not a supported use case. Show why writers must be refreshed before imports.
+const {app,json,assert,ids,mk,check,submitFile}=require('./review-lib.cjs');
+(async()=>{const a=await app();try{const key=i=>String(i).padStart(32,'0'),target=mk(ids[2],'旧兼容同 ID','B-FOREIGN',{noteLinks:{v:1,key:key(2),to:[]}}),source=mk(ids[0],'旧兼容来源','A-SYNTHETIC',{noteLinks:{v:1,key:key(1),to:[{id:target.id,key:key(2)}]}}),other={...target,body:'本机不同修订'};
+const h=await a.session(320,[other]),p=h.p,q=await h.more();
+await h.go(q,'#write','base');await check(q,'#draftImport');const receipt=await submitFile(q,[source,target]);const now=await json(q);assert.equal(now.find(n=>n.id===target.id).body,other.body);
+await h.go(p,'#post/'+source.id);await check(p,'#noteLinks');const shown=await p.locator('[data-note-jump=out]').allTextContents();console.log(JSON.stringify({newBuild:process.env.REVIEW_REVISION,importWasPerformedEntirelyIn:'9861b55e3',receipt,oldClientCouldNotQuarantine:!now.find(n=>n.id===source.id).noteLinks.to[0].blocked,sourceAndTargetShareOriginallyBackedUpIdentity:true,linkedToRemainingLocalRevision:shown.some(s=>s.includes(target.id)),recommendation:'Close/refresh older tabs before importing linked backups; the old writer cannot preserve a conflict it did not record.'},null,2));await h.close();
+}finally{await a.close()}})().catch(e=>{console.error(e);process.exitCode=1});

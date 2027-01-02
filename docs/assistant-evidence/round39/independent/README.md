@@ -1,0 +1,28 @@
+# #39 independent synthetic browser acceptance
+
+A reviewer separate from the implementer used only exported, unmodified Git trees and throwaway browser profiles. No real notes, public deployment, website account, Windows installation or Edge profile were used. The local HTTP server serves known static files; the harness blocks external origins. Printed data was produced with Chromium PDF and extracted with Poppler, not inferred from screenshots. Database reads are independent native IDB/localStorage reads rather than the feature's parser.
+
+- Baseline: `9861b55e3314dcffd325a60bd3f68bdb983ae4fc`, tree `27beef2bb6bf300500da291fb73e0af079dba763`. No private relationship picker or outgoing actions. Three records have identical title, category, date and summary but distinct IDs and bodies. Reading and exporting did not rewrite the legacy bytes.
+- First product: `15acc597291c1a2bf8e5d9f94bc3eca6a31bca5e`, dist tree `9abe7693d6bb2b7d25c945adb3008fd3ed7c863e`. One of 11 independently constructed browser cases failed: a focused relationship button did not have a DOM ID, and re-rendering during another tab's change attempted to call `closest()` on the empty string. See `independent-results.json`. Functional navigation assertions alone had not caught this; uncaught page errors were independently collected.
+- Revised product: `b1c7bf077e7a9f0dddaf9b7959a9f0636902b708`, dist tree `86052028f74f2656af89cb3c0220815c0b1d6a04`. `final-results.json` covers keyboard-only creation, 320/1280 repeated out/in cycles with actual per-entry scroll and focus, deletion and replacement, stale input and forward-history safety, two real writers queued on a third tab's Web Lock, restored/blocked edges and repeat-import no-op, deletion between import preview and commit, two generations of older writers, public routes and exports, and opaque-link reload. `final-extra.json` checks an already-open target replaced under exactly the same ID **and title** but a different identity, unknown extension preservation, and an old editor's unsaved input surviving a new relationship write. `final-focus.json` exercises remote redraw with 81 sources, the second page, native focus controls and a nonempty search selection. All 11 revised main browser cases passed; the 3 supplemental cases, pagination/focus probe, and blocked-validator fallback all passed separately. The later test/documentation commit `044955853e8b9c969b5f441866cc6a2b13c2c9c9` has this exact same dist tree.
+- `final-no-validator.json`: with the link module deliberately unavailable, the readable original and its portable export survive, note import is refused, private Ctrl+P shows only the generic instruction, and public search remains usable.
+- Actual sharing boundaries: a private-reader print, a built-in public print, and a separate local article-preview print; article JSON (one article, exactly seven fields) and Markdown (exact 54-byte body). Tests check positive-control article markers, private titles/content/IDs and, on the final run, private identity tokens. Checks include hidden controls/choices and public-search result/suggestion surfaces. The private portable backup is intentionally **not** public; it is plaintext and contains the note relationships.
+- `mutations-final.json`: independent graph assertions run against the unmodified module and then in isolated memory against nine actual behavior changes. These deliberately break incarnation checking, outgoing/incoming quarantine, stale source/target checks, preview eligibility, quarantine persistence, or removal specificity. This is not a security penetration test.
+- `old-import-boundary.json`: a real pre-feature IDB client imports a linked backup. It skips a conflicting target revision without recording newer quarantine metadata. A later new client cannot infer that lost import decision. This is the limit of **writing/importing with old software**, not a failure of current-version imports. The chosen same-identity/different-content target is intentionally distinct from the unrelated/same-ID/same-title case. Stop old tabs, preserve unsaved text, and use the updated build to import. The more distant pre-transaction client was authenticated by its legacy Git blobs (app.js `552323a31088763daaa55d01094d945599b00709`, index.html `a09530cdc7db18c90f627c454b0f28173e7521e4`, article-studio.js `ed7c720de756ec5f822e42cffd1ea8e95379d6e5`, article-backup.js `1fca272f051d2dd4e0206c53724bb615adc403a2` from `ad9e87889af92df8cd8299418b0446e15c789783`).
+
+## Rehearsal
+
+Use separate `git archive <commit> dist` extractions for the baseline, reviewed product and pre-transaction client. Set `BASE_DIST`, `REVIEW_DIST`, `LEGACY_DIST` to the **absolute** paths of these three extracted dist directories. Set `CHROMIUM_PATH` to the headless Chrome executable, install the development-only `playwright` 1.62.1 (or set `NODE_PATH` to the directory containing it), and put `pdftotext` on PATH. The recorded browser is Linux headless Chromium 151.0.7922.34. Run:
+
+```sh
+node baseline.cjs
+node privacy.cjs                           # baseline privacy rehearsal
+node mutations.cjs
+RESULT=rerun-results.json node candidate.cjs
+node edges-extra.cjs
+node focus.cjs
+node old-import.cjs
+node no-validator.cjs
+```
+
+The full run first builds A→B, B→A and C→B in the actual UI and exports its backup. Later tests consume those bytes. If that first setup fails, later scenarios can still diagnose unrelated problems using an explicitly constructed fixture; the failed first case remains a failure. Download hashes, timestamps, generated IDs, ephemeral history tokens and timings are not expected to repeat. Fixture strings and IDs are synthetic; no user data is in this folder.
