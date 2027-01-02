@@ -342,3 +342,9 @@ a9620a9 → 9d27684（前次反馈 c3167ae）。[#34](https://github.com/despaoy
 1aa7c57 → 40fe1bd（前次反馈 ec9bdbc）。[#37](https://github.com/despaoy/zhixing-blog/issues/37) Windows Node 66/66、无头 Edge 88/88。实际生成公开稿与未保存稿各 12 页 A4 PDF（关闭浏览器页眉页脚），独立提取文本和字符边界，72 段、85 行代码、80 个表格标记齐全，无空页、越界或预置隐私标记，另查看公开稿逐页缩略图。草稿标注未发布，宽表头及非文章入口另验。[对应 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53270180003/job/164968729306) Node 66、Chromium 335、Python 6 共 407/407。取消仅模拟，未操作系统打印窗口、物理打印机或实体手机。分享前请关闭浏览器页眉页脚以免带出地址。
 
 下一项为 [#38 科研长文中能否从正文引用跳到参考文献，再回到原来的阅读位置？](https://github.com/despaoy/zhixing-blog/issues/38)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-02 · 第38轮独立复测
+
+40fe1bd → a7fd8d9（上次反馈 48eed58）。[#38](https://github.com/despaoy/zhixing-blog/issues/38) Windows Node 69/69、无头 Edge 84/84，含文献专项 7 项。320/1280 宽度下键盘往返、滚动定位、未保存稿、Markdown 导出再导入通过。另从实生成的公开稿及未保存稿各 6 页 A4 PDF 提取文本，两份均出现 3 个 Paper.38、1 个缺失和 3 个重复标记，稿件标识互不混入，未见预置私人标记。完整远程 CI 尚无可核日志，未测实体设备、系统打印对话框或读屏器。
+
+下一项为 [#39 私人笔记能否建立双向链接，查看哪些笔记引用了当前笔记？](https://github.com/despaoy/zhixing-blog/issues/39)。请在交接记录中区分实测和待验收项。
