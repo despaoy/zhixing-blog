@@ -100,27 +100,30 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
   const timing=url=>performance.getEntriesByName(url,'resource').some(e=>e.initiatorType==='css'&&e.responseEnd>0&&e.decodedBodySize>0);
   if(splitDecode){
    phase='detached decode';
-   await ref.waitForFunction(({url,src})=>document.documentElement.style.getPropertyValue('--wall')==='url("'+src+'")'&&
-    performance.getEntriesByName(url,'resource').some(e=>e.initiatorType==='img'&&e.responseEnd>0&&e.decodedBodySize>0),
-   {url:wallURL,src:target.slice(1)});
-   phase='await real stylesheet request with response held';
-   const css=await bounded(cssSeen.promise,10000,'missing independent stylesheet request after detached decode');
-   assert.equal(records.get(css)?.status,null,'the independent CSS response is still withheld');
-   assert.deepEqual((await timings()).filter(e=>e.end&&e.bytes>0).map(e=>e.initiator),['img']);
-   const withheld=await frame(ref);
-   phase='release stylesheet and verify both real responses';gate.resolve();
-   assert.deepEqual(consumers,['document','css'],'expected two distinct independent target image requests');
-   assert.equal(records.size,2);assert.equal([...records.keys()][1],css);
+   // Only the independent parser-time script sets this property, and only
+   // AFTER awaiting the native decoder. Confirm the actual detached response
+   // while the unrelated CSS response is still held; RT is diagnostic only.
+   await ref.waitForFunction(src=>document.documentElement.style.getPropertyValue('--wall')==='url("'+src+'")',target.slice(1));
    const shipped=await readFile(path.join(root,'wallpapers',bytes+'.webp'));
-   // Join the exact gated Request, not an optional observation of it in a
-   // renderer timeline. Neither a 200 alone nor a detached matching response
-   // can substitute for a finished stylesheet response containing known bytes.
-   await bounded(Promise.all([...records.keys()].map(async r=>{
+   async function verifyResponse(r){
     const response=await r.response();
     assert.ok(response&&response.request()===r&&response.status()===200,'reference image must return its own 200');
     assert.equal(await response.finished(),null,'reference image response must finish');
     assert.ok((await response.body()).equals(shipped),'reference response bytes differ from known wallpaper');
-   })),30000,'independent target image responses did not finish after CSS release');
+   }
+   const img=[...records.keys()][0];assert.equal(records.get(img)?.source,'document','expected independent detached image');
+   await bounded(verifyResponse(img),30000,'independent detached response did not finish');
+   phase='await real stylesheet request with response held';
+   const css=await bounded(cssSeen.promise,10000,'missing independent stylesheet request after detached decode');
+   assert.equal(records.get(css)?.status,null,'the independent CSS response is still withheld');
+   const withheld=await frame(ref);
+   phase='release stylesheet and verify both real responses';gate.resolve();
+   assert.deepEqual(consumers,['document','css'],'expected two distinct independent target image requests');
+   assert.equal(records.size,2);assert.equal([...records.keys()][1],css);
+   // Join the exact gated Request, not an optional observation of it in a
+   // renderer timeline. Neither a 200 alone nor a detached matching response
+   // can substitute for a finished stylesheet response containing known bytes.
+   assert.notEqual(img,css);await bounded(verifyResponse(css),30000,'independent stylesheet response did not finish after CSS release');
    await ref.waitForLoadState('load');
    phase='verify visible saved reference';
    const png=await distinct(ref,[withheld],'releasing stylesheet pixels must visibly change the reference',visiblyDifferent);
