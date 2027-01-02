@@ -1,0 +1,12 @@
+✔ review: priority, no name matching, distinct old incarnations; unknown source is counted, never parsed (31.62302ms)
+✔ review: explicitly resolve a blocked direction without changing its reciprocal, other old incarnation or metadata (18.632216ms)
+✔ review: self, another live edge, another blocked edge, unsupported target and generated key collision all fail closed (13.642171ms)
+✔ review: snapshots cover both ends of old edge, selected new target and reason at atomic commit; unrelated changes kept (4.179458ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1411.357087

@@ -1,0 +1,14 @@
+✔ link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 320px (6455.902609ms)
+✔ link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 1280px (5102.028692ms)
+✔ link repair: no duplicate merge or implicit name rebinding, explicitly issue legacy target identity, export and real import reopen (11369.685509ms)
+✔ link repair: queued write cancellation, failure and retry never discard parked input or another edge (4614.97492ms)
+✔ link repair: cross-tab source change invalidates selection; unannounced target write while queued rejected at commit (4507.170333ms)
+✔ link repair: private notebook only; public search, print, article files and HTTP trace remain free of private artifacts (5233.119972ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41931.050016
