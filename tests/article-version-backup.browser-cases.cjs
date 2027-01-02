@@ -18,11 +18,18 @@ const cancel=p=>p.locator('#versionBackupCancel').click();
 async function download(p){await p.locator('#versionExport').click();await status(p,'导出预览');const [dl]=await Promise.all([p.waitForEvent('download'),apply(p)]);return fs.readFileSync(await dl.path());}
 const hold=p=>p.evaluate(k=>new Promise(r=>navigator.locks.request(k,()=>new Promise(d=>{window.release36=d;r();}))),lock);
 const release=p=>p.evaluate(k=>{release36();return navigator.locks.request(k,()=>{});},lock);
-const tmp=t=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'zhixing-history-'));t.after(()=>fs.rmSync(d,{recursive:true,force:true}));return d;};
+// node:test cleanup hooks run FIFO. Close all owned browser processes before
+// removing their user-data directory: open profile files cannot be unlinked on Windows.
+const profiles=new WeakMap();
+const tmp=t=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'zhixing-history-'));t.after(async()=>{
+  for(const ctx of profiles.get(t)||[])await ctx.close();
+  fs.rmSync(d,{recursive:true,force:true,maxRetries:8,retryDelay:100});
+});return d;};
 module.exports=({test,assert,getBrowser,getOrigin})=>{
   async function setup(t,persist,width=320){
     const origin=getOrigin(),opt={viewport:{width,height:850},serviceWorkers:'block'};
     const ctx=persist?await chromium.launchPersistentContext(persist,{...opt,executablePath:process.env.CHROMIUM_PATH||undefined,headless:true}):await getBrowser().newContext(opt);
+    if(persist){const list=profiles.get(t)||[];list.push(ctx);profiles.set(t,list);}
     const attempts=[],errors=[];await ctx.addInitScript(()=>{if(!localStorage.getItem('zx-wall-state'))localStorage.setItem('zx-wall-state','{"id":"manga","auto":false}');});
     await ctx.route('**/*',r=>{const q=r.request(),u=new URL(q.url());attempts.push([u.pathname,q.method()]);if(q.method()!=='GET'||q.postData()!==null||u.origin!==origin||u.search||u.pathname.includes('private36')){errors.push('unexpected '+q.method()+' '+u.pathname);return r.abort();}return r.continue();});
     const p=ctx.pages()[0]||await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(origin+'/#studio');await p.locator('#articleVersions').waitFor();
