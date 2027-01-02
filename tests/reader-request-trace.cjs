@@ -2,14 +2,14 @@
 // match away a late same-path request using a resource-timing or CDP record.
 'use strict';
 const {fixturePath}=require('./static-traffic.cjs');
-async function readerTrace(ctx,page,origin,allowed,journal){
+async function readerTrace(ctx,page,origin,allowed,journal,actor='reader page'){
  const cdp=await ctx.newCDPSession(page),starts=[],observed=new WeakMap(),stages=[];
  let phase='startup';
  const pathOnly=url=>fixturePath(url,origin,allowed);
  function record(r){
   let owner='unattributed';
   if(r.serviceWorker())owner='service worker';
-  else try{owner=r.frame().page()===page?'reader page':'other context page'}catch{}
+  else try{owner=r.frame().page()===page?actor:'other context page'}catch{}
   const ref=r.headers().referer;
   observed.set(r,{phase,owner,source:ref?pathOnly(ref):null,status:null});
  }
@@ -40,7 +40,7 @@ async function readerTrace(ctx,page,origin,allowed,journal){
   const shape=r=>({method:r.method(),type:r.resourceType(),path:pathOnly(r.url()),observed:observed.get(r)?.phase,owner:observed.get(r)?.owner});
   const extra=from===null?[]:journal.slice(from).map(shape);
   const relevant=url=>from===null||extra.some(x=>x.path===url)||url.startsWith('/wallpapers/');
-  return {phase,from,total:journal.length,extra,resourceTiming,
+  return {actor,phase,from,total:journal.length,extra,resourceTiming,
    // Log fixture paths only; never an arbitrary URL, query, referer, body or DOM.
    requests:journal.map(r=>({...shape(r),source:observed.get(r)?.source,status:observed.get(r)?.status})).filter(r=>relevant(r.path)),
    starts:starts.filter(e=>relevant(e.url)).map(({url,cdpInitiator,source,line,at})=>({url,cdpInitiator,source,line,...stamp({at})})),

@@ -40,7 +40,7 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
   });
  }
  for(const width of [320,1280])for(const dark of [false,true])test('reading type: character, TOC return, overflow and controls at '+width+' '+(dark?'dark':'light'),async t=>{
-  const {p,journal,start,trace}=await session(t,width,dark,source,{traceRequests:true}),bar=p.locator(toolbar),type=p.getByRole('button',{name:'排版',exact:true});
+  const {p,journal,start,trace}=await session(t,width,dark,source,{traceRequests:true,finalQuiet:true}),bar=p.locator(toolbar),type=p.getByRole('button',{name:'排版',exact:true});
   const size=p.getByRole('combobox',{name:'字号',exact:true}),leading=p.getByRole('combobox',{name:'行距',exact:true}),reset=p.getByRole('button',{name:'恢复默认',exact:true});
   const quiet=p.locator('.reader-toggle'),summary=bar.locator('summary'),para=p.locator('#articleBody p').filter({hasText:'样本289'});
   assert.equal(await type.count(),1);assert.equal(await p.locator('#readerTypePanel').count(),1);
@@ -113,7 +113,7 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
  test('reading type: trace delayed sakura and reject an extra request from a leading change',async t=>{
   const gate=Promise.withResolvers();let trace,start=null;
   try{
-   const {p,wallURL,journal,ready}=await session(t,320,false,source,{deferReady:true,traceRequests:true,splitPhase:'script-held',onTrace:x=>{trace=x},
+   const {p,wallURL,journal,ready,acceptInjectedControl}=await session(t,320,false,source,{deferReady:true,traceRequests:true,finalQuiet:true,splitPhase:'script-held',onTrace:x=>{trace=x},
     beforeNavigation:async(ctx,origin)=>{
      // Separate the native detached decode (CORS) and stylesheet fetch
      // (no-CORS), so both consumers have observable starts in this control.
@@ -130,7 +130,7 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
    await leading.evaluate((el,url)=>el.addEventListener('change',()=>void fetch(url,{cache:'no-store'}),{once:true}),wallURL);
    trace.mark('injected leading change');
    const [extra]=await Promise.all([p.waitForRequest(r=>r.url()===wallURL&&r.resourceType()==='fetch'),leading.selectOption('tight')]);
-   assert.equal(await (await extra.response()).finished(),null);
+   acceptInjectedControl(extra);assert.equal(await (await extra.response()).finished(),null);
    // Resource Timing is published when the response has finished in the
    // renderer; it is evidence, never a replacement for the request guard.
    await p.waitForFunction(url=>performance.getEntriesByName(url,'resource').some(e=>e.initiatorType==='fetch'),wallURL);

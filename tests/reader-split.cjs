@@ -28,6 +28,17 @@ async function verifySplitBytes(journal,origin,wall){
   'expected the detached image, then its distinct real stylesheet request');
  await Promise.all(requests.map(r=>verifyImage(r,wall)));
 }
+// A finished detached decode is sufficient for a *withheld* negative sample,
+// not for a positive sample of a streaming CSS image. Both contexts wait
+// for the actual CSS Request, the end of its response and its pinned body.
+// Resource Timing can omit an entry; it is not the request ledger. This is
+// a delivery boundary, NOT a paint oracle: a strict screenshot is still due.
+async function splitDelivered(page,journal,origin,wall){
+ const url=origin+'/wallpapers/'+wall+'.webp';
+ const css=r=>r.url()===url&&r.resourceType()==='image'&&r.headers().referer===origin+'/manga.css';
+ if(!journal.some(css))await page.waitForRequest(css,{timeout:30000});
+ await verifySplitBytes(journal,origin,wall);
+}
 // Only report already-finished requests, never issue a diagnostic GET or
 // let a pending/optional source replace the paint or request-start oracle.
 async function completedEvidence(finished,origin,wall){
@@ -68,4 +79,4 @@ async function sampling(p){
    body:[css.imageRendering,css.backgroundSize,css.backgroundAttachment,css.backgroundPosition]};
  });
 }
-module.exports={installSplit,sampling,verifyController,verifyImage,verifySplitBytes,completedEvidence};
+module.exports={installSplit,sampling,verifyController,verifyImage,verifySplitBytes,splitDelivered,completedEvidence};
