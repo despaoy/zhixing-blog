@@ -1,0 +1,15 @@
+✔ article print: public reader at 320px; real multipage A4 and stable reading position (2238.895844ms)
+ℹ public-a4: actual Chromium PDF, 12 pages, 266429 bytes
+✔ article print: dirty same-title selection, real draft PDF and cancel return to exact original Markdown (2842.8187ms)
+ℹ unpublished-a4: actual Chromium PDF, 12 pages, 284804 bytes
+✔ article print: saved proof prints math headers once and header-only wide tables legibly (1451.884825ms)
+✔ article print: ineligible scopes fail closed; oversize body prints all raw source (5525.039074ms)
+ℹ nonarticle-safe: actual Chromium PDF, 1 pages, 43059 bytes
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13599.78516

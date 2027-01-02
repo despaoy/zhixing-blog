@@ -1,0 +1,528 @@
+{
+  "public-a4": {
+    "sha256": "34cad04f5ffb560334104fed8f13ed1d8676e5d5c491ea0ae289bbc0f49f79f4",
+    "bytes": 266429,
+    "pdfinfo": {
+      "Title": "知行札记 | 个人博客",
+      "Producer": "Skia/PDF m151",
+      "Form": "none",
+      "JavaScript": "no",
+      "Pages": "12",
+      "Encrypted": "no",
+      "Page size": "594.96 x 841.92 pts (A4)"
+    },
+    "pages": [
+      {
+        "n": 1,
+        "textBoundsPt": [
+          51.0,
+          50.3,
+          539.3,
+          786.6
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          58,
+          627,
+          906
+        ],
+        "darkPixels": 59325,
+        "words": 52,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 2,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          539.3,
+          770.9
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          56,
+          620,
+          888
+        ],
+        "darkPixels": 67158,
+        "words": 54,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 3,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          539.3,
+          770.9
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          56,
+          620,
+          888
+        ],
+        "darkPixels": 67172,
+        "words": 54,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 4,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          539.3,
+          770.9
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          56,
+          620,
+          888
+        ],
+        "darkPixels": 67173,
+        "words": 54,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 5,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          539.1,
+          791.1
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          56,
+          620,
+          911
+        ],
+        "darkPixels": 99194,
+        "words": 45,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 6,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          537.6,
+          790.4
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          56,
+          619,
+          910
+        ],
+        "darkPixels": 105181,
+        "words": 43,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 7,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          534.7,
+          791.9
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          56,
+          613,
+          918
+        ],
+        "darkPixels": 27844,
+        "words": 138,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 8,
+        "textBoundsPt": [
+          51.0,
+          46.4,
+          540.9,
+          782.1
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          52,
+          623,
+          900
+        ],
+        "darkPixels": 23033,
+        "words": 136,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 9,
+        "textBoundsPt": [
+          51.0,
+          46.8,
+          540.9,
+          772.2
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          55,
+          627,
+          898
+        ],
+        "darkPixels": 34742,
+        "words": 124,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 10,
+        "textBoundsPt": [
+          55.7,
+          52.0,
+          539.5,
+          783.4
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          52,
+          628,
+          911
+        ],
+        "darkPixels": 35354,
+        "words": 131,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 11,
+        "textBoundsPt": [
+          51.0,
+          52.0,
+          539.5,
+          778.3
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          52,
+          628,
+          896
+        ],
+        "darkPixels": 29537,
+        "words": 99,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 12,
+        "textBoundsPt": [
+          50.5,
+          48.8,
+          192.9,
+          156.6
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          57,
+          221,
+          179
+        ],
+        "darkPixels": 1719,
+        "words": 7,
+        "overlappingLargeTextLines": 0
+      }
+    ],
+    "sourceChecks": "72 prose markers, exact 254 intact Chinese sentences, 85 code markers, 80 table row markers, wide and tall math tails, selected title/status, missing image’s alt, manuscript end, and forbidden content scanned in Poppler and MuPDF",
+    "pagesByContent": {
+      "FLOWSTART37": [
+        5
+      ],
+      "FLOWMID37": [
+        6
+      ],
+      "FLOWEND37": [
+        7
+      ],
+      "LINE000": [
+        7
+      ],
+      "LINE084": [
+        8
+      ],
+      "RECORDHEADER37": [
+        9,
+        10,
+        11
+      ],
+      "TABLE000": [
+        9
+      ],
+      "TABLE079": [
+        11
+      ],
+      "ENDARTICLE37": [
+        12
+      ]
+    }
+  },
+  "unpublished-a4": {
+    "sha256": "b2ed3b3ea71aa409d46fcb75edfcb43cb1041ddd0b6efb7062130697b63da23b",
+    "bytes": 284804,
+    "pdfinfo": {
+      "Title": "知行札记 | 个人博客",
+      "Producer": "Skia/PDF m151",
+      "Form": "none",
+      "JavaScript": "no",
+      "Pages": "12",
+      "Encrypted": "no",
+      "Page size": "594.96 x 841.92 pts (A4)"
+    },
+    "pages": [
+      {
+        "n": 1,
+        "textBoundsPt": [
+          51.0,
+          50.2,
+          539.3,
+          786.6
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          58,
+          627,
+          906
+        ],
+        "darkPixels": 59560,
+        "words": 52,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 2,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          539.3,
+          770.9
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          56,
+          620,
+          888
+        ],
+        "darkPixels": 67158,
+        "words": 54,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 3,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          539.3,
+          770.9
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          56,
+          620,
+          888
+        ],
+        "darkPixels": 67172,
+        "words": 54,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 4,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          539.3,
+          770.9
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          56,
+          620,
+          888
+        ],
+        "darkPixels": 67173,
+        "words": 54,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 5,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          539.1,
+          791.1
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          56,
+          620,
+          911
+        ],
+        "darkPixels": 99194,
+        "words": 45,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 6,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          537.6,
+          790.4
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          56,
+          619,
+          910
+        ],
+        "darkPixels": 105181,
+        "words": 43,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 7,
+        "textBoundsPt": [
+          51.0,
+          48.8,
+          534.7,
+          791.9
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          56,
+          613,
+          918
+        ],
+        "darkPixels": 27844,
+        "words": 138,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 8,
+        "textBoundsPt": [
+          51.0,
+          46.4,
+          540.9,
+          782.1
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          52,
+          623,
+          900
+        ],
+        "darkPixels": 23033,
+        "words": 136,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 9,
+        "textBoundsPt": [
+          51.0,
+          46.8,
+          540.9,
+          772.2
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          55,
+          627,
+          898
+        ],
+        "darkPixels": 34742,
+        "words": 124,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 10,
+        "textBoundsPt": [
+          55.7,
+          52.0,
+          539.5,
+          783.4
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          52,
+          628,
+          911
+        ],
+        "darkPixels": 35354,
+        "words": 131,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 11,
+        "textBoundsPt": [
+          51.0,
+          52.0,
+          539.5,
+          778.3
+        ],
+        "inkBoundsPx83DPI": [
+          59,
+          52,
+          628,
+          896
+        ],
+        "darkPixels": 29537,
+        "words": 99,
+        "overlappingLargeTextLines": 0
+      },
+      {
+        "n": 12,
+        "textBoundsPt": [
+          50.5,
+          48.8,
+          192.9,
+          156.6
+        ],
+        "inkBoundsPx83DPI": [
+          58,
+          57,
+          221,
+          179
+        ],
+        "darkPixels": 1719,
+        "words": 7,
+        "overlappingLargeTextLines": 0
+      }
+    ],
+    "sourceChecks": "72 prose markers, exact 254 intact Chinese sentences, 85 code markers, 80 table row markers, wide and tall math tails, selected title/status, missing image’s alt, manuscript end, and forbidden content scanned in Poppler and MuPDF",
+    "pagesByContent": {
+      "FLOWSTART37": [
+        5
+      ],
+      "FLOWMID37": [
+        6
+      ],
+      "FLOWEND37": [
+        7
+      ],
+      "LINE000": [
+        7
+      ],
+      "LINE084": [
+        8
+      ],
+      "RECORDHEADER37": [
+        9,
+        10,
+        11
+      ],
+      "TABLE000": [
+        9
+      ],
+      "TABLE079": [
+        11
+      ],
+      "ENDARTICLE37": [
+        12
+      ]
+    }
+  }
+}

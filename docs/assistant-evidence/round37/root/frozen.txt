@@ -1,0 +1,9 @@
+Owner baseline ec9bdbcd84fc1ef6d6675d6a6f2c9a8a514c07f2 tree 2252c5a184ca4138aa4d72e78a05a3160f55203b.
+Product 362fe6432b3e1904eda8dd90d7dabf1edca675b4 tree 530d2541756bfea40854514dc1166cba9a7e2595.
+Registered tests 0813f43161ebd17d55495814124c3db9643d8c4e tree 91134d3afacaa5eb38afb7e14f773d9ef7eb8338.
+Frozen dist tree: 7bf0429b1467e129cb6eebf807de39b403b31973.
+All dist/*.js syntax checked; Node66/66.
+Actual Chromium A4 PDF files both 12 pages; all 12 draft pages visually inspected independently by root from Poppler raster, no obvious clipping, overlap or blank pages; final page has remainder of wide-table content and closing sentence. Quantitative content and geometry audit independently performed by both agents.
+Original PDF sha256 public 34cad04f5ffb560334104fed8f13ed1d8676e5d5c491ea0ae289bbc0f49f79f4; draft b2ed3b3ea71aa409d46fcb75edfcb43cb1041ddd0b6efb7062130697b63da23b.
+No real Windows system printing dialog, physical printer or OS cancellation executed.
+Python browser smoke 6/6, original five-second timeout (36 sec wall clock); no full local 335-case browser suite, exact remote CI pending.

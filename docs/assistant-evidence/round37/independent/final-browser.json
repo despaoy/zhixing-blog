@@ -1,0 +1,181 @@
+{
+  "version": "151.0.7922.34",
+  "mode": "final",
+  "draft-320": {
+    "initial": {
+      "href": "/#compose/pub-review37",
+      "inputs": [
+        163,
+        178,
+        "backward",
+        141
+      ],
+      "proofPosition": 257,
+      "cancelSimulated": true
+    },
+    "entryCount": 1,
+    "boundsOK": true,
+    "calls": 1,
+    "focused": "打印 / 另存 PDF",
+    "md": {
+      "bytes": 20698,
+      "sha256": "0945c4f55660f60cc1d53da293fea4c6e02e8297720c70c8cc37a82ed85f62a1"
+    },
+    "pdfBytes": 304848,
+    "sha256": "24d34fa8e0a5f4fd901771dff6e68439dca4ea14dc82882a6cee2e648773825e",
+    "storeHashBefore": [
+      "bae0f6988b994f681568e5c9c5b70c43c3bbc1fe03dc5ea8b412e85ca86eeeac",
+      "cc7d2296560454865712d4ac51653288b39afe93f4af8cdc4e4fb1e92728a8ac",
+      "90c9dba099b61a1afbd73211c6731af65374f593e08d1d3f5deace13cdc26c40"
+    ],
+    "storeHashAfter": [
+      "bae0f6988b994f681568e5c9c5b70c43c3bbc1fe03dc5ea8b412e85ca86eeeac",
+      "cc7d2296560454865712d4ac51653288b39afe93f4af8cdc4e4fb1e92728a8ac",
+      "90c9dba099b61a1afbd73211c6731af65374f593e08d1d3f5deace13cdc26c40"
+    ],
+    "storageWrites": [],
+    "extraRequests": [],
+    "audit": {
+      "events": [
+        "beforeprint",
+        "afterprint",
+        "beforeprint",
+        "afterprint",
+        "beforeprint",
+        "afterprint"
+      ],
+      "sheetPresent": false,
+      "isolated": {
+        "words": 11643,
+        "resources": []
+      }
+    }
+  },
+  "public-1280": {
+    "initial": {
+      "href": "/#post/point-dg",
+      "inputs": null,
+      "readingPosition": 180
+    },
+    "entryCount": 1,
+    "boundsOK": true,
+    "calls": 1,
+    "focused": "打印 / 另存 PDF",
+    "pdfBytes": 306018,
+    "sha256": "255112bbd68245e8649a281f90d087baa9bec9a925616f0b808a763f87ffe998",
+    "storeHashBefore": [
+      "bae0f6988b994f681568e5c9c5b70c43c3bbc1fe03dc5ea8b412e85ca86eeeac",
+      null,
+      "90c9dba099b61a1afbd73211c6731af65374f593e08d1d3f5deace13cdc26c40"
+    ],
+    "storeHashAfter": [
+      "bae0f6988b994f681568e5c9c5b70c43c3bbc1fe03dc5ea8b412e85ca86eeeac",
+      null,
+      "90c9dba099b61a1afbd73211c6731af65374f593e08d1d3f5deace13cdc26c40"
+    ],
+    "storageWrites": [],
+    "extraRequests": [],
+    "audit": {
+      "events": [
+        "beforeprint",
+        "afterprint",
+        "beforeprint",
+        "afterprint"
+      ],
+      "sheetPresent": false,
+      "isolated": {
+        "words": 348,
+        "resources": []
+      }
+    }
+  },
+  "draft-1280": {
+    "initial": {
+      "href": "/#compose/pub-review37",
+      "inputs": [
+        163,
+        178,
+        "backward",
+        141
+      ],
+      "proofPosition": 257,
+      "cancelSimulated": true
+    },
+    "entryCount": 1,
+    "boundsOK": true,
+    "calls": 1,
+    "focused": "打印 / 另存 PDF",
+    "md": {
+      "bytes": 20698,
+      "sha256": "0945c4f55660f60cc1d53da293fea4c6e02e8297720c70c8cc37a82ed85f62a1"
+    },
+    "pdfBytes": 304848,
+    "sha256": "6bfc61f9788d602cfab58f9871f2e382668d245ccefd8c69f16ce9d20135cd2e",
+    "storeHashBefore": [
+      "bae0f6988b994f681568e5c9c5b70c43c3bbc1fe03dc5ea8b412e85ca86eeeac",
+      "0e09df362bce2f5af2bb4ab86f022e3ee402c877e848aea0257a3c1c0e69a976",
+      "90c9dba099b61a1afbd73211c6731af65374f593e08d1d3f5deace13cdc26c40"
+    ],
+    "storeHashAfter": [
+      "bae0f6988b994f681568e5c9c5b70c43c3bbc1fe03dc5ea8b412e85ca86eeeac",
+      "0e09df362bce2f5af2bb4ab86f022e3ee402c877e848aea0257a3c1c0e69a976",
+      "90c9dba099b61a1afbd73211c6731af65374f593e08d1d3f5deace13cdc26c40"
+    ],
+    "storageWrites": [],
+    "extraRequests": [],
+    "audit": {
+      "events": [
+        "beforeprint",
+        "afterprint",
+        "beforeprint",
+        "afterprint",
+        "beforeprint",
+        "afterprint"
+      ],
+      "sheetPresent": false,
+      "isolated": {
+        "words": 11643,
+        "resources": []
+      }
+    }
+  },
+  "public-320": {
+    "initial": {
+      "href": "/#post/point-dg",
+      "inputs": null,
+      "readingPosition": 180
+    },
+    "entryCount": 1,
+    "boundsOK": true,
+    "calls": 1,
+    "focused": "打印 / 另存 PDF",
+    "pdfBytes": 306018,
+    "sha256": "dc6e9ab6ffc68afc16c81465467bd2adff4e7d04c1e1cf96a4d533d5f6c73e52",
+    "storeHashBefore": [
+      "bae0f6988b994f681568e5c9c5b70c43c3bbc1fe03dc5ea8b412e85ca86eeeac",
+      null,
+      "90c9dba099b61a1afbd73211c6731af65374f593e08d1d3f5deace13cdc26c40"
+    ],
+    "storeHashAfter": [
+      "bae0f6988b994f681568e5c9c5b70c43c3bbc1fe03dc5ea8b412e85ca86eeeac",
+      null,
+      "90c9dba099b61a1afbd73211c6731af65374f593e08d1d3f5deace13cdc26c40"
+    ],
+    "storageWrites": [],
+    "extraRequests": [],
+    "audit": {
+      "events": [
+        "beforeprint",
+        "afterprint",
+        "beforeprint",
+        "afterprint"
+      ],
+      "sheetPresent": false,
+      "isolated": {
+        "words": 348,
+        "resources": []
+      }
+    }
+  },
+  "errors": []
+}

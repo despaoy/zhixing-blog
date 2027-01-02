@@ -1,0 +1,5 @@
+Original SHA256 of normalized textual files (workspace paths/trailing whitespace only):
+787520ced9820d2cae1eda485120892ee75b836a5913c85f129b70b3d007511b  edge-audit.json
+178b88abcf1c36febe6a4abef170280876b42ddbc801a39c6962879eb82a8990  final-browser.json
+db7a3eccf9a88fac62861f699e20bbfb9b53d0821cc12ea2cd37f40a6e0e4f17  final-pdf-audit.json
+21dc95bda0326de9a6ad1e28374e652ee60263f167176187a842ea4688bbe003  inspect_pdf.py

@@ -1,0 +1,493 @@
+{
+  "records": {
+    "final-draft-1280.pdf": {
+      "pages": [
+        {
+          "page": 1,
+          "textLines": 39,
+          "spanWidthPts": [
+            51.0,
+            540.41
+          ],
+          "spanHeightPts": [
+            50.2,
+            777.93
+          ],
+          "inkPixels72dpi": 53821,
+          "rasterBounds72dpi": [
+            51,
+            50,
+            543,
+            777
+          ],
+          "rasterSha256": "1d068de9ececce202e4c787b5e711898fcd01fb95424c31b4cc2f7ab413cceb6",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 2,
+          "textLines": 43,
+          "spanWidthPts": [
+            51.0,
+            540.41
+          ],
+          "spanHeightPts": [
+            48.82,
+            790.68
+          ],
+          "inkPixels72dpi": 64593,
+          "rasterBounds72dpi": [
+            51,
+            49,
+            539,
+            790
+          ],
+          "rasterSha256": "2ad936e15c8d7ba2239c7a0f3cf1872b0997d81aa5bc096aa9f13d8ec81abac8",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 3,
+          "textLines": 47,
+          "spanWidthPts": [
+            51.0,
+            540.37
+          ],
+          "spanHeightPts": [
+            48.82,
+            786.6
+          ],
+          "inkPixels72dpi": 41426,
+          "rasterBounds72dpi": [
+            51,
+            49,
+            539,
+            795
+          ],
+          "rasterSha256": "c326add017c3de14ac6b48fb44f91c878a7ef50c803261f0fe8de3136dc8e2b7",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 4,
+          "textLines": 52,
+          "spanWidthPts": [
+            59.5,
+            324.03
+          ],
+          "spanHeightPts": [
+            46.39,
+            784.35
+          ],
+          "inkPixels72dpi": 29672,
+          "rasterBounds72dpi": [
+            51,
+            45,
+            323,
+            795
+          ],
+          "rasterSha256": "87c192cff1956184489b1c9445724a11d7026ad98d37ed64432b2522c4937db3",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 5,
+          "textLines": 44,
+          "spanWidthPts": [
+            51.0,
+            540.88
+          ],
+          "spanHeightPts": [
+            46.39,
+            785.43
+          ],
+          "inkPixels72dpi": 19204,
+          "rasterBounds72dpi": [
+            51,
+            45,
+            540,
+            783
+          ],
+          "rasterSha256": "a272dbbc7ae06c8056a2d916bc7b2fcee7a2e61bc91c57e52002e9545be8240b",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 6,
+          "textLines": 41,
+          "spanWidthPts": [
+            51.0,
+            126.16
+          ],
+          "spanHeightPts": [
+            48.82,
+            782.43
+          ],
+          "inkPixels72dpi": 9453,
+          "rasterBounds72dpi": [
+            51,
+            49,
+            543,
+            780
+          ],
+          "rasterSha256": "df7394e36f25f83ff5097cba607ffda21c175199924e87a87054173e54c9a163",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 7,
+          "textLines": 91,
+          "spanWidthPts": [
+            51.0,
+            487.17
+          ],
+          "spanHeightPts": [
+            48.82,
+            786.71
+          ],
+          "inkPixels72dpi": 22321,
+          "rasterBounds72dpi": [
+            51,
+            49,
+            544,
+            792
+          ],
+          "rasterSha256": "af706327aea6af7c05304a2468f77cf8a41ed9e98babf3bf4be14441281c2073",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 8,
+          "textLines": 78,
+          "spanWidthPts": [
+            50.52,
+            487.18
+          ],
+          "spanHeightPts": [
+            51.95,
+            685.68
+          ],
+          "inkPixels72dpi": 20071,
+          "rasterBounds72dpi": [
+            51,
+            45,
+            544,
+            683
+          ],
+          "rasterSha256": "ae0d8cfb037c978771da50e598d247cd76b55f7c7fb41521d15cc0b06d0a3093",
+          "overlapCandidates": 0
+        }
+      ],
+      "pdfinfo": {
+        "Title": "知行札记 | 个人博客",
+        "Producer": "Skia/PDF m151",
+        "Tagged": "no",
+        "Form": "none",
+        "JavaScript": "no",
+        "Pages": "8",
+        "Encrypted": "no",
+        "Page size": "594.96 x 841.92 pts (A4)"
+      },
+      "pdfBytes": 304848,
+      "sha256": "6bfc61f9788d602cfab58f9871f2e382668d245ccefd8c69f16ce9d20135cd2e",
+      "checkedStringsPerEngine": 453,
+      "crossPage": {
+        "paragraph": [
+          1,
+          3
+        ],
+        "code": [
+          3,
+          5
+        ],
+        "wideTable": [
+          5,
+          7
+        ],
+        "regularTable": [
+          7,
+          8
+        ]
+      },
+      "links": 0,
+      "embeddedFiles": 0
+    },
+    "final-draft-320.pdf": {
+      "pages": [
+        {
+          "page": 1,
+          "textLines": 39,
+          "spanWidthPts": [
+            51.0,
+            540.41
+          ],
+          "spanHeightPts": [
+            50.2,
+            777.93
+          ],
+          "inkPixels72dpi": 53821,
+          "rasterBounds72dpi": [
+            51,
+            50,
+            543,
+            777
+          ],
+          "rasterSha256": "1d068de9ececce202e4c787b5e711898fcd01fb95424c31b4cc2f7ab413cceb6",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 2,
+          "textLines": 43,
+          "spanWidthPts": [
+            51.0,
+            540.41
+          ],
+          "spanHeightPts": [
+            48.82,
+            790.68
+          ],
+          "inkPixels72dpi": 64593,
+          "rasterBounds72dpi": [
+            51,
+            49,
+            539,
+            790
+          ],
+          "rasterSha256": "2ad936e15c8d7ba2239c7a0f3cf1872b0997d81aa5bc096aa9f13d8ec81abac8",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 3,
+          "textLines": 47,
+          "spanWidthPts": [
+            51.0,
+            540.37
+          ],
+          "spanHeightPts": [
+            48.82,
+            786.6
+          ],
+          "inkPixels72dpi": 41426,
+          "rasterBounds72dpi": [
+            51,
+            49,
+            539,
+            795
+          ],
+          "rasterSha256": "c326add017c3de14ac6b48fb44f91c878a7ef50c803261f0fe8de3136dc8e2b7",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 4,
+          "textLines": 52,
+          "spanWidthPts": [
+            59.5,
+            324.03
+          ],
+          "spanHeightPts": [
+            46.39,
+            784.35
+          ],
+          "inkPixels72dpi": 29672,
+          "rasterBounds72dpi": [
+            51,
+            45,
+            323,
+            795
+          ],
+          "rasterSha256": "87c192cff1956184489b1c9445724a11d7026ad98d37ed64432b2522c4937db3",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 5,
+          "textLines": 44,
+          "spanWidthPts": [
+            51.0,
+            540.88
+          ],
+          "spanHeightPts": [
+            46.39,
+            785.43
+          ],
+          "inkPixels72dpi": 19204,
+          "rasterBounds72dpi": [
+            51,
+            45,
+            540,
+            783
+          ],
+          "rasterSha256": "a272dbbc7ae06c8056a2d916bc7b2fcee7a2e61bc91c57e52002e9545be8240b",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 6,
+          "textLines": 41,
+          "spanWidthPts": [
+            51.0,
+            126.16
+          ],
+          "spanHeightPts": [
+            48.82,
+            782.43
+          ],
+          "inkPixels72dpi": 9453,
+          "rasterBounds72dpi": [
+            51,
+            49,
+            543,
+            780
+          ],
+          "rasterSha256": "df7394e36f25f83ff5097cba607ffda21c175199924e87a87054173e54c9a163",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 7,
+          "textLines": 91,
+          "spanWidthPts": [
+            51.0,
+            487.17
+          ],
+          "spanHeightPts": [
+            48.82,
+            786.71
+          ],
+          "inkPixels72dpi": 22321,
+          "rasterBounds72dpi": [
+            51,
+            49,
+            544,
+            792
+          ],
+          "rasterSha256": "af706327aea6af7c05304a2468f77cf8a41ed9e98babf3bf4be14441281c2073",
+          "overlapCandidates": 0
+        },
+        {
+          "page": 8,
+          "textLines": 78,
+          "spanWidthPts": [
+            50.52,
+            487.18
+          ],
+          "spanHeightPts": [
+            51.95,
+            685.68
+          ],
+          "inkPixels72dpi": 20071,
+          "rasterBounds72dpi": [
+            51,
+            45,
+            544,
+            683
+          ],
+          "rasterSha256": "ae0d8cfb037c978771da50e598d247cd76b55f7c7fb41521d15cc0b06d0a3093",
+          "overlapCandidates": 0
+        }
+      ],
+      "pdfinfo": {
+        "Title": "知行札记 | 个人博客",
+        "Producer": "Skia/PDF m151",
+        "Tagged": "no",
+        "Form": "none",
+        "JavaScript": "no",
+        "Pages": "8",
+        "Encrypted": "no",
+        "Page size": "594.96 x 841.92 pts (A4)"
+      },
+      "pdfBytes": 304848,
+      "sha256": "24d34fa8e0a5f4fd901771dff6e68439dca4ea14dc82882a6cee2e648773825e",
+      "checkedStringsPerEngine": 453,
+      "crossPage": {
+        "paragraph": [
+          1,
+          3
+        ],
+        "code": [
+          3,
+          5
+        ],
+        "wideTable": [
+          5,
+          7
+        ],
+        "regularTable": [
+          7,
+          8
+        ]
+      },
+      "links": 0,
+      "embeddedFiles": 0
+    },
+    "final-public-1280.pdf": {
+      "pages": [
+        {
+          "page": 1,
+          "textLines": 14,
+          "spanWidthPts": [
+            51.0,
+            534.66
+          ],
+          "spanHeightPts": [
+            50.29,
+            375.64
+          ],
+          "inkPixels72dpi": 14509,
+          "rasterBounds72dpi": [
+            51,
+            50,
+            543,
+            374
+          ],
+          "rasterSha256": "5216e3536b4d08805f6d50c303c12b312276d12e738aab83ab15a3399efad75c",
+          "overlapCandidates": 0
+        }
+      ],
+      "pdfinfo": {
+        "Title": "知行札记 | 个人博客",
+        "Producer": "Skia/PDF m151",
+        "Tagged": "no",
+        "Form": "none",
+        "JavaScript": "no",
+        "Pages": "1",
+        "Encrypted": "no",
+        "Page size": "594.96 x 841.92 pts (A4)"
+      },
+      "pdfBytes": 306018,
+      "sha256": "255112bbd68245e8649a281f90d087baa9bec9a925616f0b808a763f87ffe998",
+      "links": 0,
+      "embeddedFiles": 0
+    },
+    "final-public-320.pdf": {
+      "pages": [
+        {
+          "page": 1,
+          "textLines": 14,
+          "spanWidthPts": [
+            51.0,
+            534.66
+          ],
+          "spanHeightPts": [
+            50.29,
+            375.64
+          ],
+          "inkPixels72dpi": 14509,
+          "rasterBounds72dpi": [
+            51,
+            50,
+            543,
+            374
+          ],
+          "rasterSha256": "5216e3536b4d08805f6d50c303c12b312276d12e738aab83ab15a3399efad75c",
+          "overlapCandidates": 0
+        }
+      ],
+      "pdfinfo": {
+        "Title": "知行札记 | 个人博客",
+        "Producer": "Skia/PDF m151",
+        "Tagged": "no",
+        "Form": "none",
+        "JavaScript": "no",
+        "Pages": "1",
+        "Encrypted": "no",
+        "Page size": "594.96 x 841.92 pts (A4)"
+      },
+      "pdfBytes": 306018,
+      "sha256": "dc6e9ab6ffc68afc16c81465467bd2adff4e7d04c1e1cf96a4d533d5f6c73e52",
+      "links": 0,
+      "embeddedFiles": 0
+    }
+  },
+  "issues": []
+}

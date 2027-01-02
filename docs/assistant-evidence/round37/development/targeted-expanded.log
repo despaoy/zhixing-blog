@@ -1,0 +1,38 @@
+✔ article print: public reader at 320px; real multipage A4 and stable reading position (5499.39292ms)
+ℹ public-a4: actual Chromium PDF, 12 pages, 266429 bytes
+✔ article print: dirty same-title selection, real draft PDF and cancel return to exact original Markdown (5676.256701ms)
+ℹ unpublished-a4: actual Chromium PDF, 12 pages, 284804 bytes
+✖ article print: ineligible scopes fail closed; oversize body prints all raw source (30623.953901ms)
+ℹ Error: Test hook "before" at tests/app.test.browser.cjs:15:1 generated asynchronous activity after the test ended. This activity created the error "Error: route.fetch: read ECONNRESET
+Call log:
+[2m  - → GET http://127.0.0.1:34241/app.js[22m
+[2m    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36[22m
+[2m    - accept: */*[22m
+[2m    - accept-encoding: gzip,deflate,br[22m
+[2m    - referer: http://127.0.0.1:34241/[22m
+[2m    - sec-ch-ua: "Not=A?Brand";v="99", "HeadlessChrome";v="151", "Chromium";v="151"[22m
+[2m    - sec-ch-ua-mobile: ?0[22m
+[2m    - sec-ch-ua-platform: "Linux"[22m
+" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44903.775807
+
+✖ failing tests:
+
+test at tests/article-print.browser-cases.cjs:106:3
+✖ article print: ineligible scopes fail closed; oversize body prints all raw source (30623.953901ms)
+  page.goto: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - navigating to "http://127.0.0.1:34241/", waiting until "load"[22m
+
+      at setup (<WORKSPACE>/round37b/zhixing-blog/tests/article-print.browser-cases.cjs:35:13)
+      at async TestContext.<anonymous> (<WORKSPACE>/round37b/zhixing-blog/tests/article-print.browser-cases.cjs:107:19) {
+    name: 'TimeoutError',
+    log: [ '  - navigating to "http://127.0.0.1:34241/", waiting until "load"' ]
+  }

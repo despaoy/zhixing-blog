@@ -1,0 +1,11 @@
+{
+  "formulaHeaderCount": 1,
+  "rawDuplicate": false,
+  "emptyTableHeaderMatches": 75,
+  "pages": 3,
+  "guardPrintResults": {
+    "restricted-compose": "请先打开一篇公开文章，或在文章草稿中打开阅读预览，再打印当前文章。",
+    "restricted-private": "请先打开一篇公开文章，或在文章草稿中打开阅读预览，再打印当前文章。",
+    "restricted-version": "请先打开一篇公开文章，或在文章草稿中打开阅读预览，再打印当前文章。"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "badOutputControls": {
+    "privacy": {
+      "rejected": true,
+      "firstDetected": "mutate-privacy-draft-320.pdf/poppler unwanted HISTORY_SENTINEL_37"
+    },
+    "code": {
+      "rejected": true,
+      "firstDetected": "mutate-code-draft-320.pdf/poppler WCODESTARTfragment000tailfra observed 0"
+    },
+    "formula": {
+      "rejected": true,
+      "firstDetected": "mutate-formula-draft-320.pdf/poppler u_{900}=m_{000}+m_{001}+m_{0 observed 0"
+    },
+    "margin": {
+      "rejected": true,
+      "firstDetected": "mutate-margin-draft-320.pdf actual prose size/left margin diverged from 11pt / 18mm column"
+    },
+    "blank": {
+      "rejected": true,
+      "firstDetected": "mutate-blank-draft-320.pdf/9 no text lines"
+    }
+  },
+  "browserHeaderFooter": {
+    "automaticBrowserHeaderFooterOn": true,
+    "engine": "Chromium Page.printToPDF",
+    "insertedSyntheticDraftRouteEvenWithCSS": true,
+    "defaultIndependentCaptureHeaderFooterOff": true,
+    "onscreenWarningCheckedAtBothWidths": true
+  },
+  "baseline": {
+    "draft-320": {
+      "appEntryCount": 0,
+      "realA4Pages": 3
+    },
+    "public-1280": {
+      "appEntryCount": 0,
+      "realA4Pages": 2
+    }
+  }
+}
