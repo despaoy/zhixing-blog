@@ -1,0 +1,11 @@
+✔ reading appearance traffic: decoded image is not a painted CSS background (6815.859933ms)
+✔ reading type: trace delayed sakura and reject an extra request from a leading change (5677.092155ms)
+ℹ control request trace {"from":25,"total":26,"extra":[{"method":"GET","type":"fetch","path":"/wallpapers/sakura.webp","observed":"injected leading change","owner":"reader page"}],"requests":[{"method":"GET","type":"image","path":"/wallpapers/manga.webp","observed":"startup","owner":"reader page"},{"method":"GET","type":"image","path":"/wallpapers/sakura.webp","observed":"release saved-wall restore before controls","owner":"reader page"},{"method":"GET","type":"image","path":"/wallpapers/sakura.webp","observed":"release saved-wall restore before controls","owner":"reader page"},{"method":"GET","type":"fetch","path":"/wallpapers/sakura.webp","observed":"injected leading change","owner":"reader page"}],"starts":[{"url":"/wallpapers/manga.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":-2549.41,"phase":"startup"},{"url":"/wallpapers/sakura.webp","cdpInitiator":"parser","source":"/","line":46,"ms":56.93,"phase":"release saved-wall restore before controls"},{"url":"/wallpapers/sakura.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":257.51,"phase":"release saved-wall restore before controls"},{"url":"/wallpapers/sakura.webp","cdpInitiator":"script","source":null,"line":null,"ms":2211.34,"phase":"injected leading change"}],"resources":[{"url":"/wallpapers/manga.webp","initiatorType":"css","ms":-2549.41,"phase":"startup"},{"url":"/wallpapers/sakura.webp","initiatorType":"img","ms":56.89,"phase":"release saved-wall restore before controls"},{"url":"/wallpapers/sakura.webp","initiatorType":"css","ms":257.39,"phase":"release saved-wall restore before controls"},{"url":"/wallpapers/sakura.webp","initiatorType":"fetch","ms":2211.29,"phase":"injected leading change"}]}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16095.223013

@@ -1,0 +1,52 @@
+{
+  "revision": "6c36e57ed82606ccc3393810fb907b45aed9847f",
+  "context": "synthetic late-image-503 control failed before 503 injection",
+  "failure_phase": "await detached decode with CSS held",
+  "ready_cursor": null,
+  "context_starts": [
+    {
+      "method": "GET",
+      "type": "image",
+      "path": "/wallpapers/night.webp",
+      "observed": "fixture setup and navigation",
+      "owner": "reader page",
+      "source": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "type": "image",
+      "path": "/wallpapers/night.webp",
+      "observed": "fixture setup and navigation",
+      "owner": "reader page",
+      "source": "/manga.css",
+      "status": null
+    }
+  ],
+  "cdp_starts": [
+    {
+      "url": "/wallpapers/night.webp",
+      "cdpInitiator": "parser",
+      "source": "/",
+      "line": 46,
+      "ms": 11284.24,
+      "phase": "fixture setup and navigation"
+    },
+    {
+      "url": "/wallpapers/night.webp",
+      "cdpInitiator": "parser",
+      "source": "/manga.css",
+      "line": null,
+      "ms": 11776.62,
+      "phase": "fixture setup and navigation"
+    }
+  ],
+  "resource_timing": [
+    {
+      "url": "/wallpapers/night.webp",
+      "initiatorType": "img",
+      "ms": 11284.15,
+      "phase": "fixture setup and navigation"
+    }
+  ]
+}
