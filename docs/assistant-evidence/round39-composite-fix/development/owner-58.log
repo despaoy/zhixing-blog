@@ -1,0 +1,116 @@
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (9217.145295ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (8088.273291ms)
+✔ search context: Unicode offsets, exact lowercase semantics and bounded large-source/long-query DOM (3740.508597ms)
+ℹ {"changes":40,"sourceUnits":1056926,"ms":41.8,"displayUnits":91,"elements":2}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (1805.04602ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (1822.21997ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (1755.657349ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (2466.038619ms)
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light (6855.952714ms)
+ℹ {"width":320,"theme":"light","before":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark (7349.773821ms)
+ℹ {"width":320,"theme":"dark","before":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 light (6673.793383ms)
+ℹ {"width":1280,"theme":"light","before":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 dark (4752.79705ms)
+ℹ {"width":1280,"theme":"dark","before":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance traffic: late saved night restore starts after the visible reader, before either toggle (2218.957969ms)
+✔ reading appearance traffic: decoded image is not a painted CSS background (5270.164293ms)
+ℹ decoded image request trace {"phase":"restore appearance","from":25,"total":25,"extra":[],"resourceTiming":"available","requests":[{"method":"GET","type":"image","path":"/wallpapers/manga.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"image","path":"/wallpapers/night.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/","status":200},{"method":"GET","type":"image","path":"/wallpapers/night.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200}],"starts":[{"url":"/wallpapers/manga.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":344.51,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","cdpInitiator":"parser","source":"/","line":46,"ms":1014.25,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":1316.51,"phase":"fixture setup and navigation"}],"resources":[{"url":"/wallpapers/manga.webp","initiatorType":"css","ms":344.59,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","initiatorType":"img","ms":1014.39,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","initiatorType":"css","ms":1316.59,"phase":"fixture setup and navigation"}]}
+ℹ decoded image paint evidence {"paint":{"protocol":"detached-anonymous-then-css","referenceClip":"2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c","readerClip":"2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c","match":{"ok":true,"changed":null},"referenceCapturePaths":{"ok":true,"changed":null}},"images":{"shipped":"fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0","completed":[{"source":"document","status":200,"sha256":"fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"},{"source":"css","status":200,"sha256":"fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"}]}}
+✔ reading appearance traffic: decoded image reports and rejects an independent late same-path image returning 503 (2518.844294ms)
+ℹ control request trace {"phase":"verified ready, before first toggle","from":25,"total":26,"extra":[{"method":"GET","type":"image","path":"/wallpapers/night.webp","observed":"verified ready, before first toggle","owner":"reader page"}],"resourceTiming":"available","requests":[{"method":"GET","type":"image","path":"/wallpapers/manga.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"image","path":"/wallpapers/night.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/","status":200},{"method":"GET","type":"image","path":"/wallpapers/night.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"image","path":"/wallpapers/night.webp","observed":"verified ready, before first toggle","owner":"reader page","source":"/","status":503}],"starts":[{"url":"/wallpapers/manga.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":237.67,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","cdpInitiator":"parser","source":"/","line":46,"ms":694.03,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":968.4,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","cdpInitiator":"script","source":null,"line":null,"ms":1873.25,"phase":"verified ready, before first toggle"}],"resources":[{"url":"/wallpapers/manga.webp","initiatorType":"css","ms":237.66,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","initiatorType":"img","ms":694.06,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","initiatorType":"css","ms":968.46,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","initiatorType":"img","ms":1873.26,"phase":"verified ready, before first toggle"}]}
+✔ reading appearance traffic: a painted but wrong shipped wallpaper cannot satisfy night (4926.106341ms)
+✔ reading appearance traffic: reject toggle-triggered same-path GET with restore pending (2879.952901ms)
+✔ reading appearance traffic: reject toggle-triggered same-path GET with restore settled (2507.901698ms)
+✔ reading appearance: headingless and route teardown (3620.949706ms)
+✔ reading appearance: source fallback and route teardown (7274.537072ms)
+✔ reading type: character, TOC return, overflow and controls at 320 light (10956.364523ms)
+ℹ request trace {"phase":"final snapshots","from":24,"total":24,"extra":[],"resourceTiming":"available","requests":[{"method":"GET","type":"image","path":"/wallpapers/manga.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"image","path":"/wallpapers/sakura.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/","status":200}],"starts":[{"url":"/wallpapers/manga.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":261.39,"phase":"fixture setup and navigation"},{"url":"/wallpapers/sakura.webp","cdpInitiator":"parser","source":"/","line":46,"ms":1103.53,"phase":"fixture setup and navigation"}],"resources":[{"url":"/wallpapers/manga.webp","initiatorType":"css","ms":261.38,"phase":"fixture setup and navigation"},{"url":"/wallpapers/sakura.webp","initiatorType":"img","ms":1103.48,"phase":"fixture setup and navigation"}]}
+ℹ {"width":320,"dark":false,"before":{"gap":9.984375,"y":8555,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"large":{"gap":59.90625,"y":17898,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"returned":{"gap":59.90625,"y":17898,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"closed":{"gap":9.984375,"y":8555,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"requests":0,"appearanceStoreAccess":0}
+✔ reading type: character, TOC return, overflow and controls at 320 dark (10992.237379ms)
+ℹ request trace {"phase":"final snapshots","from":24,"total":24,"extra":[],"resourceTiming":"available","requests":[{"method":"GET","type":"image","path":"/wallpapers/manga.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"image","path":"/wallpapers/night.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/","status":200}],"starts":[{"url":"/wallpapers/manga.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":272.2,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","cdpInitiator":"parser","source":"/","line":46,"ms":1043.95,"phase":"fixture setup and navigation"}],"resources":[{"url":"/wallpapers/manga.webp","initiatorType":"css","ms":272.04,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","initiatorType":"img","ms":1043.94,"phase":"fixture setup and navigation"}]}
+ℹ {"width":320,"dark":true,"before":{"gap":9.984375,"y":8555,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"large":{"gap":59.90625,"y":17898,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"returned":{"gap":59.90625,"y":17898,"overflow":0,"size":"22px","line":"49.5px","bar":170.625},"closed":{"gap":9.984375,"y":8555,"overflow":0,"size":"16px","line":"30.4px","bar":86.234375},"requests":0,"appearanceStoreAccess":0}
+✔ reading type: character, TOC return, overflow and controls at 1280 light (12511.318566ms)
+ℹ request trace {"phase":"final snapshots","from":24,"total":24,"extra":[],"resourceTiming":"available","requests":[{"method":"GET","type":"image","path":"/wallpapers/manga.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"image","path":"/wallpapers/sakura.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/","status":200}],"starts":[{"url":"/wallpapers/manga.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":550.94,"phase":"fixture setup and navigation"},{"url":"/wallpapers/sakura.webp","cdpInitiator":"parser","source":"/","line":46,"ms":1309.24,"phase":"fixture setup and navigation"}],"resources":[{"url":"/wallpapers/manga.webp","initiatorType":"css","ms":551.04,"phase":"fixture setup and navigation"},{"url":"/wallpapers/sakura.webp","initiatorType":"img","ms":1309.24,"phase":"fixture setup and navigation"}]}
+ℹ {"width":1280,"dark":false,"before":{"gap":9.75,"y":3639,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"large":{"gap":59.5625,"y":7084,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"returned":{"gap":59.5625,"y":7084,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"closed":{"gap":9.75,"y":3639,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"requests":0,"appearanceStoreAccess":0}
+✔ reading type: character, TOC return, overflow and controls at 1280 dark (10047.002522ms)
+ℹ request trace {"phase":"final snapshots","from":24,"total":24,"extra":[],"resourceTiming":"available","requests":[{"method":"GET","type":"image","path":"/wallpapers/manga.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"image","path":"/wallpapers/night.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/","status":200}],"starts":[{"url":"/wallpapers/manga.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":229.44,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","cdpInitiator":"parser","source":"/","line":46,"ms":874.47,"phase":"fixture setup and navigation"}],"resources":[{"url":"/wallpapers/manga.webp","initiatorType":"css","ms":229.44,"phase":"fixture setup and navigation"},{"url":"/wallpapers/night.webp","initiatorType":"img","ms":874.44,"phase":"fixture setup and navigation"}]}
+ℹ {"width":1280,"dark":true,"before":{"gap":9.75,"y":3639,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"large":{"gap":59.5625,"y":7084,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"returned":{"gap":59.5625,"y":7084,"overflow":0,"size":"22px","line":"49.5px","bar":96.015625},"closed":{"gap":9.75,"y":3639,"overflow":0,"size":"16px","line":"30.4px","bar":45.21875},"requests":0,"appearanceStoreAccess":0}
+✔ reading type: trace delayed sakura and reject an extra request from a leading change (3774.689616ms)
+ℹ control request trace {"phase":"injected leading change","from":25,"total":26,"extra":[{"method":"GET","type":"fetch","path":"/wallpapers/sakura.webp","observed":"injected leading change","owner":"reader page"}],"resourceTiming":"available","requests":[{"method":"GET","type":"image","path":"/wallpapers/manga.webp","observed":"fixture setup and navigation","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"image","path":"/wallpapers/sakura.webp","observed":"release saved-wall restore before controls","owner":"reader page","source":"/","status":200},{"method":"GET","type":"image","path":"/wallpapers/sakura.webp","observed":"release saved-wall restore before controls","owner":"reader page","source":"/manga.css","status":200},{"method":"GET","type":"fetch","path":"/wallpapers/sakura.webp","observed":"injected leading change","owner":"reader page","source":"/","status":200}],"starts":[{"url":"/wallpapers/manga.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":172.02,"phase":"fixture setup and navigation"},{"url":"/wallpapers/sakura.webp","cdpInitiator":"parser","source":"/","line":46,"ms":1845.81,"phase":"release saved-wall restore before controls"},{"url":"/wallpapers/sakura.webp","cdpInitiator":"parser","source":"/manga.css","line":null,"ms":1976.92,"phase":"release saved-wall restore before controls"},{"url":"/wallpapers/sakura.webp","cdpInitiator":"script","source":null,"line":null,"ms":3424.94,"phase":"injected leading change"}],"resources":[{"url":"/wallpapers/manga.webp","initiatorType":"css","ms":172.02,"phase":"fixture setup and navigation"},{"url":"/wallpapers/sakura.webp","initiatorType":"img","ms":1845.82,"phase":"release saved-wall restore before controls"},{"url":"/wallpapers/sakura.webp","initiatorType":"css","ms":1976.92,"phase":"release saved-wall restore before controls"},{"url":"/wallpapers/sakura.webp","initiatorType":"fetch","ms":3424.92,"phase":"injected leading change"}]}
+✔ reading type: full-source fallback, first/last view and route isolation (10257.104091ms)
+✔ reading type: first visible paragraph and sticky keyboard copy target (8935.591907ms)
+ℹ {"before":767.0625,"after":767.1875,"keyboardHit":true}
+✔ reading excerpt: private review, save/reopen and original position 320 false (8045.941754ms)
+ℹ {"width":320,"quiet":false,"before":24.109375,"after":24.109375,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 320 true (8246.544294ms)
+ℹ {"width":320,"quiet":true,"before":23.484375,"after":23.484375,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 1280 false (6215.757788ms)
+ℹ {"width":1280,"quiet":false,"before":24.265625,"after":24.265625,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: private review, save/reopen and original position 1280 true (6316.099ms)
+ℹ {"width":1280,"quiet":true,"before":24.140625,"after":24.140625,"records":2,"requests":0,"clipboard":0}
+✔ reading excerpt: literal Markdown, native math/code, cancellation and out-of-body selection (3906.79323ms)
+✔ reading excerpt: parked forward note protected; duplicate gesture and quote-only save (3433.221123ms)
+✔ reading excerpt: revisit parked extraction with font changes; earlier unrelated editor survives (4619.164534ms)
+✔ reading excerpt: single-page rescue file and confirmation; canonical local backup preserves versioned field (4189.317262ms)
+✔ bibliography: public article keyboard round-trip, chapter URL and reading progress 320 (8410.334306ms)
+ℹ {"occurrence":2,"start":{"top":365.21875,"y":6466,"outer":6466},"jumpTop":8,"return":{"top":365.21875,"y":6466,"outer":6466}}
+ℹ {"occurrence":1,"start":{"top":364.640625,"y":3361,"outer":3361},"jumpTop":8,"return":{"top":364.640625,"y":3361,"outer":3361}}
+✔ bibliography: public article keyboard round-trip, chapter URL and reading progress 1280 (4636.318648ms)
+ℹ {"occurrence":2,"start":{"top":364.53125,"y":3702,"outer":3702},"jumpTop":7.96875,"return":{"top":364.53125,"y":3702,"outer":3702}}
+ℹ {"occurrence":1,"start":{"top":364.53125,"y":1964,"outer":1964},"jumpTop":7.96875,"return":{"top":364.53125,"y":1964,"outer":1964}}
+✔ bibliography: pointer at sticky edge returns to the exact reading line after focus settles (7148.81592ms)
+✔ bibliography: a delayed first pointer focus frame cannot move a restored occurrence (5580.220731ms)
+ℹ [{"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":0,"released":0,"settled":{"scroll":6744,"focused":true}},{"gap":-7,"origin":6752,"before":{"scroll":6752,"focused":true},"fired":true,"count":0,"released":0,"settled":{"scroll":6752,"focused":true}}]
+✔ bibliography: a delayed first keyboard focus frame cannot move a restored occurrence (5108.823367ms)
+ℹ [{"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6744,"focused":true}},{"gap":-7,"origin":6752,"before":{"scroll":6752,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6752,"focused":true}}]
+✔ bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it (2506.855908ms)
+ℹ {"origin":6752,"abandoned":6752,"gate":{"fired":true,"count":1,"released":1},"end":6739,"clearance":5.984375}
+✔ bibliography: a pointer held across native frames preserves its exact press and return line (5301.433113ms)
+ℹ [{"gap":1,"origin":6744,"held":{"scroll":6744,"focused":true},"settled":{"scroll":6744,"focused":true}},{"gap":-7,"origin":6752,"held":{"scroll":6752,"focused":true},"settled":{"scroll":6752,"focused":true}}]
+✖ bibliography: unavailable extension and source-only or mark-budget fallback never claim a clean audit (9327.067488ms)
+✔ bibliography: proof checks current unsaved text, exact Markdown export/re-import 320 (5436.986705ms)
+ℹ {"occurrence":2,"start":{"top":364.453125,"y":6356,"outer":1010},"jumpTop":8.359375,"return":{"top":364.453125,"y":6356,"outer":1010}}
+ℹ {"occurrence":1,"start":{"top":364.875,"y":3250,"outer":1010},"jumpTop":8.359375,"return":{"top":364.875,"y":3250,"outer":1010}}
+✔ bibliography: proof checks current unsaved text, exact Markdown export/re-import 1280 (8187.729409ms)
+ℹ {"occurrence":2,"start":{"top":364.875,"y":3604,"outer":683},"jumpTop":8.453125,"return":{"top":364.875,"y":3604,"outer":683}}
+ℹ {"occurrence":1,"start":{"top":364.875,"y":1866,"outer":683},"jumpTop":8.453125,"return":{"top":364.875,"y":1866,"outer":683}}
+✔ bibliography: actual public and unsaved draft A4, same legible author keys, no UI or other articles (9677.695807ms)
+ℹ {"author":false,"pages":6,"pdfBytes":181128}
+ℹ {"author":true,"pages":6,"pdfBytes":195115}
+✔ note links: choose duplicate titles, cycle, individual history positions/focus at 320px (4091.156376ms)
+✔ note links: choose duplicate titles, cycle, individual history positions/focus at 1280px (7945.176798ms)
+✔ note links: rename, delete, then same name AND reused ID cannot retarget an open visit or a dangling edge (8618.890594ms)
+✔ note links: forward-parked dirty edit cannot be truncated; stale source retains form after other tab links (8763.931559ms)
+✔ note links: export, empty-profile restore, divergent same-identity destination quarantined; explicit reselection only (10637.157233ms)
+✔ note links: cancellation writes nothing, unlink removes only selected direction, paged backlinks keyboard focus survives (3825.446783ms)
+✔ note links: aborted transaction is all-or-nothing, unknown extension not rewritten (3606.796733ms)
+✔ note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes (7353.423525ms)
+ℹ Attributed browser UI events (not site requests): []
+✔ note link traffic: site page, child frame and separate page requests cannot escape the context guard (1662.813424ms)
+✔ note link traffic: an attempted loopback WebSocket is caught even without an HTTP request event (2596.812866ms)
+✔ note links: missing checker stops import without touching authority or exact export (5343.242878ms)
+✔ note links: commit re-checks conflict appearing only after backup preview/confirmation under real Web Lock (5496.737503ms)
+✔ note links: actual pinned pre-transaction editor preserves opaque links during save/export and upgraded migration (11669.668866ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 57
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 354875.310203
+
+✖ failing tests:
+
+test at tests/article-bibliography.browser-cases.cjs:165:3
+✖ bibliography: unavailable extension and source-only or mark-budget fallback never claim a clean audit (9327.067488ms)
+  locator.textContent: Timeout 7000ms exceeded.
+  Call log:
+    - waiting for locator('#articlePrintSheet header')
+
+      at TestContext.<anonymous> (<checkout>/tests/article-bibliography.browser-cases.cjs:176:65) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('#articlePrintSheet header')" ]
+  }

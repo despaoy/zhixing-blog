@@ -1,0 +1,265 @@
+[
+  {
+    "group": "node",
+    "tests": 79,
+    "pass": 79,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "sha256": "638fd975fe30d42551011977c17e7a1dfdc83e76130ef017e5c045d1ea2795c8"
+  },
+  {
+    "group": "targeted-1",
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "sha256": "f6701b480684aa5e8886988b7da847ac48481ccf53350d92687fb086224b32b1",
+    "referenceAndReaderIdentical": true,
+    "sha256RGBA": "2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c",
+    "referenceClipAndViewportIdentical": true,
+    "expectedSource": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "completedSources": [
+      {
+        "source": "document",
+        "status": 200,
+        "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+      },
+      {
+        "source": "css",
+        "status": 200,
+        "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+      }
+    ],
+    "requests": [
+      {
+        "phase": "restore appearance",
+        "cursor": 25,
+        "total": 25,
+        "extra": []
+      },
+      {
+        "phase": "verified ready, before first toggle",
+        "cursor": 25,
+        "total": 26,
+        "extra": [
+          {
+            "method": "GET",
+            "type": "image",
+            "path": "/wallpapers/night.webp",
+            "observed": "verified ready, before first toggle",
+            "owner": "reader page"
+          }
+        ]
+      },
+      {
+        "phase": "injected leading change",
+        "cursor": 25,
+        "total": 26,
+        "extra": [
+          {
+            "method": "GET",
+            "type": "fetch",
+            "path": "/wallpapers/sakura.webp",
+            "observed": "injected leading change",
+            "owner": "reader page"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "targeted-2",
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "sha256": "d5ed781a8285820b816c1ac270b47c4016dba395944fcd438fc1f22d2eebefc6",
+    "referenceAndReaderIdentical": true,
+    "sha256RGBA": "2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c",
+    "referenceClipAndViewportIdentical": true,
+    "expectedSource": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "completedSources": [
+      {
+        "source": "document",
+        "status": 200,
+        "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+      },
+      {
+        "source": "css",
+        "status": 200,
+        "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+      }
+    ],
+    "requests": [
+      {
+        "phase": "restore appearance",
+        "cursor": 25,
+        "total": 25,
+        "extra": []
+      },
+      {
+        "phase": "verified ready, before first toggle",
+        "cursor": 25,
+        "total": 26,
+        "extra": [
+          {
+            "method": "GET",
+            "type": "image",
+            "path": "/wallpapers/night.webp",
+            "observed": "verified ready, before first toggle",
+            "owner": "reader page"
+          }
+        ]
+      },
+      {
+        "phase": "injected leading change",
+        "cursor": 25,
+        "total": 26,
+        "extra": [
+          {
+            "method": "GET",
+            "type": "fetch",
+            "path": "/wallpapers/sakura.webp",
+            "observed": "injected leading change",
+            "owner": "reader page"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "targeted-3",
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "sha256": "118d1cab5e6a440db1a8edd1299f9c7d5bed49fcc886dfe4aad36e33b3d24e5c",
+    "referenceAndReaderIdentical": true,
+    "sha256RGBA": "2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c",
+    "referenceClipAndViewportIdentical": true,
+    "expectedSource": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "completedSources": [
+      {
+        "source": "document",
+        "status": 200,
+        "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+      },
+      {
+        "source": "css",
+        "status": 200,
+        "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+      }
+    ],
+    "requests": [
+      {
+        "phase": "restore appearance",
+        "cursor": 25,
+        "total": 25,
+        "extra": []
+      },
+      {
+        "phase": "verified ready, before first toggle",
+        "cursor": 25,
+        "total": 26,
+        "extra": [
+          {
+            "method": "GET",
+            "type": "image",
+            "path": "/wallpapers/night.webp",
+            "observed": "verified ready, before first toggle",
+            "owner": "reader page"
+          }
+        ]
+      },
+      {
+        "phase": "injected leading change",
+        "cursor": 25,
+        "total": 26,
+        "extra": [
+          {
+            "method": "GET",
+            "type": "fetch",
+            "path": "/wallpapers/sakura.webp",
+            "observed": "injected leading change",
+            "owner": "reader page"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "owner-58",
+    "tests": 58,
+    "pass": 57,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "sha256": "bf7f9a1256ba1cc506e94afe7e8bc030202ad27e9b626c32aecad615335dd7f6",
+    "referenceAndReaderIdentical": true,
+    "sha256RGBA": "2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c",
+    "referenceClipAndViewportIdentical": true,
+    "expectedSource": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+    "completedSources": [
+      {
+        "source": "document",
+        "status": 200,
+        "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+      },
+      {
+        "source": "css",
+        "status": 200,
+        "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+      }
+    ],
+    "requests": [
+      {
+        "phase": "restore appearance",
+        "cursor": 25,
+        "total": 25,
+        "extra": []
+      },
+      {
+        "phase": "verified ready, before first toggle",
+        "cursor": 25,
+        "total": 26,
+        "extra": [
+          {
+            "method": "GET",
+            "type": "image",
+            "path": "/wallpapers/night.webp",
+            "observed": "verified ready, before first toggle",
+            "owner": "reader page"
+          }
+        ]
+      },
+      {
+        "phase": "injected leading change",
+        "cursor": 25,
+        "total": 26,
+        "extra": [
+          {
+            "method": "GET",
+            "type": "fetch",
+            "path": "/wallpapers/sakura.webp",
+            "observed": "injected leading change",
+            "owner": "reader page"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "fallback-single",
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "sha256": "98df1177b8d7ede224ef039f4ed3745aaf8ee9e637f86e50882d5afa15bcd630",
+    "failure": "7s waiting for #articlePrintSheet .print-body at article-bibliography.browser-cases.cjs:177"
+  }
+]

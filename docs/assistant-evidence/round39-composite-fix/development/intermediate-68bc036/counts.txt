@@ -1,0 +1,6 @@
+Linux, 68bc036854fd016af83922f69e57927c37205b5b; separate evidence, not final. Raw log SHA256 before checkout-path redaction:
+node.log: {'tests': '79', 'pass': '79', 'fail': '0', 'cancelled': '0', 'skipped': '0'}; 62f55090309d8ce9499b29892e227e2aa701f4b055e635d0779599d6f1bcc5de
+owner-58.log: {'tests': '58', 'pass': '56', 'fail': '2', 'cancelled': '0', 'skipped': '0'}; 5407292ca153d4bcffb2268ec0458773010472d2b68adfc25da05fd879b028f3
+targeted-1.log: {'tests': '11', 'pass': '11', 'fail': '0', 'cancelled': '0', 'skipped': '0'}; e7b11e86c574a887502822502fb347af969fa0ac08cc0282738b40a3fd8901d8
+targeted-2.log: {'tests': '11', 'pass': '11', 'fail': '0', 'cancelled': '0', 'skipped': '0'}; c6b95192cd559ff433b6ce45fd4670b0de095d23c7c7a8d891b8a60bc5e377d3
+targeted-3.log: {'tests': '11', 'pass': '11', 'fail': '0', 'cancelled': '0', 'skipped': '0'}; d7cd059b2d40b38709b2efe6d50dbe34b6985d89884de65b43db384ac75baedf

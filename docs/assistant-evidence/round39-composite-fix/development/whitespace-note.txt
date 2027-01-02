@@ -1,0 +1,1 @@
+Two blank lines in fallback-single.log and owner-58.log had trailing spaces in captured Playwright diagnostic formatting. Trimmed only trailing horizontal whitespace; commands/counts/stack/failure outcomes unchanged. SHA256SUMS.original describes the agent-provided redacted logs; SHA256SUMS describes the normalized delivered logs.

@@ -1,0 +1,22 @@
+✖ bibliography: unavailable extension and source-only or mark-budget fallback never claim a clean audit (9759.830298ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11840.137143
+
+✖ failing tests:
+
+test at tests/article-bibliography.browser-cases.cjs:165:3
+✖ bibliography: unavailable extension and source-only or mark-budget fallback never claim a clean audit (9759.830298ms)
+  locator.textContent: Timeout 7000ms exceeded.
+  Call log:
+    - waiting for locator('#articlePrintSheet .print-body')
+
+      at TestContext.<anonymous> (<checkout>/tests/article-bibliography.browser-cases.cjs:177:75) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('#articlePrintSheet .print-body')" ]
+  }

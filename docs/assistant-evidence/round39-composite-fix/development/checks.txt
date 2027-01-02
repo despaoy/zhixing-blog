@@ -1,0 +1,15 @@
+7d9ae48bf725c51a9fd5704109269cf7f856cdb1
+2fea0fb29c62d8cb028a4d46d15dec8db498ee23
+9f7e0471001ab2c3c482367895c9df2d6bb8eecf23f7551b26e13e1fd990c430  tests/painted-wall.cjs
+5fc2686c1d637cfc792f554c0c65d78ba5064b350965c7d91a817f4fee1c3c1f  tests/reading-appearance.browser-cases.cjs
+a10bacf4908702c0eddefeed47a0eb06eb3a5bee19d26d9e6ab386625f561b79  tests/wall-pixels.cjs
+5ade73e8bdde7f2e370cc9ad39f8efeb0a43ec323e843c72ee9213b02c520842  tests/wall-pixels.test.cjs
+v24.24.0
+Google Chrome for Testing 151.0.7922.34
+1.62.1
+node 0
+owner-58 1
+targeted-1 0
+targeted-2 0
+targeted-3 0
+fallback-single 1
