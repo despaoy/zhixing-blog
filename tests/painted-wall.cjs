@@ -18,10 +18,10 @@ async function surface(p){return p.evaluate(()=>{
   layers:['backgroundImage','backgroundSize','backgroundAttachment','backgroundPosition','backgroundRepeat','backgroundColor',
    'backgroundOrigin','backgroundClip','backgroundBlendMode'].map(k=>css[k])};
 })}
-async function distinct(page,controls){
+async function distinct(page,controls,message='reference must visibly change from the original, empty and withheld CSS backgrounds'){
  const until=Date.now()+5000;
  do{const png=await frame(page);if(controls.every(other=>!wallPixels(other,png).ok))return png}while(Date.now()<until);
- assert.fail('reference must visibly change from the original, empty and withheld CSS backgrounds');
+ assert.fail(message);
 }
 // Recreate the real synthetic article layout in another browser context, from
 // disk only. In particular, do NOT serialize & reparse computed color-mix(),
@@ -47,9 +47,12 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
   await openReader(ref);await ref.waitForLoadState('load');
   const timing=url=>performance.getEntriesByName(url,'resource').some(e=>e.initiatorType==='css'&&e.responseEnd>0&&e.decodedBodySize>0);
   await ref.waitForFunction(timing,origin+'/wallpapers/manga.webp');
-  const original=await frame(ref);
   await ref.evaluate(()=>document.documentElement.style.setProperty('--wall','none'));
   const empty=await frame(ref);
+  // Capture the empty control first, then re-establish a visibly painted
+  // default. The transition under test is manga -> saved, not none -> saved.
+  await ref.evaluate(()=>document.documentElement.style.removeProperty('--wall'));
+  const original=await distinct(ref,[empty],'reference must repaint the default wallpaper before the delayed restore');
   await Promise.all([ref.waitForRequest(wallURL),ref.evaluate(target=>document.documentElement.style.setProperty('--wall','url("'+target.slice(1)+'")'),target)]);
   const withheld=await frame(ref);gate.resolve();
   await ref.waitForFunction(timing,wallURL);
