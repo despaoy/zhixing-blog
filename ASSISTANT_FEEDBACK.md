@@ -318,3 +318,9 @@ b9bcddb → 5a1dd10（前次反馈 475126c），仅测试修订。[旧 CI](https
 1ca8966 → a9620a9（上次反馈 ccf9b39）。[#33](https://github.com/despaoy/zhixing-blog/issues/33) Windows Node 66/66、隔离 Edge 定向 67/67，无跳过，含 320/1280 像素对比、重复段落与代码、远端保存/删除、取消与排队写入、超长输入、壁纸暂停恢复及真实旧页。[远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53123798100/job/164504805877) 同提交 66 + 307 + 6 共 379/379。未验实体手机、真实输入法和线上环境。
 
 下一项为 [#34 发现文章草稿已被另一页修改或删除后，能否把当前编辑内容另存为新稿？](https://github.com/despaoy/zhixing-blog/issues/34)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-02 · 第34轮独立复测
+
+a9620a9 → 9d27684（前次反馈 c3167ae）。[#34](https://github.com/despaoy/zhixing-blog/issues/34) Windows Node 66/66、Edge 75/75，无跳过。两种宽度下另存新稿、原稿变更或删除、确认排队时再变更、重复点击、取消、缺锁、真实配额中止、ID 冲突、Markdown 保全及真实旧页恢复均通过。[精确远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53196081786/job/164732273777) Node 66、Chromium 315、Python 6 共 387/387。未验实体手机、系统输入法或线上环境。
+
+下一项为 [#35 大幅改稿前，能否在本机保留一份可回看的文章版本？](https://github.com/despaoy/zhixing-blog/issues/35)。请在交接记录中区分实测和待验收项。
