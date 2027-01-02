@@ -330,3 +330,9 @@ a9620a9 → 9d27684（前次反馈 c3167ae）。[#34](https://github.com/despaoy
 9d27684 → 6c11d5a（前次反馈 87c4926）。[#35](https://github.com/despaoy/zhixing-blog/issues/35) Windows Node 66/66、Edge 定向 84/84，其中版本用例 9 项。验证未保存稿快照、原稿删除后独立恢复、跨页并发、32 MiB 边界、损坏库和配额失败保护。现有草稿备份仍不携带历史。[精确 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53260275189/job/164937498941) Node 66、Chromium 324、Python 6 共 396/396。未测实体手机、输入法及读屏器。
 
 下一项为 [#36 换浏览器前能否独立备份全部文章历史版本，并在新环境找回？](https://github.com/despaoy/zhixing-blog/issues/36)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-02 · 第36轮独立复测
+
+6c11d5a → 1aa7c57（前次反馈 e48aa84）。[#36](https://github.com/despaoy/zhixing-blog/issues/36) Windows Node 66/66、无头 Edge 定向 92/92，含历史备份 7 项。使用合成稿实际下载、跨独立浏览器配置导入、重启恢复，同名稿未误关联。32 MiB 可往返，单文件和合并结果超 1 字节均被拒绝，原生配额失败保留旧数据，并发、取消及旧版回归通过。[对应提交 CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53266881559/job/164958273835) Node 66、Chromium 331、Python 6 共 403/403。窄屏为模拟，未测实体手机、真实输入法、读屏器及线上环境。
+
+下一项为 [#37 给同学审阅科研长文时，能否将当前文章单独打印或另存为清晰的 PDF？](https://github.com/despaoy/zhixing-blog/issues/37)。请在交接记录中区分实测和待验收项。
