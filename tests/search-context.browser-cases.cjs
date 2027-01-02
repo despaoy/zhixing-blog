@@ -43,7 +43,7 @@ module.exports=({test,assert,getBrowser,getOrigin,go,note,read})=>{
    // Give the applied CSS a paint, then join the actual observed HTTP bodies
    // (including any separate CSS/background request), not an arbitrary delay.
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
-   const scripts=['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','article-print','reading-chapters',
+   const scripts=['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','article-bibliography','note-render','article-print','reading-chapters',
     'draft-store','article-backup','article-markdown-import','article-reference-check','article-compare','article-versions','article-studio','excerpt-export','app','wall'];
    const assets=new Map([['/','document'],['/manga.css','stylesheet'],['/note-render.css','stylesheet'],['/article-print.css','stylesheet'],
     ...scripts.map(s=>['/'+s+'.js','script']),['/wallpapers/manga.webp','image'],[wallPath,'image']]);
