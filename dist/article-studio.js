@@ -51,14 +51,14 @@
   function changeStore(live,update,signal,oncommit,verify) {
     return locked(async () => {
       if (!live()) return null;
-      if (verify) await verify(); // read the immutable, reviewed version under the shared article lock
+      const sources = await verify?.(); // reserve original IDs from the reviewed ledger under the shared article lock
       if (!live()) return null;
       let result = null, appError;
       try {
         await store.change(raw => {
           if (!live()) return;
           try {
-            const next = update(parse(raw)); result = next.result;
+            const next = update(parse(raw),sources); result = next.result;
             if (!next.db) return; // intentional no-op, including a duplicate-only import
             if (!backup.fitsBackup(next.db.articles))
               fail("整库文章草稿备份将超过 32 MiB，无法完整恢复，本次未写入。请保留原文件或另存当前正文，再缩短稿件重试。");
@@ -74,7 +74,7 @@
     },signal);
   }
   function save(base,fields,live,attempt,review,version) {
-    return changeStore(live, db => {
+    return changeStore(live, (db,sources) => {
       if (base && !same(db.articles.find(a => a.id === base.id), base)) fail(conflict);
       // Recheck precisely the reviewed source row inside the transaction which
       // appends the copy. Other articles may have changed meanwhile.
@@ -83,7 +83,7 @@
       if (!id) {
         for (let i=0; i<16; i++) {
           const next = "pub-" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2));
-          if (next !== review?.id && next !== version?.source && next !== version?.editing && !db.articles.some(a => a.id === next)) { id=next; break; }
+          if (next !== review?.id && next !== version?.source && next !== version?.editing && !sources?.has(next) && !db.articles.some(a => a.id === next)) { id=next; break; }
         }
         if (!id) fail("未能分配新的草稿编号，本次未写入。返回编辑后可重试或导出当前正文。");
       }
@@ -118,13 +118,13 @@
     // Describe only this entry. Never probe another origin or expose a local file path.
     const entry = location.protocol === "file:" ? "本地文件（file://，存储范围由浏览器决定）" : location.origin;
     const scopeHelp = `<p id="articleScope" class="note-help">当前入口：<strong>${esc(entry)}</strong>。这里只显示当前浏览器资料在此入口可读取的草稿。</p>
-      <details id="articleScopeHelp"><summary>换了入口，找不到原来的草稿？</summary><p>看不到原稿不代表它已删除。请在原浏览器资料中打开原文件或原网址，在「文章草稿」中导出文章草稿 JSON；再到新入口选择该文件，核对篇数后点「确认仅新增」。私人笔记须单独备份。</p></details>`;
+      <details id="articleScopeHelp"><summary>换了入口，找不到原来的草稿？</summary><p>看不到原稿不代表它已删除。请在原浏览器资料中打开原文件或原网址，在「文章草稿」中导出文章草稿 JSON；再到新入口选择该文件，核对篇数后点「确认仅新增」。手动保留的历史请在「本机版本」中单独导出和导入；私人笔记亦须单独备份。</p></details>`;
     const expectedHash = location.hash;
     const justForked = page === "compose" && !!id && createdCopyId === id;
     createdCopyId = undefined;
     const versions=globalThis.ZXArticleVersions;
     const versionButton=versions?.trigger ?? '<span class="note-help">本机版本功能未加载。</span>';
-    const versionPanel=options=>versions?.bind({locked,downloadMarkdown:({title,body})=>{
+    const versionPanel=options=>versions?.bind({locked,downloadData,downloadMarkdown:({title,body})=>{
       if(!body.length || /\p{Surrogate}/u.test(body))fail("正文为空或含不完整 Unicode，不能无损另存 Markdown；请使用独立新稿及 JSON 保全字段。");
       downloadData(body,markdownFilename(title),"text/markdown;charset=utf-8");
     },restore:(row,live,attempt,verify,editing)=>
