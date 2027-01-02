@@ -1,0 +1,14 @@
+# Independent local review of #40 (synthetic fixtures only)
+
+The baseline is the captured tree of owner commit `e66ad6f68a990be1ebe5a7676eed6af12967d629`, local source `0ed0cc7e`. Product freeze and changed dist files are in `freeze.txt`. The graph uses the existing note identity (ID + incarnation); the storage schema, entry HTML, dependencies and export code were not changed. All IDs, notebook rows, cross-tab edits, downloads and request probes in the harness are generated locally.
+
+Run from a checkout of this product with the evidence files in `handoff/`. Provide Playwright 1.62.1 in NODE_PATH and the Chrome headless shell via CHROMIUM_PATH. `PRODUCT` can point at a different dist on disk; `TESTS` can point at the current tests. No remote services needed.
+
+- `node handoff/oracle.cjs`: independent oracle for 2,851 one-hop projections on adversarial generated sparse/dense graphs; forward and reverse inventory order; shared keys on different IDs, blocked/replaced/missing endpoints, reciprocal and self links. Checks identities, both directions, nonmutation. Not 2,851 hand-executed UI cases.
+- `node handoff/validate-projection.cjs`: six incorrect projection variants in temporary files. None is shipped.
+- `PRODUCT=/path/to/baseline/dist MODE=baseline node handoff/review.cjs`: real baseline has directional text links but no graph trigger or dialog.
+- `node handoff/review.cjs`: actual static site via ephemeral loopback HTTP and isolated browser contexts. Checks 320/1280, keyboard/scroll/focus, exact one-hop/directed/inert edges, reduced motion, same-name + reused identities, high-degree/isolated, real cross-tab edit and deletion controls, draft parking, returned reader, private print, public search/print/export and exact private backup. Graph-only actions check no request starts and no Storage or IndexedDB mutation calls. HTTP guard permits only allowlisted same-origin static GET resources and types, and intercepts WebSockets.
+- Focus A/B: `CASES=focus-refresh node handoff/review.cjs` failed on `acacb504` after an actual second-tab rename (sticky button lost keyboard focus, see `focus-before.txt`). The same assertion runs in the final product and checks that pressing Enter opens the graph.
+- `node handoff/controls.cjs` (or `node handoff/verify-controls.cjs` to require a matching base-app hash for every separate result): changed JavaScript response served in an isolated browser fixture only; expected assertion must detect each negative control. No production edits. Network control is a constant synthetic loopback URL stopped before reaching the server. No notes or content are encoded in it. The article-export regression inserts a fixed synthetic field into a local fixture download; it never accesses the notebook.
+
+Linux headless controls do not establish Windows Edge, hardware rendering, physical mobile, assistive technology or printer behavior.

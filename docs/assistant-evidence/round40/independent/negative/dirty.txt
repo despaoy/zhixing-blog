@@ -1,0 +1,6 @@
+locator.waitFor: Timeout 7500ms exceeded.
+Call log:
+[2m  - waiting for locator('#noteLinkStatus').filter({ hasText: '尚有未保存的编辑' }) to be visible[22m
+
+
+{"mode":"product","appSHA":"f4c30295e7e77334301cf87f9a463dddc8ccc3ce051eec4fbbd974d4f9d55db2","mutant":"dirty","result":"fail","results":[],"diagnostics":{}}

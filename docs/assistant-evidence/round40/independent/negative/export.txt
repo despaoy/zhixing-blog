@@ -1,0 +1,3 @@
+AssertionError [ERR_ASSERTION]: article export excludes private graph fields
+
+{"mode":"product","appSHA":"f4c30295e7e77334301cf87f9a463dddc8ccc3ce051eec4fbbd974d4f9d55db2","mutant":"export","result":"fail","results":[],"diagnostics":{}}

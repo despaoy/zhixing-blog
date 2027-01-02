@@ -1,0 +1,9 @@
+✔ article source review invalidates a rotation already decoding; rapid exit true (10.727953ms)
+ℹ tests 81
+ℹ suites 0
+ℹ pass 81
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21956.288183

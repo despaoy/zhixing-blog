@@ -1,0 +1,6 @@
+AssertionError [ERR_ASSERTION]: no graph controls on a public article
+
+1 !== 0
+
+
+{"mode":"product","appSHA":"f4c30295e7e77334301cf87f9a463dddc8ccc3ce051eec4fbbd974d4f9d55db2","mutant":"public","result":"fail","results":[],"diagnostics":{}}
