@@ -44,10 +44,13 @@ function diagnostic({r,site,page,chain,owned}){
    chain.every(host)&&host(chain.at(-1))==='downloads-hub'?'internal ancestor chain (check opener)':'other or unverified frame'};
 }
 async function monitor(context,site){
- const requests=[],sockets=[],owned=new WeakSet(),origin=new URL(site.url()).origin;
+ const requests=[],sockets={routed:0,observed:0},owned=new WeakSet(),origin=new URL(site.url()).origin;
  function mark(page){if(!owned.has(page)){owned.add(page);page.on('popup',mark)}}
  mark(site);
  const watch=p=>{
+  // A socket from a document that predates route installation, if any, is
+  // still a failure; never infer no traffic just because no route fired.
+  p.on('websocket',()=>{sockets.observed++});
   const navigated=f=>{if(f.url().startsWith(origin+'/'))mark(p)};
   for(const f of p.frames())navigated(f);
   p.on('framenavigated',navigated);
@@ -60,7 +63,7 @@ async function monitor(context,site){
  });
  // WebSockets are not Playwright HTTP request events. Never connect a probe
  // to a server: even a same-origin connection is outside this static action.
- await context.routeWebSocket(/.*/,ws=>{sockets.push('unexpected WebSocket');ws.close()});
+ await context.routeWebSocket(/.*/,ws=>{sockets.routed++;ws.close()});
  async function check(){
   const unexpected=[],browserUI=[];
   for(const entry of requests){
@@ -68,7 +71,8 @@ async function monitor(context,site){
    if(scope==='unexpected')unexpected.push(diagnostic(entry));
    if(scope==='browser-ui')browserUI.push(host(entry.r.url()));
   }
-  return {unexpected:[...unexpected,...sockets],browserUI};
+  if(sockets.routed||sockets.observed)unexpected.push('unexpected WebSocket');
+  return {unexpected,browserUI,sockets:{...sockets}};
  }
  return {check};
 }

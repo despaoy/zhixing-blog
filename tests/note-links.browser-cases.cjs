@@ -31,6 +31,14 @@ module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>
  async function readFile(p,selector){
   const wait=p.waitForEvent('download');await p.locator(selector).click();const d=await wait;return fs.readFileSync(await d.path(),'utf8');
  }
+ async function startAudit(context,p){
+  // Keep the unrelated 30s carousel out of this static download fixture.
+  await p.evaluate(()=>localStorage.setItem('zx-wall-state',JSON.stringify({id:'manga',auto:false})));
+  const audit=await monitor(context,p);
+  // routeWebSocket must be in place BEFORE the audited document is created.
+  // No private fixture has been seeded in any document before this reload.
+  await p.reload();return audit;
+ }
  for(const width of [320,1280])test('note links: choose duplicate titles, cycle, individual history positions/focus at '+width+'px',async t=>{
   const {page:p}=await isolated(t);await p.setViewportSize({width,height:680});await seedRows(p,[src,dst,twin]);await origin(p,src);
   const raw=await read(p);await pick(p,dst);assert.equal(await read(p),raw);
@@ -98,11 +106,7 @@ module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>
  });
  test('note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes',async t=>{
   const {context,page:p}=await isolated(t);
-  // This is a download/surface-scope test, not the separate carousel timer
-  // test. Slow native runs must not mix an unrelated automatic wallpaper swap
-  // into the bounded static inventory.
-  await p.evaluate(()=>localStorage.setItem('zx-wall-state',JSON.stringify({id:'manga',auto:false})));
-  await p.reload();const audit=await monitor(context,p);
+  const audit=await startAudit(context,p);
   await seedRows(p,[srcM,dstM]);
   await origin(p,src);await out(p).click();await title(p,dst.title);await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await p.emulateMedia({media:'print'});
   assert.equal(await p.locator('#content').isVisible(),false);assert.equal(await p.locator('#articlePrintSheet').count(),0);await p.emulateMedia({media:'screen'});
@@ -135,10 +139,14 @@ module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>
   }
  });
  test('note link traffic: an attempted loopback WebSocket is caught even without an HTTP request event',async t=>{
-  const {context,page:p}=await isolated(t),audit=await monitor(context,p);
+  const {context,page:p}=await isolated(t),audit=await startAudit(context,p);
   const url=p.url().replace(/^http/,'ws')+'synthetic-test';
-  await p.evaluate(url=>new Promise(done=>{const ws=new WebSocket(url);ws.onclose=done}),url);
-  assert.deepEqual((await audit.check()).unexpected,['unexpected WebSocket']);
+  await p.evaluate(url=>new Promise(done=>{
+   window.addEventListener('beforeprint',()=>{const ws=new WebSocket(url);ws.onclose=done},{once:true});
+   window.dispatchEvent(new Event('beforeprint'));
+  }),url);
+  const report=await audit.check();assert.deepEqual(report.unexpected,['unexpected WebSocket']);
+  assert.equal(report.sockets.routed,1,'beforeprint socket intercepted without connecting to server');
  });
  test('note links: missing checker stops import without touching authority or exact export',async t=>{
   const {page:p}=await isolated(t);await seedRows(p,[srcM,dstM]);const raw=await read(p);
