@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: search context: scoped literal excerpts, replacement, return and clear at 320px
+ok 1 - search context: scoped literal excerpts, replacement, return and clear at 320px
+  ---
+  duration_ms: 7580.772477
+  type: 'test'
+  ...
+# Subtest: search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled
+ok 2 - search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled
+  ---
+  duration_ms: 1855.166823
+  type: 'test'
+  ...
+# Subtest: search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending
+ok 3 - search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending
+  ---
+  duration_ms: 1364.57581
+  type: 'test'
+  ...
+# Subtest: topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px
+ok 4 - topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px
+  ---
+  duration_ms: 5269.999636
+  type: 'test'
+  ...
+# {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+# Subtest: read later: real keyboard, identical titles, scoped context and unsave/return at 320px
+ok 5 - read later: real keyboard, identical titles, scoped context and unsave/return at 320px
+  ---
+  duration_ms: 7260.177113
+  type: 'test'
+  ...
+# Subtest: reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light
+ok 6 - reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light
+  ---
+  duration_ms: 8876.473336
+  type: 'test'
+  ...
+# {"width":320,"theme":"light","before":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2832,"x":31,"top":144.109375,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+# Subtest: article compare: Chinese manuscript, repeated paragraphs, code/formula, caret and private read-only path 320
+ok 7 - article compare: Chinese manuscript, repeated paragraphs, code/formula, caret and private read-only path 320
+  ---
+  duration_ms: 5616.759844
+  type: 'test'
+  ...
+# Subtest: article compare: Chinese manuscript, repeated paragraphs, code/formula, caret and private read-only path 1280
+ok 8 - article compare: Chinese manuscript, repeated paragraphs, code/formula, caret and private read-only path 1280
+  ---
+  duration_ms: 6530.526396
+  type: 'test'
+  ...
+# Subtest: article compare: live remote save/delete and stale parked base cannot overwrite or resurrect
+ok 9 - article compare: live remote save/delete and stale parked base cannot overwrite or resurrect
+  ---
+  duration_ms: 5449.967346
+  type: 'test'
+  ...
+# Subtest: article compare: default wallpaper timer stays quiet throughout review, resumes after close or route departure
+ok 10 - article compare: default wallpaper timer stays quiet throughout review, resumes after close or route departure
+  ---
+  duration_ms: 3348.351366
+  type: 'test'
+  ...
+# Subtest: article fork: 320 remote save; exact new ID, reload, portable restore and isolated surfaces
+ok 11 - article fork: 320 remote save; exact new ID, reload, portable restore and isolated surfaces
+  ---
+  duration_ms: 9386.024405
+  type: 'test'
+  ...
+# {"width":320,"deleted":false,"newId":"pub-7cbd5652-d35e-421f-9d2a-7dd09465d1e9","count":3,"backupCount":3,"copyRequests":0,"articleCommits":1}
+# Subtest: article fork: 1280 removed source; exact new ID, reload, portable restore and isolated surfaces
+ok 12 - article fork: 1280 removed source; exact new ID, reload, portable restore and isolated surfaces
+  ---
+  duration_ms: 12642.93392
+  type: 'test'
+  ...
+# {"width":1280,"deleted":true,"newId":"pub-valid-copy","count":2,"backupCount":2,"copyRequests":0,"articleCommits":1}
+# Subtest: article fork: cancel in review/real lock queue and ignore repeated confirmation; preserve selection, allow unrelated changes
+ok 13 - article fork: cancel in review/real lock queue and ignore repeated confirmation; preserve selection, allow unrelated changes
+  ---
+  duration_ms: 7712.690667
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85602.091886

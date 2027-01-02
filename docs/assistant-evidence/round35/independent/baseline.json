@@ -1,0 +1,39 @@
+{
+  "tree": "fe94e8ca32cfd848cdbd9de8c8175f8243b20e05",
+  "version": "151.0.7922.34",
+  "before": {
+    "buttons": [
+      "文章标题",
+      "分类",
+      "摘要",
+      "文章正文",
+      "保存文章草稿",
+      "预览阅读效果",
+      "对照未保存修改",
+      "导出当前正文（Markdown）",
+      "取消编辑",
+      "公开前 · 检查正文引用",
+      "检查正文引用"
+    ],
+    "compareOnly": true,
+    "articleSHA": "bcc82280ea67cf31db69b502e6773d65571684fe6d90b076aba370231a0f5694"
+  },
+  "after": {
+    "sourceVersion": 8,
+    "rows": 2,
+    "newerPageShows": "来自第二页的正式改稿",
+    "sourceV7InExport": false,
+    "previousVersionRestorable": false,
+    "privateNoteIntact": true,
+    "recordKeys": [
+      "id",
+      "title",
+      "category",
+      "summary",
+      "body",
+      "revision",
+      "updated"
+    ],
+    "forkOnlyAfterConflict": true
+  }
+}

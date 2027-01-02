@@ -1,0 +1,42 @@
+{
+  "before": {
+    "rapid": {
+      "keys": [
+        "#studio",
+        "#compose/pub-ind-a",
+        "#compose/pub-ind-a"
+      ],
+      "present": true,
+      "queued": 1
+    },
+    "afterRows": 3,
+    "unchanged": false
+  },
+  "after": {
+    "rapid": {
+      "keys": [
+        "#studio",
+        "#compose/pub-ind-a",
+        "#studio",
+        "#compose/pub-ind-a",
+        "#compose/pub-ind-a"
+      ],
+      "present": false,
+      "queued": 0
+    },
+    "afterRows": 2,
+    "unchanged": true
+  },
+  "afterWithoutNavigationAPI": {
+    "rapid": {
+      "keys": [
+        "#studio",
+        "#compose/pub-ind-a"
+      ],
+      "present": false,
+      "queued": 0
+    },
+    "afterRows": 2,
+    "unchanged": true
+  }
+}

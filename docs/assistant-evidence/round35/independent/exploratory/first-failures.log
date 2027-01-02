@@ -1,0 +1,6 @@
+{"mode":"failures","engine":"151.0.7922.34","platform":"linux"}
+{"pass":"Escape cancels real queued capture"}
+Error: condition unfulfilled
+    at spin (review/helpers.cjs:11:176)
+    at async Object.failures (review/candidate.cjs:60:46)
+    at async main (review/candidate.cjs:50:163)

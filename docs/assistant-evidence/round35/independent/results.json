@@ -1,0 +1,261 @@
+{
+  "product": "787792f9df3e20086b76b50e746db97b7c1b09eb",
+  "engine": "Linux Chrome for Testing 151.0.7922.34",
+  "profiles": "Disposable synthetic only, loopback HTTP; coldQuota uses a reopened temporary persistent profile",
+  "scenarioGroups": 13,
+  "groupResults": {
+    "story": [
+      {
+        "mode": "story",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "open/cancel no writes or input edits"
+      },
+      {
+        "pass": "capture four editor fields, not saved row; preserves source, extended metadata, private notebook",
+        "snapshot": "v-3be019b0-62ab-4f6b-a5ea-f23d9d074818",
+        "created": "2027-01-02T08:11:22.000Z"
+      },
+      {
+        "pass": "second tab save does not replace local capture or earlier version",
+        "loadedRevision": 7,
+        "remoteRevision": 8,
+        "versions": 2
+      },
+      {
+        "pass": "search by date/note and compare to dirty editor without network"
+      },
+      {
+        "pass": "deleted source cannot be resurrected even forced collision; restore explicitly appends one ID; dirty editor retained",
+        "id": "pub-fresh-35",
+        "sourceRemoved": "pub-ind-a",
+        "remainingTwin": "pub-ind-b"
+      },
+      {
+        "pass": "reopen orphan version in studio; seven-field backup contains restored draft only"
+      },
+      {
+        "pass": "wrong-format snapshot rejected; fresh import restores saved drafts without versions/notes"
+      },
+      {
+        "pass": "public surfaces have no private content; no unexpected network"
+      }
+    ],
+    "meta": [
+      {
+        "mode": "meta",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "same-title origin filtering and all-source lookup; BOM/CR/LF unchanged on metadata-only capture"
+      }
+    ],
+    "stale": [
+      {
+        "mode": "stale",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "queued restore rechecks full selected record, including note-only change; no stale commit"
+      }
+    ],
+    "rapid": [
+      {
+        "mode": "rapid",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "rapid": {
+          "keys": [
+            "#studio",
+            "#compose/pub-ind-a",
+            "#studio",
+            "#compose/pub-ind-a",
+            "#compose/pub-ind-a"
+          ],
+          "present": false,
+          "queued": 0
+        },
+        "afterRows": 2,
+        "unchanged": true
+      },
+      {
+        "pass": "same task two actual hash navigations during native queue abort the pending write"
+      }
+    ],
+    "rapidLegacy": [
+      {
+        "mode": "rapidLegacy",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "rapid": {
+          "keys": [
+            "#studio",
+            "#compose/pub-ind-a"
+          ],
+          "present": false,
+          "queued": 0
+        },
+        "afterRows": 2,
+        "unchanged": true
+      },
+      {
+        "pass": "same task two actual hash navigations during native queue abort the pending write"
+      }
+    ],
+    "failures": [
+      {
+        "mode": "failures",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "Escape cancels real queued capture"
+      },
+      {
+        "pass": "cancel queued restore is no-op"
+      },
+      {
+        "pass": "retry with duplicate confirm commits exactly once"
+      },
+      {
+        "pass": "ID collision never overwrites version",
+        "beforeRows": 1,
+        "afterRows": 1
+      }
+    ],
+    "coldQuota": [
+      {
+        "mode": "coldQuota",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "cold browser restart with existing history: two real 1-byte quota aborts, version capture and article restore preserve both authorities",
+        "nativeAborts": [
+          [
+            "zx-article-versions-v1-tx-v1",
+            "QuotaExceededError"
+          ],
+          [
+            "zx-article-drafts-v1-tx-v1",
+            "QuotaExceededError"
+          ]
+        ]
+      },
+      {
+        "pass": "quota lifted: retry adds exactly one new row; dirty editor unchanged"
+      }
+    ],
+    "corrupt": [
+      {
+        "mode": "corrupt",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "unreadable/future history survives unchanged; source editor retained"
+      },
+      {
+        "pass": "separate old shadow cannot override canonical history"
+      }
+    ],
+    "cap": [
+      {
+        "mode": "cap",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "real near-limit 32MiB UTF-8 history not silently shortened",
+        "beforeBytes": 33554420,
+        "afterSHA": "6e8c747e6833c25d9cee7daff14fb114f456d0b9645d73907da90e965126621b"
+      }
+    ],
+    "legacy": [
+      {
+        "mode": "legacy",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "real pinned legacy client saves/exports separated copy without erasing version; dual portable backups remain independent"
+      }
+    ],
+    "lifecycle": [
+      {
+        "mode": "lifecycle",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "anonymous same-title drafts do not assert shared identity; local Markdown/chunk unicode exact; link and Back preserve dirty editor"
+      },
+      {
+        "pass": "actual #34 canonical-writing client can edit/export confirmed drafts without losing history"
+      }
+    ],
+    "isolation": [
+      {
+        "mode": "isolation",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "mounted public home, search, articles, archive neither read ledger nor return private marker"
+      },
+      {
+        "pass": "missing real lock API blocks restore, keeps independent local Markdown rescue"
+      }
+    ],
+    "probes": [
+      {
+        "mode": "probes",
+        "engine": "151.0.7922.34",
+        "platform": "linux"
+      },
+      {
+        "pass": "independent negative-control baseline: exact values, selection, Markdown, identity, untouched neighbor/history"
+      }
+    ]
+  },
+  "negativeControls": [
+    {
+      "label": "drop-capture-summary",
+      "expectedCheck": "P1 captured fields",
+      "detected": true,
+      "status": 1
+    },
+    {
+      "label": "drop-origin",
+      "expectedCheck": "P2 exact origin",
+      "detected": true,
+      "status": 1
+    },
+    {
+      "label": "compare-snapshot-to-itself",
+      "expectedCheck": "P4 live side",
+      "detected": true,
+      "status": 1
+    },
+    {
+      "label": "download-live-body",
+      "expectedCheck": "P5 snapshot markdown",
+      "detected": true,
+      "status": 1
+    },
+    {
+      "label": "reuse-deleted-source",
+      "expectedCheck": "P6 forbid resurrecting removed ID",
+      "detected": true,
+      "status": 1
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+✖ article versions: snapshot is editor data; read-only comparison, independent restore & exact seven-field backup 320 (35569.204963ms)
+✖ article versions: snapshot is editor data; read-only comparison, independent restore & exact seven-field backup 1280 (34623.664815ms)
+✔ article versions: concurrent edits, same-title selection, reopen after source deletion and two reserved ID collisions (5023.466781ms)
+✔ article versions: native lock queue, Escape capture/restore, duplicate activation, cross-tab atomic append (3141.843986ms)
+✔ article versions: selected complete record is rechecked under queued restore; corrupt ledger never falls back to empty (2654.713986ms)
+✔ article versions: native IDB quota abort on first capture, preserve dirty fields and retry; missing lock and identifier exhaustion (2162.121126ms)
+✔ article versions: new unsaved manuscripts have no invented identity, paged literal source > diff budget, no reads on public route (4452.677318ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90053.505145
+
+✖ failing tests:
+
+test at tests/article-versions.browser-cases.cjs:36:33
+✖ article versions: snapshot is editor data; read-only comparison, independent restore & exact seven-field backup 320 (35569.204963ms)
+  page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download"
+  =========================== logs ===========================
+  waiting for event "download"
+  ============================================================
+      at download (tests/article-versions.browser-cases.cjs:23:62)
+      at TestContext.<anonymous> (tests/article-versions.browser-cases.cjs:56:35) {
+    name: 'TimeoutError',
+    log: []
+  }
+
+test at tests/article-versions.browser-cases.cjs:36:33
+✖ article versions: snapshot is editor data; read-only comparison, independent restore & exact seven-field backup 1280 (34623.664815ms)
+  page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download"
+  =========================== logs ===========================
+  waiting for event "download"
+  ============================================================
+      at download (tests/article-versions.browser-cases.cjs:23:62)
+      at TestContext.<anonymous> (tests/article-versions.browser-cases.cjs:56:35) {
+    name: 'TimeoutError',
+    log: []
+  }

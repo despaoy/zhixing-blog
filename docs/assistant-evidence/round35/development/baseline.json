@@ -1,0 +1,13 @@
+{
+  "browser": "151.0.7922.34",
+  "compose": {
+    "historyControls": 0,
+    "compare": 1,
+    "exportJSON": 1
+  },
+  "studio": {
+    "historyControls": 0,
+    "compare": 0,
+    "exportJSON": 1
+  }
+}

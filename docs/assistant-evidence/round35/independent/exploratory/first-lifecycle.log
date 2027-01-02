@@ -1,0 +1,18 @@
+{"mode":"lifecycle","engine":"151.0.7922.34","platform":"linux"}
+AssertionError [ERR_ASSERTION]: editor title
++ actual - expected
+
++ ' 独立35审合成☆ v2 '
+- ' 独立35审合成★ v1 '
+           ^
+
+    at contents (review/candidate.cjs:11:74)
+    at async Object.lifecycle (review/candidate.cjs:89:226)
+    at async main (review/candidate.cjs:50:163) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: ' 独立35审合成☆ v2 ',
+  expected: ' 独立35审合成★ v1 ',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
