@@ -122,7 +122,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   assert.deepEqual(await deskPixels(),{matches:2048,total:2048});
   await p.keyboard.press('Space');await paint(p);const restored=await xy();assert.deepEqual(restored,before);
   assert.equal(await toggle.innerText(),'专注阅读');assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundImage),base);
-  assert.ok((await deskPixels()).matches<2048,'restoring appearance must uncover the wallpaper again');
+  assert.ok((await deskPixels()).matches<1024,'restoring appearance must visibly uncover the wallpaper again');
   if(dark)assert.equal(await p.locator('.reading-head').evaluate(e=>getComputedStyle(e).animationName),'none');
   assert.deepEqual(await state(p),snapshot);assert.deepEqual(await stores(p),records);assertQuiet(journal,start);
   await p.keyboard.press('Enter');await p.locator('.code-copy').press('Space');await p.getByRole('status').filter({hasText:'已复制代码'}).waitFor();
