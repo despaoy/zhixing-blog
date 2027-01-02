@@ -1,0 +1,2 @@
+# #41 CI 修复整合验证
+恢复交接后从原分支 98af39b 完整树顺接，核对三份候选和未变 note-links.js 与独立报告 SHA-256 一致。冻结 dist 82309a16f11f898379faa4157dc5895e38ba3266、tests 8d9149167a97a32ce30578470202d04cac8cb017。Node 24/Playwright 1.62.1/Chrome for Testing 151.0.7922.34，真实环回合成用例：JS语法通过、Node87/87、完整#41注册专项9/9、Python浏览器烟测6/6，无失败或跳过。源仅 app.js 4行披露状态快照及测试修订。ci-failure.log 是上次远程失败的精确5个断言摘要（不是本轮失败）。独立8/8探针、开发早期9/9另计，不混为全套CI。后续完整远程CI待实际，Windows Edge未运行。

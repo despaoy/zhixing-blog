@@ -1,0 +1,17 @@
+✔ link repair: pending article-store read detaches private repair controls before the new screen mounts (4613.593519ms)
+✔ link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 320px (1436.157046ms)
+✔ link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 1280px (2762.920105ms)
+✔ link repair: no duplicate merge or implicit name rebinding, explicitly issue legacy target identity, export and real import reopen (5888.990405ms)
+✔ link repair: same-task open and departure preserve the disclosure on Back (874.882945ms)
+✔ link repair: same-task close and departure preserve the disclosure on Back (970.076489ms)
+✔ link repair: queued write cancellation, failure and retry never discard parked input or another edge (2593.308693ms)
+✔ link repair: cross-tab source change invalidates selection; unannounced target write while queued rejected at commit (2793.438657ms)
+✔ link repair: private notebook only; public search, print, article files and HTTP trace remain free of private artifacts (2308.804428ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26309.766915

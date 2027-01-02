@@ -1,0 +1,92 @@
+Original CI run 53300479167 job 165064989131, head 98af39ba3bab67fd7b72991a47a2ddcabe293d59.
+Node 87/87, Python 6/6, Chromium 375/380, 5 failed (no skips).
+2027-01-02T13:05:55.9486158Z ✖ failing tests:
+2027-01-02T13:05:55.9486444Z
+2027-01-02T13:05:55.9487894Z test at tests/note-repair.browser-cases.cjs:18:32
+2027-01-02T13:05:55.9489678Z ✖ link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 320px (304.131098ms)
+2027-01-02T13:05:55.9491201Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2027-01-02T13:05:55.9491986Z
+2027-01-02T13:05:55.9492361Z   0 !== 4
+2027-01-02T13:05:55.9492754Z
+2027-01-02T13:05:55.9493878Z       at TestContext.<anonymous> (tests/note-repair.browser-cases.cjs:20:48)
+2027-01-02T13:05:55.9494785Z       at async Test.run (node:internal/test_runner/test:1439:7)
+2027-01-02T13:05:55.9495487Z       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+2027-01-02T13:05:55.9496066Z     generatedMessage: true,
+2027-01-02T13:05:55.9496404Z     code: 'ERR_ASSERTION',
+2027-01-02T13:05:55.9496708Z     actual: 0,
+2027-01-02T13:05:55.9497199Z     expected: 4,
+2027-01-02T13:05:55.9497455Z     operator: 'strictEqual',
+2027-01-02T13:05:55.9497751Z     diff: 'simple'
+2027-01-02T13:05:55.9498402Z   }
+2027-01-02T13:05:55.9498509Z
+2027-01-02T13:05:55.9498729Z test at tests/note-repair.browser-cases.cjs:18:32
+2027-01-02T13:05:55.9500327Z ✖ link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 1280px (299.11958ms)
+2027-01-02T13:05:55.9501098Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2027-01-02T13:05:55.9501487Z
+2027-01-02T13:05:55.9501677Z   0 !== 4
+2027-01-02T13:05:55.9501868Z
+2027-01-02T13:05:55.9502418Z       at TestContext.<anonymous> (tests/note-repair.browser-cases.cjs:20:48)
+2027-01-02T13:05:55.9503093Z       at async Test.run (node:internal/test_runner/test:1439:7)
+2027-01-02T13:05:55.9503629Z       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+2027-01-02T13:05:55.9504080Z     generatedMessage: true,
+2027-01-02T13:05:55.9504339Z     code: 'ERR_ASSERTION',
+2027-01-02T13:05:55.9504573Z     actual: 0,
+2027-01-02T13:05:55.9504796Z     expected: 4,
+2027-01-02T13:05:55.9505020Z     operator: 'strictEqual',
+2027-01-02T13:05:55.9505264Z     diff: 'simple'
+2027-01-02T13:05:55.9505478Z   }
+2027-01-02T13:05:55.9505590Z
+2027-01-02T13:05:55.9505790Z test at tests/note-repair.browser-cases.cjs:45:2
+2027-01-02T13:05:55.9507009Z ✖ link repair: no duplicate merge or implicit name rebinding, explicitly issue legacy target identity, export and real import reopen (1122.877804ms)
+2027-01-02T13:05:55.9507922Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2027-01-02T13:05:55.9508320Z
+2027-01-02T13:05:55.9508539Z   0 !== 3
+2027-01-02T13:05:55.9508730Z
+2027-01-02T13:05:55.9509275Z       at TestContext.<anonymous> (tests/note-repair.browser-cases.cjs:54:10)
+2027-01-02T13:05:55.9509983Z       at async Test.run (node:internal/test_runner/test:1439:7)
+2027-01-02T13:05:55.9510551Z       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+2027-01-02T13:05:55.9511028Z     generatedMessage: true,
+2027-01-02T13:05:55.9511324Z     code: 'ERR_ASSERTION',
+2027-01-02T13:05:55.9511589Z     actual: 0,
+2027-01-02T13:05:55.9511809Z     expected: 3,
+2027-01-02T13:05:55.9512090Z     operator: 'strictEqual',
+2027-01-02T13:05:55.9512345Z     diff: 'simple'
+2027-01-02T13:05:55.9512570Z   }
+2027-01-02T13:05:55.9512669Z
+2027-01-02T13:05:55.9512896Z test at tests/note-repair.browser-cases.cjs:61:2
+2027-01-02T13:05:55.9513786Z ✖ link repair: queued write cancellation, failure and retry never discard parked input or another edge (30531.983903ms)
+2027-01-02T13:05:55.9514430Z   locator.waitFor: Timeout 30000ms exceeded.
+2027-01-02T13:05:55.9514739Z   Call log:
+2027-01-02T13:05:55.9515160Z     - waiting for locator('#repairRows li').filter({ hasText: 'gone41' }) to be visible
+2027-01-02T13:05:55.9515595Z
+2027-01-02T13:05:55.9516177Z       at TestContext.<anonymous> (tests/note-repair.browser-cases.cjs:63:115) {
+2027-01-02T13:05:55.9517212Z     name: 'TimeoutError',
+2027-01-02T13:05:55.9517810Z     log: [ "  - waiting for locator('#repairRows li').filter({ hasText: 'gone41' }) to be visible" ]
+2027-01-02T13:05:55.9518273Z   }
+2027-01-02T13:05:55.9518383Z
+2027-01-02T13:05:55.9518596Z test at tests/note-repair.browser-cases.cjs:91:2
+2027-01-02T13:05:55.9519590Z ✖ link repair: private notebook only; public search, print, article files and HTTP trace remain free of private artifacts (601.529682ms)
+2027-01-02T13:05:55.9520328Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2027-01-02T13:05:55.9520719Z
+2027-01-02T13:05:55.9520900Z   1 !== 0
+2027-01-02T13:05:55.9521083Z
+2027-01-02T13:05:55.9521617Z       at TestContext.<anonymous> (tests/note-repair.browser-cases.cjs:94:100)
+2027-01-02T13:05:55.9522622Z       at async Test.run (node:internal/test_runner/test:1439:7)
+2027-01-02T13:05:55.9523571Z       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+2027-01-02T13:05:55.9524615Z     generatedMessage: true,
+2027-01-02T13:05:55.9524916Z     code: 'ERR_ASSERTION',
+2027-01-02T13:05:55.9525352Z     actual: 1,
+2027-01-02T13:05:55.9525947Z     expected: 0,
+2027-01-02T13:05:55.9526319Z     operator: 'strictEqual',
+2027-01-02T13:05:55.9526725Z     diff: 'simple'
+2027-01-02T13:05:55.9527261Z   }
+2027-01-02T13:05:55.9578661Z ##[error]Process completed with exit code 1.
+2027-01-02T13:05:56.0610949Z [command]/usr/bin/git version
+2027-01-02T13:05:56.0662812Z git version 2.56.1
+2027-01-02T13:05:56.0710469Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T13:05:56.0715167Z [command]/usr/bin/git config --global --add safe.directory .upgrade-baseline
+2027-01-02T13:05:56.0762325Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T13:05:56.0801621Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T13:05:56.1145710Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T13:05:56.1188041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T13:05:56.1534110Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
