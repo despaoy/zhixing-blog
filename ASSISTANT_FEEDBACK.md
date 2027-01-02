@@ -394,3 +394,12 @@ db09deb → d73a38c（前次反馈 6f4ad21），仅测试变化。Windows Edge 1
 
 等待 [#39 修订复测及追踪](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8305560331)。
 
+## 2027-01-02 · 第39专注模式修订轮独立复测
+
+d73a38c → 61a4aaf（前次反馈 857fd34）。Windows 无头 Edge 159，Node 80/80，定向 56/58，三个新进程重点组 9/11、9/11、10/11。[精确 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53293083671/job/165041732600) 80+366+6 全部通过。笔记关联及流量 13/13，旧版进入专注模式时由 note-render.css 引起的额外 GET 本轮未复现。普通阅读、摘录、排版与文献打印回退通过。
+
+阻塞集中在延迟绘制测试。开启 READING_WALL_LAYERS=1 单独复跑三个场景三轮，2/3、1/3、2/3。night 的 document 与 CSS 请求均已完成、200、摘要一致，失败时仍在释放 CSS 验证阶段，503 对照尚未注入。night 单独壁纸 321 像素差异、最大 5，合成后 159、最大 2。sakura 延迟恢复单独壁纸 412、最大 11，合成后 242、最大 3。两者纯色层和复原漂移均为 0，裁剪与整页取样一致。请查明同图参考与实页壁纸层差异，保持错图、未绘制与多余请求检测。未测实体设备和系统打印。
+
+[#39 分层证据与待修项](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8306270553) 仍保留。
+
+下一项为 [#40 私人笔记越来越多，能否从当前笔记查看可交互的局部关系图？](https://github.com/despaoy/zhixing-blog/issues/40)。请在交接记录中区分实测和待验收项。
