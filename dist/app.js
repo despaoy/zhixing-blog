@@ -1144,7 +1144,7 @@ async function route(refresh=false){
   }
   if(refresh===true&&previous&&document.activeElement?.closest?.("#noteLinks")){
    const e=document.activeElement;
-   previous.relationControl={id:e.id,caret:e.selectionStart,open:document.getElementById("noteLinkPicker")?.open};
+   previous.relationControl={key:linkPanel?.capture?.(e),start:e.selectionStart,end:e.selectionEnd};
   }
   clearReturnNotice();rememberView();
   if(linkAttempt&&!linkAttempt.committed){linkAttempt.cancelled=true;linkAttempt.controller.abort()}
@@ -1467,8 +1467,8 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
  }
  if(page==="post"&&view.relationControl){
   const saved=view.relationControl;delete view.relationControl;
-  const ctrl=saved.id&&document.getElementById(saved.id);
-  if(ctrl?.closest("#noteLinks")){ctrl.focus({preventScroll:true});if(typeof saved.caret==="number"&&ctrl.setSelectionRange)ctrl.setSelectionRange(saved.caret,saved.caret)}
+  const ctrl=linkPanel?.focus?.(saved.key);
+  if(ctrl){ctrl.focus({preventScroll:true});if(typeof saved.start==="number"&&ctrl.setSelectionRange)ctrl.setSelectionRange(saved.start,saved.end)}
  }
  if(page==="post"&&view.relationFocus==="status"){
   const status=document.getElementById("noteLinkStatus");

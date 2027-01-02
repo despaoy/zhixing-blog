@@ -93,7 +93,7 @@
    const list=node("ul");box.append(list);
    const slot=inbound?"backPage":"outPage",kind=inbound?"来源":"关联",max=Math.ceil(items.length/40);
    const pager=node("div"),prev=button("上一组"+kind,()=>turn(-1)),next=button("下一组"+kind,()=>turn(1)),count=node("span");
-   if(max>1){pager.append(prev," ",count," ",next);box.append(pager)}
+   if(max>1){focusables.set(slot+"Prev",prev);focusables.set(slot+"Next",next);pager.append(prev," ",count," ",next);box.append(pager)}
    const onPage=new Set();
    function turn(step){state[slot]+=step;show();(step>0&&next.disabled?prev:step<0&&prev.disabled?next:step>0?next:prev).focus()}
    function show(){
@@ -107,7 +107,8 @@
      const b=button((inbound?"查看来源：":"阅读关联：")+label(note),()=>{if(!busy&&live())open(note,key)});
      b.dataset.noteJump=inbound?"in":"out";focusables.set(key,b);onPage.add(key);li.append(b);
     }else li.append(node("span",(edge.blocked?"备份目标有冲突或未获准恢复，未连接":"目标已删除、不在本机或编号已复用，未连接")+" · 编号："+edge.id));
-    if(!inbound){const drop=button("解除关联",()=>change(null,edge));drop.setAttribute("aria-label","解除关联："+(note?label(note):edge.id));li.append(" ",drop)}
+    if(!inbound){const drop=button("解除关联",()=>change(null,edge));drop.setAttribute("aria-label","解除关联："+(note?label(note):edge.id));
+     const key=fkey("remove",edge);focusables.set(key,drop);onPage.add(key);li.append(" ",drop)}
    }
    }show();
   }
@@ -142,7 +143,9 @@
   query.oninput=()=>{state.query=query.value;state.page=0;state.selected=null;render()};
   pick.onchange=()=>{state.selected=pick.value===""?null:present[Number(pick.value)];hint()};
   render();
-  return {focus:key=>focusables.get(key)||heading};
+  for(const [k,control] of Object.entries({summary,query,pick,prev,next,add,status,heading}))focusables.set(k,control);
+  return {capture:control=>{for(const [k,e] of focusables)if(e===control)return k;return "heading"},
+   focus:key=>{const e=focusables.get(key);return e&&!e.disabled?e:heading}};
  }
  const api={meta,matches,inventory,edit,importPlan,mount};
  globalThis.ZXNoteLinks=Object.freeze(api);
