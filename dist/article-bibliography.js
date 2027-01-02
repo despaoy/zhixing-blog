@@ -7,20 +7,19 @@
   // Sticky, bounded scan at the inline parser's exact current character.
   const marker = /\{\{(cite|ref):([A-Za-z0-9\p{Script=Han}][A-Za-z0-9_.\p{Script=Han}-]{0,63})\}\}/uy;
   const returning=new WeakSet();
-  // The renderer does not auto-link bare addresses. Keep markers embedded
-  // in a URI word literal rather than turning a pasted URL into a ref entry.
-  // Cache this whitespace/punctuation-delimited word on the inline state.
-  const boundary=/[\s<>()[\]"'，。；！？、“”‘’（）《》]/u;
+  // The renderer does not auto-link bare addresses. Only inspect the current
+  // pending Markdown text: a URL in a preceding code/math/link token must
+  // never swallow a citation just outside it. For many markers in one URL,
+  // examine each new stretch once with a bounded scheme-prefix overlap.
   function inBareAddress(s) {
-    let w=s.bibWord;
-    if(!w || s.pos<w.start || s.pos>=w.end){
-      let start=s.pos,end=s.pos;
-      while(start>0&&!boundary.test(s.src[start-1]))start--;
-      while(end<s.src.length&&!boundary.test(s.src[end]))end++;
-      const scheme=/(?:[a-z][a-z0-9+.-]{0,30}:\/\/|mailto:|file:)/i.exec(s.src.slice(start,end));
-      s.bibWord=w={start,end,url:scheme?start+scheme.index:Infinity};
-    }
-    return s.pos>w.url;
+    if(!s.pending)return false;
+    const from=s.pos-s.pending.length, w=s.bibWord;
+    const continuing=w && from===w.from && s.pos>=w.at;
+    let url=continuing && w.url;
+    const tail=s.pending.slice(continuing?Math.max(0,w.at-from-36):0);
+    for(const m of tail.matchAll(/(?:[a-z][a-z0-9+.-]{0,30}:\/\/|mailto:|file:)|[\s<>()[\]"'，。；！？、“”‘’（）《》]/gi))
+      url=m[0].length>1;
+    s.bibWord={from,at:s.pos,url};return url;
   }
   function install(md) {
     md.inline.ruler.before("escape", "article_bib", (s, silent) => {
