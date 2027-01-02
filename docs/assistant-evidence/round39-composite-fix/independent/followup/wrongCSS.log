@@ -1,0 +1,15 @@
+{"ms":625,"type":"probe","mode":"wrongCSS"}
+{"ms":1547,"type":"ref-route","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":1613,"type":"response","asset":"/wallpapers/manga.webp","source":"/manga.css","status":200}
+{"ms":1614,"type":"finished","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":1921,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":2033,"type":"response","asset":"/wallpapers/night.webp","source":"/","status":200}
+{"ms":2033,"type":"finished","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":2104,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":2225,"type":"reader-open"}
+{"ms":2234,"type":"waitForFunction-enter","value":"string","timing":{"selected":"night","ready":"complete","masked":[["night","img",325454],["manga","css",462960]],"resources":[["/wallpapers/manga.webp","css",525.1000000000931,462960],["/wallpapers/night.webp","img",890.1999999999534,325454]]}}
+{"ms":2288,"type":"waitForFunction-exit","timing":{"selected":"night","ready":"complete","masked":[["night","img",325454],["manga","css",462960]],"resources":[["/wallpapers/manga.webp","css",525.1000000000931,462960],["/wallpapers/night.webp","img",890.1999999999534,325454]]}}
+{"ms":2481,"type":"inject wrong image in actual held reference CSS"}
+{"ms":2512,"type":"response","asset":"/wallpapers/night.webp","source":"/manga.css","status":200}
+{"ms":2513,"type":"finished","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":2558,"type":"FAIL","manga":1,"css":1,"serverHits":0,"error":"independent split reference: {\"phase\":\"release stylesheet and verify both real responses\",\"requests\":[{\"source\":\"document\",\"status\":200,\"end\":\"requestfinished\"},{\"source\":\"css\",\"status\":200,\"end\":\"requestfinished\"}],\"timing\":[{\"initiator\":\"img\",\"status\":200,\"bytes\":325454,\"end\":true},{\"initiator\":\"css\",\"status\":200,\"bytes\":457882,\"end\":true}]}","cause":"reference response bytes differ from known wallpaper","stack":["    at makeReference (<checkout>/tests/painted-wall.cjs:161:9)"]}

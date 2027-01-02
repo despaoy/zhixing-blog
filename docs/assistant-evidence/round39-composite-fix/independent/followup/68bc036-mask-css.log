@@ -1,0 +1,13 @@
+{"ms":2339,"type":"ref-route","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":2724,"type":"response","asset":"/wallpapers/manga.webp","source":"/manga.css","status":200}
+{"ms":2725,"type":"finished","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":2750,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":3020,"type":"response","asset":"/wallpapers/night.webp","source":"/","status":200}
+{"ms":3021,"type":"finished","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":3202,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":3382,"type":"reader-open"}
+{"ms":3723,"type":"waitForFunction-enter","value":"/wallpapers/night.webp","timing":{"wall":"url(\"wallpapers/night.webp\")","ready":"complete","resources":[["/wallpapers/manga.webp","css",625.8000000000466,462960],["/wallpapers/night.webp","img",1044.5,325454]]}}
+{"ms":3774,"type":"response","asset":"/wallpapers/night.webp","source":"/manga.css","status":200}
+{"ms":3778,"type":"finished","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":6771,"type":"waitForFunction-failed","timing":{"wall":"url(\"wallpapers/night.webp\")","ready":"complete","resources":[["/wallpapers/manga.webp","css",625.8000000000466,462960],["/wallpapers/night.webp","img",1044.5,325454],["/wallpapers/night.webp","css",1924.5,325454]]},"error":"TimeoutError"}
+{"ms":6800,"type":"FAIL","manga":1,"css":1,"serverHits":0,"error":"page.waitForFunction: Timeout 3000ms exceeded.","stack":["    at async makeReference (<checkout>/tests/painted-wall.cjs:93:4)"]}

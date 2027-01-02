@@ -1,0 +1,8 @@
+{"ms":674,"type":"probe","mode":"absentCSS"}
+{"ms":2212,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":2261,"type":"response","asset":"/wallpapers/night.webp","source":"/","status":200}
+{"ms":2261,"type":"finished","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":2555,"type":"reader-open"}
+{"ms":2568,"type":"waitForFunction-enter","value":"string","timing":{"selected":"night","ready":"complete","masked":[["night","img",325454]],"resources":[["/wallpapers/night.webp","img",1143.4000000001397,325454]]}}
+{"ms":2641,"type":"waitForFunction-exit","timing":{"selected":"night","ready":"complete","masked":[["night","img",325454]],"resources":[["/wallpapers/night.webp","img",1143.4000000001397,325454]]}}
+{"ms":12794,"type":"FAIL","manga":0,"css":0,"serverHits":0,"error":"independent split reference: {\"phase\":\"await real stylesheet request with response held\",\"requests\":[{\"source\":\"document\",\"status\":200,\"end\":\"requestfinished\"}],\"timing\":[{\"initiator\":\"img\",\"status\":200,\"bytes\":325454,\"end\":true}]}","cause":"missing independent stylesheet request after detached decode","stack":["    at makeReference (<checkout>/tests/painted-wall.cjs:161:9)"]}

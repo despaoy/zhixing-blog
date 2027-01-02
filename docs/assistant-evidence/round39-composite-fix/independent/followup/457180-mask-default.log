@@ -1,0 +1,18 @@
+{"ms":1909,"type":"probe","mode":"missingDefaultTiming"}
+{"ms":3208,"type":"ref-route","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":3453,"type":"response","asset":"/wallpapers/manga.webp","source":"/manga.css","status":200}
+{"ms":3455,"type":"finished","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":3481,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":3511,"type":"response","asset":"/wallpapers/night.webp","source":"/","status":200}
+{"ms":3512,"type":"finished","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":3603,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":3751,"type":"reader-open"}
+{"ms":3760,"type":"waitForFunction-enter","value":"object","timing":{"selected":"night","ready":"complete","masked":[["img",325454]],"resources":[["/wallpapers/manga.webp","css",1026.2999999998137,462960],["/wallpapers/night.webp","img",1245.3999999999069,325454]]}}
+{"ms":3823,"type":"waitForFunction-exit","timing":{"selected":"night","ready":"complete","masked":[["img",325454]],"resources":[["/wallpapers/manga.webp","css",1026.2999999998137,462960],["/wallpapers/night.webp","img",1245.3999999999069,325454]]}}
+{"ms":4194,"type":"response","asset":"/wallpapers/night.webp","source":"/manga.css","status":200}
+{"ms":4195,"type":"finished","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":4218,"type":"waitForLoadState-enter","timing":{"selected":"night","ready":"complete","masked":[["img",325454],["css",325454]],"resources":[["/wallpapers/manga.webp","css",1026.2999999998137,462960],["/wallpapers/night.webp","img",1245.3999999999069,325454],["/wallpapers/night.webp","css",1929.5999999998603,325454]]}}
+{"ms":4225,"type":"waitForLoadState-exit","timing":{"selected":"night","ready":"complete","masked":[["img",325454],["css",325454]],"resources":[["/wallpapers/manga.webp","css",1026.2999999998137,462960],["/wallpapers/night.webp","img",1245.3999999999069,325454],["/wallpapers/night.webp","css",1929.5999999998603,325454]]}}
+{"ms":4611,"type":"waitForFunction-enter","value":"/wallpapers/manga.webp","timing":{"selected":"default","ready":"complete","masked":[["img",325454],["css",325454]],"resources":[["/wallpapers/manga.webp","css",1026.2999999998137,462960],["/wallpapers/night.webp","img",1245.3999999999069,325454],["/wallpapers/night.webp","css",1929.5999999998603,325454]]}}
+{"ms":7754,"type":"waitForFunction-failed","timing":{"selected":"default","ready":"complete","masked":[["img",325454],["css",325454]],"resources":[["/wallpapers/manga.webp","css",1026.2999999998137,462960],["/wallpapers/night.webp","img",1245.3999999999069,325454],["/wallpapers/night.webp","css",1929.5999999998603,325454]]},"error":"TimeoutError"}
+{"ms":7807,"type":"FAIL","manga":1,"css":1,"serverHits":0,"error":"independent split reference: {\"phase\":\"reject empty and default reference controls\",\"requests\":[{\"source\":\"document\",\"status\":200,\"end\":\"requestfinished\"},{\"source\":\"css\",\"status\":200,\"end\":\"requestfinished\"}],\"timing\":[{\"initiator\":\"img\",\"status\":200,\"bytes\":325454,\"end\":true},{\"initiator\":\"css\",\"status\":200,\"bytes\":325454,\"end\":true}]}","cause":"page.waitForFunction: Timeout 3000ms exceeded.","stack":["    at makeReference (<checkout>/tests/painted-wall.cjs:154:9)"]}

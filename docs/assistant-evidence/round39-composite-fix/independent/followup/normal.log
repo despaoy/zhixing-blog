@@ -1,0 +1,16 @@
+{"ms":831,"type":"probe","mode":"normal"}
+{"ms":1431,"type":"ref-route","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":1527,"type":"response","asset":"/wallpapers/manga.webp","source":"/manga.css","status":200}
+{"ms":1527,"type":"finished","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":1652,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":1698,"type":"response","asset":"/wallpapers/night.webp","source":"/","status":200}
+{"ms":1701,"type":"finished","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":1791,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":2031,"type":"reader-open"}
+{"ms":2063,"type":"waitForFunction-enter","value":"string","timing":{"selected":"night","ready":"complete","masked":[["img",325454]],"resources":[["/wallpapers/manga.webp","css",334.60000000009313,462960],["/wallpapers/night.webp","img",532.6000000000931,325454]]}}
+{"ms":2157,"type":"waitForFunction-exit","timing":{"selected":"night","ready":"complete","masked":[["img",325454]],"resources":[["/wallpapers/manga.webp","css",334.60000000009313,462960],["/wallpapers/night.webp","img",532.6000000000931,325454]]}}
+{"ms":2302,"type":"response","asset":"/wallpapers/night.webp","source":"/manga.css","status":200}
+{"ms":2303,"type":"finished","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":2329,"type":"waitForLoadState-enter","timing":{"selected":"night","ready":"complete","masked":[["img",325454],["css",325454]],"resources":[["/wallpapers/manga.webp","css",334.60000000009313,462960],["/wallpapers/night.webp","img",532.6000000000931,325454],["/wallpapers/night.webp","css",1144.4000000001397,325454]]}}
+{"ms":2343,"type":"waitForLoadState-exit","timing":{"selected":"night","ready":"complete","masked":[["img",325454],["css",325454]],"resources":[["/wallpapers/manga.webp","css",334.60000000009313,462960],["/wallpapers/night.webp","img",532.6000000000931,325454],["/wallpapers/night.webp","css",1144.4000000001397,325454]]}}
+{"ms":3045,"type":"PASS","manga":1,"css":1,"serverHits":0,"layout":[320,760,320,760,320,760,1,1,0,0,0,0]}

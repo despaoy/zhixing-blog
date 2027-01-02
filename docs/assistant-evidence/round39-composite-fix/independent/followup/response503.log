@@ -1,0 +1,15 @@
+{"ms":788,"type":"probe","mode":"response503"}
+{"ms":1680,"type":"ref-route","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":1735,"type":"response","asset":"/wallpapers/manga.webp","source":"/manga.css","status":200}
+{"ms":1735,"type":"finished","asset":"/wallpapers/manga.webp","source":"/manga.css"}
+{"ms":2053,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":2078,"type":"response","asset":"/wallpapers/night.webp","source":"/","status":200}
+{"ms":2081,"type":"finished","asset":"/wallpapers/night.webp","source":"/"}
+{"ms":2330,"type":"ref-route","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":2469,"type":"reader-open"}
+{"ms":2476,"type":"waitForFunction-enter","value":"string","timing":{"selected":"night","ready":"complete","masked":[["night","img",325454],["manga","css",462960]],"resources":[["/wallpapers/manga.webp","css",488.5,462960],["/wallpapers/night.webp","img",854.0999999998603,325454]]}}
+{"ms":2543,"type":"waitForFunction-exit","timing":{"selected":"night","ready":"complete","masked":[["night","img",325454],["manga","css",462960]],"resources":[["/wallpapers/manga.webp","css",488.5,462960],["/wallpapers/night.webp","img",854.0999999998603,325454]]}}
+{"ms":2983,"type":"inject 503 of actual held reference CSS"}
+{"ms":2996,"type":"response","asset":"/wallpapers/night.webp","source":"/manga.css","status":503}
+{"ms":3013,"type":"finished","asset":"/wallpapers/night.webp","source":"/manga.css"}
+{"ms":3035,"type":"FAIL","manga":1,"css":1,"serverHits":0,"error":"independent split reference: {\"phase\":\"release stylesheet and verify both real responses\",\"requests\":[{\"source\":\"document\",\"status\":200,\"end\":\"requestfinished\"},{\"source\":\"css\",\"status\":503,\"end\":\"requestfinished\"}],\"timing\":[{\"initiator\":\"img\",\"status\":200,\"bytes\":325454,\"end\":true},{\"initiator\":\"css\",\"status\":503,\"bytes\":17,\"end\":true}]}","cause":"reference image must return its own 200","stack":["    at makeReference (<checkout>/tests/painted-wall.cjs:161:9)"]}
