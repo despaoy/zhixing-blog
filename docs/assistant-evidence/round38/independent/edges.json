@@ -1,0 +1,122 @@
+[
+  {
+    "proof": false,
+    "edge": "fully visible at top",
+    "setup": {
+      "x": 197.65625,
+      "y": 102.8515625,
+      "clickable": true,
+      "oldY": 3194,
+      "top": 87.65625,
+      "bottom": 118.046875,
+      "barBottom": 86.234375,
+      "bound": 760
+    },
+    "post": {
+      "top": 87.65625,
+      "y": 3194,
+      "focus": true
+    },
+    "delta": 0
+  },
+  {
+    "proof": false,
+    "edge": "half visible at top",
+    "setup": {
+      "x": 197.65625,
+      "y": 105.046875,
+      "clickable": true,
+      "oldY": 3205,
+      "top": 76.65625,
+      "bottom": 107.046875,
+      "barBottom": 86.234375,
+      "bound": 760
+    },
+    "post": {
+      "top": 76.65625,
+      "y": 3205,
+      "focus": true
+    },
+    "delta": 0
+  },
+  {
+    "proof": false,
+    "edge": "fully visible at bottom",
+    "setup": {
+      "x": 197.65625,
+      "y": 743.8515625,
+      "clickable": true,
+      "oldY": 2553,
+      "top": 728.65625,
+      "bottom": 759.046875,
+      "barBottom": 86.234375,
+      "bound": 760
+    },
+    "post": {
+      "top": 728.65625,
+      "y": 2553,
+      "focus": true
+    },
+    "delta": 0
+  },
+  {
+    "proof": true,
+    "edge": "fully visible at top",
+    "setup": {
+      "x": 195.65625,
+      "y": 131.6171875,
+      "clickable": true,
+      "oldY": 2967,
+      "top": 116.421875,
+      "bottom": 146.8125,
+      "barBottom": 115.109375,
+      "bound": 737.1875
+    },
+    "post": {
+      "top": 116.421875,
+      "y": 2967,
+      "focus": true
+    },
+    "delta": 0
+  },
+  {
+    "proof": true,
+    "edge": "half visible at top",
+    "setup": {
+      "x": 195.65625,
+      "y": 133.8125,
+      "clickable": true,
+      "oldY": 2978,
+      "top": 105.421875,
+      "bottom": 135.8125,
+      "barBottom": 115.109375,
+      "bound": 737.1875
+    },
+    "post": {
+      "top": 105.421875,
+      "y": 2978,
+      "focus": true
+    },
+    "delta": 0
+  },
+  {
+    "proof": true,
+    "edge": "fully visible at bottom",
+    "setup": {
+      "x": 195.65625,
+      "y": 720.6171875,
+      "clickable": true,
+      "oldY": 2378,
+      "top": 705.421875,
+      "bottom": 735.8125,
+      "barBottom": 115.109375,
+      "bound": 737.1875
+    },
+    "post": {
+      "top": 705.421875,
+      "y": 2378,
+      "focus": true
+    },
+    "delta": 0
+  }
+]

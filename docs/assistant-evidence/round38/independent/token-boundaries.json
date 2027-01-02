@@ -1,0 +1,50 @@
+[
+  {
+    "name": "before",
+    "actual": [
+      "[LinkBoundary]",
+      "[After]"
+    ],
+    "expected": [
+      "[CodeBoundary]",
+      "[BoldBoundary]",
+      "[LinkBoundary]",
+      "[MathBoundary]",
+      "[ItalicBoundary]",
+      "[After]"
+    ],
+    "literalUris": 4,
+    "ignoredWithinCodeMathAndLink": [
+      "InCode",
+      "InMath",
+      "InLabel",
+      "InLink"
+    ]
+  },
+  {
+    "name": "after",
+    "actual": [
+      "[CodeBoundary]",
+      "[BoldBoundary]",
+      "[LinkBoundary]",
+      "[MathBoundary]",
+      "[ItalicBoundary]",
+      "[After]"
+    ],
+    "expected": [
+      "[CodeBoundary]",
+      "[BoldBoundary]",
+      "[LinkBoundary]",
+      "[MathBoundary]",
+      "[ItalicBoundary]",
+      "[After]"
+    ],
+    "literalUris": 4,
+    "ignoredWithinCodeMathAndLink": [
+      "InCode",
+      "InMath",
+      "InLabel",
+      "InLink"
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "PUBLICA",
+    "pdf_sha256": "203cea745f3f82e84d06d9d0b480463906e3d8e902dc78505b6f4117f57b3b67",
+    "pages": [
+      {
+        "page": 1,
+        "chars": 1022,
+        "physical_bounds_pt": [
+          51.0,
+          50.3,
+          527.1,
+          768.6
+        ]
+      },
+      {
+        "page": 2,
+        "chars": 1117,
+        "physical_bounds_pt": [
+          51.0,
+          48.8,
+          527.2,
+          764.1
+        ]
+      },
+      {
+        "page": 3,
+        "chars": 1069,
+        "physical_bounds_pt": [
+          51.0,
+          48.8,
+          527.5,
+          763.4
+        ]
+      },
+      {
+        "page": 4,
+        "chars": 672,
+        "physical_bounds_pt": [
+          51.0,
+          48.8,
+          527.6,
+          468.7
+        ]
+      }
+    ],
+    "filler_paragraphs": 50,
+    "pass": true
+  },
+  {
+    "name": "DRAFT",
+    "pdf_sha256": "d9d1286453286d77a35c11c4301edf6170fc93f4c1801fb885a2ce3a87dafe3d",
+    "pages": [
+      {
+        "page": 1,
+        "chars": 1061,
+        "physical_bounds_pt": [
+          51.0,
+          50.2,
+          527.1,
+          788.9
+        ]
+      },
+      {
+        "page": 2,
+        "chars": 1117,
+        "physical_bounds_pt": [
+          51.0,
+          48.8,
+          527.3,
+          764.1
+        ]
+      },
+      {
+        "page": 3,
+        "chars": 1065,
+        "physical_bounds_pt": [
+          51.0,
+          48.8,
+          527.5,
+          763.4
+        ]
+      },
+      {
+        "page": 4,
+        "chars": 604,
+        "physical_bounds_pt": [
+          51.0,
+          48.8,
+          527.6,
+          428.2
+        ]
+      }
+    ],
+    "filler_paragraphs": 50,
+    "pass": true
+  }
+]

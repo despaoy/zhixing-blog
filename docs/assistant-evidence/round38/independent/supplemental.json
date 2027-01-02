@@ -1,0 +1,19 @@
+[
+  {
+    "test": "rejected ref definition label, destination, title, multiline, bare and angle URI",
+    "valid": 1,
+    "realMissing": 1,
+    "ignoredIds": 9
+  },
+  {
+    "test": "1025 markers preserve complete text with unchecked warning",
+    "characters": 10249
+  },
+  {
+    "test": "long whole-source fallback after checked proof, no stale diagnostics",
+    "characters": 131091
+  },
+  {
+    "test": "missing local extension, unparsed, no false all-clear"
+  }
+]

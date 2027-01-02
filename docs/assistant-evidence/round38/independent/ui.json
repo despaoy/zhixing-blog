@@ -1,0 +1,298 @@
+{
+  "version": "151.0.7922.34",
+  "checks": [
+    {
+      "test": "old-chapter-link-320",
+      "fragment": "post/scope-a/s1-f7d03ebafa078b3e"
+    },
+    {
+      "test": "token-scope-PUBLICA",
+      "valid": 3,
+      "unresolved": 5,
+      "ignored": [
+        "inline/fenced/indented code",
+        "math",
+        "escape",
+        "link/alt"
+      ],
+      "report": "actual rendered DOM"
+    },
+    {
+      "test": "roundtrip-public320-0",
+      "from": 415,
+      "to": 6640,
+      "back": 415,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "roundtrip-public320-1",
+      "from": 2917,
+      "to": 6640,
+      "back": 2917,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "roundtrip-public320-2",
+      "from": 2978,
+      "to": 6718,
+      "back": 2978,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "back-progress-320",
+      "old": 2978,
+      "restored": 2978
+    },
+    {
+      "test": "print-PUBLICA",
+      "bytes": 200987,
+      "sha256": "203cea745f3f82e84d06d9d0b480463906e3d8e902dc78505b6f4117f57b3b67",
+      "scroll": 2978
+    },
+    {
+      "test": "token-scope-PUBLICB",
+      "valid": 4,
+      "unresolved": 4,
+      "ignored": [
+        "inline/fenced/indented code",
+        "math",
+        "escape",
+        "link/alt"
+      ],
+      "report": "actual rendered DOM"
+    },
+    {
+      "test": "roundtrip-second-article320-1",
+      "from": 2917,
+      "to": 6640,
+      "back": 2917,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "unmarked-legacy-320"
+    },
+    {
+      "test": "token-scope-DRAFT",
+      "valid": 3,
+      "unresolved": 5,
+      "ignored": [
+        "inline/fenced/indented code",
+        "math",
+        "escape",
+        "link/alt"
+      ],
+      "report": "actual rendered DOM"
+    },
+    {
+      "test": "roundtrip-proof320-0",
+      "from": 305,
+      "to": 6412,
+      "back": 305,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "roundtrip-proof320-1",
+      "from": 2806,
+      "to": 6412,
+      "back": 2806,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "roundtrip-proof320-2",
+      "from": 2867,
+      "to": 6490,
+      "back": 2867,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "print-DRAFT",
+      "bytes": 231751,
+      "sha256": "d9d1286453286d77a35c11c4301edf6170fc93f4c1801fb885a2ce3a87dafe3d",
+      "scroll": 2867
+    },
+    {
+      "test": "unpublished-md-320",
+      "bytes": 9693,
+      "sha256": "0775ef5acca58f1023a325218aeffd04542f7ffbdca60e89c1504358074a8afc",
+      "rawUntouched": true,
+      "editorSelection": [
+        400,
+        425,
+        "backward",
+        180
+      ]
+    },
+    {
+      "test": "recompute-after-fix-320"
+    },
+    {
+      "test": "roundtrip-reimport320-1",
+      "from": 2719,
+      "to": 6325,
+      "back": 2719,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "independent-profile-import-320",
+      "rows": 1,
+      "roundtripHash": "0775ef5acca58f1023a325218aeffd04542f7ffbdca60e89c1504358074a8afc"
+    },
+    {
+      "test": "old-chapter-link-1280",
+      "fragment": "post/scope-a/s1-f7d03ebafa078b3e"
+    },
+    {
+      "test": "token-scope-PUBLICA",
+      "valid": 3,
+      "unresolved": 5,
+      "ignored": [
+        "inline/fenced/indented code",
+        "math",
+        "escape",
+        "link/alt"
+      ],
+      "report": "actual rendered DOM"
+    },
+    {
+      "test": "roundtrip-public1280-0",
+      "from": 341,
+      "to": 4138,
+      "back": 341,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "roundtrip-public1280-1",
+      "from": 1779,
+      "to": 4138,
+      "back": 1779,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "roundtrip-public1280-2",
+      "from": 1779,
+      "to": 4185,
+      "back": 1779,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "back-progress-1280",
+      "old": 1779,
+      "restored": 1779
+    },
+    {
+      "test": "token-scope-PUBLICB",
+      "valid": 4,
+      "unresolved": 4,
+      "ignored": [
+        "inline/fenced/indented code",
+        "math",
+        "escape",
+        "link/alt"
+      ],
+      "report": "actual rendered DOM"
+    },
+    {
+      "test": "roundtrip-second-article1280-1",
+      "from": 1779,
+      "to": 4138,
+      "back": 1779,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "unmarked-legacy-1280"
+    },
+    {
+      "test": "token-scope-DRAFT",
+      "valid": 3,
+      "unresolved": 5,
+      "ignored": [
+        "inline/fenced/indented code",
+        "math",
+        "escape",
+        "link/alt"
+      ],
+      "report": "actual rendered DOM"
+    },
+    {
+      "test": "roundtrip-proof1280-0",
+      "from": 244,
+      "to": 3911,
+      "back": 244,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "roundtrip-proof1280-1",
+      "from": 1681,
+      "to": 3911,
+      "back": 1681,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "roundtrip-proof1280-2",
+      "from": 1681,
+      "to": 3958,
+      "back": 1681,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "unpublished-md-1280",
+      "bytes": 9693,
+      "sha256": "0775ef5acca58f1023a325218aeffd04542f7ffbdca60e89c1504358074a8afc",
+      "rawUntouched": true,
+      "editorSelection": [
+        400,
+        425,
+        "backward",
+        180
+      ]
+    },
+    {
+      "test": "recompute-after-fix-1280"
+    },
+    {
+      "test": "roundtrip-reimport1280-1",
+      "from": 1594,
+      "to": 3824,
+      "back": 1594,
+      "deltaPx": 0,
+      "returnTabs": 1,
+      "landedFocus": "bib-ref"
+    },
+    {
+      "test": "independent-profile-import-1280",
+      "rows": 1,
+      "roundtripHash": "0775ef5acca58f1023a325218aeffd04542f7ffbdca60e89c1504358074a8afc"
+    }
+  ],
+  "product": "9939f90101574c612279fdf3a8e771ee18e8c409"
+}

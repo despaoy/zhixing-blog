@@ -1,0 +1,13 @@
+{
+  "sha256": "327dbb79358bcf5d30e0b1b1bba05933ac28af80cf19d1cfe94243986b211b3d",
+  "bytes": 9755,
+  "oldControls": 0,
+  "newControls": 3,
+  "oldMatchesNewNativeDownload": true,
+  "mixedEndings": true,
+  "BOM": true,
+  "unchangedStores": true,
+  "privateNotebookNoControl": true,
+  "browserErrors": [],
+  "forbiddenRequests": []
+}

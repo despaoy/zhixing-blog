@@ -1,0 +1,29 @@
+# 第38轮根验证
+
+冻结源/测试：本地 `acf989973463f1f581ae056112ab2c6f46b34988`，完整树 `697d9bb91df63b105c41ad5bb1072f16bcf68387`，dist 树 `437d7396e15a1f3cda8351ba1e3ae60bb311a9da`。从 git archive 独立目录执行。
+
+- 所有 dist JavaScript 语法通过；Node 69/69；真实 Chromium Python smoke 6/6，零失败。仅根的实际执行结果。
+- 完整浏览器 CI 预计342项，待远程运行；开发定向、独审及旧版本回归在各自证据目录明确标注，不能提前声称整套通过。
+- Windows Edge、原生打印对话框、读屏和实体设备未验；纸面证据均为隔离合成样本。
+
+## 冻结产品差异文件 SHA-256
+
+~~~text
+673326113096bd424fda8975e846bc07de089b7cfd15be033f55fed29764eab4  .github/workflows/checks.yml
+b11b285c02574b9206b69c36549668d90351beaf54202306304302a9a8f62644  README.md
+baccad4aeb6309552c8ec0c9391cf5768e284a11662be60e16626d4452169e72  dist/app.js
+3b3d3417245b0636ea2508f40eacaaa5d88e9d822130646e34ce7e7b8649f52d  dist/article-bibliography.js
+4a39428a2e20c6dc94405067dc1784b335c555219b07ef9fc4bdde9924fe5ce4  dist/article-print.js
+f7359973a54df146b4f854a4c987e3d2f2a845d448d7752d1839f2afa728fa97  dist/article-studio.js
+f63c7e5b58f620e7eeff23e19ce4536d2b3271a4d3935b8aa060687c2fd6e5ed  dist/index.html
+4c42a9dc4e67cf99b0c201d8bfa9608c530d23a451739dd395ea7d7dcbaafc7e  dist/note-render.css
+ee7695136edbf1cabaaf0184c6597cb7a256145afc99eb650937f0922e0c667f  dist/note-render.js
+42e2fa6713443671f6f170e3ec62737747f86901e14b5492788b51f6bc8f3494  dist/reading-chapters.js
+b7cf7126486a4cfc240f02af1024b23c7f8d77296670e03be3aa577021763153  tests/app.test.browser.cjs
+3eae21c05d66f749259cb7eee2e6550b7faba89217a4c52e0223f892b6bbe0fd  tests/article-bibliography.browser-cases.cjs
+7ccdd2f861dc8111ecd4f3e71dfcd7c6b072501f5d71869303e1dd5a55f7d657  tests/article-bibliography.test.cjs
+3a984ecae807bd3b66eb5a736cdd3d0f8efb19c4327fc84a4340e6e202dae288  tests/read-later.browser-cases.cjs
+b03399622d4b3a990fb18b3063a494e2246e7c9062be004c4646aa5443feef5f  tests/reading-appearance.browser-cases.cjs
+45afb1f5e9c8c6a6233b7c8543c58a201c424cd66ce234828d172b4d3b562209  tests/search-context.browser-cases.cjs
+264221f9b9c524f919ea75e3c3d0ad2cf275292bf12c3c1e9b8f872c0a5f546c  tests/topic-filter.browser-cases.cjs
+~~~

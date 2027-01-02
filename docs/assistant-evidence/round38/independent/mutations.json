@@ -1,0 +1,38 @@
+[
+  {
+    "mutation": "wrong-occurrence",
+    "observed": 0,
+    "expected": 1,
+    "observation": "focus must return to second use, not first"
+  },
+  {
+    "mutation": "silent-last-duplicate",
+    "observed": 1,
+    "expected": 0,
+    "observation": "ambiguous IDs must not jump"
+  },
+  {
+    "mutation": "across-articles",
+    "observed": 1,
+    "expected": 4,
+    "observation": "usable links expected in B after A"
+  },
+  {
+    "mutation": "process-code-and-formula",
+    "observed": 4,
+    "expected": 0,
+    "observation": "no active controls in literal contexts"
+  },
+  {
+    "mutation": "history-entry",
+    "observed": 1,
+    "expected": 0,
+    "observation": "extra history entries on jump"
+  },
+  {
+    "mutation": "draft-storage-write",
+    "observed": 1,
+    "expected": 0,
+    "observation": "storage writes on dirty draft jump"
+  }
+]

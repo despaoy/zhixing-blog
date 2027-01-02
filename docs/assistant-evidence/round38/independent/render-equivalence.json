@@ -1,0 +1,128 @@
+[
+  {
+    "specimen": "scope-a",
+    "mode": "interactive",
+    "bytes": 11765,
+    "digest": "64a63024cb56029d2767d71179994eae819a717c370aa80d3234eb9ec9844702"
+  },
+  {
+    "specimen": "scope-a",
+    "mode": "paper",
+    "bytes": 11380,
+    "digest": "3bf04166b5c072784cb1545e55564207ea63b5a7470d90ae6b5ed1fa63b394e0"
+  },
+  {
+    "specimen": "scope-a",
+    "mode": "private",
+    "bytes": 10910,
+    "digest": "ec4887cf8ee508796aab1eb7510066e566c850bccccc0b7930b1e054c24ffe21"
+  },
+  {
+    "specimen": "scope-b",
+    "mode": "interactive",
+    "bytes": 11936,
+    "digest": "d478bf2fa410ec12f5bbd97263003eba5277760e5153d8ff5e22703574f19ff4"
+  },
+  {
+    "specimen": "scope-b",
+    "mode": "paper",
+    "bytes": 11398,
+    "digest": "50731576af3ee5793c366321e24ddce2576b2a18bdf12d3bb07400888700afb0"
+  },
+  {
+    "specimen": "scope-b",
+    "mode": "private",
+    "bytes": 10956,
+    "digest": "8fa9fd0214506d7348cea6f7cd808e252a279cdd1d41a8a8262e2e2372ad2946"
+  },
+  {
+    "specimen": "legacy38",
+    "mode": "interactive",
+    "bytes": 149,
+    "digest": "c76e7573b6d76a5585b7b86f30a5614fa3ebe8a4d9e01b2c50e915e6c8803df4"
+  },
+  {
+    "specimen": "legacy38",
+    "mode": "paper",
+    "bytes": 149,
+    "digest": "c76e7573b6d76a5585b7b86f30a5614fa3ebe8a4d9e01b2c50e915e6c8803df4"
+  },
+  {
+    "specimen": "legacy38",
+    "mode": "private",
+    "bytes": 151,
+    "digest": "a6eea77043dc572e259dc2813c01f277650bd054723b521407238f950bd7ad4e"
+  },
+  {
+    "specimen": "dirty-current",
+    "mode": "interactive",
+    "bytes": 11757,
+    "digest": "d9b5e8762f96f2cc6c822d72b15d4047d40e8b69b0995ed01d5d659ef0116272"
+  },
+  {
+    "specimen": "dirty-current",
+    "mode": "paper",
+    "bytes": 11372,
+    "digest": "fd578adba6683da960969c39f82b42ae359de2428b7c0fe70c30d4813ecb5f37"
+  },
+  {
+    "specimen": "dirty-current",
+    "mode": "private",
+    "bytes": 10902,
+    "digest": "76e36839c532c68f68b21df7acb675b860a2ee20656c6b1b54a924cabcf2bdc7"
+  },
+  {
+    "specimen": "archived mixed newline and BOM",
+    "mode": "interactive",
+    "bytes": 11770,
+    "digest": "d8c13b6e90a4af6da2ba6f34cd5bc6aaac8ac9c7225cab33febecf1c3a25442b"
+  },
+  {
+    "specimen": "archived mixed newline and BOM",
+    "mode": "paper",
+    "bytes": 11385,
+    "digest": "0695d22ebac4d65e09e65a7c3378223b5f27606d4dffd061d61defc3cb63be33"
+  },
+  {
+    "specimen": "archived mixed newline and BOM",
+    "mode": "private",
+    "bytes": 10915,
+    "digest": "a9e801ec51fe383dd54ca642fb7b92658c4bcd34ab8066a5085bbb617eb88a56"
+  },
+  {
+    "specimen": "overflow no incomplete report",
+    "mode": "interactive",
+    "bytes": 10353,
+    "digest": "b2e63113c1e2b16862c2446f950a31939727eefb16a20811ed993da471e020a1"
+  },
+  {
+    "specimen": "overflow no incomplete report",
+    "mode": "paper",
+    "bytes": 10353,
+    "digest": "b2e63113c1e2b16862c2446f950a31939727eefb16a20811ed993da471e020a1"
+  },
+  {
+    "specimen": "overflow no incomplete report",
+    "mode": "private",
+    "bytes": 10319,
+    "digest": "fa96ae6bd4857492df972173f7c9c81632044468acde5642d78e27c4a827dfc0"
+  },
+  {
+    "specimen": "rejected URI variants",
+    "mode": "interactive",
+    "bytes": 837,
+    "digest": "c1e7274aa7b8aa45fad07373c754d6dd3c9f3d734619cd88e8d54486d42e58ab"
+  },
+  {
+    "specimen": "rejected URI variants",
+    "mode": "paper",
+    "bytes": 696,
+    "digest": "2dc75be1dc25dc300bee92d506310701e9e6d394cab7b7fbba3f96d6a5608b0f"
+  },
+  {
+    "specimen": "rejected URI variants",
+    "mode": "private",
+    "bytes": 545,
+    "digest": "4389372be7bf26c17fc3ef1229140d3e202c90cab7df14335b365bdd0c047d77"
+  }
+]
