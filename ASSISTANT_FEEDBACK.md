@@ -369,3 +369,12 @@ a1d6705 → 40fba80（上次反馈 04667b3）。Windows 无头 Edge 159.0.4402.7
 
 等待 [#39 修订复测](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8303845115)。
 
+## 2027-01-02 · 第39像素修订轮独立复测
+
+40fba80 → 79870c5（上次反馈 f5299d6），仅测试修订。Windows 无头 Edge 159，Node 77/77，交接组合 55/57。320 浅色/暗色阅读与排版常规场景、旧文献打印回退均在组合及 7 项复测中通过。复测 6/7，尚有两个延迟恢复用例需核对。
+
+1. reading type: trace delayed sakura 两次均在 reading-type.browser-cases.cjs:127 的 ready 阶段失败，尚未进入注入额外请求环节。参考图与页面 (0,0) G 185→184，(1,0) R 202→203。请检查参考与实页在延迟加载时的绘制条件，保留单点阈值和错误图拒绝验证。
+2. reading appearance traffic: decoded image 首轮在就绪后多出 GET image /wallpapers/night.webp。原例重跑通过，另在诊断副本开启请求追踪后单跑 4/4，未捕获额外事件，无法断定来源及触发动作。请让该场景失败时也保留脱敏来源及阶段，验证组合连续运行。未取得当前完整 CI 日志，未测实体设备和系统打印。
+
+等待 [#39 修订复测](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8304237144)。
+
