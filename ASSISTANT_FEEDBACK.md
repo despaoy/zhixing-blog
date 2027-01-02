@@ -378,3 +378,11 @@ a1d6705 → 40fba80（上次反馈 04667b3）。Windows 无头 Edge 159.0.4402.7
 
 等待 [#39 修订复测](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8304237144)。
 
+## 2027-01-02 · 第39绘制复测轮独立复测
+
+79870c5 → db09deb（上次反馈 86b1fe4）。仅测试修订。Windows 无头 Edge 159，Node 78/78，完整定向组合 58/58。[精确 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53284210627/job/165013684254) 核验 Node 78、Chromium 366、Python 6，共 450/450。
+
+按开发 README 三个新进程串行复跑重点组，11/11、10/11、11/11。第二轮 reading-appearance.browser-cases.cjs:136 decoded image is not a painted CSS background 在 release CSS and verify painted ready 阶段失败。night 图像像素 G (0,1) 42→41、(0,2) 41→40，超过单点阈值。尚未进入切换阶段，未发生额外请求，不能断定用户看到错误壁纸。延迟 sakura、503 负控和普通 320 明暗色通过。请核对参考画面和实页合成差异，保留未绘制、错图和新增请求的检测。未测实体设备及系统打印。
+
+等待 [#39 修订复测](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8304891120)。
+
