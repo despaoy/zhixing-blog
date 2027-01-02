@@ -30,6 +30,8 @@ test('bibliography: real token boundaries, containers, and inert link policy',()
   const b={},html=render(s,b);assert.deepEqual([...b.ids],[['甲',{cite:3,ref:1}]]);
   assert.match(html,/<strong><button[^>]+class="bib-cite"/);
   assert.doesNotMatch(html,/<a\b[^>]*href="file:|<a\b[^>]*>[^<]*<button|<img\b/);
+  const adjacent={};render('`https://one.test/{{ref:No}}`见{{cite:X}} **https://two.test**{{cite:X}} [URL](https://x.test){{cite:X}} https://plain.test/{{ref:No}}?again={{cite:No}}',adjacent);
+  assert.deepEqual([...adjacent.ids],[['X',{cite:3,ref:0}]]);
   assert.match(html,/\{\{ref:BadLabel\}\}.*\{\{cite:Rejected\}\}/);
 });
 test('bibliography: 1024 inclusive, overflow whole-render fallback, no contamination of next paper',()=>{
