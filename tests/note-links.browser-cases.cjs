@@ -40,6 +40,7 @@ module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>
   await p.reload();return audit;
  }
  require('./note-graph.browser-cases.cjs')({test,assert,isolated,go,note,read,origin,title,seedRows,upload,readFile,startAudit});
+ require('./note-repair.browser-cases.cjs')({test,assert,isolated,go,note,read,origin,title,seedRows,upload,readFile,startAudit});
  for(const width of [320,1280])test('note links: choose duplicate titles, cycle, individual history positions/focus at '+width+'px',async t=>{
   const {page:p}=await isolated(t);await p.setViewportSize({width,height:680});await seedRows(p,[src,dst,twin]);await origin(p,src);
   const raw=await read(p);await pick(p,dst);assert.equal(await read(p),raw);
