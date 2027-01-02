@@ -36,8 +36,12 @@ async function verifySplitBytes(journal,origin,wall){
 async function splitDelivered(page,journal,origin,wall){
  const url=origin+'/wallpapers/'+wall+'.webp';
  const css=r=>r.url()===url&&r.resourceType()==='image'&&r.headers().referer===origin+'/manga.css';
- if(!journal.some(css))await page.waitForRequest(css,{timeout:30000});
- await verifySplitBytes(journal,origin,wall);
+ let timer;
+ try{await Promise.race([(async()=>{
+  if(!journal.some(css))await page.waitForRequest(css,{timeout:30000});
+  await verifySplitBytes(journal,origin,wall);
+ })(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('split image responses did not both finish within 30s')),30000)})])}
+ finally{clearTimeout(timer)}
 }
 // Only report already-finished requests, never issue a diagnostic GET or
 // let a pending/optional source replace the paint or request-start oracle.
