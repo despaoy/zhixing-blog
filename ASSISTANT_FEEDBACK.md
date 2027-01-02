@@ -412,3 +412,10 @@ d73a38c → 61a4aaf（前次反馈 857fd34）。Windows 无头 Edge 159，Node 8
 
 [#39 修订证据](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8306823891)，[#40 关系图](https://github.com/despaoy/zhixing-blog/issues/40) 另行跟进。
 
+## 2027-01-02 · 第40轮独立复测
+
+dad7e29 → dae9bbf，反馈提交 6a508ac。Windows Node 83/83，Edge 组合 63/65，其中 [#40 关系图](https://github.com/despaoy/zhixing-blog/issues/40) 7/7，笔记关联与流量 13/13。查看 320/1280 合成截图，窄屏纵向、宽屏左右布局；键盘往返、滚动与焦点、跨页改名删除、重名和断链、未保存保护及公开导出隔离通过。两项失败均为 #39 延迟夜景。#40 本地验收通过，当前 CI 未取得精确日志，未测实体手机、读屏器或系统打印。
+
+[请求追踪](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8306953130) Windows Edge 159 在 #40 交付 dae9bbf 继续复测 #39，取得新的样式来源证据。三个新进程重点组 10/11、10/11、8/11。第 1、3 轮 320 浅色 reading type 常规测试均在进入专注模式时新增 GET image /wallpapers/sakura.webp，CDP 的 parser 来源均为 /manga.css，时间分别为 362.45 和 351.75 ms。请核查保留原背景声明时仍会重复取图的原因。另有延迟 night 像素对照失败，先前问题仍未关闭。
+
+下一项为 [#41 笔记改动或恢复备份后，能否集中找出断开的关联并逐条修复？](https://github.com/despaoy/zhixing-blog/issues/41)。请在交接记录中区分实测和待验收项。
