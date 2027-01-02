@@ -1,0 +1,1084 @@
+{
+  "base-layers-0": {
+    "tests": 2,
+    "passes": 2,
+    "failures": 0,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance traffic: decoded image is not a painted CSS background",
+      "reading type: trace delayed sakura and reject an extra request from a leading change"
+    ],
+    "controls": [
+      {
+        "wall": "night",
+        "first": "2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c",
+        "splitPhase": "css-held",
+        "layers": false,
+        "log": [
+          {
+            "event": "cdp-start",
+            "phase": "open",
+            "initiator": "parser",
+            "src": "/"
+          },
+          {
+            "event": "request",
+            "phase": "open",
+            "type": "image",
+            "source": "/"
+          },
+          {
+            "event": "cdp-start",
+            "phase": "open",
+            "initiator": "parser",
+            "src": "/manga.css"
+          },
+          {
+            "event": "request",
+            "phase": "open",
+            "type": "image",
+            "source": "/manga.css"
+          }
+        ]
+      },
+      {
+        "wall": "sakura",
+        "first": "26b3d87fd0a72e87409b889203ec44dba7f50543b490a87aa9ae45ee1b2314f3",
+        "splitPhase": "script-held",
+        "layers": false,
+        "log": [
+          {
+            "event": "cdp-start",
+            "phase": "verify both image responses and independent visible transition",
+            "initiator": "parser",
+            "src": "/"
+          },
+          {
+            "event": "request",
+            "phase": "verify both image responses and independent visible transition",
+            "type": "image",
+            "source": "/"
+          },
+          {
+            "event": "request",
+            "phase": "verify both image responses and independent visible transition",
+            "type": "image",
+            "source": "/manga.css"
+          },
+          {
+            "event": "cdp-start",
+            "phase": "verify both image responses and independent visible transition",
+            "initiator": "parser",
+            "src": "/manga.css"
+          }
+        ]
+      },
+      {
+        "expectedInjection": {
+          "phase": "injected leading change",
+          "from": 25,
+          "total": 26,
+          "extra": [
+            {
+              "method": "GET",
+              "type": "fetch",
+              "path": "/wallpapers/sakura.webp",
+              "observed": "injected leading change",
+              "owner": "reader page"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "base-layers-1": {
+    "tests": 2,
+    "passes": 2,
+    "failures": 0,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance traffic: decoded image is not a painted CSS background",
+      "reading type: trace delayed sakura and reject an extra request from a leading change"
+    ],
+    "controls": [
+      {
+        "wall": "night",
+        "first": "2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c",
+        "splitPhase": "css-held",
+        "layers": true,
+        "log": [
+          {
+            "event": "cdp-start",
+            "phase": "open",
+            "initiator": "parser",
+            "src": "/"
+          },
+          {
+            "event": "request",
+            "phase": "open",
+            "type": "image",
+            "source": "/"
+          },
+          {
+            "event": "cdp-start",
+            "phase": "open",
+            "initiator": "parser",
+            "src": "/manga.css"
+          },
+          {
+            "event": "request",
+            "phase": "open",
+            "type": "image",
+            "source": "/manga.css"
+          }
+        ]
+      },
+      {
+        "wall": "sakura",
+        "first": "26b3d87fd0a72e87409b889203ec44dba7f50543b490a87aa9ae45ee1b2314f3",
+        "splitPhase": "script-held",
+        "layers": true,
+        "log": [
+          {
+            "event": "cdp-start",
+            "phase": "verify both image responses and independent visible transition",
+            "initiator": "parser",
+            "src": "/"
+          },
+          {
+            "event": "request",
+            "phase": "verify both image responses and independent visible transition",
+            "type": "image",
+            "source": "/"
+          },
+          {
+            "event": "cdp-start",
+            "phase": "verify both image responses and independent visible transition",
+            "initiator": "parser",
+            "src": "/manga.css"
+          },
+          {
+            "event": "request",
+            "phase": "verify both image responses and independent visible transition",
+            "type": "image",
+            "source": "/manga.css"
+          }
+        ]
+      },
+      {
+        "expectedInjection": {
+          "phase": "injected leading change",
+          "from": 25,
+          "total": 26,
+          "extra": [
+            {
+              "method": "GET",
+              "type": "fetch",
+              "path": "/wallpapers/sakura.webp",
+              "observed": "injected leading change",
+              "owner": "reader page"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "base-two-real-pixels": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark"
+    ],
+    "controls": [
+      {
+        "mode": "two-real-pixels",
+        "difference": {
+          "pixels": 2,
+          "channels": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "max": 1,
+          "bounds": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "source": "real painted DOM dots",
+        "frozenVsBefore": {
+          "ok": true,
+          "changed": null
+        }
+      }
+    ],
+    "reason": "strict frozen wallpaper mismatch"
+  },
+  "base-unmodified-toggle-extra": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance traffic: reject toggle-triggered same-path GET with restore settled"
+    ],
+    "controls": [
+      {
+        "mode": "unmodified-toggle-extra",
+        "event": "request",
+        "source": "/manga.css",
+        "credentialsProbe": "once on first authentic button click",
+        "type": "image",
+        "method": "GET"
+      },
+      {
+        "mode": "unmodified-toggle-extra",
+        "event": "request",
+        "source": "/",
+        "credentialsProbe": "once on first authentic button click",
+        "type": "image",
+        "method": "GET"
+      },
+      {
+        "mode": "unmodified-toggle-extra",
+        "event": "request",
+        "source": "/",
+        "credentialsProbe": "once on first authentic button click",
+        "type": "image",
+        "method": "GET"
+      }
+    ],
+    "networkGuard": "unexpected postcursor start"
+  },
+  "base-wrong-css": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark"
+    ],
+    "controls": [
+      {
+        "mode": "wrong-css",
+        "difference": {
+          "pixels": 512,
+          "channels": [
+            505,
+            487,
+            507,
+            0
+          ],
+          "max": 36,
+          "bounds": [
+            0,
+            0,
+            3,
+            127
+          ]
+        },
+        "position": "left top"
+      }
+    ],
+    "reason": "strict surface mismatch"
+  },
+  "final-last-close-extra": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance traffic: reject toggle-triggered same-path GET with restore settled"
+    ],
+    "controls": [
+      {
+        "mode": "last-close-extra",
+        "phase": "inside context.close after last explicit quiet guard",
+        "separateFromInjectedFetch": true,
+        "type": "image",
+        "status": 200
+      }
+    ],
+    "networkGuard": "unexpected postcursor start"
+  },
+  "final-official-layers": {
+    "tests": 8,
+    "passes": 8,
+    "failures": 0,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light",
+      "reading appearance traffic: decoded image is not a painted CSS background",
+      "reading appearance traffic: decoded image reports and rejects an independent late same-path image returning 503",
+      "reading appearance traffic: split 200 header and detached bytes cannot start positive CSS sampling",
+      "reading appearance traffic: a painted but wrong shipped wallpaper cannot satisfy night",
+      "reading appearance traffic: reject toggle-triggered same-path GET with restore pending",
+      "reading appearance traffic: reject toggle-triggered same-path GET with restore settled",
+      "reading type: trace delayed sakura and reject an extra request from a leading change"
+    ],
+    "controls": [
+      {
+        "decoded": {
+          "paint": {
+            "protocol": "streamed-split-css-held",
+            "referenceClip": "2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c",
+            "readerClip": "2d7084a289a635d4bd00d790029fc1d2a488b405f17a7c8c21b2c0e2d25e894c",
+            "match": {
+              "ok": true,
+              "changed": null
+            },
+            "referenceCapturePaths": {
+              "ok": true,
+              "changed": null
+            }
+          },
+          "images": {
+            "shipped": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0",
+            "completed": [
+              {
+                "source": "document",
+                "status": 200,
+                "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+              },
+              {
+                "source": "css",
+                "status": 200,
+                "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "repeat": {
+          "protocol": "split",
+          "primaryActor": "primary reference",
+          "primaryPostCursor": [],
+          "strictMatch": {
+            "ok": true,
+            "changed": null
+          },
+          "rawDelta": {
+            "pixels": 0,
+            "channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "max": 0,
+            "bounds": null
+          },
+          "repeatError": false
+        }
+      },
+      {
+        "expectedInjection": {
+          "phase": "verified ready, before first toggle",
+          "from": 25,
+          "total": 26,
+          "extra": [
+            {
+              "method": "GET",
+              "type": "image",
+              "path": "/wallpapers/night.webp",
+              "observed": "verified ready, before first toggle",
+              "owner": "reader page"
+            }
+          ]
+        }
+      },
+      {
+        "repeat": {
+          "protocol": "split",
+          "primaryActor": "primary reference",
+          "primaryPostCursor": [],
+          "strictMatch": {
+            "ok": true,
+            "changed": null
+          },
+          "rawDelta": {
+            "pixels": 0,
+            "channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "max": 0,
+            "bounds": null
+          },
+          "repeatError": false
+        }
+      },
+      {
+        "responseBoundary": "CSS bytes before release=32/325454; detached completed; delivered=false; final strict paint passed"
+      },
+      {
+        "repeat": {
+          "protocol": "split",
+          "primaryActor": "primary reference",
+          "primaryPostCursor": [],
+          "strictMatch": {
+            "ok": true,
+            "changed": null
+          },
+          "rawDelta": {
+            "pixels": 0,
+            "channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "max": 0,
+            "bounds": null
+          },
+          "repeatError": false
+        }
+      },
+      {
+        "wrongWall": {
+          "different": {
+            "pixels": 512,
+            "channels": [
+              506,
+              509,
+              510,
+              0
+            ],
+            "max": 79,
+            "bounds": [
+              0,
+              0,
+              3,
+              127
+            ]
+          },
+          "layers": {
+            "wallOnly": {
+              "pixels": 512,
+              "channels": [
+                510,
+                512,
+                511,
+                0
+              ],
+              "max": 241,
+              "bounds": [
+                0,
+                0,
+                3,
+                127
+              ]
+            },
+            "tintOnly": {
+              "pixels": 0,
+              "channels": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "max": 0,
+              "bounds": null
+            },
+            "recomposed": {
+              "pixels": 512,
+              "channels": [
+                506,
+                509,
+                510,
+                0
+              ],
+              "max": 79,
+              "bounds": [
+                0,
+                0,
+                3,
+                127
+              ]
+            },
+            "restoreDrift": {
+              "reference": {
+                "pixels": 0,
+                "channels": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max": 0,
+                "bounds": null
+              },
+              "reader": {
+                "pixels": 0,
+                "channels": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max": 0,
+                "bounds": null
+              }
+            }
+          }
+        }
+      },
+      {
+        "expectedInjection": {
+          "phase": "injected leading change",
+          "from": 25,
+          "total": 26,
+          "extra": [
+            {
+              "method": "GET",
+              "type": "fetch",
+              "path": "/wallpapers/sakura.webp",
+              "observed": "injected leading change",
+              "owner": "reader page"
+            }
+          ]
+        }
+      },
+      {
+        "repeat": {
+          "protocol": "split",
+          "primaryActor": "primary reference",
+          "primaryPostCursor": [],
+          "strictMatch": {
+            "ok": true,
+            "changed": null
+          },
+          "rawDelta": {
+            "pixels": 0,
+            "channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "max": 0,
+            "bounds": null
+          },
+          "repeatError": false
+        }
+      }
+    ]
+  },
+  "final-owner-320-light": {
+    "tests": 1,
+    "passes": 1,
+    "failures": 0,
+    "skips": 0,
+    "scenarios": [
+      "reading type: character, TOC return, overflow and controls at 320 light"
+    ],
+    "trace": {
+      "actor": "reader page",
+      "from": 24,
+      "total": 24,
+      "extra": [],
+      "requests": [
+        {
+          "method": "GET",
+          "type": "image",
+          "path": "/wallpapers/manga.webp",
+          "observed": "fixture setup and navigation",
+          "owner": "reader page",
+          "source": "/manga.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "type": "image",
+          "path": "/wallpapers/sakura.webp",
+          "observed": "fixture setup and navigation",
+          "owner": "reader page",
+          "source": "/",
+          "status": 200
+        }
+      ],
+      "starts": [
+        {
+          "url": "/wallpapers/manga.webp",
+          "cdpInitiator": "parser",
+          "source": "/manga.css",
+          "line": null,
+          "ms": 562.13,
+          "phase": "fixture setup and navigation"
+        },
+        {
+          "url": "/wallpapers/sakura.webp",
+          "cdpInitiator": "parser",
+          "source": "/",
+          "line": 46,
+          "ms": 1533.11,
+          "phase": "fixture setup and navigation"
+        }
+      ]
+    }
+  },
+  "final-reference-css-consumer": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading type: trace delayed sakura and reject an extra request from a leading change"
+    ],
+    "controls": [
+      {
+        "mode": "reference-css-consumer",
+        "reference": 2,
+        "phase": "separate diagnostic tint sample",
+        "referer": "/manga.css",
+        "type": "image",
+        "status": 200,
+        "method": "GET",
+        "bytes": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16"
+      },
+      {
+        "expectedInjection": {
+          "phase": "injected leading change",
+          "from": 25,
+          "total": 26,
+          "extra": [
+            {
+              "method": "GET",
+              "type": "fetch",
+              "path": "/wallpapers/sakura.webp",
+              "observed": "injected leading change",
+              "owner": "reader page"
+            }
+          ]
+        }
+      },
+      {
+        "failedDiagnosticReference": {
+          "actor": "diagnostic reference",
+          "contextStarts": [
+            [
+              "/",
+              "release stream; wait for both image responses to finish",
+              200
+            ],
+            [
+              "/manga.css",
+              "release stream; wait for both image responses to finish",
+              200
+            ],
+            [
+              "/manga.css",
+              "component: tint on neutral white; photo stays cover",
+              200
+            ]
+          ],
+          "cdpStarts": [
+            [
+              "parser",
+              "/",
+              "release stream; wait for both image responses to finish"
+            ],
+            [
+              "parser",
+              "/manga.css",
+              "release stream; wait for both image responses to finish"
+            ],
+            [
+              "parser",
+              "/manga.css",
+              "component: tint on neutral white; photo stays cover"
+            ]
+          ]
+        }
+      },
+      {
+        "repeat": {
+          "protocol": "split",
+          "primaryActor": "primary reference",
+          "primaryPostCursor": [],
+          "strictMatch": null,
+          "rawDelta": null,
+          "repeatError": true
+        }
+      }
+    ],
+    "splitGuard": "unexpected selected request count/referrer"
+  },
+  "final-reference-early-extra": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading type: trace delayed sakura and reject an extra request from a leading change"
+    ],
+    "controls": [
+      {
+        "mode": "reference-early-extra",
+        "reference": 1,
+        "phase": "before first positive frame capture",
+        "referer": "/",
+        "type": "image",
+        "status": 200,
+        "method": "GET",
+        "bytes": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16"
+      }
+    ],
+    "splitGuard": "unexpected selected request count/referrer"
+  },
+  "final-reference-first-only": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading type: trace delayed sakura and reject an extra request from a leading change"
+    ],
+    "controls": [
+      {
+        "mode": "reference-first-only",
+        "reference": 1,
+        "difference": {
+          "pixels": 1,
+          "channels": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "max": 15,
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "repeat": {
+          "protocol": "split",
+          "primaryActor": "primary reference",
+          "primaryPostCursor": [],
+          "strictMatch": {
+            "ok": false,
+            "reason": "exceeded a single RGB level in the entire gutter",
+            "first": null,
+            "at": {
+              "x": 0,
+              "y": 0,
+              "channel": 0,
+              "expected": 219,
+              "actual": 204
+            }
+          },
+          "rawDelta": {
+            "pixels": 1,
+            "channels": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "max": 15,
+            "bounds": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "repeatError": false
+        }
+      }
+    ],
+    "reason": "strict frozen wallpaper mismatch"
+  },
+  "final-reference-repeat-only": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading type: trace delayed sakura and reject an extra request from a leading change"
+    ],
+    "controls": [
+      {
+        "mode": "reference-repeat-only",
+        "reference": 2,
+        "difference": {
+          "pixels": 1,
+          "channels": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "max": 15,
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "expectedInjection": {
+          "phase": "injected leading change",
+          "from": 25,
+          "total": 26,
+          "extra": [
+            {
+              "method": "GET",
+              "type": "fetch",
+              "path": "/wallpapers/sakura.webp",
+              "observed": "injected leading change",
+              "owner": "reader page"
+            }
+          ]
+        }
+      },
+      {
+        "repeat": {
+          "protocol": "split",
+          "primaryActor": "primary reference",
+          "primaryPostCursor": [],
+          "strictMatch": {
+            "ok": false,
+            "reason": "exceeded a single RGB level in the entire gutter",
+            "first": null,
+            "at": {
+              "x": 0,
+              "y": 0,
+              "channel": 0,
+              "expected": 204,
+              "actual": 219
+            }
+          },
+          "rawDelta": {
+            "pixels": 1,
+            "channels": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "max": 15,
+            "bounds": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "repeatError": false
+        }
+      }
+    ],
+    "repeatError": "independent reference nonrepeatable"
+  },
+  "final-two-real-pixels": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark"
+    ],
+    "controls": [
+      {
+        "mode": "two-real-pixels",
+        "difference": {
+          "pixels": 2,
+          "channels": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "max": 1,
+          "bounds": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "source": "real painted DOM dots",
+        "frozenVsBefore": {
+          "ok": true,
+          "changed": null
+        }
+      }
+    ],
+    "reason": "strict frozen wallpaper mismatch"
+  },
+  "final-unit": {
+    "tests": 83,
+    "passes": 83,
+    "failures": 0,
+    "skips": 0,
+    "scenarios": [
+      "independent notes added from already-open tabs both survive",
+      "simultaneous note writes use a shared Web Lock when supported",
+      "stale edit is rejected without discarding the editor text",
+      "malformed storage is never silently replaced and offers raw recovery",
+      "invalid shapes, records and duplicate ids fail closed without crashing",
+      "authority write failure keeps editor and previous data unchanged",
+      "read-blocked storage still leaves the sample site usable and warns the user",
+      "malformed or inherited route names fall back to usable home",
+      "deleting another note does not redraw the open editor",
+      "a stale deletion cannot remove another tab’s newly edited note",
+      "legacy note remains readable and editable with the same ID and fields",
+      "an editor cannot resurrect a note deleted in another tab",
+      "archive headings escape stored dates and note links encode their IDs",
+      "legacy JSON export restores into empty storage without losing active edits",
+      "import skips duplicates and same-ID conflicts without changing existing notes",
+      "invalid backup or oversized file rejects the entire import before confirmation",
+      "a valid empty backup and cancelled confirmation never write",
+      "both damaged current storage and damage after preview prevent import",
+      "post-confirmation import rechecks latest records under the same write lock",
+      "storage write failure during import retains old data and editor, and allows retry",
+      "leaving the page while a file is being read cancels unconfirmed import",
+      "previewed existing IDs cannot be resurrected by a concurrent deletion",
+      "export guard preserves raw data when a nonstandard source exceeds the import ceiling or cannot be serialized",
+      "compact export of a valid legacy extension remains a complete portable array even when indentation would exceed the cap",
+      "without locks: same-note edit replaced before explicit confirmation is not overwritten",
+      "without locks: a missing write lock after rendering does not silently bypass consent",
+      "portable article envelope preserves exact text and includes only article keys",
+      "reject mixed types, storage dumps, bad version, invalid IDs and incomplete or extra fields",
+      "duplicate classification ignores key order but not content or record revision",
+      "apply may add fewer but never more IDs than were presented as new",
+      "32 MiB limit measures portable UTF-8/envelope bytes; preserves exact boundary, not private extension size",
+      "bibliography: exact article scope, grammar and duplicates, including forward and backward edges",
+      "bibliography: real token boundaries, containers, and inert link policy",
+      "bibliography: 1024 inclusive, overflow whole-render fallback, no contamination of next paper",
+      "source comparison: ordered line operations reconstruct every literal byte across repeated/empty lines and endings",
+      "source comparison: exact/over UTF-16, line and LCS table bounds, common-end trimming, no partial success",
+      "excerpt export: byte-exact fenced Unicode, CR, CRLF, long mixed runs and inactive inline/link/HTML",
+      "excerpt export: unknown titles and empty thoughts do not fabricate provenance; malformed UTF-16 fails only for emitted fields",
+      "excerpt export: scope compares stable source, ordered record identity, quote, thought, old/current title and review metadata, not object references",
+      "note link scope: only positively attributed downloads UI GETs are separated from site traffic",
+      "note link scope: site, unverified, wrong scheme/host/port, query, redirect, worker and body fail closed",
+      "private graph: exact ID AND incarnation, no matching by name, missing and unknown readable",
+      "private graph: add/remove are atomic proposals, opaque metadata and stale endpoints refused",
+      "private graph: import blocks both preview and commit-time collisions, including same identity distinct content",
+      "private graph: blocked edges remain inert after export, only explicit selection reconnects",
+      "neighborhood: reciprocal/cyclic/self links collapse; unresolved incarnations remain separate; only direct nodes",
+      "currency, escaped dollars and code spans do not become formula delimiters",
+      "code fences, indented blocks, and unsupported languages preserve code text",
+      "unclosed display, invalid TeX and denied commands show source, not partial math",
+      "plain-text limits bound typesetting but keep the original available",
+      "link destinations and fence info never become arbitrary attributes",
+      "multiline Markdown code spans win over interior display delimiters",
+      "unfinished TeX escapes stay literal without consuming code or following emphasis",
+      "standalone display arithmetic wins over list markers; currency does not steal a math opener",
+      "repeated Markdown-code probes share one per-note budget, reset on the next render",
+      "per-render budget explanations distinguish eligible formulas, per-block highlighting, and whole-note fallback",
+      "split wall: both exact finished requests must independently contain pinned shipped bytes",
+      "split wall: only the unchanged controller in native LF or CRLF form is accepted",
+      "wall gutter: exact Windows local pixel",
+      "wall gutter: multiple locations, multiple channels, two levels, alpha, blank/wrong content and size all fail",
+      "wall gutter: both delayed-sakura Windows deviations together still fail",
+      "wall gutter: both decoded-night Windows green deviations together still fail",
+      "wall gutter diagnostics count all deviations, not just the first two in the strict failure",
+      "startup does not create hidden thumbnails or write preferences",
+      "dialog pauses slideshow; manual selection preserves card nodes and focus",
+      "visibility pauses rotation; manual previous/next still includes excluded images",
+      "checkbox keeps at least one participating image and does not recreate cards",
+      "failed custom library does not replace saved custom selection",
+      "blocked or aborted database read surfaces a visible warning",
+      "unreadable settings never get overwritten during manual selection",
+      "failed image decode or setting write is reported without claiming persistence",
+      "upload validates decode, reports partial success, supports no randomUUID",
+      "aborted upload/delete does not mutate the previous image library or active selection",
+      "existing IndexedDB records restore and can be removed without affecting built-ins",
+      "failed image library leaves settings untouched during automatic fallback rotation",
+      "independent tabs merge only the changed setting and respect an external stop",
+      "an invalid state written by another tab is not replaced by a later choice",
+      "a stale tab cannot save a custom ID that another tab deleted",
+      "quiet reader pauses without changing preferences; other tabs retain ownership of explicit choices",
+      "quiet reader invalidates auto decode already in flight; rapid exit false",
+      "quiet reader invalidates auto decode already in flight; rapid exit true",
+      "article source review invalidates a rotation already decoding; rapid exit false",
+      "article source review invalidates a rotation already decoding; rapid exit true"
+    ]
+  },
+  "final-unmodified-toggle-extra": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance traffic: reject toggle-triggered same-path GET with restore settled"
+    ],
+    "controls": [
+      {
+        "mode": "unmodified-toggle-extra",
+        "event": "request",
+        "source": "/manga.css",
+        "credentialsProbe": "once on first authentic button click",
+        "type": "image",
+        "method": "GET"
+      },
+      {
+        "mode": "unmodified-toggle-extra",
+        "event": "request",
+        "source": "/",
+        "credentialsProbe": "once on first authentic button click",
+        "type": "image",
+        "method": "GET"
+      },
+      {
+        "mode": "unmodified-toggle-extra",
+        "event": "request",
+        "source": "/",
+        "credentialsProbe": "once on first authentic button click",
+        "type": "image",
+        "method": "GET"
+      }
+    ],
+    "networkGuard": "unexpected postcursor start"
+  },
+  "final-wrong-css": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "skips": 0,
+    "scenarios": [
+      "reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark"
+    ],
+    "controls": [
+      {
+        "mode": "wrong-css",
+        "difference": {
+          "pixels": 512,
+          "channels": [
+            505,
+            487,
+            507,
+            0
+          ],
+          "max": 36,
+          "bounds": [
+            0,
+            0,
+            3,
+            127
+          ]
+        },
+        "position": "left top"
+      }
+    ],
+    "reason": "strict surface mismatch"
+  }
+}
