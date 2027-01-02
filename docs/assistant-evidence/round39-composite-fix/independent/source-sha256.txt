@@ -1,0 +1,4 @@
+0c77dd0fff8e1e8ac76df1ff2446bec807efd71b63895ced44f8a61f42338797  tests/painted-wall.cjs
+4cc90bbb75b3bcaafc29f46a87a9832891382eff49fc0d931eb5d4dda5439a54  tests/reading-appearance.browser-cases.cjs
+a10bacf4908702c0eddefeed47a0eb06eb3a5bee19d26d9e6ab386625f561b79  tests/wall-pixels.cjs
+5ade73e8bdde7f2e370cc9ad39f8efeb0a43ec323e843c72ee9213b02c520842  tests/wall-pixels.test.cjs
