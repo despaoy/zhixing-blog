@@ -1,0 +1,20 @@
+v24.24.0
+1.62.1
+Google Chrome for Testing 151.0.7922.34
+3411ba617d127f7ea0acf8963d8029e44fd5766f
+5ba150f00039cbaf18a58e44751f7d1255f083e5
+562622a04b71554e049061f131c38f830f45bbd0
+M	dist/note-render.css
+M	tests/painted-wall.cjs
+M	tests/reader-request-trace.cjs
+M	tests/reader-split.cjs
+M	tests/reading-appearance.browser-cases.cjs
+M	tests/reading-type.browser-cases.cjs
+86c9f1bb6b6b248a2afa8cd32455ea4cd1cf8a3624b96f4769f88d839f129b20  dist/note-render.css
+369049175caf593fe36352b1d5ab8336aa2bd51cf580b214a023f346029e4200  tests/painted-wall.cjs
+4fda19f5d949fff09d8582b058ce8f045630440a0322a4cedb630434c5bc4a6c  tests/reader-split.cjs
+4cb2e2f4c9b705af669e984cefb9d2e75702c6b03ffb1b0a641ec88623b329c4  tests/reader-request-trace.cjs
+8500a9bc672daf1e7de318f76163d1254f83560b4e51ffcf21b79a71ce783bf8  tests/reading-appearance.browser-cases.cjs
+7f07f8224c7b1d9d127861deba99af35c4983cce518e5f23f4dfd9dd725b4c17  tests/reading-type.browser-cases.cjs
+125aff15370daa68640d6fe0c7ed5ce9cfd13f6b5b1f8808ab83a4687335e2ab  tests/wall-pixels.cjs
+c81ef8862294eaa90478a5de93e2b82aa5d03e661203f38bc252b31fd519b3b4  tests/static-traffic.cjs
