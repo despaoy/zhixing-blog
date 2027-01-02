@@ -1,0 +1,13 @@
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (9995.789229ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (5094.110246ms)
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light (3291.88265ms)
+ℹ {"width":320,"theme":"light","before":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25040.164739

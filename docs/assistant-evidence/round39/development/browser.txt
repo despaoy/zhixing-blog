@@ -1,0 +1,19 @@
+✔ note links: choose duplicate titles, cycle, individual history positions/focus at 320px (5778.985839ms)
+✔ note links: choose duplicate titles, cycle, individual history positions/focus at 1280px (6496.727196ms)
+✔ note links: rename, delete, then same name AND reused ID cannot retarget an open visit or a dangling edge (7526.584193ms)
+✔ note links: forward-parked dirty edit cannot be truncated; stale source retains form after other tab links (8801.566312ms)
+✔ note links: export, empty-profile restore, divergent same-identity destination quarantined; explicit reselection only (7887.588349ms)
+✔ note links: cancellation writes nothing, unlink removes only selected direction, paged backlinks keyboard focus survives (2749.159422ms)
+✔ note links: aborted transaction is all-or-nothing, unknown extension not rewritten (3834.322288ms)
+✔ note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes (2637.571054ms)
+✔ note links: missing checker stops import without touching authority or exact export (1597.31123ms)
+✔ note links: commit re-checks conflict appearing only after backup preview/confirmation under real Web Lock (4669.273876ms)
+✔ note links: actual pinned pre-transaction editor preserves opaque links during save/export and upgraded migration (3400.691805ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59639.786876

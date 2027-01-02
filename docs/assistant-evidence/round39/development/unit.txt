@@ -1,0 +1,38 @@
+✔ independent notes added from already-open tabs both survive (319.159411ms)
+✔ simultaneous note writes use a shared Web Lock when supported (38.766903ms)
+✔ stale edit is rejected without discarding the editor text (104.93773ms)
+✔ malformed storage is never silently replaced and offers raw recovery (21.011388ms)
+✔ invalid shapes, records and duplicate ids fail closed without crashing (95.481845ms)
+✔ authority write failure keeps editor and previous data unchanged (15.060359ms)
+✔ read-blocked storage still leaves the sample site usable and warns the user (36.947006ms)
+✔ malformed or inherited route names fall back to usable home (105.556821ms)
+✔ deleting another note does not redraw the open editor (39.625625ms)
+✔ a stale deletion cannot remove another tab’s newly edited note (51.074636ms)
+✔ legacy note remains readable and editable with the same ID and fields (31.717511ms)
+✔ an editor cannot resurrect a note deleted in another tab (36.116928ms)
+✔ archive headings escape stored dates and note links encode their IDs (54.874537ms)
+✔ legacy JSON export restores into empty storage without losing active edits (60.689496ms)
+✔ import skips duplicates and same-ID conflicts without changing existing notes (64.868906ms)
+✔ invalid backup or oversized file rejects the entire import before confirmation (20.866222ms)
+✔ a valid empty backup and cancelled confirmation never write (13.017634ms)
+✔ both damaged current storage and damage after preview prevent import (23.711502ms)
+✔ post-confirmation import rechecks latest records under the same write lock (54.153848ms)
+✔ storage write failure during import retains old data and editor, and allows retry (31.768873ms)
+✔ leaving the page while a file is being read cancels unconfirmed import (25.847687ms)
+✔ previewed existing IDs cannot be resurrected by a concurrent deletion (34.942372ms)
+✔ export guard preserves raw data when a nonstandard source exceeds the import ceiling or cannot be serialized (2309.588149ms)
+✔ compact export of a valid legacy extension remains a complete portable array even when indentation would exceed the cap (60.332674ms)
+✔ without locks: same-note edit replaced before explicit confirmation is not overwritten (14.215026ms)
+✔ without locks: a missing write lock after rendering does not silently bypass consent (6.527946ms)
+✔ private graph: exact ID AND incarnation, no matching by name, missing and unknown readable (9.204468ms)
+✔ private graph: add/remove are atomic proposals, opaque metadata and stale endpoints refused (6.444629ms)
+✔ private graph: import blocks both preview and commit-time collisions, including same identity distinct content (7.129818ms)
+✔ private graph: blocked edges remain inert after export, only explicit selection reconnects (0.7641ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5093.662587

@@ -1,0 +1,9 @@
+detected | ignore incarnation | exact ID AND incarnation
+detected | ignore backlink identity | exact ID AND incarnation
+detected | open quarantined edge | blocked edges remain inert
+detected | trust stale source | stale endpoints refused
+detected | trust stale target | stale endpoints refused
+detected | discard preview quarantine | commit-time collisions
+detected | ignore newly divergent target | commit-time collisions
+detected | restore unapproved deleted row | commit-time collisions
+detected 8/8

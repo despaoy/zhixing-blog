@@ -1,0 +1,12 @@
+✔ parked editor: verified direct-list Back without Navigation API (5315.020367ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 320px (8443.164281ms)
+✔ search context: scoped literal excerpts, replacement, return and clear at 1280px (8117.6341ms)
+✔ note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes (6910.837728ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31400.653191
