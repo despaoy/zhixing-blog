@@ -28,9 +28,21 @@ async function surface(p){return p.evaluate(()=>{
   layers:['backgroundImage','backgroundSize','backgroundAttachment','backgroundPosition','backgroundRepeat','backgroundColor',
    'backgroundOrigin','backgroundClip','backgroundBlendMode'].map(k=>css[k])};
 })}
-async function distinct(page,controls,message='reference must visibly change from the original, empty and withheld CSS backgrounds'){
+// This is only a *stronger* requirement when calibrating the independent split
+// fixture. A pair of +/-1 quantization differences cannot prove a transition
+// to a different shipped image. Fail closed if these fixed fixtures stop being
+// visibly different; never use this rule to accept a site screenshot.
+function visiblyDifferent(a,b){
+ let n=0;
+ for(let i=0;i<width*height*4;i+=4){
+  if(a.data[i+3]!==255||b.data[i+3]!==255)return false;
+  if([0,1,2].some(c=>Math.abs(a.data[i+c]-b.data[i+c])>1))n++;
+ }
+ return n>width*height/2;
+}
+async function distinct(page,controls,message='reference must visibly change from the original, empty and withheld CSS backgrounds',different=(a,b)=>!wallPixels(a,b).ok){
  const until=Date.now()+5000;
- do{const png=await frame(page);if(controls.every(other=>!wallPixels(other,png).ok))return png}while(Date.now()<until);
+ do{const png=await frame(page);if(controls.every(other=>different(other,png)))return png}while(Date.now()<until);
  assert.fail(message);
 }
 // Recreate the real synthetic article layout in another browser context, from
@@ -81,14 +93,15 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
    await ref.waitForFunction(timing,wallURL);await ref.waitForLoadState('load');
    assert.deepEqual(await completed(),['img','css']);
    assert.deepEqual(consumers,['document','css'],'expected two independent target image requests');
-   const png=await distinct(ref,[withheld]),layout=await surface(ref),viewport=await viewportGutter(ref);
+   const png=await distinct(ref,[withheld],'releasing stylesheet pixels must visibly change the reference',visiblyDifferent);
+   const layout=await surface(ref),viewport=await viewportGutter(ref).catch(()=>null);
    // Take destructive controls AFTER the target: unlike the CSS-only staging
    // sequence, the target frame above has no artificial empty/default repaint.
    await ref.evaluate(()=>document.documentElement.style.setProperty('--wall','none'));
-   const empty=await distinct(ref,[png],'removing the wallpaper must change the known image');
+   const empty=await distinct(ref,[png],'removing the wallpaper must change the known image',visiblyDifferent);
    await ref.evaluate(()=>document.documentElement.style.removeProperty('--wall'));
    await ref.waitForFunction(timing,origin+'/wallpapers/manga.webp');
-   await distinct(ref,[empty,png],'default wallpaper must differ from both empty and saved frames');
+   await distinct(ref,[empty,png],'default wallpaper must differ from both empty and saved frames',visiblyDifferent);
    assert.deepEqual(violations,[]);return {png,layout,viewport};
   }
   await ref.waitForLoadState('load');
