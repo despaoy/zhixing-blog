@@ -4,7 +4,7 @@
 const {isDeepStrictEqual}=require('node:util');
 const {createHash}=require('node:crypto');
 const {staticServer}=require('./reader-http.cjs');
-const {installSplit,sampling,verifyImage,verifySplitBytes}=require('./reader-split.cjs');
+const {installSplit,sampling,verifyController,verifyImage,verifySplitBytes}=require('./reader-split.cjs');
 const path=require('node:path'),assert=require('node:assert/strict');
 const {PNG}=require('playwright-core/lib/utilsBundle');
 const {width,height,wallPixels,differenceStats}=require('./wall-pixels.cjs');
@@ -194,8 +194,7 @@ async function makeSplitReference({browser,origin:measured,viewport,deviceScaleF
   // the reference (and the reader) the same wrong image position or filter.
   const controller=await journal.find(r=>r.url()===origin+'/wall.js').response();
   assert.ok(controller?.status()===200);assert.equal(await controller.finished(),null);
-  assert.equal(sha(await controller.body()),'3e186917fc44ad64ddaaa16a22b37e47dab71ddc7b43d7955921bbf904fbed08',
-   'review the reference controller before accepting a new paint sequence');
+  verifyController(await controller.body());
   const png=withheld?await distinct(p,[withheld],'releasing held CSS must visibly change its wallpaper',visiblyDifferent):await frame(p);
   const layout=await surface(p),full=await viewportGutter(p).catch(()=>null),components=await optionalComponents(p),raster=await sampling(p);
   // Only the independent listener's exact, known asset URL is translated

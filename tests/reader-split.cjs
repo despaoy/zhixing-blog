@@ -9,6 +9,13 @@ const expectedDigests={
  night:'fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0',
  sakura:'2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16',
 };
+// Git for Windows may materialize the unmodified text file as CRLF. Pin
+// the two exact complete byte strings, never normalize images or parse JS.
+function verifyController(bytes){
+ const allowed=['3e186917fc44ad64ddaaa16a22b37e47dab71ddc7b43d7955921bbf904fbed08',
+  '7990590ebbae9d29671a72eb36a4481a41f4a4b26185943a39ec86ff3e21f08f'];
+ assert.ok(allowed.includes(sha(bytes)),'review the reference controller before accepting a new paint sequence');
+}
 async function verifyImage(r,wall){
  const res=await r.response();
  assert.ok(res&&res.request()===r&&res.status()===200,'expected the selected request\'s own 200');
@@ -61,4 +68,4 @@ async function sampling(p){
    body:[css.imageRendering,css.backgroundSize,css.backgroundAttachment,css.backgroundPosition]};
  });
 }
-module.exports={installSplit,sampling,verifyImage,verifySplitBytes,completedEvidence};
+module.exports={installSplit,sampling,verifyController,verifyImage,verifySplitBytes,completedEvidence};
