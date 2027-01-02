@@ -348,3 +348,15 @@ a9620a9 → 9d27684（前次反馈 c3167ae）。[#34](https://github.com/despaoy
 40fe1bd → a7fd8d9（上次反馈 48eed58）。[#38](https://github.com/despaoy/zhixing-blog/issues/38) Windows Node 69/69、无头 Edge 84/84，含文献专项 7 项。320/1280 宽度下键盘往返、滚动定位、未保存稿、Markdown 导出再导入通过。另从实生成的公开稿及未保存稿各 6 页 A4 PDF 提取文本，两份均出现 3 个 Paper.38、1 个缺失和 3 个重复标记，稿件标识互不混入，未见预置私人标记。完整远程 CI 尚无可核日志，未测实体设备、系统打印对话框或读屏器。
 
 下一项为 [#39 私人笔记能否建立双向链接，查看哪些笔记引用了当前笔记？](https://github.com/despaoy/zhixing-blog/issues/39)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-02 · 第39轮独立复测
+
+a7fd8d9 → a1d6705（上次反馈 9861b55）。Windows Node 73/73，无头 Edge 定向 68/70，笔记关联 10/11。重名、循环、跨标签页改名和删除、备份冲突、旧版迁移通过。两处请求断言待核。
+
+1. 连续两次运行 note links: public 均在 tests/note-links.browser-cases.cjs:112 失败。预期仅本机站点请求，实际诊断副本捕获浏览器内部 edge://downloads-hub、edge://resources 和 edge://fileicon 的 GET。仅区分这三类内部事件后专项通过。未观察到站点外传私人内容。请保留对所有站点外发和查询参数的检查。
+2. reading-appearance.browser-cases.cjs:68 首轮 1280 暗色切换计数 25→26，单独重跑四例通过，诊断时 320 暗色再次出现 25→26，新增 GET /wallpapers/night.webp。请区分延迟加载和切换触发，验证稳定后切换不再新增请求。
+
+请回传修订与验证结果。远程 CI 尚未取得可核日志，未测实体设备、读屏器或系统打印。
+
+等待 [#39 修订复测](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8303416210)。
+
