@@ -1,0 +1,134 @@
+{
+  "baseline_remote_sha": "98af39ba3bab67fd7b72991a47a2ddcabe293d59",
+  "baseline_dist_tree": "cd13b3d0cc9ebf98e7e294743f4d78bb1e112d67",
+  "baseline_tests_tree": "39a0f4cd8560a5035b9135503b84b75057fcefdd",
+  "node": "24.24.0",
+  "playwright_node": "1.62.1",
+  "browser": "Chrome for Testing headless shell 151.0.7922.34",
+  "browser_revision": "1234",
+  "candidate_sha256": {
+    "dist/app.js": "bafb2ded6493e02ccebcf6bdbac59ca747fe4553168061759d4a10ab2effa803",
+    "tests/note-repair.browser-cases.cjs": "f5fe718aa4f07e3e37fe27635fba9a297afb8ea7c142d6f17e0c4abf52e2befb",
+    "tests/app.test.browser.cjs": "2cb74f9362fc3f97fc58534d3b511f4d3dec886281e826983d7044ec29cb866d"
+  },
+  "original_six_unmodified": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 320px",
+        "result": "pass",
+        "ms": 6463.605841
+      },
+      {
+        "name": "link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 1280px",
+        "result": "pass",
+        "ms": 4112.234994
+      },
+      {
+        "name": "link repair: no duplicate merge or implicit name rebinding, explicitly issue legacy target identity, export and real import reopen",
+        "result": "pass",
+        "ms": 10230.382809
+      },
+      {
+        "name": "link repair: queued write cancellation, failure and retry never discard parked input or another edge",
+        "result": "pass",
+        "ms": 5062.552592
+      },
+      {
+        "name": "link repair: cross-tab source change invalidates selection; unannounced target write while queued rejected at commit",
+        "result": "pass",
+        "ms": 4318.206153
+      },
+      {
+        "name": "link repair: private notebook only; public search, print, article files and HTTP trace remain free of private artifacts",
+        "result": "pass",
+        "ms": 5199.357169
+      }
+    ]
+  },
+  "same_task_controls_before": {
+    "tests": 2,
+    "passed": 0,
+    "failed": 2,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "link repair: same-task open and departure preserve the disclosure on Back",
+        "result": "fail",
+        "ms": 7300.827776
+      },
+      {
+        "name": "link repair: same-task close and departure preserve the disclosure on Back",
+        "result": "fail",
+        "ms": 2047.117774
+      }
+    ],
+    "observed_back_open_flags": {
+      "after_open": false,
+      "after_close": true
+    }
+  },
+  "candidate_focused": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "link repair: pending article-store read detaches private repair controls before the new screen mounts",
+        "result": "pass",
+        "ms": 5815.495858
+      },
+      {
+        "name": "link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 320px",
+        "result": "pass",
+        "ms": 6273.140541
+      },
+      {
+        "name": "link repair: typed causes, exact source return, atomic single-edge rewrite and graph/text parity at 1280px",
+        "result": "pass",
+        "ms": 7115.514265
+      },
+      {
+        "name": "link repair: no duplicate merge or implicit name rebinding, explicitly issue legacy target identity, export and real import reopen",
+        "result": "pass",
+        "ms": 10843.574597
+      },
+      {
+        "name": "link repair: same-task open and departure preserve the disclosure on Back",
+        "result": "pass",
+        "ms": 2034.102717
+      },
+      {
+        "name": "link repair: same-task close and departure preserve the disclosure on Back",
+        "result": "pass",
+        "ms": 2175.781291
+      },
+      {
+        "name": "link repair: queued write cancellation, failure and retry never discard parked input or another edge",
+        "result": "pass",
+        "ms": 4244.560523
+      },
+      {
+        "name": "link repair: cross-tab source change invalidates selection; unannounced target write while queued rejected at commit",
+        "result": "pass",
+        "ms": 3688.496231
+      },
+      {
+        "name": "link repair: private notebook only; public search, print, article files and HTTP trace remain free of private artifacts",
+        "result": "pass",
+        "ms": 5145.471433
+      }
+    ]
+  },
+  "candidate_units": {
+    "tests": 87,
+    "passed": 87,
+    "failed": 0,
+    "skipped": 0
+  },
+  "review_scope": "Only local Linux tests in this report. No full CI, Windows native, reader or printer result inferred."
+}
