@@ -1,0 +1,1900 @@
+{
+ "summary": {
+  "base": {
+   "cases": 22,
+   "observedViolations": 6
+  },
+  "candidate": {
+   "320": 28,
+   "1280": 10,
+   "passed": 38,
+   "failed": 0,
+   "citationRoundTrips": 32,
+   "keyboardOrCancel": 6
+  },
+  "isolatedMutants": {
+   "mutantsDetected": 5,
+   "violationsDetected": 9
+  },
+  "unexpectedRequestsOrPageErrors": 0,
+  "nativeWindowsVerified": false
+ },
+ "baseProduct": "a1d670535b3848675a125321fb3d76835c105989",
+ "candidateProduct": "260deb0080fad55bc28f4cfa3fa039ec4de7bf68",
+ "checks": {
+  "base": [
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "click",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "click",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "early",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "early",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "held",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": -5,
+    "offsetBeforeUp": -5,
+    "preReleaseOffset": -5,
+    "held": 0,
+    "focus": true,
+    "outerDelta": -5,
+    "ok": false,
+    "events": [
+     [
+      "pointerdown",
+      0,
+      "other"
+     ],
+     [
+      "mousedown",
+      0,
+      "other"
+     ],
+     [
+      "focusin",
+      0,
+      "cite"
+     ],
+     [
+      "pointerup",
+      -5,
+      "cite"
+     ],
+     [
+      "mouseup",
+      -5,
+      "cite"
+     ],
+     [
+      "click",
+      -5,
+      "cite"
+     ],
+     [
+      "focusin",
+      -5,
+      "ref"
+     ],
+     [
+      "focusin",
+      3710,
+      "back"
+     ],
+     [
+      "click",
+      3707,
+      "back"
+     ],
+     [
+      "focusin",
+      3707,
+      "cite"
+     ]
+    ]
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "held",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": -13,
+    "offsetBeforeUp": -13,
+    "preReleaseOffset": -13,
+    "held": 0,
+    "focus": true,
+    "outerDelta": -13,
+    "ok": false,
+    "events": [
+     [
+      "pointerdown",
+      0,
+      "other"
+     ],
+     [
+      "mousedown",
+      0,
+      "other"
+     ],
+     [
+      "focusin",
+      0,
+      "cite"
+     ],
+     [
+      "pointerup",
+      -13,
+      "cite"
+     ],
+     [
+      "mouseup",
+      -13,
+      "cite"
+     ],
+     [
+      "click",
+      -13,
+      "cite"
+     ],
+     [
+      "focusin",
+      -13,
+      "ref"
+     ],
+     [
+      "focusin",
+      3702,
+      "back"
+     ],
+     [
+      "click",
+      3702,
+      "back"
+     ],
+     [
+      "focusin",
+      3702,
+      "cite"
+     ]
+    ]
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "late",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": -5,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": -5,
+    "ok": false,
+    "events": [
+     [
+      "pointerdown",
+      0,
+      "other"
+     ],
+     [
+      "mousedown",
+      0,
+      "other"
+     ],
+     [
+      "focusin",
+      0,
+      "cite"
+     ],
+     [
+      "queued",
+      0,
+      "cite"
+     ],
+     [
+      "pointerup",
+      0,
+      "cite"
+     ],
+     [
+      "mouseup",
+      0,
+      "cite"
+     ],
+     [
+      "click",
+      0,
+      "cite"
+     ],
+     [
+      "focusin",
+      0,
+      "ref"
+     ],
+     [
+      "focusin",
+      3710,
+      "back"
+     ],
+     [
+      "click",
+      3707,
+      "back"
+     ],
+     [
+      "focusin",
+      3707,
+      "cite"
+     ],
+     [
+      "before-release",
+      0,
+      "cite"
+     ],
+     [
+      "after-release",
+      -5,
+      "cite"
+     ]
+    ]
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "late",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": -13,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": -13,
+    "ok": false,
+    "events": [
+     [
+      "pointerdown",
+      0,
+      "other"
+     ],
+     [
+      "mousedown",
+      0,
+      "other"
+     ],
+     [
+      "focusin",
+      0,
+      "cite"
+     ],
+     [
+      "queued",
+      0,
+      "cite"
+     ],
+     [
+      "pointerup",
+      0,
+      "cite"
+     ],
+     [
+      "mouseup",
+      0,
+      "cite"
+     ],
+     [
+      "click",
+      0,
+      "cite"
+     ],
+     [
+      "focusin",
+      0,
+      "ref"
+     ],
+     [
+      "focusin",
+      3702,
+      "back"
+     ],
+     [
+      "click",
+      3699,
+      "back"
+     ],
+     [
+      "focusin",
+      3699,
+      "cite"
+     ],
+     [
+      "before-release",
+      0,
+      "cite"
+     ],
+     [
+      "after-release",
+      -13,
+      "cite"
+     ]
+    ]
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "tab-cite",
+    "requestedGap": -7,
+    "initialGap": -6.890625,
+    "endGap": 6.109375,
+    "focus": true,
+    "hit": true,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "tab-link",
+    "requestedGap": -7,
+    "initialGap": -7.5,
+    "endGap": 59.5,
+    "focus": true,
+    "hit": true,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "click",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "click",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "early",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "early",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "held",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "held",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "late",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "late",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "key-late",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": -5,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": -5,
+    "ok": false,
+    "events": [
+     [
+      "focusin",
+      0,
+      "cite"
+     ],
+     [
+      "queued",
+      0,
+      "cite"
+     ],
+     [
+      "click",
+      0,
+      "cite"
+     ],
+     [
+      "focusin",
+      0,
+      "ref"
+     ],
+     [
+      "focusin",
+      3710,
+      "back"
+     ],
+     [
+      "click",
+      3710,
+      "back"
+     ],
+     [
+      "focusin",
+      3710,
+      "cite"
+     ],
+     [
+      "before-release",
+      0,
+      "cite"
+     ],
+     [
+      "after-release",
+      -5,
+      "cite"
+     ]
+    ]
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "public",
+    "schedule": "key-late",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": -13,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": -13,
+    "ok": false,
+    "events": [
+     [
+      "focusin",
+      0,
+      "cite"
+     ],
+     [
+      "queued",
+      0,
+      "cite"
+     ],
+     [
+      "click",
+      0,
+      "cite"
+     ],
+     [
+      "focusin",
+      0,
+      "ref"
+     ],
+     [
+      "focusin",
+      3702,
+      "back"
+     ],
+     [
+      "click",
+      3702,
+      "back"
+     ],
+     [
+      "focusin",
+      3702,
+      "cite"
+     ],
+     [
+      "before-release",
+      0,
+      "cite"
+     ],
+     [
+      "after-release",
+      -13,
+      "cite"
+     ]
+    ]
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "key-late",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "baseline",
+    "width": 320,
+    "which": "proof",
+    "schedule": "key-late",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   }
+  ],
+  "candidate": [
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "click",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "click",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "early",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "early",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "held",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "held",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "late",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "late",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "key-late",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "key-late",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "mixed-held",
+    "requestedGap": 1,
+    "from": 7830,
+    "initialGap": 1.109375,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "mixed-held",
+    "requestedGap": -7,
+    "from": 7838,
+    "initialGap": -6.890625,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "drag-away",
+    "requestedGap": -7,
+    "initialGap": -6.890625,
+    "endGap": 6.109375,
+    "focus": true,
+    "hit": true,
+    "noJump": true,
+    "cancel": null,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "touch-cancel",
+    "requestedGap": -7,
+    "initialGap": -6.890625,
+    "endGap": 6.109375,
+    "focus": true,
+    "hit": true,
+    "noJump": true,
+    "cancel": [
+     true,
+     "touch"
+    ],
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "tab-cite",
+    "requestedGap": -7,
+    "initialGap": -6.890625,
+    "endGap": 6.109375,
+    "focus": true,
+    "hit": true,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "public",
+    "schedule": "tab-link",
+    "requestedGap": -7,
+    "initialGap": -7.5,
+    "endGap": 59.5,
+    "focus": true,
+    "hit": true,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "click",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "click",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "early",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "early",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "held",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "held",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "late",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "late",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "key-late",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "key-late",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "mixed-held",
+    "requestedGap": 1,
+    "from": 7608,
+    "initialGap": 0.96875,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 320,
+    "which": "proof",
+    "schedule": "mixed-held",
+    "requestedGap": -7,
+    "from": 7616,
+    "initialGap": -7.03125,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "public",
+    "schedule": "held",
+    "requestedGap": 1,
+    "from": 4012,
+    "initialGap": 1.375,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "public",
+    "schedule": "held",
+    "requestedGap": -7,
+    "from": 4020,
+    "initialGap": -6.625,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "public",
+    "schedule": "key-late",
+    "requestedGap": 1,
+    "from": 4012,
+    "initialGap": 1.375,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "public",
+    "schedule": "key-late",
+    "requestedGap": -7,
+    "from": 4020,
+    "initialGap": -6.625,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 1,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "public",
+    "schedule": "tab-cite",
+    "requestedGap": -7,
+    "initialGap": -6.625,
+    "endGap": 6.375,
+    "focus": true,
+    "hit": true,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "public",
+    "schedule": "tab-link",
+    "requestedGap": -7,
+    "initialGap": -7.234375,
+    "endGap": 59.765625,
+    "focus": true,
+    "hit": true,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "proof",
+    "schedule": "held",
+    "requestedGap": 1,
+    "from": 3791,
+    "initialGap": 1.359375,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "proof",
+    "schedule": "held",
+    "requestedGap": -7,
+    "from": 3799,
+    "initialGap": -6.640625,
+    "delta": 0,
+    "offsetBeforeUp": 0,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "proof",
+    "schedule": "key-late",
+    "requestedGap": 1,
+    "from": 3791,
+    "initialGap": 1.359375,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   },
+   {
+    "tag": "candidate",
+    "width": 1280,
+    "which": "proof",
+    "schedule": "key-late",
+    "requestedGap": -7,
+    "from": 3799,
+    "initialGap": -6.640625,
+    "delta": 0,
+    "offsetBeforeUp": null,
+    "preReleaseOffset": 0,
+    "held": 0,
+    "focus": true,
+    "outerDelta": 0,
+    "ok": true
+   }
+  ],
+  "mutants": {
+   "no-epoch": {
+    "productVariantSha256": "e6261238d4ee390f8782b93033209e857f5c9c9d4f56ba0ad1acc3bbc6cb013f",
+    "checks": [
+     {
+      "tag": "no-epoch",
+      "width": 320,
+      "which": "public",
+      "schedule": "key-late",
+      "requestedGap": 1,
+      "from": 7830,
+      "initialGap": 1.109375,
+      "delta": -5,
+      "offsetBeforeUp": null,
+      "preReleaseOffset": 0,
+      "held": 1,
+      "focus": true,
+      "outerDelta": -5,
+      "ok": false,
+      "events": [
+       [
+        "focusin",
+        0,
+        "cite"
+       ],
+       [
+        "queued",
+        0,
+        "cite"
+       ],
+       [
+        "click",
+        0,
+        "cite"
+       ],
+       [
+        "focusin",
+        0,
+        "ref"
+       ],
+       [
+        "focusin",
+        3710,
+        "back"
+       ],
+       [
+        "click",
+        3707,
+        "back"
+       ],
+       [
+        "focusin",
+        3707,
+        "cite"
+       ],
+       [
+        "before-release",
+        0,
+        "cite"
+       ],
+       [
+        "after-release",
+        -5,
+        "cite"
+       ]
+      ]
+     },
+     {
+      "tag": "no-epoch",
+      "width": 320,
+      "which": "public",
+      "schedule": "key-late",
+      "requestedGap": -7,
+      "from": 7838,
+      "initialGap": -6.890625,
+      "delta": -13,
+      "offsetBeforeUp": null,
+      "preReleaseOffset": 0,
+      "held": 1,
+      "focus": true,
+      "outerDelta": -13,
+      "ok": false,
+      "events": [
+       [
+        "focusin",
+        0,
+        "cite"
+       ],
+       [
+        "queued",
+        0,
+        "cite"
+       ],
+       [
+        "click",
+        0,
+        "cite"
+       ],
+       [
+        "focusin",
+        0,
+        "ref"
+       ],
+       [
+        "focusin",
+        3702,
+        "back"
+       ],
+       [
+        "click",
+        3699,
+        "back"
+       ],
+       [
+        "focusin",
+        3699,
+        "cite"
+       ],
+       [
+        "before-release",
+        0,
+        "cite"
+       ],
+       [
+        "after-release",
+        -13,
+        "cite"
+       ]
+      ]
+     }
+    ]
+   },
+   "no-active": {
+    "productVariantSha256": "fa78e3545068fdb0c54413e7f5d24dc12aace3668a975c9d3d7b546ddcc1b758",
+    "checks": [
+     {
+      "tag": "no-active",
+      "width": 320,
+      "which": "public",
+      "schedule": "held",
+      "requestedGap": 1,
+      "from": 7830,
+      "initialGap": 1.109375,
+      "delta": -5,
+      "offsetBeforeUp": -5,
+      "preReleaseOffset": -5,
+      "held": 0,
+      "focus": true,
+      "outerDelta": -5,
+      "ok": false,
+      "events": [
+       [
+        "pointerdown",
+        0,
+        "other"
+       ],
+       [
+        "mousedown",
+        0,
+        "other"
+       ],
+       [
+        "focusin",
+        0,
+        "cite"
+       ],
+       [
+        "pointerup",
+        -5,
+        "cite"
+       ],
+       [
+        "mouseup",
+        -5,
+        "cite"
+       ],
+       [
+        "click",
+        -5,
+        "cite"
+       ],
+       [
+        "focusin",
+        -5,
+        "ref"
+       ],
+       [
+        "focusin",
+        3710,
+        "back"
+       ],
+       [
+        "click",
+        3707,
+        "back"
+       ],
+       [
+        "focusin",
+        3707,
+        "cite"
+       ]
+      ]
+     },
+     {
+      "tag": "no-active",
+      "width": 320,
+      "which": "public",
+      "schedule": "held",
+      "requestedGap": -7,
+      "from": 7838,
+      "initialGap": -6.890625,
+      "delta": -13,
+      "offsetBeforeUp": -13,
+      "preReleaseOffset": -13,
+      "held": 0,
+      "focus": true,
+      "outerDelta": -13,
+      "ok": false,
+      "events": [
+       [
+        "pointerdown",
+        0,
+        "other"
+       ],
+       [
+        "mousedown",
+        0,
+        "other"
+       ],
+       [
+        "focusin",
+        0,
+        "cite"
+       ],
+       [
+        "pointerup",
+        -13,
+        "cite"
+       ],
+       [
+        "mouseup",
+        -13,
+        "cite"
+       ],
+       [
+        "click",
+        -13,
+        "cite"
+       ],
+       [
+        "focusin",
+        -13,
+        "ref"
+       ],
+       [
+        "focusin",
+        3702,
+        "back"
+       ],
+       [
+        "click",
+        3699,
+        "back"
+       ],
+       [
+        "focusin",
+        3699,
+        "cite"
+       ]
+      ]
+     }
+    ]
+   },
+   "no-press": {
+    "productVariantSha256": "3a04808f603c7e644fe213c31dafbed0deca72071e46f6369c0fe246ba559deb",
+    "checks": [
+     {
+      "tag": "no-press",
+      "width": 320,
+      "which": "public",
+      "schedule": "mixed-held",
+      "requestedGap": 1,
+      "from": 7830,
+      "initialGap": 1.109375,
+      "delta": -5,
+      "offsetBeforeUp": -5,
+      "preReleaseOffset": -5,
+      "held": 1,
+      "focus": true,
+      "outerDelta": -5,
+      "ok": false,
+      "events": [
+       [
+        "focusin",
+        0,
+        "cite"
+       ],
+       [
+        "queued",
+        0,
+        "cite"
+       ],
+       [
+        "pointerdown",
+        0,
+        "cite"
+       ],
+       [
+        "mousedown",
+        0,
+        "cite"
+       ],
+       [
+        "before-release",
+        0,
+        "cite"
+       ],
+       [
+        "after-release",
+        -5,
+        "cite"
+       ],
+       [
+        "pointerup",
+        -5,
+        "cite"
+       ],
+       [
+        "mouseup",
+        -5,
+        "cite"
+       ],
+       [
+        "click",
+        -5,
+        "cite"
+       ],
+       [
+        "focusin",
+        -5,
+        "ref"
+       ],
+       [
+        "focusin",
+        3710,
+        "back"
+       ],
+       [
+        "click",
+        3707,
+        "back"
+       ],
+       [
+        "focusin",
+        3707,
+        "cite"
+       ]
+      ]
+     },
+     {
+      "tag": "no-press",
+      "width": 320,
+      "which": "public",
+      "schedule": "mixed-held",
+      "requestedGap": -7,
+      "from": 7838,
+      "initialGap": -6.890625,
+      "delta": -13,
+      "offsetBeforeUp": -13,
+      "preReleaseOffset": -13,
+      "held": 1,
+      "focus": true,
+      "outerDelta": -13,
+      "ok": false,
+      "events": [
+       [
+        "focusin",
+        0,
+        "cite"
+       ],
+       [
+        "queued",
+        0,
+        "cite"
+       ],
+       [
+        "pointerdown",
+        0,
+        "cite"
+       ],
+       [
+        "mousedown",
+        0,
+        "cite"
+       ],
+       [
+        "before-release",
+        0,
+        "cite"
+       ],
+       [
+        "after-release",
+        -13,
+        "cite"
+       ],
+       [
+        "pointerup",
+        -13,
+        "cite"
+       ],
+       [
+        "mouseup",
+        -13,
+        "cite"
+       ],
+       [
+        "click",
+        -13,
+        "cite"
+       ],
+       [
+        "focusin",
+        -13,
+        "ref"
+       ],
+       [
+        "focusin",
+        3702,
+        "back"
+       ],
+       [
+        "click",
+        3699,
+        "back"
+       ],
+       [
+        "focusin",
+        3699,
+        "cite"
+       ]
+      ]
+     }
+    ]
+   },
+   "no-return": {
+    "productVariantSha256": "e9d25a364e39d46104d86b4421283c6520d65809b322ef01fce627092ca45a05",
+    "checks": [
+     {
+      "tag": "no-return",
+      "width": 320,
+      "which": "public",
+      "schedule": "early",
+      "requestedGap": 1,
+      "from": 7830,
+      "initialGap": 1.109375,
+      "delta": -5,
+      "offsetBeforeUp": null,
+      "preReleaseOffset": -5,
+      "held": 0,
+      "focus": true,
+      "outerDelta": -5,
+      "ok": false,
+      "events": [
+       [
+        "pointerdown",
+        0,
+        "other"
+       ],
+       [
+        "mousedown",
+        0,
+        "other"
+       ],
+       [
+        "focusin",
+        0,
+        "cite"
+       ],
+       [
+        "pointerup",
+        0,
+        "cite"
+       ],
+       [
+        "mouseup",
+        0,
+        "cite"
+       ],
+       [
+        "click",
+        0,
+        "cite"
+       ],
+       [
+        "focusin",
+        0,
+        "ref"
+       ],
+       [
+        "focusin",
+        3710,
+        "back"
+       ],
+       [
+        "click",
+        3707,
+        "back"
+       ],
+       [
+        "focusin",
+        3707,
+        "cite"
+       ]
+      ]
+     },
+     {
+      "tag": "no-return",
+      "width": 320,
+      "which": "public",
+      "schedule": "early",
+      "requestedGap": -7,
+      "from": 7838,
+      "initialGap": -6.890625,
+      "delta": -13,
+      "offsetBeforeUp": null,
+      "preReleaseOffset": -13,
+      "held": 0,
+      "focus": true,
+      "outerDelta": -13,
+      "ok": false,
+      "events": [
+       [
+        "pointerdown",
+        0,
+        "other"
+       ],
+       [
+        "mousedown",
+        0,
+        "other"
+       ],
+       [
+        "focusin",
+        0,
+        "cite"
+       ],
+       [
+        "pointerup",
+        0,
+        "cite"
+       ],
+       [
+        "mouseup",
+        0,
+        "cite"
+       ],
+       [
+        "click",
+        0,
+        "cite"
+       ],
+       [
+        "focusin",
+        0,
+        "ref"
+       ],
+       [
+        "focusin",
+        3702,
+        "back"
+       ],
+       [
+        "click",
+        3702,
+        "back"
+       ],
+       [
+        "focusin",
+        3702,
+        "cite"
+       ]
+      ]
+     }
+    ]
+   },
+   "disable-all": {
+    "productVariantSha256": "521b020e5993134421cd61b696ec12736fb7886a2147cb2eb05fa7eb824d771b",
+    "checks": [
+     {
+      "tag": "disable-all",
+      "width": 320,
+      "which": "public",
+      "schedule": "tab-cite",
+      "requestedGap": -7,
+      "initialGap": -6.890625,
+      "endGap": -6.890625,
+      "focus": true,
+      "hit": true,
+      "ok": false
+     }
+    ]
+   }
+  }
+ }
+}

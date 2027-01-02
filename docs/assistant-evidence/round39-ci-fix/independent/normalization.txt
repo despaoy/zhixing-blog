@@ -1,0 +1,1 @@
+Publication normalization: one trailing space removed from independent-probe.cjs; original reviewed hashes recorded in original-checksums.sha256. Measurements unchanged.

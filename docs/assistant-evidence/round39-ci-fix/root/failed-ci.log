@@ -1,0 +1,20 @@
+2027-01-02T08:57:12.0358086Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a1d670535b3848675a125321fb3d76835c105989:refs/remotes/origin/assistant/handoff
+2027-01-02T08:57:13.8262151Z  * [new ref]         a1d670535b3848675a125321fb3d76835c105989 -> origin/assistant/handoff
+2027-01-02T08:57:13.9304642Z a1d670535b3848675a125321fb3d76835c105989
+2027-01-02T08:57:16.9878960Z ℹ tests 73
+2027-01-02T08:57:16.9879843Z ℹ pass 73
+2027-01-02T08:57:16.9880247Z ℹ fail 0
+2027-01-02T08:57:16.9880579Z ℹ cancelled 0
+2027-01-02T08:57:16.9881103Z ℹ skipped 0
+2027-01-02T08:58:03.2323335Z Ran 6 tests in 24.961s
+2027-01-02T09:03:06.7952002Z ✖ bibliography: pointer at sticky edge returns to the exact reading line after focus settles (363.690147ms)
+2027-01-02T09:03:17.7355343Z ℹ tests 353
+2027-01-02T09:03:17.7355956Z ℹ pass 352
+2027-01-02T09:03:17.7356234Z ℹ fail 1
+2027-01-02T09:03:17.7356525Z ℹ cancelled 0
+2027-01-02T09:03:17.7356825Z ℹ skipped 0
+2027-01-02T09:03:17.7362068Z ✖ bibliography: pointer at sticky edge returns to the exact reading line after focus settles (363.690147ms)
+2027-01-02T09:03:17.7363324Z   6739 !== 6744
+2027-01-02T09:03:17.7363995Z       at TestContext.<anonymous> (<RUNNER>/tests/article-bibliography.browser-cases.cjs:81:16)
+2027-01-02T09:03:17.7366747Z     actual: 6739,
+2027-01-02T09:03:17.7366950Z     expected: 6744,
