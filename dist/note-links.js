@@ -104,7 +104,11 @@
   if(top){top.hidden=false;top.onclick=()=>start("graphTop");focusables.set("graphTop",top)}
   focusables.set("graphLaunch",launch);dialog.setAttribute("aria-labelledby","graphTitle");
 
-  const center=()=>state.center?notes.find(n=>matches(n,state.center)):source;
+  // An old isolate has no persistent incarnation to pin. On a refreshed
+  // snapshot require a new explicit launch rather than guessing identity.
+  let g=state.graph;
+  if(g&&(!g.origin||!matches(source,g.origin)))g.unverifiedOrigin=true;
+  const center=()=>g.center?notes.find(n=>matches(n,g.center)):source;
   const size=6;
   let projected=[],visible=[],section,pager,info,query,current,prev,next;
   const transient=new Set();
@@ -118,16 +122,16 @@
    const term=query.value.trim().toLowerCase();
    visible=term?projected.filter(r=>[r.id,r.note?.title,r.note?.category].some(s=>s?.toLowerCase().includes(term))):projected;
    const total=Math.max(1,Math.ceil(visible.length/size));
-   state.graphPage=Math.max(0,Math.min(total-1,state.graphPage||0));
-   info.textContent=(term?"匹配 "+visible.length+" / "+projected.length:"相邻节点 "+projected.length)+" · 第 "+(state.graphPage+1)+" / "+total+" 页";
-   prev.disabled=!state.graphPage;next.disabled=state.graphPage+1===total;pager.hidden=total<=1;
+   g.page=Math.max(0,Math.min(total-1,g.page||0));
+   info.textContent=(term?"匹配 "+visible.length+" / "+projected.length:"相邻节点 "+projected.length)+" · 第 "+(g.page+1)+" / "+total+" 页";
+   prev.disabled=!g.page;next.disabled=g.page+1===total;pager.hidden=total<=1;
    section.classList.toggle("has-neighbors",!!visible.length);
    if(!visible.length){section.append(node("li",term?"没有匹配的相邻节点。":"没有其他直接相邻的笔记。"));return}
-   for(const r of visible.slice(state.graphPage*size,state.graphPage*size+size)){
+   for(const r of visible.slice(g.page*size,g.page*size+size)){
     const li=node("li"),badge=mark(direction(r),"graph-direction");
     const arrow=mark(r.out&&r.in?"↔ ":r.out?"→ ":r.in?"← ":"× ","graph-arrow");arrow.setAttribute("aria-hidden","true");badge.prepend(arrow);li.append(badge);
     if(r.note){
-     const note=r.note,b=button("",()=>{if(live()){state.center={id:note.id,key:r.key};reset(true)}});
+     const note=r.note,b=button("",()=>{if(live()){g.center={id:note.id,key:r.key};reset(true)}});
      b.dataset.graphNeighbor="";b.setAttribute("aria-label","切换中心："+label(note)+"；"+direction(r));
      b.append(mark(note.title,"graph-node-title"),mark(note.category+" · "+note.date+" · 编号："+note.id,"graph-node-id"));
      control("graph-node:"+identity(r),b);li.append(b);
@@ -137,26 +141,30 @@
    }
   }
   function reset(focus){
-   state.graphScroll=0;state.graphPage=0;state.graphTerm="";render(focus);
+   g.scroll=0;g.page=0;g.term="";render(focus);
   }
   function render(focus=false){
    clearKeys();dialog.replaceChildren();
    const topbar=node("header"),title=node("h3","局部关系图");title.id="graphTitle";topbar.className="graph-head";
    const close=control("graphClose",button("返回阅读位置",finish));topbar.append(title,close);dialog.append(topbar);
+   if(g.unverifiedOrigin){
+    dialog.append(node("p","起点身份无法核对，笔记库已刷新。请返回阅读位置，核对笔记后重新打开图谱。"));
+    return;
+   }
    const here=center();
    if(!here){
     const notice=node("p","刚才查看的中心已删除或身份已变。不会自动连接同名或同编号笔记。");
-    const home=control("graphHome",button("回到起点笔记",()=>{state.center=null;reset(true)}));
+    const home=control("graphHome",button("回到起点笔记",()=>{g.center=null;reset(true)}));
     dialog.append(notice,home);if(focus)home.focus();return;
    }
    const {neighbors,loop}=neighborhood(here,here===source?originInventory:inventory(notes,here));projected=neighbors;
    const hint=node("p","只显示直接相连的一层。选择相邻笔记切换中心，不会改动笔记。");
    const actions=node("div");actions.className="graph-tools";
    if(here!==source){
-    const home=control("graphHome",button("回到起点笔记",()=>{state.center=null;reset(true)}));
+    const home=control("graphHome",button("回到起点笔记",()=>{g.center=null;reset(true)}));
     const read=control("graphRead",button("阅读中心笔记",()=>{
      if(!live())return;
-     const from=state.graphFrom;finish();open(here,from);
+     const from=g.from;finish();open(here,from);
     }));actions.append(home,read);
    }
    const figure=node("div");figure.className="graph-figure";
@@ -165,12 +173,12 @@
    if(loop)current.append(mark(loop.missing?"自身出向关联被阻断":"本笔记也引用自身","graph-warning"));
    section=node("ul");section.className="graph-spokes";section.setAttribute("aria-label","与中心直接相连的节点");
    figure.append(current,section);
-   const tools=node("div");tools.className="graph-tools";tools.hidden=neighbors.length<=size&&!state.graphTerm;
+   const tools=node("div");tools.className="graph-tools";tools.hidden=neighbors.length<=size&&!g.term;
    const qlabel=node("label","查找相邻笔记（标题、分类或编号）");qlabel.htmlFor="noteGraphQuery";
-   query=control("graphQuery",node("input"));query.type="search";query.id=qlabel.htmlFor;query.value=state.graphTerm||"";
-   query.oninput=()=>{state.graphTerm=query.value;state.graphPage=0;displayPage()};tools.append(qlabel,query);
+   query=control("graphQuery",node("input"));query.type="search";query.id=qlabel.htmlFor;query.value=g.term||"";
+   query.oninput=()=>{g.term=query.value;g.page=0;displayPage()};tools.append(qlabel,query);
    pager=node("div");pager.className="graph-tools";
-   const page=step=>{state.graphPage+=step;displayPage();(step>0?(next.disabled?prev:next):(prev.disabled?next:prev)).focus()};
+   const page=step=>{g.page+=step;displayPage();(step>0?(next.disabled?prev:next):(prev.disabled?next:prev)).focus()};
    prev=control("graphPrev",button("上一页节点",()=>page(-1)));next=control("graphNext",button("下一页节点",()=>page(1)));pager.append(prev,next);
    info=node("p");info.id="noteGraphCount";info.setAttribute("role","status");
    dialog.append(hint,actions,tools,info,figure,pager);displayPage();
@@ -178,21 +186,21 @@
   }
   function start(from){
    if(!live()||dialog.open)return;
-   state.graphFrom=from;state.graphY=window.scrollY;state.graphOpen=true;
-   state.center=null;state.graphScroll=0;state.graphPage=0;state.graphTerm="";render();dialog.showModal();
+   g=state.graph={from,y:window.scrollY,origin:meta(source)?{id:source.id,key:meta(source).key}:null};
+   g.center=null;g.scroll=0;g.page=0;g.term="";render();dialog.showModal();
    current?.focus({preventScroll:true});dialog.scrollTop=0;
   }
   function finish(){
    if(!dialog.open)return;
-   const {graphFrom,graphY}=state;
+   const {from,y}=g;
    dialog.close();clearKeys();dialog.replaceChildren();projected=[];visible=[];
    section=pager=info=query=current=prev=next=null;
-   for(const k of ["graphOpen","graphFrom","graphY","graphScroll","center","graphPage","graphTerm"])delete state[k];
-   focusables.get(graphFrom)?.focus({preventScroll:true});window.scrollTo(0,graphY||0);
+   delete state.graph;g=null;
+   focusables.get(from)?.focus({preventScroll:true});window.scrollTo(0,y||0);
   }
   dialog.addEventListener("cancel",e=>{e.preventDefault();finish()});
-  dialog.onscroll=()=>{if(live()&&dialog.open)state.graphScroll=dialog.scrollTop};
-  if(state.graphOpen){render();dialog.showModal();dialog.scrollTop=state.graphScroll||0}
+  dialog.onscroll=()=>{if(live()&&dialog.open&&g)g.scroll=dialog.scrollTop};
+  if(g){render();dialog.showModal();dialog.scrollTop=g.scroll||0}
  }
  function mount(box,notes,source,state,{open,mutate,live,same}){
   const m=meta(source),{out,back}=inventory(notes,source);
@@ -268,7 +276,7 @@
   render();
   for(const [k,control] of Object.entries({summary,query,pick,prev,next,add,status,heading}))focusables.set(k,control);
   return {capture:control=>{for(const [k,e] of focusables)if(e===control)return k;return "heading"},
-   focus:key=>{const e=focusables.get(key);return e&&!e.disabled&&!e.closest("[hidden]")?e:state.graphOpen?(focusables.get("graphCenter")||focusables.get("graphHome")):heading}};
+   focus:key=>{const e=focusables.get(key);return e&&!e.disabled&&!e.closest("[hidden]")?e:state.graph?(focusables.get("graphCenter")||focusables.get("graphHome")||focusables.get("graphClose")):heading}};
  }
  const api={meta,matches,inventory,neighborhood,edit,importPlan,mount};
  globalThis.ZXNoteLinks=Object.freeze(api);

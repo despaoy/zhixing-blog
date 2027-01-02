@@ -1234,6 +1234,7 @@ async function route(refresh=false){
  const proof=view.trip||view.noteProof;
  const privateNote=privateCandidate&&(!proof||globalThis.ZXNoteLinks?.matches(privateCandidate,proof))?privateCandidate:null;
  if(privateNote&&globalThis.ZXNoteLinks?.meta(privateNote)?.key)view.noteProof={id:privateNote.id,key:ZXNoteLinks.meta(privateNote).key};
+ if(!privateNote&&view.links)delete view.links.graph; // A vanished origin cannot reopen a stale graph, even after a restore.
  const privateReader=page==="post"&&!!(privateNote||linkRoute||proof);
  const returnHash=originView?({later:"#later",home:"#home",articles:"#articles",archive:"#archive",notebook:"#notebook",notearchive:"#notearchive"})[originView.page]:(privateReader?"#notebook":"#articles");
  const returnText=returnHash==="#later"?"返回稍后阅读":returnHash==="#notebook"?"返回私人笔记":returnHash==="#notearchive"?"返回私人归档":originView?.page==="home"?"返回首页文章区":originView?.page==="archive"?"返回归档":"返回文章列表";

@@ -29,7 +29,9 @@ module.exports=({test,assert,isolated,go,note,read,origin,title,seedRows,upload,
    fs.mkdirSync(process.env.NOTE_GRAPH_EVIDENCE_DIR,{recursive:true});
    await graph(p).screenshot({path:path.join(process.env.NOTE_GRAPH_EVIDENCE_DIR,'synthetic-'+width+'.png')});
   }
-  await enter(p,jump(p,D));assert.match(await center(p).innerText(),new RegExp(D));assert.equal(await jump(p,T).count(),0);
+  await p.keyboard.press('Tab');assert.equal(await jump(p,D).evaluate(e=>e===document.activeElement),true);
+  await p.keyboard.press('Enter');assert.match(await center(p).innerText(),new RegExp(D));assert.equal(await jump(p,T).count(),0);
+  await p.keyboard.press('Shift+Tab');assert.equal(await graph(p).getByRole('button',{name:'阅读中心笔记'}).evaluate(e=>e===document.activeElement),true);
   await enter(p,jump(p,C));await enter(p,jump(p,S));assert.equal(await graph(p).locator('.graph-spokes li').count(),6);
   // No new URL, browser entry, edge, or persisted graph state while exploring.
   const seen=await tpos(p);assert.deepEqual([seen.hash,seen.state,seen.len],[at.hash,at.state,at.len]);
@@ -64,6 +66,18 @@ module.exports=({test,assert,isolated,go,note,read,origin,title,seedRows,upload,
   await enter(p,graph(p).getByRole('button',{name:'回到起点笔记'}));await graph(p).locator('li.graph-broken').filter({hasText:D}).waitFor();
   assert.equal(await jump(p,D).count(),0);assert.equal(await jump(p,T).count(),1);
   await p.keyboard.press('Escape');assert.equal(await focusId(p),'noteGraphTop');
+ });
+ test('note neighborhood: original reader deleted, ID reused and exact restore do not revive its graph; unkeyed isolate requires recheck',async t=>{
+  const {context,page:p}=await isolated(t),q=await context.newPage(),alone=note('isolate40-legacy','无身份旧笔记');
+  await seedRows(p,[...rows,alone]);await origin(p,src);await open(p);await enter(p,jump(p,D));
+  async function removeOrigin(){await go(q,'#write');q.once('dialog',d=>d.accept());await q.locator('[data-delete="'+S+'"]').click()}
+  await removeOrigin();await p.getByRole('heading',{name:'关联的私人笔记无法打开'}).waitFor();assert.equal(await graph(p).count(),0);
+  await upload(q,[make(S,777,src.title)]);await p.getByRole('heading',{name:'关联的私人笔记无法打开'}).waitFor();
+  assert.equal(await p.locator('#noteGraphTop').count(),0);await removeOrigin();await upload(q,[src]);await title(p,src.title);
+  assert.equal(await graph(p).isVisible(),false);await origin(p,alone);await open(p);
+  await go(q,'#write/'+alone.id);await q.locator('#title').fill('核对后再打开');await q.locator('#editor button[type=submit]').click();await title(q,'核对后再打开');
+  await graph(p).getByText(/起点身份无法核对/).waitFor();assert.equal(await center(p).count(),0);assert.equal(await graph(p).locator('[data-graph-neighbor]').count(),0);
+  await p.keyboard.press('Escape');await title(p,'核对后再打开');await open(p);assert.match(await center(p).innerText(),/核对后再打开/);
  });
  test('note neighborhood: opening reader restores source position, parked unsaved forward editor never discarded',async t=>{
   const {page:p}=await isolated(t);await seedRows(p,rows);await origin(p,src);await p.locator('#noteGraphLaunch').focus();const at=await tpos(p);await p.keyboard.press('Enter');
