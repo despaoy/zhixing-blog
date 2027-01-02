@@ -1,0 +1,38 @@
+.article-print-help {display:block; margin-top:.35em; font:.82rem/1.5 sans-serif; color:var(--muted)}
+/* Match the physical A4 column during beforeprint, even on a narrow screen. */
+#articlePrintSheet {
+  position:fixed; left:-10000px; top:0; visibility:hidden; pointer-events:none;
+  width:174mm; margin:0; padding:0; border:0; background:white; color:#181818;
+  font:11pt/1.58 "Noto Serif CJK SC","Songti SC",SimSun,serif;
+  overflow-wrap:anywhere; text-align:start; color-scheme:light;
+}
+#articlePrintSheet header {border-bottom:1pt solid #555; padding-bottom:6pt; margin-bottom:11pt}
+#articlePrintSheet header p {margin:4pt 0}
+#articlePrintSheet header h1 {margin:3pt 0; font-size:21pt; line-height:1.32}
+#articlePrintSheet .print-label {font: bold 10pt/1.5 sans-serif; letter-spacing:.05em}
+#articlePrintSheet .print-meta {font:9.5pt/1.55 sans-serif; color:#333}
+#articlePrintSheet .print-summary {font-size:10.5pt}
+#articlePrintSheet :is(h1,h2,h3,h4,h5,h6) {break-after:avoid; line-height:1.4; margin:12pt 0 4pt}
+#articlePrintSheet .print-body :is(h1,h2) {font-size:15pt}
+#articlePrintSheet .print-body :is(h3,h4,h5,h6) {font-size:12pt}
+#articlePrintSheet p {margin:0 0 6pt; orphans:2; widows:2}
+#articlePrintSheet :is(ul,ol) {padding-inline-start:1.65em}
+#articlePrintSheet blockquote {margin:7pt 0; border-left:2pt solid #aaa; padding-left:9pt}
+#articlePrintSheet a {color:inherit; text-decoration:underline}
+#articlePrintSheet :is(pre,code,.math-source,.print-tex) {
+  font:9.5pt/1.5 ui-monospace,Consolas,"Liberation Mono",monospace;
+  white-space:pre-wrap; overflow-wrap:anywhere; tab-size:4;
+}
+#articlePrintSheet pre {margin:6pt 0; padding:5pt 7pt; border-left:1.5pt solid #aaa; orphans:2; widows:2}
+#articlePrintSheet .print-source {white-space:pre-wrap; overflow-wrap:anywhere; tab-size:4}
+#articlePrintSheet .math-block {display:block; margin:6pt 0; text-align:center}
+#articlePrintSheet .math-block.print-tex {text-align:start}
+#articlePrintSheet table {width:100%; table-layout:fixed; border-collapse:collapse; font-size:10pt}
+#articlePrintSheet :is(th,td) {padding:3pt 4pt; border:.6pt solid #888; text-align:start; vertical-align:top}
+#articlePrintSheet thead {display:table-header-group}
+#articlePrintSheet .print-records > div {border-top:.6pt solid #888; padding:4pt 0}
+#articlePrintSheet .note-image {font-style:italic}
+@page {size:A4; margin:16mm 18mm}
+@media print {
+  #articlePrintSheet {position:static; visibility:visible; width:100%; max-width:174mm}
+}

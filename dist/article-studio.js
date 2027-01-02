@@ -332,7 +332,7 @@
       ${globalThis.ZXArticleRefCheck?.markup ?? '<p class="note-help">引用检查器未加载；仍可编辑与导出。</p>'}
       <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form>${recovery}${backup.markup}</section>
       <dialog id="articleProof" class="studio-proof" aria-labelledby="proofLabel"><div class="proof-toolbar"><b id="proofLabel">阅读预览 · 仅本机</b><button type="button" class="smallbutton" id="returnToDraft" autofocus>← 返回编辑</button></div>
-      <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>${compareModule?.markup ?? ""}${versions?.markup||""}`;
+      <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p>${globalThis.ZXArticlePrint?.trigger||""}</header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>${compareModule?.markup ?? ""}${versions?.markup||""}`;
     showRecovery(articleSnapshot);
     const fields = { title: byId("articleTitle"), category: byId("articleCategory"), summary: byId("articleSummary"), body: byId("articleSource") };
     const fill = values => Object.entries(fields).forEach(([k,f]) => { f.value = values?.[k] ?? ""; });
@@ -383,7 +383,9 @@
     preview.onclick = () => {
       const display = { ...values(), title: fields.title.value.trim() || "无标题草稿", category: fields.category.value.trim() || "未分类" };
       for (const k of ["title","category","summary"]) dialog.querySelector('[data-proof="'+k+'"]').textContent = display[k];
-      showNoteBody(dialog.querySelector('[data-proof="body"]'),source() || "尚未撰写正文。",true);
+      const body = source() || "尚未撰写正文。";
+      showNoteBody(dialog.querySelector('[data-proof="body"]'),body,true);
+      globalThis.ZXArticlePrint?.bind(dialog.querySelector("[data-article-print]"),()=>({draft:true,title:display.title,category:display.category,summary:display.summary,body}));
       dialog.showModal();
       dialog.scrollTop = 0;
       byId("returnToDraft").focus();
