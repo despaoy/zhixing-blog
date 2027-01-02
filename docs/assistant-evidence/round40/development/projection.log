@@ -1,0 +1,3 @@
+owner e66ad6f (local mirror 0ed0cc7) | out=256 back=2048 neighborhood=undefined
+candidate 83459d5 | out=256 back=2048 neighborhood=function
+unique neighbors=2048 reciprocal=256 inbound only=1792 full projection recomputed once per recenter, at most 6 rendered per graph page

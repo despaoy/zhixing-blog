@@ -1,0 +1,17 @@
+✔ note neighborhood: reduced-motion keyboard directions, namesakes, cycle and exact position at 320px (6412.55691ms)
+ℹ 6 one-hop leaves (2 broken); 3 recenter operations, history entries added 0; scrollY 3824 → 3824
+✔ note neighborhood: reduced-motion keyboard directions, namesakes, cycle and exact position at 1280px (3342.47974ms)
+ℹ 6 one-hop leaves (2 broken); 3 recenter operations, history entries added 0; scrollY 3856 → 3856
+✔ note neighborhood: high-degree is bounded and searchable; isolate and unsupported dialog retain text path (4032.696137ms)
+✔ note neighborhood: live rename, deletion and same-ID/reused title never rebind; keep graph focus and finish at source (6389.128396ms)
+✔ note neighborhood: original reader deleted, ID reused and exact restore do not revive its graph; unkeyed isolate requires recheck (7827.423286ms)
+✔ note neighborhood: opening reader restores source position, parked unsaved forward editor never discarded (4496.158172ms)
+✔ note neighborhood: local-only viewing, private print suppressed even for open dialog, public search/print/export stay clean (4724.766775ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38976.363845
