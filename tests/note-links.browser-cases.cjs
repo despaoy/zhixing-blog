@@ -63,7 +63,7 @@ module.exports=({test,assert,isolated:openIsolated,go,note,read,selectBackup})=>
   await go(q,'#write');q.once('dialog',d=>d.accept());await q.locator('[data-delete="'+dst.id+'"]').click();
   await p.getByRole('heading',{name:'关联的私人笔记无法打开'}).waitFor();
   await upload(q,[{...dst,noteLinks:m(C)}]);assert.equal(await p.locator('.article-title').count(),0);
-  await p.locator('[data-link-return]').click();await title(p,src.title);await p.getByText(/目标已删除、不在本机或编号已复用/).waitFor();assert.equal(await out(p).count(),0);
+  await p.locator('[data-link-return]').click();await title(p,src.title);await p.getByText(/编号相同，但笔记身份不同/).waitFor();assert.equal(await out(p).count(),0);
   await origin(p,dst);assert.equal(await back(p).count(),0);
  });
  test('note links: forward-parked dirty edit cannot be truncated; stale source retains form after other tab links',async t=>{

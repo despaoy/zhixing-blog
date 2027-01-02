@@ -18,10 +18,59 @@
   return m;
  }
  const matches=(n,e)=>!!n&&n.id===e.id&&meta(n)?.key===e.key;
+ // Presence of an equal title (or even a reused row ID) is not evidence
+ // that the original endpoint exists. Import quarantine always takes priority.
+ const reasons={blocked:"备份目标有冲突或未获准恢复",absent:"目标已删除或不在本机",identity:"编号相同，但笔记身份不同",unknown:"编号存在，目标身份无法核对"};
+ const reason=(edge,n,m)=>edge.blocked?"blocked":!n?"absent":!m?"unknown":m.key!==edge.key?"identity":null;
+ function brokenIndex(rows){
+  const byId=new Map(rows.map(n=>[n.id,{n,m:meta(n)}])),items=[];
+  let opaque=0;
+  for(const {n:source,m} of byId.values()){
+   if(m===false)opaque++;
+   if(!m)continue;
+   for(const edge of m.to){
+    const dst=byId.get(edge.id),why=reason(edge,dst?.n,dst?.m);
+    if(why)items.push({source,edge,why,old:dst?.n||null});
+   }
+  }
+  return {items,opaque};
+ }
+ // A proposal snapshots both ends of the old relation and the explicit new
+ // choice. Recheck against the authoritative rows inside the write transaction.
+ function reviewCurrent(rows,job,same){
+  const {source,edge,old,why,dst}=job,src=rows.find(n=>n.id===source.id),prior=rows.find(n=>n.id===edge.id)||null;
+  const m=meta(src),saved=m?.to?.find(e=>e.id===edge.id&&e.key===edge.key);
+  if(!m||!same(src,source)||!saved||!!saved.blocked!==!!edge.blocked||!why||reason(saved,prior,meta(prior))!==why||
+   (prior!==old&&(!prior||!old||!same(prior,old))))return false;
+  if(dst){const next=rows.find(n=>n.id===dst.id);if(!next||!same(next,dst))return false}
+  return true;
+ }
+ const duplicate="所选目标已有另一条关联。未合并或移除任何一条；请改选目标，或单独解除旧关联。";
+ function repair(rows,job,same,issueKey=fresh){
+  if(!reviewCurrent(rows,job,same))return {error:"来源、原目标或所选新目标已变化。没有修改关联，请重新核对。"};
+  const {source,edge,dst}=job,src=rows.find(n=>n.id===source.id),sm=meta(src),idx=sm.to.findIndex(e=>e.id===edge.id&&e.key===edge.key);
+  const to=sm.to.slice();let target=null,tm=null,added=null;
+  if(!dst)to.splice(idx,1);
+  else{
+   target=rows.find(n=>n.id===dst.id);tm=meta(target);
+   if(target===src||tm===false)return {error:"无法连接自身或身份格式不受支持的目标。未修改关联。"};
+   if(!tm){
+    const key=issueKey();
+    // Issuing an identity must not revive any other historical edge.
+    if(!token(key)||rows.some(n=>meta(n)?.to?.some(e=>e.id===target.id&&e.key===key)))
+     return {error:"无法安全分配新身份，笔记未改动。请重新核对。"};
+    added={v:1,key,to:[]};
+   }
+   const key=(tm||added).key;
+   if(to.some((e,i)=>i!==idx&&e.id===target.id&&e.key===key))return {error:duplicate};
+   to[idx]={id:target.id,key};
+  }
+  return {notes:rows.map(n=>n===src?{...src,[field]:{...sm,to}}:n===target&&added?{...n,[field]:added}:n)};
+ }
  function inventory(rows,source){
   const byId=new Map(rows.map(n=>[n.id,n])),m=meta(source);
   if(!m)return {out:[],back:[]};
-  const out=m.to.map(e=>({edge:e,note:!e.blocked&&matches(byId.get(e.id),e)?byId.get(e.id):null}));
+  const out=m.to.map(edge=>{const n=byId.get(edge.id),why=reason(edge,n,meta(n));return {edge,note:why?null:n,why}});
   const back=rows.filter(n=>meta(n)?.to?.some(e=>!e.blocked&&e.id===source.id&&e.key===m.key));
   return {out,back};
  }
@@ -35,10 +84,10 @@
    if(!unique.has(k))unique.set(k,{id:edge.id,key:edge.key,note:null,out:false,in:false,missing:null});
    return unique.get(k);
   }
-  for(const {edge,note} of out){
+  for(const {edge,note,why} of out){
    const n=entry(edge);
    if(note){n.note=note;n.out=true}
-   else n.missing=edge.blocked?"blocked":"missing";
+   else {n.missing=edge.blocked?"blocked":"missing";n.why=why}
   }
   for(const note of back){
    const n=entry({id:note.id,key:meta(note).key});n.note=note;n.in=true;
@@ -136,7 +185,7 @@
      b.append(mark(note.title,"graph-node-title"),mark(note.category+" · "+note.date+" · 编号："+note.id,"graph-node-id"));
      control("graph-node:"+identity(r),b);li.append(b);
     }else li.append(mark("编号："+r.id,"graph-node-id"));
-    if(r.missing){li.classList.add("graph-broken");li.append(mark(r.missing==="blocked"?"出向关联因备份冲突被阻断":"出向目标缺失或身份已变，未连接","graph-warning"))}
+    if(r.missing){li.classList.add("graph-broken");li.append(mark("出向："+reasons[r.why]+"，未连接","graph-warning"))}
     section.append(li);
    }
   }
@@ -231,13 +280,13 @@
    for(const k of onPage)focusables.delete(k);onPage.clear();list.replaceChildren();
    const i=state[slot]=Math.max(0,Math.min(max-1,state[slot]||0));
    prev.disabled=i===0;next.disabled=i===max-1;count.textContent=(i+1)+"/"+max+" 组";
-   for(const {edge,note} of items.slice(i*40,i*40+40)){
+   for(const {edge,note,why} of items.slice(i*40,i*40+40)){
     const li=node("li");list.append(li);
     if(note){
      const key=fkey(inbound?"in":"out",edge);
      const b=button((inbound?"查看来源：":"阅读关联：")+label(note),()=>{if(!busy&&live())open(note,key)});
      b.dataset.noteJump=inbound?"in":"out";focusables.set(key,b);onPage.add(key);li.append(b);
-    }else li.append(node("span",(edge.blocked?"备份目标有冲突或未获准恢复，未连接":"目标已删除、不在本机或编号已复用，未连接")+" · 编号："+edge.id));
+    }else li.append(node("span",(reasons[why]+"，未连接")+" · 编号："+edge.id));
     if(!inbound){const drop=button("解除关联",()=>change(null,edge));drop.setAttribute("aria-label","解除关联："+(note?label(note):edge.id));
      const key=fkey("remove",edge);focusables.set(key,drop);onPage.add(key);li.append(" ",drop)}
    }
@@ -278,7 +327,122 @@
   return {capture:control=>{for(const [k,e] of focusables)if(e===control)return k;return "heading"},
    focus:key=>{const e=focusables.get(key);return e&&!e.disabled&&!e.closest("[hidden]")?e:state.graph?(focusables.get("graphCenter")||focusables.get("graphHome")||focusables.get("graphClose")):heading}};
  }
- const api={meta,matches,inventory,neighborhood,edit,importPlan,mount};
+ // Notebook-only review. Nothing here is bound to a public route or an export.
+ // Only presentation state (open/page/return focus) outlives the mounted panel.
+ function mountReview(box,state,{read,same,live,open,save,cancel}){
+  box.className="note-relations";
+  const summary=node("summary","核对失效的笔记关联");box.append(summary);
+  const body=node("div"),status=node("p"),listPane=node("div"),work=node("section");
+  status.id="repairStatus";status.tabIndex=-1;status.setAttribute("role","status");
+  body.append(status,listPane,work);box.append(body);
+  let items=[],opaque=0,job=null,busy=false,confirmed=false,buttons=new Map(),selection=null,when=null;
+  const size=8,keyOf=j=>JSON.stringify([j.source.id,meta(j.source).key,j.edge.id,j.edge.key]);
+  const edgeLabel=j=>"原目标编号："+j.edge.id+" · 原身份："+j.edge.key;
+  const message=s=>{status.textContent=s};
+  const fields=()=>read().rows;
+  const scrollFocus=e=>e?.focus({preventScroll:true});
+  function draw(){
+   const active=document.activeElement,restore=[...buttons].find(([,b])=>b===active)?.[0];
+   buttons=new Map();listPane.replaceChildren();
+   const pages=Math.max(1,Math.ceil(items.length/size));state.page=Math.max(0,Math.min(pages-1,state.page||0));
+   const info=node("p",read().error?"暂时无法读取笔记，不能核对关联。":
+    (items.length?"断链 "+items.length+" 条 · 第 "+(state.page+1)+" / "+pages+" 页":"没有发现失效的关联。")+
+    (opaque?" 有 "+opaque+" 篇笔记的关联格式无法识别，未计入、未改动。":""));
+   listPane.append(info);if(!items.length)return;
+   const ul=node("ul");ul.id="repairRows";listPane.append(ul);
+   for(const row of items.slice(size*state.page,size*(1+state.page))){
+    const li=node("li"),k=keyOf(row),check=button("查看来源",()=>{
+     if(!live()||job)return;
+     state.anchor="open:"+k;open(row.source,state.anchor,message);
+    }),fix=button("处理这条关联",()=>{if(live()&&!job)begin(row)});
+    buttons.set("open:"+k,check);buttons.set("fix:"+k,fix);
+    li.append(node("strong",reasons[row.why]),node("p","来源："+label(row.source)),node("p",edgeLabel(row)),check," ",fix);ul.append(li);
+   }
+   if(pages>1){
+    const turn=(step)=>{state.page+=step;draw();(buttons.get(step>0?"next":"prev")?.disabled?buttons.get(step>0?"prev":"next"):buttons.get(step>0?"next":"prev"))?.focus()};
+    const prev=button("上一页断链",()=>turn(-1)),next=button("下一页断链",()=>turn(1));
+    prev.disabled=!state.page;next.disabled=state.page+1===pages;buttons.set("prev",prev);buttons.set("next",next);listPane.append(prev," ",next);
+   }
+   if(restore)scrollFocus(buttons.get(restore)||summary);
+  }
+  function finish(msg,back=true){
+   const former=job;job=selection=null;confirmed=busy=false;when=null;work.replaceChildren();work.hidden=true;listPane.hidden=false;
+   refresh();message(msg);
+   if(back)scrollFocus(buttons.get("fix:"+(former&&keyOf(former)))||status);
+  }
+  function stop(){
+   if(busy&&!cancel())return;
+   finish("已取消，未修改关联。");
+  }
+  function begin(row){
+   job=row;selection=null;confirmed=false;message("");listPane.hidden=true;work.hidden=false;work.replaceChildren();
+   const heading=node("h3","处理一条断链");heading.tabIndex=-1;
+   work.append(heading,node("p","来源："+label(row.source)),node("p",edgeLabel(row)+" · "+reasons[row.why]));
+   const ql=node("label","查找新目标（标题、分类或完整编号）"),q=node("input");q.id="repairQuery";q.type="search";ql.htmlFor=q.id;
+   const pl=node("label","选择本机笔记（同名请核对编号）"),pick=node("select");pick.id="repairTarget";pl.htmlFor=pick.id;
+   const info=node("p"),next=button("预览更换目标",()=>preview(selection)),drop=button("预览解除关联",()=>preview(null));
+   const back=button("取消",stop);let present=[];
+   function choices(){
+    const needle=q.value.trim().toLowerCase(),matches=fields().filter(n=>n.id!==row.source.id&&meta(n)!==false&&
+      (!needle||[n.id,n.title,n.category].some(s=>s.toLowerCase().includes(needle))));
+    present=matches.slice(0,40);selection=null;
+    pick.replaceChildren(new Option("请选择，不会自动连接",""));
+    for(const [i,n] of present.entries())pick.add(new Option(label(n),String(i)));
+    info.textContent=matches.length>40?"仅显示前 40 篇，请输入完整编号缩小范围。":matches.length+" 篇可选。";
+    next.disabled=true;
+   }
+   q.oninput=choices;pick.onchange=()=>{
+    selection=pick.value===""?null:present[Number(pick.value)];next.disabled=!selection;
+   };
+   // Keep an explicit choice only while its snapshot still exists unmodified.
+   when=()=>{const old=selection;choices();if(old){
+    const i=present.findIndex(n=>n.id===old.id&&same(n,old));
+    if(i>=0){pick.value=String(i);selection=old;next.disabled=false}
+    else message("所选目标已变化或不在列表，请重新选择。");
+   }};
+   work.append(ql,q,pl,pick,info,next," ",drop," ",back);choices();heading.focus();
+  }
+  function preview(dst){
+   if(!live()||!job||busy)return;
+   const chosen={...job,dst};
+   if(!reviewCurrent(fields(),chosen,same)){finish("笔记已变化，请重新核对。");return}
+   const sm=meta(job.source),tm=meta(dst);
+   if(dst&&tm&&sm.to.some(e=>e!==job.edge&&e.id===dst.id&&e.key===tm.key)){message(duplicate);status.focus();return}
+   job=chosen;confirmed=true;when=null;work.replaceChildren();
+   const h=node("h3",dst?"确认更换这一条关联？":"确认解除这一条关联？");h.tabIndex=-1;
+   const go=button(dst?"确认更换目标":"确认解除关联",async()=>{
+    if(!live()||!box.open||busy||!confirmed||job!==chosen)return;
+    busy=true;go.disabled=true;message("正在核对并保存…");
+    const result=await save(chosen,()=>box.open&&job===chosen&&busy);
+    if(!live()||job!==chosen)return;
+    finish(result);
+   });
+   work.append(h,node("p","来源："+label(job.source)),node("p",edgeLabel(job)+" · "+reasons[job.why]),
+    node("p",dst?"新目标："+label(dst)+" · "+(tm?"身份："+tm.key:"尚无关联身份，确认时仅为此目标分配身份。"):"仅移除来源指向原目标的这一条。"),
+    node("p","不改正文，不动反向或其他关联。"),go," ",button("取消",stop));h.focus();
+  }
+  function refresh(){
+   if(!live()||!box.open)return;
+   ({items,opaque}=brokenIndex(fields()));
+   if(job&&(!reviewCurrent(fields(),job,same)||read().error)){
+    if(busy&&!cancel())return;
+    finish("笔记已变化，先前选择已取消。请核对最新断链。");return;
+   }
+   if(job){when?.();return}draw();
+  }
+  box.ontoggle=()=>{
+   if(!live())return;state.open=box.open;
+   if(box.open)refresh();
+   else{
+    if(busy&&!cancel())return;
+    job=selection=when=null;confirmed=busy=false;items=[];buttons.clear();listPane.hidden=false;work.hidden=true;
+    listPane.replaceChildren();work.replaceChildren();message("");
+   }
+  };
+  box.open=!!state.open;work.hidden=true;if(box.open)refresh();
+  return {refresh,focus:()=>buttons.get(state.anchor)||summary};
+ }
+ const api={meta,matches,inventory,neighborhood,edit,importPlan,mount,brokenIndex,reviewCurrent,repair,mountReview};
  globalThis.ZXNoteLinks=Object.freeze(api);
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();

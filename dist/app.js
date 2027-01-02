@@ -646,7 +646,7 @@ function mountList(){
  const search=document.getElementById("search"),select=document.getElementById("tagFilter");
  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderList()});
  search.value=query;search.oninput=()=>{query=search.value;renderList()};
- if(view.page==="notebook")mountExcerptReview();
+ if(view.page==="notebook"){mountExcerptReview();mountLinkReview()}
  refreshTagOptions();select.onchange=()=>{tag=select.value;renderList()};
  document.getElementById("clearFilters").onclick=()=>{
   category="全部";query="";tag="";search.value="";refreshTagOptions();renderList();search.focus();
@@ -678,7 +678,7 @@ function renderList(){
 }
 // Original sticker drawing, inline so the cover does not need another request.
 const nightScout=`<svg viewBox="0 0 136 112" aria-hidden="true" focusable="false" class="scout"><g stroke="#443451" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fdf4db" d="M32 21 31 5l18 12q15-5 33 1L99 5l-1 23q10 13 4 32-5 17-24 19l7 16-39 3 4-16Q21 80 21 57q-2-21 11-36Z"/><path fill="#eda3a9" stroke="none" d="m35 14 0 10 8-5Zm57 1-8 6 8 3Z"/><path fill="none" d="M37 45q5-6 10 0m15-3q4-6 9-1m-20 9q4 6 8-1"/><path fill="#ebaabc" stroke="none" d="M32 50q5-4 10 0-5 5-10 0Zm34-2q5-4 10 0-5 5-10 0Z"/><path fill="#849ebe" d="m36 72 52-7 2 8-20 5 16 12-10 6-16-15-18 2Z"/><path fill="#fac663" d="m112 25 2 5 6 1-5 4 1 5-5-3-5 2 1-6-4-3 6-1Z"/></g></svg>`;
-function listPage(home,personal=false){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${personal?"我的私人笔记":home?"最近文章":"全部文章"}</h2><span id="count" role="status" aria-atomic="true"></span></div></div>${personal?'<p class="note-help">仅保存在当前浏览器，不进入文章目录、草稿箱或公开归档。</p><div class="studio-actions"><a class="primary" href="#write">写私人笔记</a><a class="smallbutton" href="#notearchive">私人归档</a></div>'+excerptReviewMarkup:laterStatus}<div class="filters"><div class="chips">${categories.slice(0,-1).map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><div class="topic-filters"><label for="tagFilter">标签</label><select id="tagFilter"></select><input class="search" id="search" type="search" placeholder="${personal?"搜索私人笔记":"搜索文章"}…" aria-label="${personal?"搜索私人笔记":"搜索文章"}"><button type="button" class="smallbutton" id="clearFilters">清空筛选</button></div></div><div id="posts" class="post-list"></div></section>`}
+function listPage(home,personal=false){return (home?`<section class="hero"><div class="hero-inner"><div class="folio-label"><span>FIELD JOURNAL</span><i></i> VOL. 01</div><h2>把喜欢的事，<br><em>写进手账。</em></h2><p>从实验室的灵感，到片尾曲响起的那一刻。这里收藏科研、技术与平凡日子里的小事。</p><a class="hero-link" href="#articles">翻开文章目录 <span aria-hidden="true">↗</span></a></div><div class="cover-print" aria-hidden="true"><div class="print-window"><span class="print-mark">✦</span></div><div class="print-caption"><b>图记 / 01</b><span>FROM MY LITTLE WORLD</span></div>${nightScout}</div></section>`:"")+`<section class="list-wrap"><div class="index-heading"><div class="folio-label"><span>NOTE INDEX</span><i></i> 目录</div><div class="section-title"><h2>${personal?"我的私人笔记":home?"最近文章":"全部文章"}</h2><span id="count" role="status" aria-atomic="true"></span></div></div>${personal?'<p class="note-help">仅保存在当前浏览器，不进入文章目录、草稿箱或公开归档。</p><div class="studio-actions"><a class="primary" href="#write">写私人笔记</a><a class="smallbutton" href="#notearchive">私人归档</a></div>'+excerptReviewMarkup+'<details id="noteLinkReview"></details>':laterStatus}<div class="filters"><div class="chips">${categories.slice(0,-1).map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join("")}</div><div class="topic-filters"><label for="tagFilter">标签</label><select id="tagFilter"></select><input class="search" id="search" type="search" placeholder="${personal?"搜索私人笔记":"搜索文章"}…" aria-label="${personal?"搜索私人笔记":"搜索文章"}"><button type="button" class="smallbutton" id="clearFilters">清空筛选</button></div></div><div id="posts" class="post-list"></div></section>`}
 // Only the vetted local renderer may produce HTML. Missing assets or any
 // whole-note rendering error leave a visible text-only view, never a write.
 function showRenderStatus(target,text){
@@ -754,6 +754,52 @@ function guardEditorExit(form,atRisk,withdraw,discard){
 const visitCache=new Map();
 let view=null,sequence=0,openedCard=null,topicJump=null;
 let readerControls=null,excerptTrip=null,linkPanel=null,linkAttempt=null;
+function openPrivateVisit(owner,target,focus,live,report){
+   if(!live())return;
+   if(!historyAPI){report("浏览器无法保留返回位置，未跳转。");return}
+   if(forwardDraftAtRisk()||!roomForPrivateVisit()){
+    report("尚有未保存的编辑。请先用浏览器历史返回原编辑页，保存或明确取消后再打开关联。原输入未改动。");return;
+   }
+   const expected={id:target.id,key:ZXNoteLinks.meta(target)?.key};
+   if(!ZXNoteLinks.matches(target,expected))return;
+   owner.linkFocus=focus;
+   const key=visitSession+"-"+(++sequence),hash="#notelink";
+   const child={key,hash,y:0,trip:{...expected,origin:owner.key}};
+   // The address and history.state contain neither endpoint nor relationship.
+   // Only this live document knows which incarnation was explicitly selected.
+   try{historyAPI.pushState({zxVisit:key},"",hash)}catch{
+    report("浏览器无法保留返回位置，未跳转。");return;
+   }
+   visitCache.set(key,child);void route();
+}
+function mountLinkReview(){
+ const owner=view,box=document.getElementById("noteLinkReview"),api=globalThis.ZXNoteLinks;
+ if(!box)return;
+ if(!api?.mountReview){box.textContent="断链核对未加载。";return}
+ const live=()=>view===owner&&box.isConnected&&location.hash===owner.hash&&(!historyAPI||historyAPI.state?.zxVisit===owner.key);
+ const state=owner.linkReview??={};
+ const review=api.mountReview(box,state,{
+  live,read:()=>({rows:drafts,error:draftLoadFailed}),same:sameBackupNote,
+  open:(target,focus,report)=>openPrivateVisit(owner,target,focus,live,report),
+  cancel(){
+   if(!linkAttempt)return true;
+   if(linkAttempt.committed)return false;
+   linkAttempt.cancelled=true;linkAttempt.controller.abort();return true;
+  },
+  async save(job,selected){
+   if(!live()||!selected()||linkAttempt)return "操作未执行，请重新核对。";
+   const single=!hasWebLocks();
+   if(single&&!confirmDraftAction("仅修改预览中的这一条关联？",true))return "已取消，未修改关联。";
+   const attempt=linkAttempt={live:()=>live()&&selected(),controller:new AbortController(),cancelled:false};
+   const ok=await changeDrafts(rows=>api.repair(rows,job,sameBackupNote),attempt,single);
+   if(linkAttempt===attempt)linkAttempt=null;
+   if(!live()||attempt.cancelled)return "已取消，未修改关联。";
+   refreshTagOptions();renderList();document.getElementById("excerptReview")?.refresh();
+   return ok?(job.dst?"已更换这一条关联，正文未改动。":"已解除这一条关联，正文未改动。"):(draftNoticeText.textContent||"关联未保存，请重新核对。");
+  }
+ });
+ box.refresh=review.refresh;box.returnControl=review.focus;
+}
 function mountPrivateLinks(record){
  const owner=view,box=document.getElementById("noteLinks"),api=globalThis.ZXNoteLinks;
  if(!box)return;
@@ -762,21 +808,7 @@ function mountPrivateLinks(record){
  const live=()=>view===owner&&box.isConnected&&location.hash===owner.hash&&(!historyAPI||historyAPI.state?.zxVisit===owner.key);
  linkPanel=api.mount(box,drafts,record,state,{
   live,same:sameBackupNote,open(target,focus){
-   if(!historyAPI||!live())return;
-   if(forwardDraftAtRisk()||!roomForPrivateVisit()){
-    box.querySelector('[role=status]').textContent="尚有未保存的编辑。请先用浏览器历史返回原编辑页，保存或明确取消后再打开关联。原输入未改动。";return;
-   }
-   const expected={id:target.id,key:api.meta(target)?.key};
-   if(!api.matches(target,expected))return;
-   owner.linkFocus=focus;
-   const key=visitSession+"-"+(++sequence),hash="#notelink";
-   const child={key,hash,y:0,trip:{...expected,origin:owner.key}};
-   // The address and history.state contain neither endpoint nor relationship.
-   // Only this live document knows which incarnation was explicitly selected.
-   try{historyAPI.pushState({zxVisit:key},"",hash)}catch{
-    box.querySelector('[role=status]').textContent="浏览器无法保留返回位置，未跳转。";return;
-   }
-   visitCache.set(key,child);void route();
+   openPrivateVisit(owner,target,focus,live,s=>box.querySelector('[role=status]').textContent=s);
   },
   async mutate(src,dst,remove){
    if(!live()||linkAttempt)return;
@@ -1238,7 +1270,7 @@ async function route(refresh=false){
  const privateReader=page==="post"&&!!(privateNote||linkRoute||proof);
  const returnHash=originView?({later:"#later",home:"#home",articles:"#articles",archive:"#archive",notebook:"#notebook",notearchive:"#notearchive"})[originView.page]:(privateReader?"#notebook":"#articles");
  const returnText=returnHash==="#later"?"返回稍后阅读":returnHash==="#notebook"?"返回私人笔记":returnHash==="#notearchive"?"返回私人归档":originView?.page==="home"?"返回首页文章区":originView?.page==="archive"?"返回归档":"返回文章列表";
- const backLink=view.trip&&visitCache.has(view.trip.origin)?'<button type="button" class="smallbutton" data-link-return>返回刚才的阅读位置</button>':`<a class="back" data-return href="${returnHash}"><span aria-hidden="true">←</span> ${returnText}</a>`;
+ const backLink=view.trip&&visitCache.has(view.trip.origin)?`<button type="button" class="smallbutton" data-link-return>${visitCache.get(view.trip.origin)?.page==="notebook"?"返回断链核对清单":"返回刚才的阅读位置"}</button>`:`<a class="back" data-return href="${returnHash}"><span aria-hidden="true">←</span> ${returnText}</a>`;
  crumb.textContent="个人博客 / "+(privateReader?"私人笔记":names[page]);
  document.querySelectorAll("[data-nav]").forEach(a=>{
   const selected=a.dataset.nav===(page==="post"?(privateReader?"notebook":originView?.page==="later"?"later":"articles"):page==="compose"?"studio":page==="write"||page==="notearchive"?"notebook":page);
@@ -1446,7 +1478,7 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   const near=shelfCards[Math.min(view.shelfIndex??0,shelfCards.length-1)];
   const original=page==="notebook"&&known&&view.reviewOpen&&previous.origin===view.key&&document.getElementById("excerptOriginal");
   const reviewReturn=original&&original.getAttribute("href")===previous.hash?original:null;
-  const relationReturn=page==="post"&&linkReturning&&linkPanel?.focus?.(view.linkFocus);
+  const relationReturn=linkReturning&&(page==="post"?linkPanel?.focus?.(view.linkFocus):page==="notebook"&&document.getElementById("noteLinkReview")?.returnControl?.());
   const control=relationReturn||card||reviewReturn||near||fromTopic||(view.topicOrigin&&document.getElementById("tagFilter"));
   const focusTarget=relationReturn||returnNotice||control||el.querySelector(".article-title, h2");
   if(focusTarget){if(!control)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
@@ -1518,7 +1550,7 @@ async function refreshNotes(){
  if(!view.noteScoped){reloadDrafts(before);return}
  if(lastNoteSnapshot&&lastNoteSnapshot.raw===(before.stored??before.raw)&&lastNoteSnapshot.error===before.error&&lastNoteSnapshot.cleanup===noteStore.cleanupPending&&sameNotePair(lastNoteSnapshot.pair,before.pair))return;
  if(!activeEditor){
-  if(document.getElementById("posts")){reloadDrafts(before);if(listScope==="private"){refreshTagOptions();renderList();document.getElementById("excerptReview")?.refresh()}}
+  if(document.getElementById("posts")){reloadDrafts(before);if(listScope==="private"){refreshTagOptions();renderList();document.getElementById("excerptReview")?.refresh();document.getElementById("noteLinkReview")?.refresh()}}
   else if(view.page==="post"||view.page==="notearchive")route(true);
   else reloadDrafts(before);
   return;
