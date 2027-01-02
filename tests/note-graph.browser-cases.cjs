@@ -60,7 +60,9 @@ module.exports=({test,assert,isolated,go,note,read,origin,title,seedRows,upload,
   assert.ok(await p.getByText('还没有主动关联。').isVisible());
  });
  test('note neighborhood: live rename, deletion and same-ID/reused title never rebind; keep graph focus and finish at source',async t=>{
-  const {context,page:p}=await isolated(t),q=await context.newPage();await seedRows(p,rows);await origin(p,src);await open(p);await enter(p,jump(p,D));
+  const {context,page:p}=await isolated(t),q=await context.newPage();await seedRows(p,rows);await origin(p,src);
+  await p.locator('#noteGraphTop').focus();await go(q,'#write/'+S);await q.locator('#title').fill('起点已刷新');await q.locator('#editor button[type=submit]').click();await title(q,'起点已刷新');await title(p,'起点已刷新');
+  assert.equal(await focusId(p),'noteGraphTop');await p.keyboard.press('Enter');await graph(p).waitFor();await enter(p,jump(p,D));
   await go(q,'#write/'+D);await q.locator('#title').fill('新题40');await q.locator('#editor button[type=submit]').click();await title(q,'新题40');
   await center(p).filter({hasText:'新题40'}).waitFor();assert.equal(await center(p).evaluate(e=>document.activeElement===e),true);
   await go(q,'#write');q.once('dialog',d=>d.accept());await q.locator('[data-delete="'+D+'"]').click();

@@ -1142,7 +1142,7 @@ async function route(refresh=false){
    if(returningEditor?.excerptOrigin===previous.key)previous.excerptMark=readerControls.capture();
    else if(!excerptTrip)delete previous.excerptMark;
   }
-  if(refresh===true&&previous&&document.activeElement?.closest?.("#noteLinks")){
+  if(refresh===true&&previous&&document.activeElement?.closest?.("#noteLinks, #noteGraphTop")){
    const e=document.activeElement;
    previous.relationControl={key:linkPanel?.capture?.(e),start:e.selectionStart,end:e.selectionEnd};
   }
