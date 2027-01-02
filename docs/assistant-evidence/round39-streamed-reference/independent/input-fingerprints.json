@@ -1,0 +1,72 @@
+{
+  "dist/wall.js": {
+    "baselineLF": {
+      "bytes": 22492,
+      "sha256": "3e186917fc44ad64ddaaa16a22b37e47dab71ddc7b43d7955921bbf904fbed08"
+    },
+    "candidateLF": {
+      "bytes": 22492,
+      "sha256": "3e186917fc44ad64ddaaa16a22b37e47dab71ddc7b43d7955921bbf904fbed08"
+    },
+    "candidateGitAutoCRLF": {
+      "bytes": 23065,
+      "sha256": "7990590ebbae9d29671a72eb36a4481a41f4a4b26185943a39ec86ff3e21f08f"
+    }
+  },
+  "dist/wallpapers/night.webp": {
+    "baselineLF": {
+      "bytes": 325454,
+      "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+    },
+    "candidateLF": {
+      "bytes": 325454,
+      "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+    },
+    "candidateGitAutoCRLF": {
+      "bytes": 325454,
+      "sha256": "fc2fceea8f3783e012e1ce2c971787111cb20b948ee1af07e22a2b5eda91c9f0"
+    }
+  },
+  "dist/wallpapers/sakura.webp": {
+    "baselineLF": {
+      "bytes": 457882,
+      "sha256": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16"
+    },
+    "candidateLF": {
+      "bytes": 457882,
+      "sha256": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16"
+    },
+    "candidateGitAutoCRLF": {
+      "bytes": 457882,
+      "sha256": "2e45c4472677a1a58c4a5949f927452e12209c5ffc2d9d8e9f0a7ddd40aa0d16"
+    }
+  },
+  "tests/wall-pixels.cjs": {
+    "baselineLF": {
+      "bytes": 1951,
+      "sha256": "125aff15370daa68640d6fe0c7ed5ce9cfd13f6b5b1f8808ab83a4687335e2ab"
+    },
+    "candidateLF": {
+      "bytes": 1951,
+      "sha256": "125aff15370daa68640d6fe0c7ed5ce9cfd13f6b5b1f8808ab83a4687335e2ab"
+    },
+    "candidateGitAutoCRLF": {
+      "bytes": 1990,
+      "sha256": "1ee718d6d0139ecb6de847c25b74727878a8b254a4f752850e01eae01f3dab92"
+    }
+  },
+  "tests/static-traffic.cjs": {
+    "baselineLF": {
+      "bytes": 1776,
+      "sha256": "c81ef8862294eaa90478a5de93e2b82aa5d03e661203f38bc252b31fd519b3b4"
+    },
+    "candidateLF": {
+      "bytes": 1776,
+      "sha256": "c81ef8862294eaa90478a5de93e2b82aa5d03e661203f38bc252b31fd519b3b4"
+    },
+    "candidateGitAutoCRLF": {
+      "bytes": 1801,
+      "sha256": "501bca0ee0b1910f662350f6ef917a5aafa1f7413952025d7f7db5bfeee7bd79"
+    }
+  }
+}

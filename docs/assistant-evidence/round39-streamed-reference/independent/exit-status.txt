@@ -1,0 +1,7 @@
+clean 0
+clean-crlf 0
+candidate 0
+wrong-source 1
+small-actual 1
+controller-pin 1
+original 0

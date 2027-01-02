@@ -1,0 +1,10 @@
+✔ split wall: both exact finished requests must independently contain pinned shipped bytes (914.423059ms)
+✔ split wall: only the unchanged controller in native LF or CRLF form is accepted (33.193357ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4695.977098
