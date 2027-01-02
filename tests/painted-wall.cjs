@@ -3,6 +3,7 @@
 'use strict';
 const {isDeepStrictEqual}=require('node:util');
 const {createHash}=require('node:crypto');
+const {readFile}=require('node:fs/promises');
 const path=require('node:path'),assert=require('node:assert/strict');
 const {PNG}=require('playwright-core/lib/utilsBundle');
 const {width,height,wallPixels}=require('./wall-pixels.cjs');
@@ -16,6 +17,10 @@ async function viewportGutter(p){
  const shot=PNG.sync.read(await p.screenshot({scale:'css'})),out=new PNG({width,height});
  assert.ok(shot.width>=clip.x+width&&shot.height>=clip.y+height);
  PNG.bitblt(shot,out,clip.x,clip.y,width,height,0,0);return out;
+}
+async function bounded(promise,ms,message){
+ let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms)})])}
+ finally{clearTimeout(timer)}
 }
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function surface(p){return p.evaluate(()=>{
@@ -52,8 +57,16 @@ async function distinct(page,controls,message='reference must visibly change fro
 // response, cache or restore algorithm cannot supply the expected bitmap.
 async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,motion,openReader,articleScript,wall,splitDecode=false},bytes){
  const ctx=await browser.newContext({viewport,deviceScaleFactor,reducedMotion:motion,serviceWorkers:'block',storageState:{cookies:[],origins:[{origin,localStorage:[{name:'zx-theme',value:scheme},{name:'zx-article-drafts-v1',value:'[]'}]}]}});
- const gate=Promise.withResolvers(),allowed=assets(wall),violations=[],consumers=[];
- const target='/wallpapers/'+wall+'.webp',wallURL=origin+target;
+ const gate=Promise.withResolvers(),cssSeen=Promise.withResolvers(),allowed=assets(wall),violations=[],consumers=[];
+ const target='/wallpapers/'+wall+'.webp',wallURL=origin+target,records=new Map();
+ let ref,phase='navigation';
+ const timings=()=>ref.evaluate(url=>performance.getEntriesByName(url,'resource').map(e=>({
+  initiator:e.initiatorType,status:e.responseStatus,bytes:e.decodedBodySize,end:e.responseEnd>0})),wallURL);
+ if(splitDecode){
+  ctx.on('request',r=>{if(r.url()===wallURL)records.set(r,{source:'unknown',status:null,end:null})});
+  ctx.on('response',res=>{const q=records.get(res.request());if(q)q.status=res.status()});
+  for(const event of ['requestfinished','requestfailed'])ctx.on(event,r=>{const q=records.get(r);if(q)q.end=event});
+ }
  try{
   await ctx.route('**/*',async route=>{
    const r=route.request(),pathname=new URL(r.url()).pathname;
@@ -74,27 +87,45 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
     const from=await r.headerValue('referer');
     const consumer=from===origin+'/manga.css'?'css':from===origin+'/'?'document':'unknown';
     consumers.push(consumer);
+    if(splitDecode){
+     const q=records.get(r);if(q)q.source=consumer;
+     if(consumer==='css')cssSeen.resolve(r);
+    }
     if(!splitDecode||consumer==='css')await gate.promise;
     return route.fulfill({contentType:'image/webp',path:path.join(root,'wallpapers',bytes+'.webp')});
    }
    return route.fulfill({path:path.join(root,pathname==='/'?'index.html':pathname.slice(1))});
   });
-  const ref=await ctx.newPage();
-  // Subscribe before navigating; CSS may start before the reader is visible.
-  const cssStart=splitDecode?ref.waitForRequest(r=>r.url()===wallURL&&r.headers().referer===origin+'/manga.css'):null;
-  await openReader(ref);
+  ref=await ctx.newPage();await openReader(ref);
   const timing=url=>performance.getEntriesByName(url,'resource').some(e=>e.initiatorType==='css'&&e.responseEnd>0&&e.decodedBodySize>0);
   if(splitDecode){
-   await cssStart;
-   const completed=()=>ref.evaluate(url=>performance.getEntriesByName(url,'resource')
-    .filter(e=>e.responseEnd>0&&e.decodedBodySize>0).map(e=>e.initiatorType),wallURL);
-   assert.deepEqual(await completed(),['img'],'independent detached decode completed; stylesheet image still withheld');
-   const withheld=await frame(ref);gate.resolve();
-   await ref.waitForFunction(timing,wallURL);await ref.waitForLoadState('load');
-   assert.deepEqual(await completed(),['img','css']);
-   assert.deepEqual(consumers,['document','css'],'expected two independent target image requests');
+   phase='detached decode';
+   await ref.waitForFunction(({url,src})=>document.documentElement.style.getPropertyValue('--wall')==='url("'+src+'")'&&
+    performance.getEntriesByName(url,'resource').some(e=>e.initiatorType==='img'&&e.responseEnd>0&&e.decodedBodySize>0),
+   {url:wallURL,src:target.slice(1)});
+   phase='await real stylesheet request with response held';
+   const css=await bounded(cssSeen.promise,10000,'missing independent stylesheet request after detached decode');
+   assert.equal(records.get(css)?.status,null,'the independent CSS response is still withheld');
+   assert.deepEqual((await timings()).filter(e=>e.end&&e.bytes>0).map(e=>e.initiator),['img']);
+   const withheld=await frame(ref);
+   phase='release stylesheet and verify both real responses';gate.resolve();
+   assert.deepEqual(consumers,['document','css'],'expected two distinct independent target image requests');
+   assert.equal(records.size,2);assert.equal([...records.keys()][1],css);
+   const shipped=await readFile(path.join(root,'wallpapers',bytes+'.webp'));
+   // Join the exact gated Request, not an optional observation of it in a
+   // renderer timeline. Neither a 200 alone nor a detached matching response
+   // can substitute for a finished stylesheet response containing known bytes.
+   await bounded(Promise.all([...records.keys()].map(async r=>{
+    const response=await r.response();
+    assert.ok(response&&response.request()===r&&response.status()===200,'reference image must return its own 200');
+    assert.equal(await response.finished(),null,'reference image response must finish');
+    assert.ok((await response.body()).equals(shipped),'reference response bytes differ from known wallpaper');
+   })),30000,'independent target image responses did not finish after CSS release');
+   await ref.waitForLoadState('load');
+   phase='verify visible saved reference';
    const png=await distinct(ref,[withheld],'releasing stylesheet pixels must visibly change the reference',visiblyDifferent);
    const layout=await surface(ref),viewport=await viewportGutter(ref).catch(()=>null);
+   phase='reject empty and default reference controls';
    // Take destructive controls AFTER the target: unlike the CSS-only staging
    // sequence, the target frame above has no artificial empty/default repaint.
    await ref.evaluate(()=>document.documentElement.style.setProperty('--wall','none'));
@@ -117,6 +148,10 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
   await ref.waitForFunction(timing,wallURL);
   const png=await distinct(ref,[original,empty,withheld]),layout=await surface(ref);
   assert.deepEqual(violations,[]);return {png,layout};
+ }catch(e){
+  if(!splitDecode)throw e;
+  const timing=ref?await timings().catch(()=>null):null;
+  throw Error('independent split reference: '+JSON.stringify({phase,requests:[...records.values()],timing}),{cause:e});
  }finally{gate.resolve();await ctx.close()}
 }
 async function paintedWall(page,origin,wall,reference,onMismatch){

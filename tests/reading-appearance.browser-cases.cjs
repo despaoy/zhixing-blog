@@ -26,8 +26,14 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   };
   const expected=async bytes=>{
    const key=JSON.stringify([origin,width,dark,source,bytes,deviceScaleFactor,splitDecode]);
-   if(!references.has(key))references.set(key,makeReference({browser:getBrowser(),origin,viewport,deviceScaleFactor,motion,scheme:dark?'dark':'light',
-    openReader,wall,splitDecode,articleScript:insert(await fs.readFile(path.join(__dirname,'../dist/app.js'),'utf8'))},bytes));
+   if(!references.has(key)){
+    const build=makeReference({browser:getBrowser(),origin,viewport,deviceScaleFactor,motion,scheme:dark?'dark':'light',
+     openReader,wall,splitDecode,articleScript:insert(await fs.readFile(path.join(__dirname,'../dist/app.js'),'utf8'))},bytes);
+    references.set(key,build);
+    // Surface this failure to its caller; a different test must build its own
+    // new reference rather than inheriting a stale, already-rejected promise.
+    build.catch(()=>{if(references.get(key)===build)references.delete(key)});
+   }
    return references.get(key);
   };
   // Prepare reference before starting the observed context, not as an extra
