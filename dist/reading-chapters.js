@@ -379,7 +379,9 @@
     // browser has had its own chance to position it.
     body.addEventListener("focusin",e=>{
       const item=e.target;
-      if(!item.matches("a,button,input,textarea,select,pre,.math-block,.note-table"))return;
+      // Citation return restores its measured pointer/keyboard reading origin
+      // synchronously. Do not shift it a second time on the next frame.
+      if(globalThis.ZXBibliography?.isReturning(item) || !item.matches("a,button,input,textarea,select,pre,.math-block,.note-table"))return;
       requestAnimationFrame(()=>{
         if(document.activeElement!==item)return;
         const b=bar.getBoundingClientRect(),r=item.getBoundingClientRect();

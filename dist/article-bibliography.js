@@ -6,12 +6,28 @@
   const limited = "文献标记超过 1024 处，本次未核对；全部标记保留原写法。";
   // Sticky, bounded scan at the inline parser's exact current character.
   const marker = /\{\{(cite|ref):([A-Za-z0-9\p{Script=Han}][A-Za-z0-9_.\p{Script=Han}-]{0,63})\}\}/uy;
+  const returning=new WeakSet();
+  // The renderer does not auto-link bare addresses. Keep markers embedded
+  // in a URI word literal rather than turning a pasted URL into a ref entry.
+  // Cache this whitespace/punctuation-delimited word on the inline state.
+  const boundary=/[\s<>()[\]"'，。；！？、“”‘’（）《》]/u;
+  function inBareAddress(s) {
+    let w=s.bibWord;
+    if(!w || s.pos<w.start || s.pos>=w.end){
+      let start=s.pos,end=s.pos;
+      while(start>0&&!boundary.test(s.src[start-1]))start--;
+      while(end<s.src.length&&!boundary.test(s.src[end]))end++;
+      const scheme=/(?:[a-z][a-z0-9+.-]{0,30}:\/\/|mailto:|file:)/i.exec(s.src.slice(start,end));
+      s.bibWord=w={start,end,url:scheme?start+scheme.index:Infinity};
+    }
+    return s.pos>w.url;
+  }
   function install(md) {
     md.inline.ruler.before("escape", "article_bib", (s, silent) => {
       if (!s.env.bibliography || s.linkLevel || s.pos < (s.bibThrough || 0) || !s.src.startsWith("{{",s.pos)) return false;
       marker.lastIndex=s.pos;
       const m=marker.exec(s.src);
-      if (!m || marker.lastIndex>s.posMax) return false;
+      if (!m || marker.lastIndex>s.posMax || inBareAddress(s)) return false;
       if (!silent) {
         const token=s.push("article_bib","",0);
         token.content=m[0]; token.meta={kind:m[1],key:m[2]};
@@ -23,13 +39,28 @@
     // Markdown. Keep that literal label/destination/title noninteractive too.
     // A silent probe can recognize the extent but NEVER produces renderer tokens.
     const lexical=Object.create(md); lexical.validateLink=()=>true;
-    for (const name of ["link","image"]) {
+    for (const [name,opener] of [["link","["],["image","!"],["autolink","<"]]) {
       const orig=md.inline.ruler.__rules__.find(r=>r.name===name).fn;
       md.inline.ruler.at(name,(s,silent)=>{
-        if (!s.env.bibliography || silent || s.src[s.pos] !== (name==="link"?"[":"!")) return orig(s,silent);
+        if (!s.env.bibliography || silent || s.src[s.pos] !== opener) return orig(s,silent);
         const start=s.pos;
         if (orig(s,false)) return true;
         const real=s.md, end=s.posMax;
+        // An unsafe/relative [label]: destination is not stripped by the
+        // site's renderer. Protect its real Markdown label, destination and
+        // optional quoted title, without accepting or rendering a link.
+        if(name==="link" && (start===0 || s.src[start-1]==="\n")) {
+          const close=md.helpers.parseLinkLabel(s,start);
+          if(close>=0 && s.src[close+1]===":"){
+            let a=close+2;while(a<end && /\s/.test(s.src[a]))a++;
+            const d=md.helpers.parseLinkDestination(s.src,a,end);
+            if(d.ok){
+              let after=d.pos;while(after<end && /\s/.test(s.src[after]))after++;
+              const title=after>d.pos && md.helpers.parseLinkTitle(s.src,after,end);
+              s.bibThrough=Math.max(s.bibThrough||0,title?.ok?title.pos:d.pos);
+            }
+          }
+        }
         try {
           s.md=lexical; s.pos=start;
           if (orig(s,true)) s.bibThrough=Math.max(s.bibThrough||0,s.pos);
@@ -120,7 +151,8 @@
         back.onclick=()=>{
           back.remove();back=null;
           if(table)table.scrollLeft=x;
-          cite.focus({preventScroll:true});
+          returning.add(cite);
+          try {cite.focus({preventScroll:true});} finally {returning.delete(cite);}
           scroller.scrollTop=y;
           // If fonts/viewport wrapped while checking the reference, restore
           // the same occurrence and its old visual offset, not an old pixel row.
@@ -132,5 +164,5 @@
       };
     }
   }
-  globalThis.ZXBibliography=Object.freeze({install,mount,limited});
+  globalThis.ZXBibliography=Object.freeze({install,mount,limited,isReturning:node=>returning.has(node)});
 })();

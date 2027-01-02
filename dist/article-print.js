@@ -38,10 +38,11 @@
     const body = element("div", undefined, "print-body");
     const feedback = {}, bibliography={paper:true};
     try { body.innerHTML = globalThis.ZXNote.render(data.body, feedback, undefined, undefined, bibliography);
+      if(!globalThis.ZXBibliography && data.body.includes("{{"))head.append(element("p","文献核对未加载，保留原写法。","print-meta"));
       if(bibliography.limited)head.append(element("p", globalThis.ZXBibliography.limited, "print-meta")); }
     catch {
       body.classList.add("print-source"); body.textContent = data.body;
-      head.append(element("p", "正文以完整 Markdown 原文排印（未截断）。", "print-meta"));
+      head.append(element("p", "正文以完整 Markdown 原文排印（未截断）。"+(data.body.includes("{{")?"文献标记尚未核对。":""), "print-meta"));
     }
     // Extremely wide tables become labeled rows instead of shrinking all
     // columns to illegible slivers. Work on the paper copy only.

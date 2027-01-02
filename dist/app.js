@@ -713,6 +713,7 @@ function showNoteBody(target,source,withChapters=false,publicArticle,draftProof=
  try{
   target.innerHTML=globalThis.ZXNote.render(source,feedback,headingStarts,codeBlocks,bibliography);
   text=[feedback.math,feedback.longMath,feedback.code].filter(Boolean).join(" ");
+  if(bibliography && !globalThis.ZXBibliography && source.includes("{{"))text+=" 文献核对未加载，保留原写法。";
   target.classList.toggle("source-only",false);
  }catch{
   target.textContent=source;
