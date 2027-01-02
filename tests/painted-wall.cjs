@@ -139,7 +139,8 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
    const defaultRequest=await bounded(defaultFinished.promise,30000,'independent default wallpaper did not finish');
    await verifyResponse(defaultRequest,await readFile(path.join(root,'wallpapers/manga.webp')));
    await distinct(ref,[empty,png],'default wallpaper must differ from both empty and saved frames',visiblyDifferent);
-   assert.deepEqual(violations,[]);return {png,layout,viewport};
+   assert.deepEqual(consumers,['document','css'],'no further target request while painting or checking controls');
+   assert.equal(records.size,2);assert.deepEqual(violations,[]);return {png,layout,viewport};
   }
   await ref.waitForLoadState('load');
   await ref.waitForFunction(timing,origin+'/wallpapers/manga.webp');
