@@ -1,0 +1,58 @@
+{
+  "baseline": {
+    "reasonCases": 7,
+    "jobs": 63,
+    "applied": 38,
+    "blocked": 25,
+    "staleCases": 15,
+    "forgedProofCases": 3,
+    "collisionCases": 2,
+    "importConflict": 1
+  },
+  "deliberateBrokenVariants": [
+    {
+      "name": "wrong-id-only",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "ignore-blocks",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "ignore-changed-source",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "ignore-changed-old",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "ignore-changed-new",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "ignore-old-proof",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "merge-duplicate",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "allow-self",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "revive-historical",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "erase-both-directions",
+      "signal": "ERR_ASSERTION"
+    },
+    {
+      "name": "activate-backlink-on-block",
+      "signal": "ERR_ASSERTION"
+    }
+  ]
+}

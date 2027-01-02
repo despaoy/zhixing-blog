@@ -1,0 +1,21 @@
+✔ notebook keyboard review, distinct causes, exact source visit, repair/read/graph/restore 320 (8176.254219ms)
+ℹ source private route, exact return: 494px; rows 4 → 3 → 2; reciprocal preserved
+✔ notebook keyboard review, distinct causes, exact source visit, repair/read/graph/restore 1280 (6578.592866ms)
+ℹ source private route, exact return: 466px; rows 4 → 3 → 2; reciprocal preserved
+✔ exact ID behind 44 earlier same-title prefixed IDs remains reachable without automatic selection (2830.177217ms)
+✔ queued writer rejects silent native changes to old/new/source vs unrelated writer retained (5922.594182ms)
+✔ cancel after real IDB put while native transaction remains active; injected write failure, no partial records, retry succeeds (3222.666924ms)
+✔ forward parked editor retains unsaved input; review refuses pruning history and does not overwrite stalled draft (2465.88182ms)
+✔ backup conflict from actual imported file, explicit same-id repair, private backup roundtrip to clean context (4689.506199ms)
+✔ public searches, article Markdown/JSON and real Chromium PDF, notebook print, requests/history exclude synthetic markers (4419.972044ms)
+ℹ 23 static GETs incl. reload, 0 unexpected, 0 WS; public PDF bytes 493121
+✔ list pagination, cancel keyboard/scroll at 320, live selection invalidation, open source refuses same-id recycled after tab change (3746.4465ms)
+✔ single-page no-Web-Locks mode: actual confirm dismissed leaves raw exact; accepted change uses canonical IDB (3116.222043ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46183.440675
