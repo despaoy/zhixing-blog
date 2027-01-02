@@ -1064,3 +1064,4 @@ require('./article-compare.browser-cases.cjs')({test,assert,getBrowser:()=>brows
 require('./article-fork.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});
 
 require('./article-versions.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});
+require('./article-version-backup.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});
