@@ -18,4 +18,22 @@ function wallPixels(expected,actual){
  }
  return {ok:true,changed};
 }
-module.exports={width,height,wallPixels};
+// Diagnostics for the *entire* fixed sample, never a matching criterion. The
+// strict comparator above stops at its first disqualifying byte; two reported
+// locations do not mean that exactly two locations in the frame differ.
+function differenceStats(expected,actual){
+ for(const image of [expected,actual])assertShape(image);
+ const channels=[0,0,0,0];let pixels=0,max=0,left=width,right=-1,top=height,bottom=-1;
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  let changed=false;
+  for(let c=0;c<4;c++){const k=(y*width+x)*4+c,d=Math.abs(actual.data[k]-expected.data[k]);
+   if(d){changed=true;channels[c]++;max=Math.max(max,d)}
+  }
+  if(changed){pixels++;left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)}
+ }
+ return {pixels,channels,max,bounds:pixels?[left,top,right,bottom]:null};
+}
+function assertShape(image){
+ if(image?.width!==width||image.height!==height||image.data?.length!==width*height*4)throw Error('expected a 4×128 RGBA gutter');
+}
+module.exports={width,height,wallPixels,differenceStats};

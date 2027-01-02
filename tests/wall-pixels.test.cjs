@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {width,height,wallPixels}=require('./wall-pixels.cjs');
+const {width,height,wallPixels,differenceStats}=require('./wall-pixels.cjs');
 function sample(){return {width,height,data:Buffer.from(Array.from({length:width*height},(_,i)=>[(i*13)%255,(i*17)%255,(i*19)%255,255]).flat())}}
 const at=(79*4+3)*4;
 test('wall gutter: exact Windows local pixel (3,79) 32/34/63 → 33/34/63 is accepted, as is exact equality',()=>{
@@ -30,4 +30,12 @@ test('wall gutter: both decoded-night Windows green deviations together still fa
  const actual={...ref,data:Buffer.from(ref.data)};actual.data[g1]=41;actual.data[g2]=40;
  assert.deepEqual(wallPixels(ref,actual),{ok:false,reason:'exceeded a single RGB level in the entire gutter',
   first:{x:0,y:1,channel:1,expected:42,actual:41},at:{x:0,y:2,channel:1,expected:41,actual:40}});
+});
+
+test('wall gutter diagnostics count all deviations, not just the first two in the strict failure',()=>{
+ const ref=sample(),actual={...ref,data:Buffer.from(ref.data)};actual.data[1]++;actual.data[5]++;actual.data[6]+=2;
+ actual.data[actual.data.length-1]=254;
+ assert.equal(wallPixels(ref,actual).ok,false);
+ assert.deepEqual(differenceStats(ref,actual),{pixels:3,channels:[0,2,1,1],max:2,bounds:[0,0,3,127]});
+ assert.deepEqual(differenceStats(ref,ref),{pixels:0,channels:[0,0,0,0],max:0,bounds:null});
 });

@@ -6,7 +6,7 @@ const {createHash}=require('node:crypto');
 const {readFile}=require('node:fs/promises');
 const path=require('node:path'),assert=require('node:assert/strict');
 const {PNG}=require('playwright-core/lib/utilsBundle');
-const {width,height,wallPixels}=require('./wall-pixels.cjs');
+const {width,height,wallPixels,differenceStats}=require('./wall-pixels.cjs');
 const {assets,staticGet}=require('./static-traffic.cjs');
 const root=path.join(__dirname,'../dist'),clip={x:1,y:32,width,height};
 const frame=async p=>PNG.sync.read(await p.screenshot({clip,scale:'css'}));
@@ -18,6 +18,30 @@ async function viewportGutter(p){
  assert.ok(shot.width>=clip.x+width&&shot.height>=clip.y+height);
  PNG.bitblt(shot,out,clip.x,clip.y,width,height,0,0);return out;
 }
+// Optional fault localization on the *public synthetic fixture only*. Both
+// components stay declared in their original stylesheet; a zero-sized layer
+// is not painted. The first paired frames are frozen BEFORE these probes.
+// No result of these destructive diagnostics can certify a restore.
+async function componentFrames(p){
+ const prior=await p.evaluate(()=>{
+  const s=document.body.style;
+  if(!/^cover(?:, cover)?$/.test(getComputedStyle(document.body).backgroundSize))throw Error('unsupported fixture layer size');
+  return [s.getPropertyValue('background-size'),s.getPropertyPriority('background-size')];
+ });
+ const pairs={};
+ try{
+  for(const [name,sizes] of [['wallOnly','0px 0px, cover'],['tintOnly','cover, 0px 0px']]){
+   await p.evaluate(s=>document.body.style.setProperty('background-size',s,'important'),sizes);
+   pairs[name]=await frame(p);
+  }
+ }finally{
+  await p.evaluate(([v,priority])=>{const s=document.body.style;
+   if(v)s.setProperty('background-size',v,priority);else s.removeProperty('background-size');
+  },prior);
+ }
+ pairs.recomposed=await frame(p);return pairs;
+}
+const optionalComponents=p=>process.env.READING_WALL_LAYERS==='1'?componentFrames(p).catch(()=>null):null;
 async function bounded(promise,ms,message){
  let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms)})])}
  finally{clearTimeout(timer)}
@@ -129,7 +153,7 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
    await ref.waitForLoadState('load');
    phase='verify visible saved reference';
    const png=await distinct(ref,[withheld],'releasing stylesheet pixels must visibly change the reference',visiblyDifferent);
-   const layout=await surface(ref),viewport=await viewportGutter(ref).catch(()=>null);
+   const layout=await surface(ref),viewport=await viewportGutter(ref).catch(()=>null),components=await optionalComponents(ref);
    phase='reject empty and default reference controls';
    // Take destructive controls AFTER the target: unlike the CSS-only staging
    // sequence, the target frame above has no artificial empty/default repaint.
@@ -140,7 +164,7 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
    await verifyResponse(defaultRequest,await readFile(path.join(root,'wallpapers/manga.webp')));
    await distinct(ref,[empty,png],'default wallpaper must differ from both empty and saved frames',visiblyDifferent);
    assert.deepEqual(consumers,['document','css'],'no further target request while painting or checking controls');
-   assert.equal(records.size,2);assert.deepEqual(violations,[]);return {png,layout,viewport};
+   assert.equal(records.size,2);assert.deepEqual(violations,[]);return {png,layout,viewport,components,protocol:'detached-anonymous-then-css'};
   }
   await ref.waitForLoadState('load');
   await ref.waitForFunction(timing,origin+'/wallpapers/manga.webp');
@@ -154,7 +178,8 @@ async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,m
   const withheld=await frame(ref);gate.resolve();
   await ref.waitForFunction(timing,wallURL);
   const png=await distinct(ref,[original,empty,withheld]),layout=await surface(ref);
-  assert.deepEqual(violations,[]);return {png,layout};
+  const viewport=await viewportGutter(ref).catch(()=>null),components=await optionalComponents(ref);
+  assert.deepEqual(violations,[]);return {png,layout,viewport,components,protocol:'css-only'};
  }catch(e){
   if(!splitDecode)throw e;
   const timing=ref?await timings().catch(()=>null):null;
@@ -178,7 +203,7 @@ async function paintedBytes(page,reference,onMismatch){
  let sample,gutter;do{
   gutter=await frame(page);sample=wallPixels(reference.png,gutter);
   if(sample.ok)return reference.viewport?{
-   protocol:'detached-anonymous-then-css',referenceClip:sha(reference.png.data),readerClip:sha(gutter.data),
+   protocol:reference.protocol,referenceClip:sha(reference.png.data),readerClip:sha(gutter.data),
    match:sample,referenceCapturePaths:wallPixels(reference.png,reference.viewport)
   }:undefined;
   onMismatch?.(sample);
@@ -186,11 +211,19 @@ async function paintedBytes(page,reference,onMismatch){
  let details=null;
  if(reference.viewport)try{
   const viewport=await viewportGutter(page);
-  details={protocol:'detached-anonymous-then-css',referenceClip:sha(reference.png.data),readerClip:sha(gutter.data),
+  details={protocol:reference.protocol,referenceClip:sha(reference.png.data),readerClip:sha(gutter.data),
    referenceViewport:sha(reference.viewport.data),readerViewport:sha(viewport.data),
    referenceCapturePaths:wallPixels(reference.png,reference.viewport),readerCapturePaths:wallPixels(gutter,viewport),
    viewportComparison:wallPixels(reference.viewport,viewport),geometry:{viewport:actual.viewport,scroll:actual.scroll,boxes:actual.boxes}};
  }catch{details={diagnostic:'viewport crop unavailable'}}
- assert.fail('saved wallpaper was not painted in the empty reader gutter: '+JSON.stringify({sample,details}));
+ const fullDifference=differenceStats(reference.png,gutter);
+ let components=null;
+ if(reference.components)try{
+  const actualParts=await componentFrames(page);
+  components={};
+  for(const name of ['wallOnly','tintOnly','recomposed'])components[name]=differenceStats(reference.components[name],actualParts[name]);
+  components.restoreDrift={reference:differenceStats(reference.png,reference.components.recomposed),reader:differenceStats(gutter,actualParts.recomposed)};
+ }catch{components={diagnostic:'component captures unavailable'}}
+ assert.fail('saved wallpaper was not painted in the empty reader gutter: '+JSON.stringify({sample,fullDifference,details,components}));
 }
 module.exports={makeReference,paintedWall,paintedBytes};
