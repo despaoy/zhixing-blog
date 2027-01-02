@@ -71,8 +71,8 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    // Same startup barrier as #19: original loopback/file responses, not an
    // idle timeout or an exemption for future requests to the wallpaper path.
    const assets=new Map([[start,'document'],[wallURL,'image']]);
-   for(const name of ['manga.css','note-render.css'])assets.set(new URL(name,start).href,'stylesheet');
-   for(const name of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','reading-chapters',
+   for(const name of ['manga.css','note-render.css','article-print.css'])assets.set(new URL(name,start).href,'stylesheet');
+   for(const name of ['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','note-render','article-print','reading-chapters',
     'draft-store','article-backup','article-markdown-import','article-reference-check','article-compare','article-versions','article-studio','excerpt-export','app','wall'])assets.set(new URL(name+'.js',start).href,'script');
    const boot=requests.slice(cut??0);
    for(const r of boot){
