@@ -1,0 +1,2162 @@
+{
+  "browser": "151.0.7922.34",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "mode": "geometry",
+  "rows": [
+    {
+      "label": "delayed-sakura-script",
+      "dpr": 1,
+      "mismatches": 0,
+      "cssHeld": 0,
+      "refFrames": [
+        {
+          "pixels": "cfa530b143208576",
+          "css": "other",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "e5a36b7be7c1bd49",
+          "css": "manga",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "cfa530b143208576",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "26b3d87fd0a72e87",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        }
+      ],
+      "referenceServerHits": [
+        0
+      ],
+      "referenceBodies": [
+        {
+          "f": "manga",
+          "sha": "500d03a8f8afa10e"
+        },
+        {
+          "f": "sakura",
+          "sha": "2e45c4472677a1a5"
+        }
+      ],
+      "ok": true,
+      "err": "",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [
+        {
+          "role": "ref",
+          "path": "index",
+          "type": "document"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "image"
+        },
+        {
+          "role": "ref",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 1,
+      "referenceSamples": 4,
+      "comparison": {
+        "first": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "26b3d87fd0a72e87",
+          "26b3d87fd0a72e87"
+        ]
+      }
+    },
+    {
+      "label": "delayed-sakura-css",
+      "dpr": 1,
+      "mismatchBeforeCSS": 1,
+      "mismatches": 1,
+      "firstMismatch": {
+        "ok": false,
+        "reason": "exceeded a single RGB level in the entire gutter",
+        "first": null,
+        "at": {
+          "x": 0,
+          "y": 0,
+          "channel": 0,
+          "expected": 204,
+          "actual": 254
+        }
+      },
+      "cssHeld": 1,
+      "refFrames": [
+        {
+          "pixels": "cfa530b143208576",
+          "css": "other",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "e5a36b7be7c1bd49",
+          "css": "manga",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "cfa530b143208576",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "26b3d87fd0a72e87",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        }
+      ],
+      "referenceServerHits": [
+        0
+      ],
+      "referenceBodies": [
+        {
+          "f": "manga",
+          "sha": "500d03a8f8afa10e"
+        },
+        {
+          "f": "sakura",
+          "sha": "2e45c4472677a1a5"
+        }
+      ],
+      "ok": true,
+      "err": "",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [
+        {
+          "role": "ref",
+          "path": "index",
+          "type": "document"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "image"
+        },
+        {
+          "role": "ref",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 2,
+      "referenceSamples": 4,
+      "comparison": {
+        "first": {
+          "px": 512,
+          "n": 1517,
+          "peak": 70,
+          "first": [
+            [
+              0,
+              0,
+              0,
+              204,
+              254
+            ],
+            [
+              0,
+              0,
+              1,
+              185,
+              249
+            ],
+            [
+              0,
+              0,
+              2,
+              188,
+              238
+            ]
+          ]
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "26b3d87fd0a72e87",
+          "26b3d87fd0a72e87"
+        ]
+      }
+    },
+    {
+      "label": "delayed-sakura-script",
+      "dpr": 1.25,
+      "mismatches": 0,
+      "cssHeld": 0,
+      "refFrames": [
+        {
+          "pixels": "cfa530b143208576",
+          "css": "other",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "e5a36b7be7c1bd49",
+          "css": "manga",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "cfa530b143208576",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "26b3d87fd0a72e87",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        }
+      ],
+      "referenceServerHits": [
+        0
+      ],
+      "referenceBodies": [
+        {
+          "f": "manga",
+          "sha": "500d03a8f8afa10e"
+        },
+        {
+          "f": "sakura",
+          "sha": "2e45c4472677a1a5"
+        }
+      ],
+      "ok": true,
+      "err": "",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [
+        {
+          "role": "ref",
+          "path": "index",
+          "type": "document"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "image"
+        },
+        {
+          "role": "ref",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 1.25,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5734
+        ],
+        "body": [
+          320,
+          5734
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 1.25,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5734
+        ],
+        "body": [
+          320,
+          5734
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 1,
+      "referenceSamples": 4,
+      "comparison": {
+        "first": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "26b3d87fd0a72e87",
+          "26b3d87fd0a72e87"
+        ]
+      }
+    },
+    {
+      "label": "delayed-sakura-css",
+      "dpr": 1.25,
+      "mismatchBeforeCSS": 1,
+      "mismatches": 1,
+      "firstMismatch": {
+        "ok": false,
+        "reason": "exceeded a single RGB level in the entire gutter",
+        "first": null,
+        "at": {
+          "x": 0,
+          "y": 0,
+          "channel": 0,
+          "expected": 204,
+          "actual": 254
+        }
+      },
+      "cssHeld": 1,
+      "refFrames": [
+        {
+          "pixels": "cfa530b143208576",
+          "css": "other",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "e5a36b7be7c1bd49",
+          "css": "manga",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "cfa530b143208576",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "26b3d87fd0a72e87",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        }
+      ],
+      "referenceServerHits": [
+        0
+      ],
+      "referenceBodies": [
+        {
+          "f": "manga",
+          "sha": "500d03a8f8afa10e"
+        },
+        {
+          "f": "sakura",
+          "sha": "2e45c4472677a1a5"
+        }
+      ],
+      "ok": true,
+      "err": "",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [
+        {
+          "role": "ref",
+          "path": "index",
+          "type": "document"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "image"
+        },
+        {
+          "role": "ref",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 1.25,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5734
+        ],
+        "body": [
+          320,
+          5734
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 1.25,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5734
+        ],
+        "body": [
+          320,
+          5734
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 2,
+      "referenceSamples": 4,
+      "comparison": {
+        "first": {
+          "px": 512,
+          "n": 1517,
+          "peak": 70,
+          "first": [
+            [
+              0,
+              0,
+              0,
+              204,
+              254
+            ],
+            [
+              0,
+              0,
+              1,
+              185,
+              249
+            ],
+            [
+              0,
+              0,
+              2,
+              188,
+              238
+            ]
+          ]
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "26b3d87fd0a72e87",
+          "26b3d87fd0a72e87"
+        ]
+      }
+    },
+    {
+      "label": "delayed-sakura-script",
+      "dpr": 2,
+      "mismatches": 0,
+      "cssHeld": 0,
+      "refFrames": [
+        {
+          "pixels": "cfa530b143208576",
+          "css": "other",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "e5a36b7be7c1bd49",
+          "css": "manga",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "cfa530b143208576",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "26b3d87fd0a72e87",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        }
+      ],
+      "referenceServerHits": [
+        0
+      ],
+      "referenceBodies": [
+        {
+          "f": "manga",
+          "sha": "500d03a8f8afa10e"
+        },
+        {
+          "f": "sakura",
+          "sha": "2e45c4472677a1a5"
+        }
+      ],
+      "ok": true,
+      "err": "",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [
+        {
+          "role": "ref",
+          "path": "index",
+          "type": "document"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "image"
+        },
+        {
+          "role": "ref",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 2,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5734
+        ],
+        "body": [
+          320,
+          5734
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 2,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5734
+        ],
+        "body": [
+          320,
+          5734
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 1,
+      "referenceSamples": 4,
+      "comparison": {
+        "first": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "26b3d87fd0a72e87",
+          "26b3d87fd0a72e87"
+        ]
+      }
+    },
+    {
+      "label": "delayed-sakura-css",
+      "dpr": 2,
+      "mismatchBeforeCSS": 1,
+      "mismatches": 1,
+      "firstMismatch": {
+        "ok": false,
+        "reason": "exceeded a single RGB level in the entire gutter",
+        "first": null,
+        "at": {
+          "x": 0,
+          "y": 0,
+          "channel": 0,
+          "expected": 204,
+          "actual": 254
+        }
+      },
+      "cssHeld": 1,
+      "refFrames": [
+        {
+          "pixels": "cfa530b143208576",
+          "css": "other",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "e5a36b7be7c1bd49",
+          "css": "manga",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "cfa530b143208576",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "26b3d87fd0a72e87",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        }
+      ],
+      "referenceServerHits": [
+        0
+      ],
+      "referenceBodies": [
+        {
+          "f": "manga",
+          "sha": "500d03a8f8afa10e"
+        },
+        {
+          "f": "sakura",
+          "sha": "2e45c4472677a1a5"
+        }
+      ],
+      "ok": true,
+      "err": "",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [
+        {
+          "role": "ref",
+          "path": "index",
+          "type": "document"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "image"
+        },
+        {
+          "role": "ref",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 2,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5734
+        ],
+        "body": [
+          320,
+          5734
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 2,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5734
+        ],
+        "body": [
+          320,
+          5734
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 2,
+      "referenceSamples": 4,
+      "comparison": {
+        "first": {
+          "px": 512,
+          "n": 1517,
+          "peak": 70,
+          "first": [
+            [
+              0,
+              0,
+              0,
+              204,
+              254
+            ],
+            [
+              0,
+              0,
+              1,
+              185,
+              249
+            ],
+            [
+              0,
+              0,
+              2,
+              188,
+              238
+            ]
+          ]
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "26b3d87fd0a72e87",
+          "26b3d87fd0a72e87"
+        ]
+      }
+    },
+    {
+      "label": "reference-wrong-DPR",
+      "dpr": 2,
+      "mismatches": 0,
+      "cssHeld": 0,
+      "refFrames": [
+        {
+          "pixels": "cfa530b143208576",
+          "css": "other",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "e5a36b7be7c1bd49",
+          "css": "manga",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "cfa530b143208576",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        },
+        {
+          "pixels": "26b3d87fd0a72e87",
+          "css": "sakura",
+          "box": {
+            "x": 1,
+            "y": 32,
+            "width": 4,
+            "height": 128
+          }
+        }
+      ],
+      "referenceServerHits": [
+        0
+      ],
+      "referenceBodies": [
+        {
+          "f": "manga",
+          "sha": "500d03a8f8afa10e"
+        },
+        {
+          "f": "sakura",
+          "sha": "2e45c4472677a1a5"
+        }
+      ],
+      "ok": false,
+      "err": "reader and independent CSS reference must match these surface properties\n+ actual - expected\n\n+ [\n+   'viewport',\n+   'scroll',\n+   'boxes'\n+ ]\n- []\n",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [
+        {
+          "role": "ref",
+          "path": "index",
+          "type": "document"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "stylesheet"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "script"
+        },
+        {
+          "role": "ref",
+          "path": "other",
+          "type": "image"
+        },
+        {
+          "role": "ref",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/sakura.webp",
+          "type": "image"
+        }
+      ],
+      "reference": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "light",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(251, 245, 233)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 0,
+      "referenceSamples": 4
+    }
+  ]
+}

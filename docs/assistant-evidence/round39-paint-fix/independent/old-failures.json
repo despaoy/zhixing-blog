@@ -1,0 +1,602 @@
+{
+  "browser": "151.0.7922.34",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "mode": "failures",
+  "rows": [
+    {
+      "label": "decoded-night-inject-image",
+      "dpr": 1,
+      "ok": false,
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'image',\n+     '$SITE/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "dark",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(32, 26, 48)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          1520
+        ],
+        "body": [
+          320,
+          1520
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "normal",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(32, 26, 48)",
+        "blend": "normal, normal",
+        "hit": "BODY"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 3,
+      "referenceSamples": 1,
+      "comparison": {
+        "first": {
+          "px": 512,
+          "n": 1406,
+          "peak": 44,
+          "first": [
+            [
+              0,
+              0,
+              0,
+              38,
+              40
+            ],
+            [
+              0,
+              0,
+              1,
+              40,
+              34
+            ],
+            [
+              0,
+              0,
+              2,
+              79,
+              53
+            ]
+          ]
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "2d7084a289a635d4",
+          "2d7084a289a635d4"
+        ]
+      }
+    },
+    {
+      "label": "decoded-night-inject-fetch",
+      "dpr": 1,
+      "ok": false,
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'fetch',\n+     '$SITE/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+      "hookErrors": [],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": false,
+      "diag": [],
+      "referenceRequests": [],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "fetch"
+        }
+      ],
+      "site": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "dark",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(32, 26, 48)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          1520
+        ],
+        "body": [
+          320,
+          1520
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "normal",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(32, 26, 48)",
+        "blend": "normal, normal",
+        "hit": "BODY"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 3,
+      "referenceSamples": 1,
+      "comparison": {
+        "first": {
+          "px": 512,
+          "n": 1406,
+          "peak": 44,
+          "first": [
+            [
+              0,
+              0,
+              0,
+              38,
+              40
+            ],
+            [
+              0,
+              0,
+              1,
+              40,
+              34
+            ],
+            [
+              0,
+              0,
+              2,
+              79,
+              53
+            ]
+          ]
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "2d7084a289a635d4",
+          "2d7084a289a635d4"
+        ]
+      }
+    },
+    {
+      "label": "decoded-night-inject-query",
+      "dpr": 1,
+      "ok": false,
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'fetch',\n+     '$SITE/wallpapers/night.webp?x=[REDACTION FAILURE]'\n+   ]\n+ ]\n- []\n",
+      "hookErrors": [
+        "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'GET /wallpapers/night.webp'\n+ ]\n- []\n"
+      ],
+      "privatePathLeaked": false,
+      "privateQueryLeaked": true,
+      "diag": [],
+      "referenceRequests": [],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "dark",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(32, 26, 48)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          1520
+        ],
+        "body": [
+          320,
+          1520
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "normal",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(32, 26, 48)",
+        "blend": "normal, normal",
+        "hit": "BODY"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 3,
+      "referenceSamples": 1,
+      "comparison": {
+        "first": {
+          "px": 512,
+          "n": 1406,
+          "peak": 44,
+          "first": [
+            [
+              0,
+              0,
+              0,
+              38,
+              40
+            ],
+            [
+              0,
+              0,
+              1,
+              40,
+              34
+            ],
+            [
+              0,
+              0,
+              2,
+              79,
+              53
+            ]
+          ]
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "2d7084a289a635d4",
+          "2d7084a289a635d4"
+        ]
+      }
+    },
+    {
+      "label": "decoded-night-inject-unknown",
+      "dpr": 1,
+      "ok": false,
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'fetch',\n+     '$SITE/[REDACTION FAILURE]?x=[REDACTION FAILURE]'\n+   ]\n+ ]\n- []\n",
+      "hookErrors": [
+        "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'GET /[REDACTION FAILURE]'\n+ ]\n- []\n"
+      ],
+      "privatePathLeaked": true,
+      "privateQueryLeaked": true,
+      "diag": [],
+      "referenceRequests": [],
+      "siteWallRequests": [
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        },
+        {
+          "role": "site",
+          "path": "/wallpapers/night.webp",
+          "type": "image"
+        }
+      ],
+      "site": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          5733
+        ],
+        "body": [
+          320,
+          5733
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "dark",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(32, 26, 48)",
+        "blend": "normal, normal",
+        "hit": "DIV"
+      },
+      "reference": {
+        "dpr": 1,
+        "css": [
+          320,
+          760
+        ],
+        "scroll": [
+          0,
+          0,
+          320,
+          1520
+        ],
+        "body": [
+          320,
+          1520
+        ],
+        "vv": [
+          320,
+          760,
+          1,
+          0,
+          0
+        ],
+        "rootScheme": "normal",
+        "rootBG": "rgba(0, 0, 0, 0)",
+        "bodyAtt": "fixed, fixed",
+        "bodySize": "cover, cover",
+        "bodyOrigin": "padding-box, padding-box",
+        "bodyClip": "border-box, border-box",
+        "bodyPos": "50% 50%, 50% 50%",
+        "bodyColor": "rgb(32, 26, 48)",
+        "blend": "normal, normal",
+        "hit": "BODY"
+      },
+      "siteClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "refClip": {
+        "x": 1,
+        "y": 32,
+        "width": 4,
+        "height": 128
+      },
+      "siteSamples": 4,
+      "referenceSamples": 1,
+      "comparison": {
+        "first": {
+          "px": 512,
+          "n": 1406,
+          "peak": 44,
+          "first": [
+            [
+              0,
+              0,
+              0,
+              38,
+              40
+            ],
+            [
+              0,
+              0,
+              1,
+              40,
+              34
+            ],
+            [
+              0,
+              0,
+              2,
+              79,
+              53
+            ]
+          ]
+        },
+        "last": {
+          "px": 0,
+          "n": 0,
+          "peak": 0,
+          "first": []
+        },
+        "hashes": [
+          "2d7084a289a635d4",
+          "2d7084a289a635d4"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+100644 blob 4b6baa42bc0ebda5d3ac030e891da2efd18a28dc	tests/painted-wall.cjs
+100644 blob 3c01ba6dbc149f1ffeeaf1a338c6756c8156265f	tests/reader-request-trace.cjs
+100644 blob 0e9a001cba64ae618347c805d990c84b780fdc27	tests/reading-appearance.browser-cases.cjs
+100644 blob 6bc646117a2092fac65ae36fa508cf7a2ba9328a	tests/reading-type.browser-cases.cjs
+100644 blob 3c5d8a52934acc714df342d93748ef4b5f49e169	tests/static-traffic.cjs
+100644 blob de9ffddeae08f1d688f1e270a20af3418766f4c8	tests/wall-pixels.cjs
+100644 blob 370a1173e4f611735dc0117a03e23219031b03fe	tests/wall-pixels.test.cjs

@@ -1,0 +1,7 @@
+{"name":"identical","ok":true,"changed":null}
+{"name":"owner-(0,0)-G-only","ok":true,"changed":{"x":0,"y":0,"channel":1,"expected":185,"actual":184}}
+{"name":"owner-(1,0)-R-only","ok":true,"changed":{"x":1,"y":0,"channel":0,"expected":202,"actual":203}}
+{"name":"exact-two-reported-sakura-units","ok":false,"reason":"exceeded a single RGB level in the entire gutter","first":{"x":0,"y":0,"channel":1,"expected":185,"actual":184},"at":{"x":1,"y":0,"channel":0,"expected":202,"actual":203}}
+{"name":"two-units-of-one-channel","ok":false,"reason":"exceeded a single RGB level in the entire gutter","first":null,"at":{"x":0,"y":0,"channel":1,"expected":185,"actual":183}}
+{"name":"two-channels-at-one-location","ok":false,"reason":"exceeded a single RGB level in the entire gutter","first":{"x":0,"y":0,"channel":0,"expected":21,"actual":22},"at":{"x":0,"y":0,"channel":1,"expected":185,"actual":184}}
+{"name":"nonopaque","ok":false,"reason":"nonopaque gutter"}

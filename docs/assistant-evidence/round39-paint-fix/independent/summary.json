@@ -1,0 +1,52 @@
+{
+  "decisionChecks": {
+    "old-geometry": 6,
+    "old-controls": 4,
+    "old-failures": 4,
+    "old-repeat": 10,
+    "old-strict": 7,
+    "new-strict": 7,
+    "final-strict": 7,
+    "new-geometry": 7,
+    "new-controls": 4,
+    "new-cache": 1,
+    "new-reference": 2,
+    "new-failures": 4,
+    "new-repeat": 18,
+    "new-synthetic-source-set": 1,
+    "final-geometry": 7,
+    "final-controls": 4,
+    "final-reference": 2,
+    "final-failures": 4,
+    "final-group": 1,
+    "final-synthetic-source-set": 1,
+    "94-budget": 8
+  },
+  "totals": {
+    "94": 8,
+    "old": 31,
+    "new": 44,
+    "final": 26
+  },
+  "observedCombinations": [
+    {
+      "name": "old-repeat",
+      "completedRows": 10,
+      "timeoutRows": []
+    },
+    {
+      "name": "new-repeat",
+      "completedRows": 18,
+      "timeoutRows": [
+        "3-decoded image is not a painted CSS background"
+      ]
+    },
+    {
+      "name": "final-group",
+      "completedRows": 1,
+      "timeoutRows": [
+        "three-consecutive-registered-six-case-combinations"
+      ]
+    }
+  ]
+}
