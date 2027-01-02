@@ -135,25 +135,28 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  // intact. Browsers may share one fetch in the normal configuration instead.
  for(const inject of [false,true])test('reading appearance traffic: decoded image '+(inject?
   'reports and rejects an independent late same-path image returning 503':'is not a painted CSS background'),async t=>{
-  const gate=Promise.withResolvers();let cssStarted,trace,from=null;
+  const gate=Promise.withResolvers(),cssSeen=Promise.withResolvers();let trace,from=null;
   try{
    const {p,ctx,ready,journal,wallURL,verifyPaint}=await session(t,320,true,text,{deferReady:true,traceRequests:true,onTrace:x=>{trace=x},beforeNavigation:async(ctx,origin)=>{
     await ctx.addInitScript(()=>{const NativeImage=Image;
      window.Image=class extends NativeImage{constructor(...a){super(...a);this.crossOrigin='anonymous'}};
     });
-    cssStarted=ctx.waitForEvent('request',{predicate:async r=>r.url()===origin+'/wallpapers/night.webp'&&await r.headerValue('referer')===origin+'/manga.css',timeout:10000});
-    // Attach immediately: a failure during navigation must not leave an
-    // unhandled rejection from this parallel diagnostic observation.
-    cssStarted.catch(()=>{});
     await ctx.route(origin+'/wallpapers/night.webp',async route=>{
-     if(await route.request().headerValue('referer')===origin+'/manga.css')await gate.promise;
+     if(await route.request().headerValue('referer')===origin+'/manga.css'){cssSeen.resolve(route.request());await gate.promise}
      await route.fallback();
     });
    }});
    trace.mark('await detached decode with CSS held');
    await p.waitForFunction(url=>document.documentElement.style.getPropertyValue('--wall').includes('night.webp') &&
     performance.getEntriesByName(url).some(e=>e.initiatorType==='img'&&e.decodedBodySize>0),wallURL);
-   const cssRequest=await cssStarted;
+   // The existing gate retains the exact request, even when it arrived
+   // before detached decode was observed. Do not spend the CSS-specific
+   // 10s budget on unrelated navigation/decoder work (bounded separately).
+   trace.mark('await actual stylesheet image request after detached decode');
+   let timer;
+   const cssRequest=await Promise.race([cssSeen.promise,new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(Error('missing stylesheet image request 10s after detached decode')),10000);
+   })]).finally(()=>clearTimeout(timer));
    assert.equal(cssRequest.resourceType(),'image');assert.ok(journal.includes(cssRequest));
    trace.mark('withheld CSS: reject unpainted image');
    await paint(p);
