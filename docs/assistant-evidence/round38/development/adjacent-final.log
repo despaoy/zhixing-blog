@@ -1,0 +1,37 @@
+✔ article markdown: exact current manuscript and same-title isolation at 320px (8738.014657ms)
+ℹ {"stage":"first same-title record","filename":"前景：椅背与采样.md","bytes":28,"sha256":"531315a2dec0e6c4c6246853341094933df6349b8458949fbcb8ae52e26e8c70"}
+ℹ {"stage":"same title, mixed saved separators","filename":"前景：椅背与采样.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"only title changed, original separators","filename":"论文-甲-乙-.md","bytes":206,"sha256":"ce6de3d095e6af813b2c7998d53a6917142a03a972ab882c025fa14f57e5fbae"}
+ℹ {"stage":"current edits, terminal blank lines","filename":"论文-甲-乙-.md","bytes":232,"sha256":"2c19bc5fa84301fc8f688c36594edc66ff59aab0dab9f2994e5389e289b59012"}
+✔ markdown import: local research file, inert preview and actual export/re-import at 320px (8867.752734ms)
+ℹ {"width":320,"bytes":384,"sha256":"b6f5e578bf90a801d60ea6c9379a91c3daf7755d1be462734cdcd7039d6346bc"}
+✔ reading chapters: imported unsaved proof, keyboard jumps and parked editor at 320 (6057.439978ms)
+ℹ {"width":320,"before":660,"afterLatestReturn":2803,"firstJump":12835}
+✔ reading chapters: reader list/back/forward and same-named target identity at 320 (4607.947057ms)
+ℹ {"width":320,"before":660,"afterLatestReturn":2956,"firstJump":12988}
+✔ search traffic guard: private search works without new requests while default wallpaper is still pending (1085.230445ms)
+✔ search traffic guard: real saved wallpaper request can START after visible searchbox without any input (1104.269926ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper settled (1553.430393ms)
+✔ search traffic guard: input-triggered same-path GET must fail strict guard with wallpaper pending (766.819035ms)
+✔ topic filter: scoped exact tags, keyboard conjunction/clear and distinct history visits at 320px (4314.709109ms)
+ℹ {"width":320,"publicTagHits":2,"privateTagHits":3,"tagCategoryBodyHits":1,"zeroHits":0,"postStartupRequests":0}
+✔ read later: real keyboard, identical titles, scoped context and unsave/return at 320px (4573.093976ms)
+✔ chapter citations: actual public UI, cold entry, refresh and per-visit progress at 320 (10922.424465ms)
+ℹ {"width":320,"entry":{"gap":8,"y":9661},"reload":{"gap":8,"y":9661},"readY":9899,"yA":10001,"yB":14373}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light (3899.352637ms)
+ℹ {"width":320,"theme":"light","before":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ article print: public reader at 320px; real multipage A4 and stable reading position (2542.624349ms)
+ℹ public-a4: actual Chromium PDF, 12 pages, 266429 bytes
+✔ article print: dirty same-title selection, real draft PDF and cancel return to exact original Markdown (4676.710827ms)
+ℹ unpublished-a4: actual Chromium PDF, 12 pages, 284804 bytes
+✔ article print: saved proof prints math headers once and header-only wide tables legibly (2067.870774ms)
+✔ article print: ineligible scopes fail closed; oversize body prints all raw source (3842.610258ms)
+ℹ nonarticle-safe: actual Chromium PDF, 1 pages, 43059 bytes
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71190.16375

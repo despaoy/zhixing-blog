@@ -1,0 +1,25 @@
+✔ bibliography: public article keyboard round-trip, chapter URL and reading progress 320 (10118.772587ms)
+ℹ {"occurrence":2,"start":{"top":365.21875,"y":6466,"outer":6466},"jumpTop":8,"return":{"top":365.21875,"y":6466,"outer":6466}}
+ℹ {"occurrence":1,"start":{"top":364.640625,"y":3361,"outer":3361},"jumpTop":8,"return":{"top":364.640625,"y":3361,"outer":3361}}
+✔ bibliography: public article keyboard round-trip, chapter URL and reading progress 1280 (6521.679532ms)
+ℹ {"occurrence":2,"start":{"top":364.53125,"y":3702,"outer":3702},"jumpTop":7.96875,"return":{"top":364.53125,"y":3702,"outer":3702}}
+ℹ {"occurrence":1,"start":{"top":364.53125,"y":1964,"outer":1964},"jumpTop":7.96875,"return":{"top":364.53125,"y":1964,"outer":1964}}
+✔ bibliography: pointer at sticky edge returns to the exact reading line after focus settles (8950.355543ms)
+✔ bibliography: unavailable extension and source-only or mark-budget fallback never claim a clean audit (25190.805181ms)
+✔ bibliography: proof checks current unsaved text, exact Markdown export/re-import 320 (3134.479969ms)
+ℹ {"occurrence":2,"start":{"top":364.453125,"y":6356,"outer":1010},"jumpTop":8.359375,"return":{"top":364.453125,"y":6356,"outer":1010}}
+ℹ {"occurrence":1,"start":{"top":364.875,"y":3250,"outer":1010},"jumpTop":8.359375,"return":{"top":364.875,"y":3250,"outer":1010}}
+✔ bibliography: proof checks current unsaved text, exact Markdown export/re-import 1280 (4426.857247ms)
+ℹ {"occurrence":2,"start":{"top":364.875,"y":3604,"outer":683},"jumpTop":8.453125,"return":{"top":364.875,"y":3604,"outer":683}}
+ℹ {"occurrence":1,"start":{"top":364.875,"y":1866,"outer":683},"jumpTop":8.453125,"return":{"top":364.875,"y":1866,"outer":683}}
+✔ bibliography: actual public and unsaved draft A4, same legible author keys, no UI or other articles (5903.447528ms)
+ℹ {"author":false,"pages":6,"pdfBytes":181128}
+ℹ {"author":true,"pages":6,"pdfBytes":195115}
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67644.581815
