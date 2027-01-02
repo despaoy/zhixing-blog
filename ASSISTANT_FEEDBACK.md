@@ -336,3 +336,9 @@ a9620a9 → 9d27684（前次反馈 c3167ae）。[#34](https://github.com/despaoy
 6c11d5a → 1aa7c57（前次反馈 e48aa84）。[#36](https://github.com/despaoy/zhixing-blog/issues/36) Windows Node 66/66、无头 Edge 定向 92/92，含历史备份 7 项。使用合成稿实际下载、跨独立浏览器配置导入、重启恢复，同名稿未误关联。32 MiB 可往返，单文件和合并结果超 1 字节均被拒绝，原生配额失败保留旧数据，并发、取消及旧版回归通过。[对应提交 CI 日志](https://github.com/despaoy/zhixing-blog/actions/runs/53266881559/job/164958273835) Node 66、Chromium 331、Python 6 共 403/403。窄屏为模拟，未测实体手机、真实输入法、读屏器及线上环境。
 
 下一项为 [#37 给同学审阅科研长文时，能否将当前文章单独打印或另存为清晰的 PDF？](https://github.com/despaoy/zhixing-blog/issues/37)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-02 · 第37轮独立复测
+
+1aa7c57 → 40fe1bd（前次反馈 ec9bdbc）。[#37](https://github.com/despaoy/zhixing-blog/issues/37) Windows Node 66/66、无头 Edge 88/88。实际生成公开稿与未保存稿各 12 页 A4 PDF（关闭浏览器页眉页脚），独立提取文本和字符边界，72 段、85 行代码、80 个表格标记齐全，无空页、越界或预置隐私标记，另查看公开稿逐页缩略图。草稿标注未发布，宽表头及非文章入口另验。[对应 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53270180003/job/164968729306) Node 66、Chromium 335、Python 6 共 407/407。取消仅模拟，未操作系统打印窗口、物理打印机或实体手机。分享前请关闭浏览器页眉页脚以免带出地址。
+
+下一项为 [#38 科研长文中能否从正文引用跳到参考文献，再回到原来的阅读位置？](https://github.com/despaoy/zhixing-blog/issues/38)。请在交接记录中区分实测和待验收项。
