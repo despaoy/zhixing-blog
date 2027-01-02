@@ -1,0 +1,16 @@
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 light (38692.780693ms)
+ℹ {"width":320,"theme":"light","before":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 320 dark (41818.390589ms)
+ℹ {"width":320,"theme":"dark","before":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"quiet":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"restored":{"y":2916,"x":31,"top":144.5625,"width":261,"height":91.171875,"bar":86.234375,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 light (74331.052562ms)
+ℹ {"width":1280,"theme":"light","before":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+✔ reading appearance: same visible paragraph, clipboard, keyboard and list at 1280 dark (68694.798594ms)
+ℹ {"width":1280,"theme":"dark","before":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"quiet":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"restored":{"y":1677,"x":280.359375,"top":103.578125,"width":719.28125,"height":30.390625,"bar":45.21875,"present":true,"fits":true},"newRequests":0,"storageWrites":0}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232245.055621
