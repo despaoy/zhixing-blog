@@ -1,14 +1,63 @@
-// Positive consumer-side ready signal: the gallery's detached Image.decode()
-// can complete before the body has ever painted its saved wallpaper. Compare an
-// unobstructed viewport gutter, not any private article pixels. A separate blank
-// reference page paints the shipped bytes using the site's computed CSS. It
-// never loads the site, touches its cache or issues an HTTP request.
+// Only for this harness's public synthetic reader. Never use a captured page
+// as its own reference. Both screenshots use the original, fixed 512 pixels.
 'use strict';
-const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
-const {PNG}=require('playwright-core/lib/utilsBundle'); // bundled by the pinned browser test dependency
+const {isDeepStrictEqual}=require('node:util');
+const path=require('node:path'),assert=require('node:assert/strict');
+const {PNG}=require('playwright-core/lib/utilsBundle');
 const {width,height,wallPixels}=require('./wall-pixels.cjs');
-const refs=new Map();
-async function paintedWall(page,browser,origin,wall,onMismatch){
+const {assets,staticGet}=require('./static-traffic.cjs');
+const root=path.join(__dirname,'../dist'),clip={x:1,y:32,width,height};
+const frame=async p=>PNG.sync.read(await p.screenshot({clip,scale:'css'}));
+async function surface(p){return p.evaluate(()=>{
+ const html=document.documentElement,b=document.body,v=visualViewport,css=getComputedStyle(b);
+ const box=e=>{const {x,y,width,height}=e.getBoundingClientRect();return [x,y,width,height]};
+ return {viewport:[innerWidth,innerHeight,html.clientWidth,html.clientHeight,v.width,v.height,v.scale,devicePixelRatio],
+  scroll:[scrollX,scrollY,html.scrollWidth,html.scrollHeight],boxes:[b,document.querySelector('.shell'),document.querySelector('.reading-sheet')].map(box),
+  theme:html.dataset.theme,motion:matchMedia('(prefers-reduced-motion:reduce)').matches,
+  rootScheme:getComputedStyle(html).colorScheme,
+  layers:['backgroundImage','backgroundSize','backgroundAttachment','backgroundPosition','backgroundRepeat','backgroundColor',
+   'backgroundOrigin','backgroundClip','backgroundBlendMode'].map(k=>css[k])};
+})}
+async function distinct(page,controls){
+ const until=Date.now()+5000;
+ do{const png=await frame(page);if(controls.every(other=>!wallPixels(other,png).ok))return png}while(Date.now()<until);
+ assert.fail('reference must visibly change from the original, empty and withheld CSS backgrounds');
+}
+// Recreate the real synthetic article layout in another browser context, from
+// disk only. In particular, do NOT serialize & reparse computed color-mix(),
+// substitute a data URL, or approximate an overflowing document with 200vh.
+// The verifier owns the expected bytes and the transition; a broken site
+// response, cache or restore algorithm cannot supply the expected bitmap.
+async function makeReference({browser,origin,viewport,deviceScaleFactor,scheme,motion,openReader,articleScript,wall},bytes){
+ const ctx=await browser.newContext({viewport,deviceScaleFactor,reducedMotion:motion,serviceWorkers:'block',storageState:{cookies:[],origins:[{origin,localStorage:[{name:'zx-theme',value:scheme},{name:'zx-article-drafts-v1',value:'[]'}]}]}});
+ const gate=Promise.withResolvers(),allowed=assets(wall),violations=[];
+ const target='/wallpapers/'+wall+'.webp',wallURL=origin+target;
+ try{
+  await ctx.route('**/*',async route=>{
+   const r=route.request(),pathname=new URL(r.url()).pathname;
+   if(!staticGet(r,origin,allowed)||r.resourceType()!==allowed.get(pathname)){violations.push('unrecognized reference request');return route.abort()}
+   // Disable only the reference's restore controller. The real CSS, html,
+   // article renderer, scrollbars and reading layers stay intact.
+   if(pathname==='/wall.js')return route.fulfill({contentType:'application/javascript',body:''});
+   if(pathname==='/app.js')return route.fulfill({contentType:'application/javascript',body:articleScript});
+   if(pathname===target){await gate.promise;return route.fulfill({path:path.join(root,'wallpapers',bytes+'.webp')})}
+   return route.fulfill({path:path.join(root,pathname==='/'?'index.html':pathname.slice(1))});
+  });
+  const ref=await ctx.newPage();
+  await openReader(ref);await ref.waitForLoadState('load');
+  const timing=url=>performance.getEntriesByName(url,'resource').some(e=>e.initiatorType==='css'&&e.responseEnd>0&&e.decodedBodySize>0);
+  await ref.waitForFunction(timing,origin+'/wallpapers/manga.webp');
+  const original=await frame(ref);
+  await ref.evaluate(()=>document.documentElement.style.setProperty('--wall','none'));
+  const empty=await frame(ref);
+  await Promise.all([ref.waitForRequest(wallURL),ref.evaluate(target=>document.documentElement.style.setProperty('--wall','url("'+target.slice(1)+'")'),target)]);
+  const withheld=await frame(ref);gate.resolve();
+  await ref.waitForFunction(timing,wallURL);
+  const png=await distinct(ref,[original,empty,withheld]),layout=await surface(ref);
+  assert.deepEqual(violations,[]);return {png,layout};
+ }finally{gate.resolve();await ctx.close()}
+}
+async function paintedWall(page,origin,wall,reference,onMismatch){
  const wallURL=origin+'/wallpapers/'+wall+'.webp',wallPath='wallpapers/'+wall+'.webp';
  await page.waitForFunction(({wall,wallPath,wallURL})=>
   document.querySelector('#wallStatus')?.textContent==='当前壁纸：'+({night:'深夜小屋',sakura:'樱花物语'}[wall]) &&
@@ -16,39 +65,16 @@ async function paintedWall(page,browser,origin,wall,onMismatch){
   getComputedStyle(document.body).backgroundImage.includes('url("'+wallURL+'")') &&
   performance.getEntriesByName(wallURL,'resource').some(e=>e.responseEnd>0 && e.decodedBodySize>0),
   {wall,wallPath,wallURL});
- return paintedBytes(page,browser,wallURL,wall,onMismatch);
+ return paintedBytes(page,reference,onMismatch);
 }
-async function paintedBytes(page,browser,wallURL,wall,onMismatch){
- const wallPath='wallpapers/'+wall+'.webp';
- const css=await page.evaluate(()=>{const s=getComputedStyle(document.body);return Object.fromEntries(
-  ['backgroundImage','backgroundSize','backgroundAttachment','backgroundPosition','backgroundRepeat','backgroundColor'].map(k=>[k,s[k]]))});
- // Non-overlay native scrollbars can change the CSS viewport width. Match
- // whether the real document overflows instead of assuming headless defaults.
- const geometry=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.clientHeight,document.documentElement.scrollHeight>innerHeight]);
- const viewport=page.viewportSize(),clip={x:1,y:32,width,height},options={clip,scale:'css'},key=JSON.stringify([viewport,css,wall,geometry]);
- if(!refs.has(key)){
-  const ref=await browser.newPage({viewport});
-  try{
-   await ref.setContent('<!doctype html><html><body></body></html>');
-   const data='data:image/webp;base64,'+(await fs.readFile(path.join(__dirname,'../dist',wallPath))).toString('base64');
-   const refSize=await ref.evaluate(async({css,wallURL,data,overflows})=>{
-    const image=new Image();image.src=data;await image.decode();
-    Object.assign(document.body.style,css,{margin:'0',minHeight:overflows?'200vh':'100vh',backgroundImage:css.backgroundImage.replace(wallURL,data)});
-    return [document.documentElement.clientWidth,document.documentElement.clientHeight];
-   },{css,wallURL,data,overflows:geometry[2]});
-   assert.deepEqual(refSize,geometry.slice(0,2),'reference and site must use the same CSS viewport');
-   refs.set(key,PNG.sync.read(await ref.screenshot(options)));
-  }finally{await ref.close()}
- }
- const expected=refs.get(key);
- // Each sample forces a real compositor frame. The timeout bounds a broken
- // fixture; no duration or idle window can make a nonmatching sample pass.
+async function paintedBytes(page,reference,onMismatch){
+ const actual=await surface(page),different=Object.keys(actual).filter(k=>!isDeepStrictEqual(actual[k],reference.layout[k]));
+ assert.deepEqual(different,[],'reader and independent CSS reference must match these surface properties');
  const until=Date.now()+5000;
- let sample;
- do{
-  sample=wallPixels(expected,PNG.sync.read(await page.screenshot(options)));
+ let sample;do{
+  sample=wallPixels(reference.png,await frame(page));
   if(sample.ok)return;onMismatch?.(sample);
  }while(Date.now()<until);
- assert.fail('saved '+wall+' wallpaper was not painted in the empty reader gutter: '+JSON.stringify(sample));
+ assert.fail('saved wallpaper was not painted in the empty reader gutter: '+JSON.stringify(sample));
 }
-module.exports={paintedWall,paintedBytes};
+module.exports={makeReference,paintedWall,paintedBytes};

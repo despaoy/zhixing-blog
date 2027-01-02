@@ -16,3 +16,10 @@ test('wall gutter: multiple locations, multiple channels, two levels, alpha, bla
   const x={...ref,data:Buffer.from(ref.data)};change(x);assert.equal(wallPixels(ref,x).ok,false);
  }
 });
+
+test('wall gutter: both delayed-sakura Windows deviations together still fail',()=>{
+ const ref=sample();ref.data[1]=185;ref.data[4]=202;
+ const actual={...ref,data:Buffer.from(ref.data)};actual.data[1]=184;actual.data[4]=203;
+ assert.deepEqual(wallPixels(ref,actual),{ok:false,reason:'exceeded a single RGB level in the entire gutter',
+  first:{x:0,y:0,channel:1,expected:185,actual:184},at:{x:1,y:0,channel:0,expected:202,actual:203}});
+});

@@ -7,6 +7,9 @@ function assets(wall='manga'){
  return new Map([['/','document'],...['manga','note-render','article-print'].map(s=>['/'+s+'.css','stylesheet']),
   ...scripts.map(s=>['/'+s+'.js','script']),['/wallpapers/manga.webp','image'],['/wallpapers/'+wall+'.webp','image']]);
 }
+function fixturePath(url,origin,files){
+ try{const u=new URL(url);return url===origin+u.pathname && files.has(u.pathname)?u.pathname:'<unrecognized URL>'}catch{return '<unrecognized URL>'}
+}
 function staticGet(r,origin,files){
  const u=new URL(r.url());
  return r.url()===origin+u.pathname && files.has(u.pathname) && r.method()==='GET' && r.postDataBuffer()===null;
@@ -16,7 +19,7 @@ function quiet(journal,from,displayURL=url=>url){
  assert.deepEqual(journal.slice(from).map(r=>[r.method(),r.resourceType(),displayURL(r.url())]),[],'no new request starts');
 }
 // No idle heuristic. Include starts delivered during a previous response join.
-async function join(journal){
- for(const r of journal){const response=await r.response();assert.ok(response?.ok(),'startup response: '+r.url());assert.equal(await response.finished(),null)}
+async function join(journal,displayURL=url=>url){
+ for(const r of journal){const response=await r.response();assert.ok(response?.ok(),'startup response: '+displayURL(r.url()));assert.equal(await response.finished(),null)}
 }
-module.exports={assets,staticGet,quiet,join};
+module.exports={assets,fixturePath,staticGet,quiet,join};

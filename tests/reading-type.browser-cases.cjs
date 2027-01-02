@@ -111,9 +111,9 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
  // explicit control-side GET to that same static URL after startup. The trace
  // separates the two; only the latter is post-cursor and it MUST fail quiet().
  test('reading type: trace delayed sakura and reject an extra request from a leading change',async t=>{
-  const gate=Promise.withResolvers();
+  const gate=Promise.withResolvers();let trace,start=null;
   try{
-   const {p,wallURL,journal,ready,trace}=await session(t,320,false,source,{deferReady:true,traceRequests:true,
+   const {p,wallURL,journal,ready}=await session(t,320,false,source,{deferReady:true,traceRequests:true,onTrace:x=>{trace=x},
     beforeNavigation:async(ctx,origin)=>{
      // Separate the native detached decode (CORS) and stylesheet fetch
      // (no-CORS), so both consumers have observable starts in this control.
@@ -124,7 +124,7 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
     }});
    assert.equal(journal.some(r=>r.url()===wallURL),false);
    trace.mark('release saved-wall restore before controls');gate.resolve();
-   const start=await ready();
+   start=await ready();
    trace.mark('unmodified typography and quiet controls');
    await p.getByRole('button',{name:'排版',exact:true}).press('Enter');
    const leading=p.getByRole('combobox',{name:'行距',exact:true});
@@ -143,6 +143,9 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
    assert.ok(result.resources.some(r=>r.url===url && r.initiatorType==='fetch' && r.phase==='injected leading change'));
    assert.throws(()=>assertQuiet(journal,start,trace.pathOnly),e=>{assert.deepEqual(e.actual,[['GET','fetch',url]]);return true});
    t.diagnostic('control request trace '+JSON.stringify(result));
+  }catch(e){
+   if(trace)t.diagnostic('delayed sakura failure request trace '+JSON.stringify(await trace.report(start)));
+   throw e;
   }finally{gate.resolve()}
  });
  test('reading type: full-source fallback, first/last view and route isolation',async t=>{

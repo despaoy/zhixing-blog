@@ -2,9 +2,9 @@
 // All notes and wallpaper choices are synthetic in a fresh profile. The shipped
 // router, renderer, shelf, wallpaper manager, fonts and assets are not mocked.
 const fs=require('node:fs/promises'),path=require('node:path');
-const {assets,staticGet,join,quiet:assertQuiet}=require('./static-traffic.cjs');
+const {assets,staticGet,join,fixturePath,quiet:assertQuiet}=require('./static-traffic.cjs');
 const {readerTrace}=require('./reader-request-trace.cjs');
-const {paintedWall,paintedBytes}=require('./painted-wall.cjs');
+const {makeReference,paintedWall,paintedBytes}=require('./painted-wall.cjs');
 const {readRaw}=require('./draft-idb-probe.cjs');
 module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  const id='paper-demo',title='采样笔记：用一段曲线核对读数',anchor='逐点比较前，先对齐采样时刻。观察同一条曲线，可以把采样误差和读数变化区分开来。';
@@ -13,20 +13,42 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  const make=(name,n)=>'## '+name+'\n\n'+Array.from({length:n},(_,i)=>'观察 '+(i+1)+'：'+prose).join('\n\n');
  const text=[make('记录与假设',10),make('先固定采样条件',10),'## 对照同一组读数\n\n'+anchor+'\n\n$$\n\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i\n$$\n\n~~~python\n'+code+'~~~\n\n核对均值后，再返回单个观测值，备注偏差从哪一次测量开始。',make('重复测量',10),make('复核记录',8)].join('\n\n');
  const paint=p=>p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
- async function session(t,width,dark=false,source=text,{beforeNavigation,deferReady=false,traceRequests=false}={}){
+ const references=new Map();
+ async function session(t,width,dark=false,source=text,{beforeNavigation,deferReady=false,traceRequests=false,onTrace,deviceScaleFactor=1}={}){
   const origin=getOrigin(),wall=dark?'night':'sakura',priv=JSON.stringify([note('not-public','合成的未公开样本')]);
-  const ctx=await getBrowser().newContext({viewport:{width,height:760},reducedMotion:dark?'reduce':'no-preference',storageState:{cookies:[],origins:[{origin,localStorage:[
+  const viewport={width,height:760},motion=dark?'reduce':'no-preference';
+  const pub={...note(id,title),body:source};delete pub.local;
+  const insert=js=>js.replace('const categories=',()=>'initial.unshift('+JSON.stringify(pub)+');\nconst categories=');
+  const openReader=async p=>{
+   await p.goto(origin+'/#articles',{waitUntil:'commit'});await p.locator('#search').fill(title);
+   await p.locator('#posts .post').click();await p.locator('.reader-toggle').waitFor();
+  };
+  const expected=async bytes=>{
+   const key=JSON.stringify([origin,width,dark,source,bytes,deviceScaleFactor]);
+   if(!references.has(key))references.set(key,makeReference({browser:getBrowser(),origin,viewport,deviceScaleFactor,motion,scheme:dark?'dark':'light',
+    openReader,wall,articleScript:insert(await fs.readFile(path.join(__dirname,'../dist/app.js'),'utf8'))},bytes));
+   return references.get(key);
+  };
+  // Prepare reference before starting the observed context, not as an extra
+  // settling delay after the site's paint or between ready and first control.
+  const reference=await expected(wall);
+  const ctx=await getBrowser().newContext({viewport,deviceScaleFactor,reducedMotion:motion,storageState:{cookies:[],origins:[{origin,localStorage:[
    {name:'zx-theme',value:dark?'dark':'light'},{name:'zx-wall-state',value:JSON.stringify({id:wall,auto:false,interval:10,excluded:['summer']})},{name:'zx-drafts',value:priv},
    {name:'zx-article-drafts-v1',value:'[]'}
-  ]}]}});t.after(()=>ctx.close());
+  ]}]}});
   const journal=[],unexpected=[],errors=[],allowed=assets(wall);
+  let trace=null,cursor=null;
+  t.after(async()=>{try{
+   if((unexpected.length||errors.length)&&trace)t.diagnostic('reader teardown request trace '+JSON.stringify(await trace.report(cursor)));
+   assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);
+  }finally{await ctx.close()}});
+  const pathOnly=url=>fixturePath(url,origin,allowed);
   ctx.on('request',r=>journal.push(r));
   await ctx.route('**/*',async r=>{
    const u=new URL(r.request().url());
-   if(!staticGet(r.request(),origin,allowed)){unexpected.push(r.request().method()+' '+u.pathname);return r.abort()}
+   if(!staticGet(r.request(),origin,allowed)){unexpected.push(r.request().method()+' '+pathOnly(r.request().url()));return r.abort()}
    if(u.pathname!=='/app.js')return r.continue();
-   const response=await r.fetch(),pub={...note(id,title),body:source};delete pub.local;
-   await r.fulfill({response,body:(await response.text()).replace('const categories=',()=>'initial.unshift('+JSON.stringify(pub)+');\nconst categories=')});
+   const response=await r.fetch();await r.fulfill({response,body:insert(await response.text())});
   });
   await ctx.addInitScript(()=>{
    window.appearWrites=[];window.clipWrites=[];
@@ -35,24 +57,27 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    }
    Object.defineProperty(navigator,'clipboard',{value:{writeText:s=>{clipWrites.push(s);return Promise.resolve()}}});
   });
-  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));
-  const trace=traceRequests?await readerTrace(ctx,p,origin,allowed,journal):null;
+  const p=await ctx.newPage();p.on('pageerror',()=>errors.push('reader page error'));
+  trace=traceRequests?await readerTrace(ctx,p,origin,allowed,journal):null;
+  onTrace?.(trace);trace?.mark('fixture setup and navigation');
   await beforeNavigation?.(ctx,origin);
   // The article is usable while wall.js or the actual restore is pending.
-  await p.goto(origin+'/#articles',{waitUntil:'commit'});await p.locator('#search').fill(title);await p.locator('#posts .post').click();await p.locator('.reader-toggle').waitFor();
+  await openReader(p);
   const wallURL=origin+'/wallpapers/'+wall+'.webp';
-  const ready=async()=>{
-   await p.waitForLoadState('load');await paintedWall(p,getBrowser(),origin,wall);
-   await join(journal);
+  const verifyPaint=onMismatch=>paintedWall(p,origin,wall,reference,onMismatch);
+  const verifyBytes=async bytes=>paintedBytes(p,await expected(bytes));
+  const ready=async(proof)=>{
+   assert.equal(cursor,null,'startup cursor may be established only once');
+   await p.waitForLoadState('load');await (proof||verifyPaint());
+   await join(journal,pathOnly);
    for(const r of journal){
-    assert.ok(staticGet(r,origin,allowed),'unexpected startup request: '+r.url());
+    assert.ok(staticGet(r,origin,allowed),'unexpected startup request: '+pathOnly(r.url()));
     assert.equal(r.resourceType(),allowed.get(new URL(r.url()).pathname),'unexpected startup request type');
    }
-   return journal.length;
+   cursor=journal.length;return cursor;
   };
-  t.after(()=>{assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[])});
   const start=deferReady?null:await ready();
-  return {p,ctx,origin,journal,wallURL,ready,start,trace};
+  return {p,ctx,origin,journal,wallURL,ready,start,trace,verifyPaint,verifyBytes};
  }
  const state=p=>p.evaluate(()=>[location.href,history.length,history.state,JSON.stringify({...localStorage}),document.documentElement.style.getPropertyValue('--wall'),appearWrites.length]);
  async function stores(p){return Promise.all(['zx-drafts','zx-article-drafts-v1'].map(k=>readRaw(p,k)))}
@@ -108,43 +133,74 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
  // This control deliberately makes the detached verifier use CORS, while
  // leaving the body's real no-CORS CSS fetch and both original image bytes
  // intact. Browsers may share one fetch in the normal configuration instead.
- test('reading appearance traffic: decoded image is not a painted CSS background',async t=>{
-  const gate=Promise.withResolvers();let cssStarted;
+ for(const inject of [false,true])test('reading appearance traffic: decoded image '+(inject?
+  'reports and rejects an independent late same-path image returning 503':'is not a painted CSS background'),async t=>{
+  const gate=Promise.withResolvers();let cssStarted,trace,from=null;
   try{
-   const {p,ready,journal,wallURL,origin}=await session(t,320,true,text,{deferReady:true,beforeNavigation:async(ctx,origin)=>{
+   const {p,ctx,ready,journal,wallURL,verifyPaint}=await session(t,320,true,text,{deferReady:true,traceRequests:true,onTrace:x=>{trace=x},beforeNavigation:async(ctx,origin)=>{
     await ctx.addInitScript(()=>{const NativeImage=Image;
      window.Image=class extends NativeImage{constructor(...a){super(...a);this.crossOrigin='anonymous'}};
     });
     cssStarted=ctx.waitForEvent('request',{predicate:async r=>r.url()===origin+'/wallpapers/night.webp'&&await r.headerValue('referer')===origin+'/manga.css',timeout:10000});
+    // Attach immediately: a failure during navigation must not leave an
+    // unhandled rejection from this parallel diagnostic observation.
+    cssStarted.catch(()=>{});
     await ctx.route(origin+'/wallpapers/night.webp',async route=>{
      if(await route.request().headerValue('referer')===origin+'/manga.css')await gate.promise;
      await route.fallback();
     });
    }});
+   trace.mark('await detached decode with CSS held');
    await p.waitForFunction(url=>document.documentElement.style.getPropertyValue('--wall').includes('night.webp') &&
     performance.getEntriesByName(url).some(e=>e.initiatorType==='img'&&e.decodedBodySize>0),wallURL);
    const cssRequest=await cssStarted;
    assert.equal(cssRequest.resourceType(),'image');assert.ok(journal.includes(cssRequest));
-   // The OLD positive conditions and a real paint both pass even with the CSS
-   // response intentionally withheld. The CSS consumer has no night pixels.
+   trace.mark('withheld CSS: reject unpainted image');
    await paint(p);
-   const mismatch=Promise.withResolvers(),proof=paintedWall(p,getBrowser(),origin,'night',mismatch.resolve);
+   const mismatch=Promise.withResolvers(),proof=verifyPaint(mismatch.resolve);
    await Promise.race([mismatch.promise,proof.then(()=>{throw Error('reported saved night pixels before CSS response')})]);
-   gate.resolve();await proof;const from=await ready();
-   await p.locator('.reader-toggle').press('Enter');await paint(p);assertQuiet(journal,from);
-   await p.keyboard.press('Space');await paint(p);assertQuiet(journal,from);
+   trace.mark('release CSS and verify painted ready');gate.resolve();from=await ready(proof);
+   trace.mark('verified ready, before first toggle');
+   if(inject){
+    // New image in a distinct credentials mode, no cache-buster or new URL.
+    // Deliberately unrelated to either control. A failing response is still
+    // one context request start; it cannot be reclassified as restore work.
+    await ctx.route(wallURL,route=>route.fulfill({status:503,contentType:'text/plain',body:'synthetic response'}));
+    const [res,event]=await Promise.all([p.waitForResponse(r=>r.url()===wallURL&&r.status()===503),p.evaluate(url=>new Promise(done=>{
+     const img=document.createElement('img');img.crossOrigin='use-credentials';
+     img.onload=()=>done('load');img.onerror=()=>done('error');img.src=url;
+    }),wallURL)]);
+    assert.equal(event,'error');assert.equal(res.request().resourceType(),'image');
+    await p.waitForFunction(url=>performance.getEntriesByName(url,'resource').some(e=>e.responseStatus===503),wallURL);
+    const result=await trace.report(from),path='/wallpapers/night.webp';
+    assert.deepEqual(result.extra,[{method:'GET',type:'image',path,observed:'verified ready, before first toggle',owner:'reader page'}]);
+    assert.ok(result.requests.some(r=>r.path===path&&r.type==='image'&&r.status===503));
+    assert.ok(result.resources.some(r=>r.url===path&&r.initiatorType==='img'&&r.phase===result.phase));
+    assert.ok(result.starts.some(r=>r.url===path&&r.phase===result.phase));
+    assert.throws(()=>assertQuiet(journal,from,trace.pathOnly),e=>{assert.deepEqual(e.actual,[['GET','image',path]]);return true});
+    t.diagnostic('control request trace '+JSON.stringify(result));return;
+   }
+   assertQuiet(journal,from,trace.pathOnly);
+   trace.mark('enter quiet appearance');
+   await p.locator('.reader-toggle').press('Enter');await paint(p);assertQuiet(journal,from,trace.pathOnly);
+   trace.mark('restore appearance');
+   await p.keyboard.press('Space');await paint(p);assertQuiet(journal,from,trace.pathOnly);
+   if(process.env.READING_TYPE_TRACE)t.diagnostic('decoded image request trace '+JSON.stringify(await trace.report(from)));
+  }catch(e){
+   if(trace)t.diagnostic('decoded image failure request trace '+JSON.stringify(await trace.report(from)));
+   throw e;
   }finally{gate.resolve()}
  });
  // Real wrong wallpaper, correctly decoded and painted by both consumers.
  // DOM, resource timing, and the restore status all name night; no timeout
  // or unpainted state is needed to reject the first actual gutter sample.
  test('reading appearance traffic: a painted but wrong shipped wallpaper cannot satisfy night',async t=>{
-  const {p,origin}=await session(t,1280,true,text,{deferReady:true,beforeNavigation:(ctx,origin)=>
+  const {p,verifyPaint,verifyBytes}=await session(t,1280,true,text,{deferReady:true,beforeNavigation:(ctx,origin)=>
    ctx.route(origin+'/wallpapers/night.webp',route=>route.fulfill({path:path.join(__dirname,'../dist/wallpapers/sakura.webp'),contentType:'image/webp'}))});
   await p.waitForFunction(()=>document.querySelector('#wallStatus')?.textContent==='当前壁纸：深夜小屋');
-  await paintedBytes(p,getBrowser(),origin+'/wallpapers/night.webp','sakura');
+  await verifyBytes('sakura');
   const wrong=Error('observed nonmatching gutter');
-  await assert.rejects(paintedWall(p,getBrowser(),origin,'night',sample=>{
+  await assert.rejects(verifyPaint(sample=>{
    assert.equal(sample.ok,false);throw wrong;
   }),e=>e===wrong);
  });
