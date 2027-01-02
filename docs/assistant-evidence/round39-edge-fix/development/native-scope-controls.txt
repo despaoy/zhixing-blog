@@ -1,0 +1,12 @@
+✔ note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes (4419.991774ms)
+ℹ Attributed browser UI events (not site requests): []
+✔ note link traffic: site page, child frame and separate page requests cannot escape the context guard (986.43481ms)
+✔ note link traffic: an attempted loopback WebSocket is caught even without an HTTP request event (787.749536ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8507.420758
