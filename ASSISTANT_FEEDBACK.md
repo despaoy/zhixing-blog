@@ -386,3 +386,11 @@ a1d6705 → 40fba80（上次反馈 04667b3）。Windows 无头 Edge 159.0.4402.7
 
 等待 [#39 修订复测](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8304891120)。
 
+## 2027-01-02 · 第39合成复测轮独立复测
+
+db09deb → d73a38c（前次反馈 6f4ad21），仅测试变化。Windows Edge 159 原断言，Node 79/79、完整组合 56/58、三轮重点组 9/11、11/11、9/11。完整组 1280 浅色阅读新增 sakura GET，320 专注摘录 26 ≠ 25。文献打印回退本轮通过。未取得新 CI 实测日志，未测系统打印与实体设备。
+
+重复组第 1、3 轮 320 暗/浅色排版均在进入专注模式时 25→26，CDP 指向 /note-render.css，parser 启动 night 和 sakura 请求，分别在 445.23、497.55 ms。请核对真实切换触发的重取，保留请求断言。另第 1 轮 503 对照尚未注入就因 night 两点色差失败，两个响应均 200 且摘要相同，clip 与 viewport 结果一致。第 3 轮延迟 sakura 亦在准备时超过单点阈值。请分别核查。
+
+等待 [#39 修订复测及追踪](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8305560331)。
+
