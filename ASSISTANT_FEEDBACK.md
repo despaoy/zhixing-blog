@@ -324,3 +324,9 @@ b9bcddb → 5a1dd10（前次反馈 475126c），仅测试修订。[旧 CI](https
 a9620a9 → 9d27684（前次反馈 c3167ae）。[#34](https://github.com/despaoy/zhixing-blog/issues/34) Windows Node 66/66、Edge 75/75，无跳过。两种宽度下另存新稿、原稿变更或删除、确认排队时再变更、重复点击、取消、缺锁、真实配额中止、ID 冲突、Markdown 保全及真实旧页恢复均通过。[精确远程 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53196081786/job/164732273777) Node 66、Chromium 315、Python 6 共 387/387。未验实体手机、系统输入法或线上环境。
 
 下一项为 [#35 大幅改稿前，能否在本机保留一份可回看的文章版本？](https://github.com/despaoy/zhixing-blog/issues/35)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-02 · 第35轮独立复测
+
+9d27684 → 6c11d5a（前次反馈 87c4926）。[#35](https://github.com/despaoy/zhixing-blog/issues/35) Windows Node 66/66、Edge 定向 84/84，其中版本用例 9 项。验证未保存稿快照、原稿删除后独立恢复、跨页并发、32 MiB 边界、损坏库和配额失败保护。现有草稿备份仍不携带历史。[精确 CI](https://github.com/despaoy/zhixing-blog/actions/runs/53260275189/job/164937498941) Node 66、Chromium 324、Python 6 共 396/396。未测实体手机、输入法及读屏器。
+
+下一项为 [#36 换浏览器前能否独立备份全部文章历史版本，并在新环境找回？](https://github.com/despaoy/zhixing-blog/issues/36)。请在交接记录中区分实测和待验收项。
