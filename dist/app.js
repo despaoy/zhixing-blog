@@ -704,21 +704,26 @@ function showRenderStatus(target,text){
  if(status.textContent!==text)status.textContent=text;
  status.hidden=!text;
 }
-function showNoteBody(target,source,withChapters=false,publicArticle){
+function showNoteBody(target,source,withChapters=false,publicArticle,draftProof=false){
  const feedback={},headingStarts=publicArticle?[]:undefined,codeBlocks=publicArticle?[]:undefined;
+ const bibliography=(publicArticle || draftProof)?{}:undefined;
+ // A reopened proof may now have no markers or be source-only.
+ if(draftProof)target.parentElement.querySelector(".bib-report")?.remove();
  let text;
  try{
-  target.innerHTML=globalThis.ZXNote.render(source,feedback,headingStarts,codeBlocks);
+  target.innerHTML=globalThis.ZXNote.render(source,feedback,headingStarts,codeBlocks,bibliography);
   text=[feedback.math,feedback.longMath,feedback.code].filter(Boolean).join(" ");
   target.classList.toggle("source-only",false);
  }catch{
   target.textContent=source;
   target.classList.toggle("source-only",true);
   text=feedback.whole||"排版暂不可用，整篇显示纯文本原文，正文未截断。";
+  if(bibliography && source.includes("{{"))text+=" 文献标记尚未核对。";
   if(withChapters)text+=" 纯文本模式没有章节目录，可用浏览器的页内查找定位。";
  }
  showRenderStatus(target,text);
  if(codeBlocks?.length&&!target.classList.contains("source-only"))globalThis.ZXChapters?.mountCodeCopy?.(target,codeBlocks);
+ if(bibliography && !target.classList.contains("source-only"))globalThis.ZXBibliography?.mount(target,bibliography);
  if(withChapters)return globalThis.ZXChapters?.mount(target,source.length,publicArticle,headingStarts);
 }
 // A different tab can release its lock WHILE the native dialog is open. On a

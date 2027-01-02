@@ -36,8 +36,9 @@
     if (meta) head.append(element("p", meta, "print-meta"));
     if (data.summary) head.append(element("p", data.summary, "print-summary"));
     const body = element("div", undefined, "print-body");
-    const feedback = {};
-    try { body.innerHTML = globalThis.ZXNote.render(data.body, feedback); }
+    const feedback = {}, bibliography={paper:true};
+    try { body.innerHTML = globalThis.ZXNote.render(data.body, feedback, undefined, undefined, bibliography);
+      if(bibliography.limited)head.append(element("p", globalThis.ZXBibliography.limited, "print-meta")); }
     catch {
       body.classList.add("print-source"); body.textContent = data.body;
       head.append(element("p", "正文以完整 Markdown 原文排印（未截断）。", "print-meta"));

@@ -321,7 +321,7 @@
       <form id="articleForm" autocomplete="off"><label for="articleTitle">文章标题</label><input id="articleTitle" maxlength="100" required>
       <label for="articleCategory">分类</label><input id="articleCategory" maxlength="100" placeholder="例如：生活随笔（可选）">
       <label for="articleSummary">摘要</label><input id="articleSummary" maxlength="200" placeholder="一句话概括（可选）">
-      <label for="articleSource">文章正文</label><p id="studioHelp" class="note-help">支持 Markdown、LaTeX 公式和代码块；预览使用文章阅读页的排版。</p>
+      <label for="articleSource">文章正文</label><p id="studioHelp" class="note-help">支持 Markdown、LaTeX 公式和代码块；预览使用文章阅读页的排版。正文用 {{cite:文献ID}}，对应条目前写 {{ref:文献ID}}；点「预览阅读效果」可核对缺失或重复标识。</p>
       <textarea id="articleSource" required aria-describedby="studioHelp"></textarea>
       <div class="editor-buttons"><button type="submit" class="primary" id="articleSave">保存文章草稿</button>
       <button type="button" class="smallbutton" id="articlePreview">预览阅读效果</button>
@@ -384,7 +384,7 @@
       const display = { ...values(), title: fields.title.value.trim() || "无标题草稿", category: fields.category.value.trim() || "未分类" };
       for (const k of ["title","category","summary"]) dialog.querySelector('[data-proof="'+k+'"]').textContent = display[k];
       const body = source() || "尚未撰写正文。";
-      showNoteBody(dialog.querySelector('[data-proof="body"]'),body,true);
+      showNoteBody(dialog.querySelector('[data-proof="body"]'),body,true,undefined,true);
       globalThis.ZXArticlePrint?.bind(dialog.querySelector("[data-article-print]"),()=>({draft:true,title:display.title,category:display.category,summary:display.summary,body}));
       dialog.showModal();
       dialog.scrollTop = 0;
