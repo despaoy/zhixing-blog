@@ -24,3 +24,7 @@ node --test --test-name-pattern="decoded image|trace delayed sakura|painted but 
 
 `cascade.cjs <旧 checkout> <新 checkout>` 从 CDP 的实际匹配声明、伪元素规则和计算样式对照三阶段：原、进入专注、恢复；其新网络开始数与样式声明证据分开报告。Linux Chromium 151.0.7922.34 并不是 Windows Edge 159。不要把测试实验中合成的新 GET 或其缺席当作 Windows 已复测。
 
+## 本机记录（Linux，无头 Chromium 151.0.7922.34）
+
+* Node 80/80；首次功能预检 4/4（前置测试版本，之后恢复外观要求改为大部分像素不能仍为桌面纯色）。CDP 新旧声明与计算值见 cascade.log：旧有跨样式表声明，新没有；本 Linux 无额外 GET，不声称复现 Edge 故障。
+* 冻结源码的可选分层 4/4；错误图确实在原截图判据超时失败，详见 layers-4.log 的 `wrong-wallpaper layer control`。拒绝 held CSS、拒绝随后同路径 503、拒绝延迟樱花设置后人为行距 GET 各有独立证据。不同组内重跑不相加为不同场景。
