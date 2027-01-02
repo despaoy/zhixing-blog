@@ -1,0 +1,18 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {width,height,wallPixels}=require('./wall-pixels.cjs');
+function sample(){return {width,height,data:Buffer.from(Array.from({length:width*height},(_,i)=>[(i*13)%255,(i*17)%255,(i*19)%255,255]).flat())}}
+const at=(79*4+3)*4;
+test('wall gutter: exact Windows local pixel (3,79) 32/34/63 → 33/34/63 is accepted, as is exact equality',()=>{
+ const expected=sample();expected.data.set([32,34,63,255],at);
+ const actual={...expected,data:Buffer.from(expected.data)};actual.data[at]=33;
+ assert.deepEqual(wallPixels(expected,actual),{ok:true,changed:{x:3,y:79,channel:0,expected:32,actual:33}});
+ assert.ok(wallPixels(actual,expected).ok);assert.deepEqual(wallPixels(expected,expected),{ok:true,changed:null});
+});
+test('wall gutter: multiple locations, multiple channels, two levels, alpha, blank/wrong content and size all fail',()=>{
+ const ref=sample();
+ for(const change of [x=>{x.data[0]++;x.data[4]++},x=>{x.data[0]++;x.data[1]++},x=>{x.data[0]+=2},
+  x=>{x.data[3]--},x=>{x.data.fill(0)},x=>{x.data.reverse()},x=>{x.width=128;x.height=4},x=>{x.data=x.data.subarray(4)}]){
+  const x={...ref,data:Buffer.from(ref.data)};change(x);assert.equal(wallPixels(ref,x).ok,false);
+ }
+});

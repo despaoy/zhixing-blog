@@ -5,6 +5,8 @@
 // never loads the site, touches its cache or issues an HTTP request.
 'use strict';
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
+const {PNG}=require('playwright-core/lib/utilsBundle'); // bundled by the pinned browser test dependency
+const {width,height,wallPixels}=require('./wall-pixels.cjs');
 const refs=new Map();
 async function paintedWall(page,browser,origin,wall,onMismatch){
  const wallURL=origin+'/wallpapers/'+wall+'.webp',wallPath='wallpapers/'+wall+'.webp';
@@ -19,7 +21,7 @@ async function paintedWall(page,browser,origin,wall,onMismatch){
  // Non-overlay native scrollbars can change the CSS viewport width. Match
  // whether the real document overflows instead of assuming headless defaults.
  const geometry=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.clientHeight,document.documentElement.scrollHeight>innerHeight]);
- const viewport=page.viewportSize(),clip={x:1,y:32,width:4,height:128},options={clip,scale:'css'},key=JSON.stringify([viewport,css,wall,geometry]);
+ const viewport=page.viewportSize(),clip={x:1,y:32,width,height},options={clip,scale:'css'},key=JSON.stringify([viewport,css,wall,geometry]);
  if(!refs.has(key)){
   const ref=await browser.newPage({viewport});
   try{
@@ -31,14 +33,18 @@ async function paintedWall(page,browser,origin,wall,onMismatch){
     return [document.documentElement.clientWidth,document.documentElement.clientHeight];
    },{css,wallURL,data,overflows:geometry[2]});
    assert.deepEqual(refSize,geometry.slice(0,2),'reference and site must use the same CSS viewport');
-   refs.set(key,await ref.screenshot(options));
+   refs.set(key,PNG.sync.read(await ref.screenshot(options)));
   }finally{await ref.close()}
  }
  const expected=refs.get(key);
  // Each sample forces a real compositor frame. The timeout bounds a broken
  // fixture; no duration or idle window can make a nonmatching sample pass.
  const until=Date.now()+5000;
- do{if((await page.screenshot(options)).equals(expected))return;onMismatch?.()}while(Date.now()<until);
- assert.fail('saved '+wall+' wallpaper was not painted in the empty reader gutter');
+ let sample;
+ do{
+  sample=wallPixels(expected,PNG.sync.read(await page.screenshot(options)));
+  if(sample.ok)return;onMismatch?.(sample);
+ }while(Date.now()<until);
+ assert.fail('saved '+wall+' wallpaper was not painted in the empty reader gutter: '+JSON.stringify(sample));
 }
 module.exports={paintedWall};

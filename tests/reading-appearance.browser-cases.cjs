@@ -133,6 +133,17 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    await p.keyboard.press('Space');await paint(p);assertQuiet(journal,from);
   }finally{gate.resolve()}
  });
+ // Real wrong wallpaper, correctly decoded and painted by both consumers.
+ // DOM, resource timing, and the restore status all name night; no timeout
+ // or unpainted state is needed to reject the first actual gutter sample.
+ test('reading appearance traffic: a painted but wrong shipped wallpaper cannot satisfy night',async t=>{
+  const {p,origin}=await session(t,1280,true,text,{deferReady:true,beforeNavigation:(ctx,origin)=>
+   ctx.route(origin+'/wallpapers/night.webp',route=>route.fulfill({path:path.join(__dirname,'../dist/wallpapers/sakura.webp'),contentType:'image/webp'}))});
+  const wrong=Error('observed nonmatching gutter');
+  await assert.rejects(paintedWall(p,getBrowser(),origin,'night',sample=>{
+   assert.equal(sample.ok,false);throw wrong;
+  }),e=>e===wrong);
+ });
  // Pending and settled: same path, same method and no payload. A new request
  // caused by the real control must fail, even when an earlier restore matches.
  for(const pending of [true,false])test('reading appearance traffic: reject toggle-triggered same-path GET with restore '+(pending?'pending':'settled'),async t=>{
