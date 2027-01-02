@@ -1,0 +1,137 @@
+TAP version 13
+# Subtest: bibliography: a delayed first pointer focus frame cannot move a restored occurrence
+not ok 1 - bibliography: a delayed first pointer focus frame cannot move a restored occurrence
+  ---
+  duration_ms: 5586.120938
+  type: 'test'
+  location: '<checkout>/tests/article-bibliography.browser-cases.cjs:116:45'
+  failureType: 'testCodeFailure'
+  error: |-
+    stale first-focus frame moved the reading line; {"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6739,"focused":true}}
+    + actual - expected
+
+      {
+        focused: true,
+    +   scroll: 6739
+    -   scroll: 6744
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    scroll: 6744
+    focused: true
+  actual:
+    scroll: 6739
+    focused: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<checkout>/tests/article-bibliography.browser-cases.cjs:133:14)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# [{"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6739,"focused":true}},{"gap":-7,"origin":6752,"before":{"scroll":6752,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6739,"focused":true}}]
+# Subtest: bibliography: a delayed first keyboard focus frame cannot move a restored occurrence
+not ok 2 - bibliography: a delayed first keyboard focus frame cannot move a restored occurrence
+  ---
+  duration_ms: 5784.459507
+  type: 'test'
+  location: '<checkout>/tests/article-bibliography.browser-cases.cjs:116:45'
+  failureType: 'testCodeFailure'
+  error: |-
+    stale first-focus frame moved the reading line; {"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6739,"focused":true}}
+    + actual - expected
+
+      {
+        focused: true,
+    +   scroll: 6739
+    -   scroll: 6744
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    scroll: 6744
+    focused: true
+  actual:
+    scroll: 6739
+    focused: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<checkout>/tests/article-bibliography.browser-cases.cjs:133:14)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# [{"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6739,"focused":true}},{"gap":-7,"origin":6752,"before":{"scroll":6752,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6739,"focused":true}}]
+# Subtest: bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it
+not ok 3 - bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it
+  ---
+  duration_ms: 3578.234716
+  type: 'test'
+  location: '<checkout>/tests/article-bibliography.browser-cases.cjs:136:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+        focused: true,
+    +   scroll: 6739
+    -   scroll: 6752
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    scroll: 6752
+    focused: true
+  actual:
+    scroll: 6739
+    focused: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<checkout>/tests/article-bibliography.browser-cases.cjs:146:12)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: bibliography: a pointer held across native frames preserves its exact press and return line
+not ok 4 - bibliography: a pointer held across native frames preserves its exact press and return line
+  ---
+  duration_ms: 4882.314532
+  type: 'test'
+  location: '<checkout>/tests/article-bibliography.browser-cases.cjs:152:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+        focused: true,
+    +   scroll: 6739
+    -   scroll: 6744
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    scroll: 6744
+    focused: true
+  actual:
+    scroll: 6739
+    focused: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<checkout>/tests/article-bibliography.browser-cases.cjs:163:81)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# [{"gap":1,"origin":6744,"held":{"scroll":6739,"focused":true},"settled":{"scroll":6739,"focused":true}},{"gap":-7,"origin":6752,"held":{"scroll":6739,"focused":true},"settled":{"scroll":6739,"focused":true}}]
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23014.075803

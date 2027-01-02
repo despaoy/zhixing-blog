@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it
+not ok 1 - bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it
+  ---
+  duration_ms: 3192.541581
+  type: 'test'
+  location: '<checkout>/tests/article-bibliography.browser-cases.cjs:136:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+        focused: true,
+    +   scroll: 6739
+    -   scroll: 6752
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    scroll: 6752
+    focused: true
+  actual:
+    scroll: 6739
+    focused: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<checkout>/tests/article-bibliography.browser-cases.cjs:146:12)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5353.535356

@@ -1,0 +1,284 @@
+TAP version 13
+# Subtest: reading chapters: imported unsaved proof, keyboard jumps and parked editor at 320
+ok 1 - reading chapters: imported unsaved proof, keyboard jumps and parked editor at 320
+  ---
+  duration_ms: 3664.651548
+  type: 'test'
+  ...
+# {"width":320,"before":660,"afterLatestReturn":2803,"firstJump":12835}
+# Subtest: reading chapters: reader list/back/forward and same-named target identity at 320
+ok 2 - reading chapters: reader list/back/forward and same-named target identity at 320
+  ---
+  duration_ms: 6031.888722
+  type: 'test'
+  ...
+# {"width":320,"before":660,"afterLatestReturn":2956,"firstJump":12988}
+# Subtest: reading chapters: imported unsaved proof, keyboard jumps and parked editor at 1280
+ok 3 - reading chapters: imported unsaved proof, keyboard jumps and parked editor at 1280
+  ---
+  duration_ms: 3257.53448
+  type: 'test'
+  ...
+# {"width":1280,"before":660,"afterLatestReturn":1382,"firstJump":5579}
+# Subtest: reading chapters: reader list/back/forward and same-named target identity at 1280
+ok 4 - reading chapters: reader list/back/forward and same-named target identity at 1280
+  ---
+  duration_ms: 3246.577178
+  type: 'test'
+  ...
+# {"width":1280,"before":660,"afterLatestReturn":1528,"firstJump":5725}
+# Subtest: reading chapters: no stale outline in short, empty, and over-budget source-only proofs
+ok 5 - reading chapters: no stale outline in short, empty, and over-budget source-only proofs
+  ---
+  duration_ms: 5027.846969
+  type: 'test'
+  ...
+# Subtest: reading chapters: tiny source boundaries and last heading under a wrapped toolbar
+ok 6 - reading chapters: tiny source boundaries and last heading under a wrapped toolbar
+  ---
+  duration_ms: 2421.750455
+  type: 'test'
+  ...
+# Subtest: reading chapters: keyboard browsing a near-bottom index does not overwrite its opening position
+ok 7 - reading chapters: keyboard browsing a near-bottom index does not overwrite its opening position
+  ---
+  duration_ms: 3039.405916
+  type: 'test'
+  ...
+# {"y":0,"browsingY":78,"returnY":0}
+# Subtest: reading chapters: dense document pages bounded, search and jump to final ordinal
+ok 8 - reading chapters: dense document pages bounded, search and jump to final ordinal
+  ---
+  duration_ms: 7608.564842
+  type: 'test'
+  ...
+# Subtest: chapter citations: actual public UI, cold entry, refresh and per-visit progress at 320
+ok 9 - chapter citations: actual public UI, cold entry, refresh and per-visit progress at 320
+  ---
+  duration_ms: 9112.539045
+  type: 'test'
+  ...
+# {"width":320,"entry":{"gap":8,"y":9661},"reload":{"gap":8,"y":9661},"readY":9899,"yA":10001,"yB":14373}
+# Subtest: chapter citations: actual public UI, cold entry, refresh and per-visit progress at 1280
+ok 10 - chapter citations: actual public UI, cold entry, refresh and per-visit progress at 1280
+  ---
+  duration_ms: 7717.794456
+  type: 'test'
+  ...
+# {"width":1280,"entry":{"gap":8,"y":3985},"reload":{"gap":8,"y":3985},"readY":4223,"yA":4325,"yB":5871}
+# Subtest: chapter citations: published point-dg card to second chapter without a catalogue fixture
+ok 11 - chapter citations: published point-dg card to second chapter without a catalogue fixture
+  ---
+  duration_ms: 1439.847636
+  type: 'test'
+  ...
+# Subtest: chapter citations: same-name insert, reorder, edit, delete and identical-pair ambiguity
+ok 12 - chapter citations: same-name insert, reorder, edit, delete and identical-pair ambiguity
+  ---
+  duration_ms: 10864.512633
+  type: 'test'
+  ...
+# Subtest: chapter citations: denied, unavailable or unconfirmed copies give an operative manual selection
+ok 13 - chapter citations: denied, unavailable or unconfirmed copies give an operative manual selection
+  ---
+  duration_ms: 9866.873106
+  type: 'test'
+  ...
+# Subtest: chapter citations: overlapping native attempts cannot confirm the wrong manual field
+ok 14 - chapter citations: overlapping native attempts cannot confirm the wrong manual field
+  ---
+  duration_ms: 2241.041423
+  type: 'test'
+  ...
+# Subtest: chapter citations: section URLs never resolve private notebook records or expose draft-only text
+ok 15 - chapter citations: section URLs never resolve private notebook records or expose draft-only text
+  ---
+  duration_ms: 2170.541054
+  type: 'test'
+  ...
+# Subtest: chapter citations: malformed or missing section stays on the public article, even in source fallback
+ok 16 - chapter citations: malformed or missing section stays on the public article, even in source fallback
+  ---
+  duration_ms: 4052.020101
+  type: 'test'
+  ...
+# Subtest: chapter citations: MathML and literal-TeX readers resolve the same real Markdown heading/source
+ok 17 - chapter citations: MathML and literal-TeX readers resolve the same real Markdown heading/source
+  ---
+  duration_ms: 3819.263764
+  type: 'test'
+  ...
+# Subtest: chapter citations: nested distribution retains public path only, without current query or credentials
+ok 18 - chapter citations: nested distribution retains public path only, without current query or credentials
+  ---
+  duration_ms: 1736.326949
+  type: 'test'
+  ...
+# Subtest: chapter citations: file preview offers only a portable fragment, never its local path
+ok 19 - chapter citations: file preview offers only a portable fragment, never its local path
+  ---
+  duration_ms: 1108.89022
+  type: 'test'
+  ...
+# Subtest: reading type: first visible paragraph and sticky keyboard copy target
+ok 20 - reading type: first visible paragraph and sticky keyboard copy target
+  ---
+  duration_ms: 3487.063834
+  type: 'test'
+  ...
+# {"before":767.0625,"after":767.1875,"keyboardHit":true}
+# Subtest: bibliography: public article keyboard round-trip, chapter URL and reading progress 320
+ok 21 - bibliography: public article keyboard round-trip, chapter URL and reading progress 320
+  ---
+  duration_ms: 4740.079849
+  type: 'test'
+  ...
+# {"occurrence":2,"start":{"top":365.21875,"y":6466,"outer":6466},"jumpTop":8,"return":{"top":365.21875,"y":6466,"outer":6466}}
+# {"occurrence":1,"start":{"top":364.640625,"y":3361,"outer":3361},"jumpTop":8,"return":{"top":364.640625,"y":3361,"outer":3361}}
+# Subtest: bibliography: public article keyboard round-trip, chapter URL and reading progress 1280
+ok 22 - bibliography: public article keyboard round-trip, chapter URL and reading progress 1280
+  ---
+  duration_ms: 3500.806575
+  type: 'test'
+  ...
+# {"occurrence":2,"start":{"top":364.53125,"y":3702,"outer":3702},"jumpTop":7.96875,"return":{"top":364.53125,"y":3702,"outer":3702}}
+# {"occurrence":1,"start":{"top":364.53125,"y":1964,"outer":1964},"jumpTop":7.96875,"return":{"top":364.53125,"y":1964,"outer":1964}}
+# Subtest: bibliography: pointer at sticky edge returns to the exact reading line after focus settles
+ok 23 - bibliography: pointer at sticky edge returns to the exact reading line after focus settles
+  ---
+  duration_ms: 4804.011435
+  type: 'test'
+  ...
+# Subtest: bibliography: a delayed first pointer focus frame cannot move a restored occurrence
+ok 24 - bibliography: a delayed first pointer focus frame cannot move a restored occurrence
+  ---
+  duration_ms: 2711.659197
+  type: 'test'
+  ...
+# [{"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":0,"released":0,"settled":{"scroll":6744,"focused":true}},{"gap":-7,"origin":6752,"before":{"scroll":6752,"focused":true},"fired":true,"count":0,"released":0,"settled":{"scroll":6752,"focused":true}}]
+# Subtest: bibliography: a delayed first keyboard focus frame cannot move a restored occurrence
+ok 25 - bibliography: a delayed first keyboard focus frame cannot move a restored occurrence
+  ---
+  duration_ms: 3607.629436
+  type: 'test'
+  ...
+# [{"gap":1,"origin":6744,"before":{"scroll":6744,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6744,"focused":true}},{"gap":-7,"origin":6752,"before":{"scroll":6752,"focused":true},"fired":true,"count":1,"released":1,"settled":{"scroll":6752,"focused":true}}]
+# Subtest: bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it
+ok 26 - bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it
+  ---
+  duration_ms: 1610.558828
+  type: 'test'
+  ...
+# {"origin":6752,"abandoned":6752,"gate":{"fired":true,"count":1,"released":1},"end":6739,"clearance":5.984375}
+# Subtest: bibliography: a pointer held across native frames preserves its exact press and return line
+ok 27 - bibliography: a pointer held across native frames preserves its exact press and return line
+  ---
+  duration_ms: 2960.84213
+  type: 'test'
+  ...
+# [{"gap":1,"origin":6744,"held":{"scroll":6744,"focused":true},"settled":{"scroll":6744,"focused":true}},{"gap":-7,"origin":6752,"held":{"scroll":6752,"focused":true},"settled":{"scroll":6752,"focused":true}}]
+# Subtest: bibliography: unavailable extension and source-only or mark-budget fallback never claim a clean audit
+ok 28 - bibliography: unavailable extension and source-only or mark-budget fallback never claim a clean audit
+  ---
+  duration_ms: 9914.979918
+  type: 'test'
+  ...
+# Subtest: bibliography: proof checks current unsaved text, exact Markdown export/re-import 320
+ok 29 - bibliography: proof checks current unsaved text, exact Markdown export/re-import 320
+  ---
+  duration_ms: 2453.750044
+  type: 'test'
+  ...
+# {"occurrence":2,"start":{"top":364.453125,"y":6356,"outer":1010},"jumpTop":8.359375,"return":{"top":364.453125,"y":6356,"outer":1010}}
+# {"occurrence":1,"start":{"top":364.875,"y":3250,"outer":1010},"jumpTop":8.359375,"return":{"top":364.875,"y":3250,"outer":1010}}
+# Subtest: bibliography: proof checks current unsaved text, exact Markdown export/re-import 1280
+ok 30 - bibliography: proof checks current unsaved text, exact Markdown export/re-import 1280
+  ---
+  duration_ms: 3437.006146
+  type: 'test'
+  ...
+# {"occurrence":2,"start":{"top":364.875,"y":3604,"outer":683},"jumpTop":8.453125,"return":{"top":364.875,"y":3604,"outer":683}}
+# {"occurrence":1,"start":{"top":364.875,"y":1866,"outer":683},"jumpTop":8.453125,"return":{"top":364.875,"y":1866,"outer":683}}
+# Subtest: bibliography: actual public and unsaved draft A4, same legible author keys, no UI or other articles
+ok 31 - bibliography: actual public and unsaved draft A4, same legible author keys, no UI or other articles
+  ---
+  duration_ms: 4745.95215
+  type: 'test'
+  ...
+# {"author":false,"pages":6,"pdfBytes":181128}
+# {"author":true,"pages":6,"pdfBytes":195115}
+# Subtest: note links: choose duplicate titles, cycle, individual history positions/focus at 320px
+ok 32 - note links: choose duplicate titles, cycle, individual history positions/focus at 320px
+  ---
+  duration_ms: 3830.162378
+  type: 'test'
+  ...
+# Subtest: note links: choose duplicate titles, cycle, individual history positions/focus at 1280px
+ok 33 - note links: choose duplicate titles, cycle, individual history positions/focus at 1280px
+  ---
+  duration_ms: 3812.313393
+  type: 'test'
+  ...
+# Subtest: note links: rename, delete, then same name AND reused ID cannot retarget an open visit or a dangling edge
+ok 34 - note links: rename, delete, then same name AND reused ID cannot retarget an open visit or a dangling edge
+  ---
+  duration_ms: 3394.793512
+  type: 'test'
+  ...
+# Subtest: note links: forward-parked dirty edit cannot be truncated; stale source retains form after other tab links
+ok 35 - note links: forward-parked dirty edit cannot be truncated; stale source retains form after other tab links
+  ---
+  duration_ms: 5377.295362
+  type: 'test'
+  ...
+# Subtest: note links: export, empty-profile restore, divergent same-identity destination quarantined; explicit reselection only
+ok 36 - note links: export, empty-profile restore, divergent same-identity destination quarantined; explicit reselection only
+  ---
+  duration_ms: 6941.700593
+  type: 'test'
+  ...
+# Subtest: note links: cancellation writes nothing, unlink removes only selected direction, paged backlinks keyboard focus survives
+ok 37 - note links: cancellation writes nothing, unlink removes only selected direction, paged backlinks keyboard focus survives
+  ---
+  duration_ms: 1839.342877
+  type: 'test'
+  ...
+# Subtest: note links: aborted transaction is all-or-nothing, unknown extension not rewritten
+ok 38 - note links: aborted transaction is all-or-nothing, unknown extension not rewritten
+  ---
+  duration_ms: 2857.43319
+  type: 'test'
+  ...
+# Subtest: note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes
+ok 39 - note links: public reader/search/print/Markdown and article JSON exclude private endpoints; no outbound writes
+  ---
+  duration_ms: 2447.832832
+  type: 'test'
+  ...
+# Subtest: note links: missing checker stops import without touching authority or exact export
+ok 40 - note links: missing checker stops import without touching authority or exact export
+  ---
+  duration_ms: 1364.990158
+  type: 'test'
+  ...
+# Subtest: note links: commit re-checks conflict appearing only after backup preview/confirmation under real Web Lock
+ok 41 - note links: commit re-checks conflict appearing only after backup preview/confirmation under real Web Lock
+  ---
+  duration_ms: 1823.855839
+  type: 'test'
+  ...
+# Subtest: note links: actual pinned pre-transaction editor preserves opaque links during save/export and upgraded migration
+ok 42 - note links: actual pinned pre-transaction editor preserves opaque links during save/export and upgraded migration
+  ---
+  duration_ms: 4356.64825
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 175289.976074

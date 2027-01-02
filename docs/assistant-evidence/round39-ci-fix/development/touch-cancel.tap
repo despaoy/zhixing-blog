@@ -1,0 +1,18 @@
+TAP version 13
+# Subtest: bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it
+ok 1 - bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it
+  ---
+  duration_ms: 4165.59233
+  type: 'test'
+  ...
+# {"canceled":[{"trusted":true,"type":"touch","target":"bib-cite"}]}
+# {"origin":6752,"abandoned":6752,"gate":{"fired":true,"count":1,"released":1},"end":6739,"clearance":5.984375}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5085.521932

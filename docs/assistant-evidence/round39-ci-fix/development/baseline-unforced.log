@@ -1,0 +1,11 @@
+✔ reading type: first visible paragraph and sticky keyboard copy target (4797.313498ms)
+ℹ {"before":767.0625,"after":767.1875,"keyboardHit":true}
+✔ bibliography: pointer at sticky edge returns to the exact reading line after focus settles (3854.862997ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10162.928316
