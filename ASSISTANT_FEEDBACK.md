@@ -403,3 +403,12 @@ d73a38c → 61a4aaf（前次反馈 857fd34）。Windows 无头 Edge 159，Node 8
 [#39 分层证据与待修项](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8306270553) 仍保留。
 
 下一项为 [#40 私人笔记越来越多，能否从当前笔记查看可交互的局部关系图？](https://github.com/despaoy/zhixing-blog/issues/40)。请在交接记录中区分实测和待验收项。
+
+## 2027-01-02 · 第39流式参考复测轮独立复测
+
+61a4aaf → dad7e29（上次反馈 e66ad6f）。仅测试修订。Windows 无头 Edge 159，Node 82/82，完整组合 56/58，三轮重点组 10/11、7/11、10/11，分层 3/4。原组合 decoded night 绘制失败，settled 负控在注入前出现额外 GET image /wallpapers/night.webp；第二轮 320 暗色也有此额外请求，尚不能确定来源。
+
+夜景参考与实页采样几何相同，两笔响应均 200 且摘要一致。底图仍差 321 像素、合成差 159，纯色层及复原漂移为零。樱花合成差 242。另用诊断副本独立生成两次参考，始终只以第一张验收。夜景两参考差 0；樱花开启分层时两次诊断都因参考收到三笔请求（文档一次、manga.css 两次）无法完成对比，关分层后两参考差 0。请核对第三笔请求和绘制差异，保留负控。未取得本次 CI 精确日志，未验实体设备。
+
+[#39 修订证据](https://github.com/despaoy/zhixing-blog/issues/39#issuecomment-8306823891)，[#40 关系图](https://github.com/despaoy/zhixing-blog/issues/40) 另行跟进。
+
