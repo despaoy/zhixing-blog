@@ -39,3 +39,12 @@ test('private graph: blocked edges remain inert after export, only explicit sele
  const confirmed=add(rest,rest[0],rest[1]).notes;assert.equal(api.inventory(confirmed,confirmed[0]).out[0].note,foreign===rest[1]?foreign:rest[1]);
  assert.equal(rest[0].noteLinks.to[0].blocked,true);
 });
+test('neighborhood: reciprocal/cyclic/self links collapse; unresolved incarnations remain separate; only direct nodes',()=>{
+ const a=r('a',A,[{id:'a',key:A},{id:'b',key:B},{id:'b',key:C},{id:'c',key:C,blocked:true}]);
+ const b=r('b',B,[{id:'a',key:A},{id:'c',key:C}]),c=r('c',C,[{id:'a',key:A}]),other=r('d',C,[{id:'b',key:B}]);
+ const frozen=JSON.stringify([a,b,c,other]),n=api.neighborhood(a,api.inventory([a,b,c,other],a));
+ assert.equal(n.loop.note,a);assert.deepEqual(n.neighbors.map(x=>[x.id,x.note?.id,x.in,x.out,x.missing]),
+  [['b','b',true,true,null],['b',undefined,false,false,'missing'],['c','c',true,false,'blocked']]);
+ assert.equal(JSON.stringify([a,b,c,other]),frozen);
+ const plain=r('unlinked');assert.deepEqual(api.neighborhood(plain,api.inventory([plain],plain)),{neighbors:[],loop:null});
+});

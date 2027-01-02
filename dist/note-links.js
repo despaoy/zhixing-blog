@@ -25,6 +25,27 @@
   const back=rows.filter(n=>meta(n)?.to?.some(e=>!e.blocked&&e.id===source.id&&e.key===m.key));
   return {out,back};
  }
+ // A one-hop projection, not a recursive traversal. A quarantined outgoing
+ // direction is never promoted to a live one, even if the other direction exists.
+ const identity=e=>JSON.stringify([e.id,e.key]);
+ function neighborhood(source,{out,back}){
+  const unique=new Map(),self=identity({id:source.id,key:meta(source)?.key});
+  function entry(edge){
+   const k=identity(edge);
+   if(!unique.has(k))unique.set(k,{id:edge.id,key:edge.key,note:null,out:false,in:false,missing:null});
+   return unique.get(k);
+  }
+  for(const {edge,note} of out){
+   const n=entry(edge);
+   if(note){n.note=note;n.out=true}
+   else n.missing=edge.blocked?"blocked":"missing";
+  }
+  for(const note of back){
+   const n=entry({id:note.id,key:meta(note).key});n.note=note;n.in=true;
+  }
+  const loop=unique.get(self)||null;unique.delete(self);
+  return {neighbors:[...unique.values()],loop};
+ }
  function fresh(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("")}
  const changed="所选笔记已修改或删除。未写入关联，请核对最新笔记，再重新选择。";
  function edit(rows,src,dst,remove,same,issueKey=fresh){
@@ -72,6 +93,107 @@
  const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  function button(text,fn){const b=node("button",text);b.type="button";b.className="smallbutton";b.onclick=fn;return b}
  const label=n=>n.title+" · "+n.category+" · "+n.date+" · 编号："+n.id;
+ // The dialog changes only this visit's center and viewport. It does not open
+ // a reader or branch browser history unless the separate reading action is used.
+ function graph(box,notes,source,originInventory,state,focusables,{open,live}){
+  const launch=button("查看局部关系图",()=>start("graphLaunch"));
+  const dialog=node("dialog");dialog.className="note-graph-dialog";dialog.id="noteGraph";
+  if(typeof dialog.showModal!=="function")return; // Text relations remain available.
+  launch.id="noteGraphLaunch";launch.setAttribute("aria-haspopup","dialog");box.append(launch,dialog);
+  const top=document.getElementById("noteGraphTop");
+  if(top){top.hidden=false;top.onclick=()=>start("graphTop");focusables.set("graphTop",top)}
+  focusables.set("graphLaunch",launch);dialog.setAttribute("aria-labelledby","graphTitle");
+
+  const center=()=>state.center?notes.find(n=>matches(n,state.center)):source;
+  const size=6;
+  let projected=[],visible=[],section,pager,info,query,current,prev,next;
+  const transient=new Set();
+  function control(key,el){focusables.set(key,el);transient.add(key);return el}
+  function clearKeys(){for(const key of transient)focusables.delete(key);transient.clear()}
+  function mark(text,style){const e=node("span",text);e.className=style;return e}
+  const direction=r=>r.out&&r.in?"双向关联":r.out?"中心引用它":r.in?"它引用中心":"出向断链";
+  function displayPage(){
+   for(const [key] of focusables)if(key.startsWith("graph-node:")){focusables.delete(key);transient.delete(key)}
+   section.replaceChildren();
+   const term=query.value.trim().toLowerCase();
+   visible=term?projected.filter(r=>[r.id,r.note?.title,r.note?.category].some(s=>s?.toLowerCase().includes(term))):projected;
+   const total=Math.max(1,Math.ceil(visible.length/size));
+   state.graphPage=Math.max(0,Math.min(total-1,state.graphPage||0));
+   info.textContent=(term?"匹配 "+visible.length+" / "+projected.length:"相邻节点 "+projected.length)+" · 第 "+(state.graphPage+1)+" / "+total+" 页";
+   prev.disabled=!state.graphPage;next.disabled=state.graphPage+1===total;pager.hidden=total<=1;
+   section.classList.toggle("has-neighbors",!!visible.length);
+   if(!visible.length){section.append(node("li",term?"没有匹配的相邻节点。":"没有其他直接相邻的笔记。"));return}
+   for(const r of visible.slice(state.graphPage*size,state.graphPage*size+size)){
+    const li=node("li"),badge=mark(direction(r),"graph-direction");
+    const arrow=mark(r.out&&r.in?"↔ ":r.out?"→ ":r.in?"← ":"× ","graph-arrow");arrow.setAttribute("aria-hidden","true");badge.prepend(arrow);li.append(badge);
+    if(r.note){
+     const note=r.note,b=button("",()=>{if(live()){state.center={id:note.id,key:r.key};reset(true)}});
+     b.dataset.graphNeighbor="";b.setAttribute("aria-label","切换中心："+label(note)+"；"+direction(r));
+     b.append(mark(note.title,"graph-node-title"),mark(note.category+" · "+note.date+" · 编号："+note.id,"graph-node-id"));
+     control("graph-node:"+identity(r),b);li.append(b);
+    }else li.append(mark("编号："+r.id,"graph-node-id"));
+    if(r.missing){li.classList.add("graph-broken");li.append(mark(r.missing==="blocked"?"出向关联因备份冲突被阻断":"出向目标缺失或身份已变，未连接","graph-warning"))}
+    section.append(li);
+   }
+  }
+  function reset(focus){
+   state.graphScroll=0;state.graphPage=0;state.graphTerm="";render(focus);
+  }
+  function render(focus=false){
+   clearKeys();dialog.replaceChildren();
+   const topbar=node("header"),title=node("h3","局部关系图");title.id="graphTitle";topbar.className="graph-head";
+   const close=control("graphClose",button("返回阅读位置",finish));topbar.append(title,close);dialog.append(topbar);
+   const here=center();
+   if(!here){
+    const notice=node("p","刚才查看的中心已删除或身份已变。不会自动连接同名或同编号笔记。");
+    const home=control("graphHome",button("回到起点笔记",()=>{state.center=null;reset(true)}));
+    dialog.append(notice,home);if(focus)home.focus();return;
+   }
+   const {neighbors,loop}=neighborhood(here,here===source?originInventory:inventory(notes,here));projected=neighbors;
+   const hint=node("p","只显示直接相连的一层。选择相邻笔记切换中心，不会改动笔记。");
+   const actions=node("div");actions.className="graph-tools";
+   if(here!==source){
+    const home=control("graphHome",button("回到起点笔记",()=>{state.center=null;reset(true)}));
+    const read=control("graphRead",button("阅读中心笔记",()=>{
+     if(!live())return;
+     const from=state.graphFrom;finish();open(here,from);
+    }));actions.append(home,read);
+   }
+   const figure=node("div");figure.className="graph-figure";
+   current=node("div");current.className="graph-center";current.setAttribute("role","group");current.setAttribute("aria-label","中心笔记："+label(here));current.tabIndex=-1;control("graphCenter",current);
+   current.append(mark("中心笔记","graph-kicker"),mark(here.title,"graph-node-title"),mark(here.category+" · "+here.date+" · 编号："+here.id,"graph-node-id"));
+   if(loop)current.append(mark(loop.missing?"自身出向关联被阻断":"本笔记也引用自身","graph-warning"));
+   section=node("ul");section.className="graph-spokes";section.setAttribute("aria-label","与中心直接相连的节点");
+   figure.append(current,section);
+   const tools=node("div");tools.className="graph-tools";tools.hidden=neighbors.length<=size&&!state.graphTerm;
+   const qlabel=node("label","查找相邻笔记（标题、分类或编号）");qlabel.htmlFor="noteGraphQuery";
+   query=control("graphQuery",node("input"));query.type="search";query.id=qlabel.htmlFor;query.value=state.graphTerm||"";
+   query.oninput=()=>{state.graphTerm=query.value;state.graphPage=0;displayPage()};tools.append(qlabel,query);
+   pager=node("div");pager.className="graph-tools";
+   const page=step=>{state.graphPage+=step;displayPage();(step>0?(next.disabled?prev:next):(prev.disabled?next:prev)).focus()};
+   prev=control("graphPrev",button("上一页节点",()=>page(-1)));next=control("graphNext",button("下一页节点",()=>page(1)));pager.append(prev,next);
+   info=node("p");info.id="noteGraphCount";info.setAttribute("role","status");
+   dialog.append(hint,actions,tools,info,figure,pager);displayPage();
+   if(focus){dialog.scrollTop=0;current.focus({preventScroll:true})}
+  }
+  function start(from){
+   if(!live()||dialog.open)return;
+   state.graphFrom=from;state.graphY=window.scrollY;state.graphOpen=true;
+   state.center=null;state.graphScroll=0;state.graphPage=0;state.graphTerm="";render();dialog.showModal();
+   current?.focus({preventScroll:true});dialog.scrollTop=0;
+  }
+  function finish(){
+   if(!dialog.open)return;
+   const {graphFrom,graphY}=state;
+   dialog.close();clearKeys();dialog.replaceChildren();projected=[];visible=[];
+   section=pager=info=query=current=prev=next=null;
+   for(const k of ["graphOpen","graphFrom","graphY","graphScroll","center","graphPage","graphTerm"])delete state[k];
+   focusables.get(graphFrom)?.focus({preventScroll:true});window.scrollTo(0,graphY||0);
+  }
+  dialog.addEventListener("cancel",e=>{e.preventDefault();finish()});
+  dialog.onscroll=()=>{if(live()&&dialog.open)state.graphScroll=dialog.scrollTop};
+  if(state.graphOpen){render();dialog.showModal();dialog.scrollTop=state.graphScroll||0}
+ }
  function mount(box,notes,source,state,{open,mutate,live,same}){
   const m=meta(source),{out,back}=inventory(notes,source);
   box.className="note-relations";
@@ -87,6 +209,7 @@
    try{await mutate(source,dst,remove)}
    finally{busy=false;box.removeAttribute("aria-busy")}
   }
+  graph(box,notes,source,{out,back},state,focusables,{live,open});
   function rows(title,items,inbound){
    box.append(node("h4",title+"（"+items.length+"）"));
    if(!items.length){box.append(node("p",inbound?"还没有笔记引用这篇。":"还没有主动关联。"));return}
@@ -145,9 +268,9 @@
   render();
   for(const [k,control] of Object.entries({summary,query,pick,prev,next,add,status,heading}))focusables.set(k,control);
   return {capture:control=>{for(const [k,e] of focusables)if(e===control)return k;return "heading"},
-   focus:key=>{const e=focusables.get(key);return e&&!e.disabled?e:heading}};
+   focus:key=>{const e=focusables.get(key);return e&&!e.disabled&&!e.closest("[hidden]")?e:state.graphOpen?(focusables.get("graphCenter")||focusables.get("graphHome")):heading}};
  }
- const api={meta,matches,inventory,edit,importPlan,mount};
+ const api={meta,matches,inventory,neighborhood,edit,importPlan,mount};
  globalThis.ZXNoteLinks=Object.freeze(api);
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();

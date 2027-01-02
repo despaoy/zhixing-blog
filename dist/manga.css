@@ -155,3 +155,33 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .note-relations :is(input,select) {display:block;box-sizing:border-box;width:100%;max-width:100%;font:inherit;color:inherit;background:var(--paper)}
 .note-relations .smallbutton {display:inline-block;max-width:100%;white-space:normal;text-align:start;overflow-wrap:anywhere}
 .note-relations summary {cursor:pointer}
+
+/* One-hop, private and motionless. Lines group leaves; direction is written
+   out so both narrow screens and nonvisual navigation keep the same meaning. */
+.note-graph-dialog {width:min(42rem,calc(100vw - 1.5rem));max-height:85vh;max-height:85dvh;max-width:100%;box-sizing:border-box;padding:1rem;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:12px;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+.note-graph-dialog::backdrop {background:#171426a6}
+.note-graph-dialog .graph-head,.note-graph-dialog .graph-tools {display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.note-graph-dialog .graph-head {justify-content:space-between}
+.note-graph-dialog h3,.note-graph-dialog p {margin:.4rem 0}
+.note-graph-dialog [hidden],#noteGraphTop[hidden] {display:none!important}
+.note-graph-dialog .graph-figure {margin:.75rem 0}
+.note-graph-dialog .graph-center {padding:.65rem .8rem;border:2px solid var(--ink);background:var(--mint);border-radius:8px;min-width:0}
+.note-graph-dialog .graph-node-title,.note-graph-dialog .graph-node-id,.note-graph-dialog .graph-warning {display:block}
+.note-graph-dialog .graph-kicker,.note-graph-dialog .graph-direction {display:block;font-size:.82rem;font-weight:650}
+.note-graph-dialog .graph-node-title {font-weight:700}
+.note-graph-dialog .graph-node-id,.note-graph-dialog .graph-warning {font-size:.85rem}
+.note-graph-dialog .graph-spokes {margin:0 0 0 .8rem;padding:0;list-style:none}
+.note-graph-dialog .graph-spokes li {position:relative;margin:0;padding:.5rem 0 0 1.25rem}
+.note-graph-dialog .has-neighbors li::before,.note-graph-dialog .has-neighbors li::after {position:absolute;content:"";inset-inline-start:0;border-inline-start:2px solid var(--pencil)}
+.note-graph-dialog .has-neighbors li::before {top:0;height:1.2rem;width:1rem;border-bottom:2px solid var(--pencil)}
+.note-graph-dialog .has-neighbors li:not(:last-child)::after {top:1.2rem;bottom:0}
+.note-graph-dialog .graph-broken::before {border-bottom-style:dashed!important}
+.note-graph-dialog .graph-tools {margin:.55rem 0}
+.note-graph-dialog :focus-visible {outline:3px solid var(--print);outline-offset:1px}
+@media print { .note-graph-dialog,.note-graph-dialog::backdrop,#noteGraphTop,#noteGraphLaunch {display:none!important} }
+@media screen and (min-width:620px) {
+ .note-graph-dialog .graph-figure {display:grid;grid-template-columns:minmax(9rem,4fr) minmax(13rem,7fr);align-items:start}
+ .note-graph-dialog .graph-spokes {position:relative;min-width:0}
+ .note-graph-dialog .has-neighbors::before {content:"";position:absolute;inset-inline-end:100%;width:.8rem;top:1.2rem;border-bottom:2px solid var(--pencil)}
+ .note-graph-dialog .has-neighbors li:first-child::before {top:1.2rem;height:0}
+}
