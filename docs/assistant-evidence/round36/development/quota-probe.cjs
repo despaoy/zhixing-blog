@@ -1,0 +1,10 @@
+'use strict';
+// Two disposable Chromium profiles, same localhost origin, synthetic data only.
+const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert/strict'),{chromium}=require('playwright');
+(async()=>{const repo=process.env.CANDIDATE_CHECKOUT||path.resolve(__dirname,'../zhixing-blog'),root=path.join(repo,'dist');
+ const server=http.createServer((q,r)=>{const p=path.join(root,new URL(q.url,'http://localhost').pathname.replace(/^\/$/,'/index.html'));if(!fs.existsSync(p)){r.writeHead(404).end();return;}fs.createReadStream(p).pipe(r);});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const site='http://127.0.0.1:'+server.address().port+'/';
+ const br=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+ try{const ctx=await br.newContext(),p=await ctx.newPage();await p.goto(site+'#studio');const {readRaw,writeRaw,setQuota}=require(path.join(repo,'tests/draft-idb-probe.cjs'));const K='zx-article-versions-v1',A={id:'v-a',source:'pub-a',revision:1,created:'2027-01-02T00:00:00.000Z',note:'',fields:{title:'a',category:'a',summary:'a',body:'old'}};
+ await writeRaw(p,K,JSON.stringify({version:1,rows:[A]}));await p.locator('#articleVersions').click();await p.locator('#versionSpace').filter({hasText:'份，'}).waitFor();
+ const B={...A,id:'v-b',fields:{...A.fields,body:require('crypto').randomBytes(131072).toString('base64')}};const text=JSON.stringify({'zx.articlelog.v1':[B]});await p.locator('#versionImport').setInputFiles({name:'x.json',mimeType:'application/json',buffer:Buffer.from(text)});await p.locator('#versionBackupStatus').filter({hasText:'导入预览'}).waitFor();const reset=await setQuota(p,1);await p.locator('#versionBackupApply').click();await p.waitForFunction(()=>/完成/.test(document.querySelector('#versionBackupStatus').innerText));console.log('quota actual:',await p.locator('#versionBackupStatus').innerText(),'rows',JSON.parse(await readRaw(p,K)).rows.length);await reset();} finally{await br.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});

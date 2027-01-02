@@ -1,0 +1,33 @@
+✔ article backup: actual JSON download transfers only draft source to an empty separate profile, edits persist (14248.348206ms)
+✔ article backup: rechecks actual Web Lock state; concurrent conflict, duplicate, deleted and unrelated rows stay safe (3464.912618ms)
+✔ article legacy: genuine pre-transaction tab writes after retirement alongside true current authoring; recover both without merging (10715.367857ms)
+ℹ {"pretransaction":"ad9e878","common":"pub-b67bdca9-9705-4a94-be52-66b1e08a7c2f","currentOriginalRevision":2,"oldOriginalRevision":2,"currentRows":2,"oldRows":2,"afterRecovery":3,"rawCurrentSHA256":"311f12c17d6bee24b342566b98e73169dab486ef3fcd4c589644c10248d8cf99","rawLegacySHA256":"0cbca0cf9307fdf7cb42f29cb217f6649d416cb06f3a5001462f5e76b2ed2e65"}
+✔ article fork: ID collision refuses atomically and preserves four fields and Markdown for retry (5289.030072ms)
+✔ article versions: snapshot is editor data; read-only comparison, independent restore & exact seven-field backup 320 (6253.534543ms)
+✔ article versions: snapshot is editor data; read-only comparison, independent restore & exact seven-field backup 1280 (11513.473419ms)
+✔ article versions: concurrent edits, same-title selection, reopen after source deletion and two reserved ID collisions (7636.224535ms)
+✔ article versions: native lock queue, Escape capture/restore, duplicate activation, cross-tab atomic append (4548.423019ms)
+✔ article versions: real rapid leave and Back withdraw queued captures and restores even when the editor DOM is reused (3369.784305ms)
+✔ article versions: full encoded ledger exactly 32 MiB succeeds; one more snapshot cannot evict or shorten old rows (25350.605134ms)
+ℹ accepted 33554432 encoded UTF-8 bytes; refused next complete record; digest fa1f6330cef12b93d1638f74c6125b70e703a082d89bba71d6eecc172ced0fa9
+✔ article versions: selected complete record is rechecked under queued restore; corrupt ledger never falls back to empty (3059.67528ms)
+✔ article versions: native IDB quota abort on first capture, preserve dirty fields and retry; missing lock and identifier exhaustion (3049.555595ms)
+✔ article versions: new unsaved manuscripts have no invented identity, paged literal source > diff budget, no reads on public route (5305.861175ms)
+✔ history backup: exact all-history download across filtered same-title drafts; new persistent profile, restart, independent restore (13586.308472ms)
+ℹ fresh profile A → B → reopen B; bytes=565 sha256=0fcccf25a66903606291f440cda9bb6edd3fc4ef9f25bb692da10abd786a09fd
+✔ history backup: exact duplicate no-op even with reordered keys; conflicting ID blocks entire mixed file (3170.804614ms)
+✔ history backup: malformed UTF-8, duplicate object keys & rows, invalid provenance or wrong collection leave first store absent (3301.567253ms)
+✔ history backup: concurrent tabs merge atomic additions; queued conflict/vanished duplicate invalidates whole approval (3309.891233ms)
+✔ history backup: Escape/cancel/rapid leave and Back withdraw queued import, repeated activation delivers once (4163.967975ms)
+✔ history backup: native IDB quota abort retains old bytes, repeat succeeds; missing Web Locks read-only export (6424.6229ms)
+ℹ cold existing ledger: native IndexedDB QuotaExceededError, old raw identical
+✔ history backup: exact 32 MiB roundtrip and actual file/merged-ledger one-byte overflow; no eviction (31837.208252ms)
+ℹ exact limit=33554432 re-export SHA256=a860086f8a3447caa0d86dc4966c66abdaa685dda847204425f8abf5850dec8e; refused 33554433 file and merged collection
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170742.180424

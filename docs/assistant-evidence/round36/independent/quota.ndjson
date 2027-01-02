@@ -1,0 +1,2 @@
+{"name":"native cold quota status","receipt":"备份操作未完成：存储不可用或空间不足。 既有数据保留，请重新预览。","events":["abort:QuotaExceededError"],"before":{"bytes":301,"sha256":"ba579e722c55b9c8df9f275fc6bf617ff66d6b107c41b0d1ed8fd663c67171bf"},"retained":{"bytes":301,"sha256":"ba579e722c55b9c8df9f275fc6bf617ff66d6b107c41b0d1ed8fd663c67171bf"},"inputBytes":1398534}
+{"name":"native quota retry successful","beforeCount":1,"afterCount":3,"allFieldsIntact":true}

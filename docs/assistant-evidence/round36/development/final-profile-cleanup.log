@@ -1,0 +1,12 @@
+✔ history backup: exact all-history download across filtered same-title drafts; new persistent profile, restart, independent restore (16067.10848ms)
+ℹ fresh profile A → B → reopen B; bytes=565 sha256=c4df76dc9edaffe5e124f6ab9ec8369f60788f95e21b588a64878b6c069724e6
+✔ history backup: native IDB quota abort retains old bytes, repeat succeeds; missing Web Locks read-only export (7402.963716ms)
+ℹ cold existing ledger: native IndexedDB QuotaExceededError, old raw identical
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25676.537842

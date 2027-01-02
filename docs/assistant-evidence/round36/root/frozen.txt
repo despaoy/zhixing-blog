@@ -1,0 +1,7 @@
+Owner baseline e48aa84dfb7afec7482ff40cbaa9458f790c4267 tree d61581b71ba3f04a34e9944c2461cef9a98f4048.
+Product d3ee060c00f7ff5323d14b2a469091b79644cef5 tree d0bf11f5322277cdd0906e3cab2a3d70b6e3c075.
+Final tests/cleanup 0ba610abc4d4fd5caf1c1fa098618d4378024f79 tree 88389cc636a5f32bd5c3500b757d4943af9e037c.
+Node all dist scripts syntax verified; Node 66/66; Python browser smoke 6/6 on separate frozen dist and original five-second timeout, Chromium 151.0.7922.34.
+article-versions.js d4e6a23e6b98dcdec5c64dfdbc24fb800b23bedc087a4f63a2235de04500fe1c
+article-studio.js 8af6cbf51a704f7898cf2231c0de20ebd11c86366a08e1dc85d868a45454f6fd
+No full local 331-browser run; exact remote CI pending. No native Windows Edge execution.

@@ -1,0 +1,8 @@
+{"name":"conflict-note","frozenPass":true,"assertion":"same-ID changed note blocked","mutatedPass":false,"mutantSha256":"e9193f639edeb42a1a3cbad32d6a80490e7b6c70cf64eb28d8a17bf27141bb10"}
+{"name":"invalid-utf8","frozenPass":true,"assertion":"invalid byte in otherwise valid new row rejected","mutatedPass":false,"mutantSha256":"833a0c838bd9eb911feb2a51243852d35c8d0e432d0f7cbd8dec37f7ac8ad248"}
+{"name":"duplicate-incoming","frozenPass":true,"assertion":"incoming duplicate ID refused","mutatedPass":false,"mutantSha256":"1e4de522adf3ef3145b68140aeefc205ca862c7942d7a2155400e17870f8448d"}
+{"name":"repeat-put","frozenPass":true,"assertion":"exact reimport causes no durable write","mutatedPass":false,"mutantSha256":"b0a23d52ed70a851aaa8b0a6f447dc50b0d4e3af1de87a03c760608bc6daff85"}
+{"name":"preview-consent","frozenPass":true,"assertion":"disappeared unapproved duplicate never resurrected","mutatedPass":false,"mutantSha256":"aeae83b607baade632f654a8a8997f72659d244873ae49faead8bf7370d35a4a"}
+{"name":"locked-conflict","frozenPass":true,"assertion":"newly conflicting record aborts whole import including unrelated proposed add","mutatedPass":false,"mutantSha256":"e03f7084268bdcf8339acd21bc987a47e871b052d0c22e6fb0975783e3b910cb"}
+{"name":"stale-export","frozenPass":true,"assertion":"stale export is not delivered after ledger changed","mutatedPass":false,"mutantSha256":"bba34d29cd67554537c1e3f5c4306a91ab189dfdc63732a835d3f8c74599e2d8"}
+{"name":"scope-filtered-export","frozenPass":true,"assertion":"export includes all retained versions","mutatedPass":false,"mutantSha256":"8c5797ee12fd9ad8b9716c9da6c3c6e3f9ba8cfb50c1279e6af88b209282851e"}

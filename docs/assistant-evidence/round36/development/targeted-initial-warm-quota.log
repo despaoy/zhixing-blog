@@ -1,0 +1,31 @@
+✔ history backup: exact all-history download across filtered same-title drafts; new persistent profile, restart, independent restore (16824.160038ms)
+ℹ fresh profile A → B → reopen B; bytes=565 sha256=0fba7c1375f1ca8a5ba652af4a0a512873f50c9e4e2c30e61caaf0715ca71d5a
+✔ history backup: exact duplicate no-op even with reordered keys; conflicting ID blocks entire mixed file (10625.989117ms)
+✔ history backup: malformed UTF-8, duplicate object keys & rows, invalid provenance or wrong collection leave first store absent (5597.126854ms)
+✔ history backup: concurrent tabs merge atomic additions; queued conflict/vanished duplicate invalidates whole approval (5142.112654ms)
+✔ history backup: Escape/cancel/rapid leave and Back withdraw queued import, repeated activation delivers once (6044.015476ms)
+✖ history backup: native IDB quota abort retains old bytes, repeat succeeds; missing Web Locks read-only export (31699.008107ms)
+✔ history backup: exact 32 MiB roundtrip and actual file/merged-ledger one-byte overflow; no eviction (61415.580643ms)
+ℹ exact limit=33554432 re-export SHA256=a860086f8a3447caa0d86dc4966c66abdaa685dda847204425f8abf5850dec8e; refused 33554433 file and merged collection
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140691.985944
+
+✖ failing tests:
+
+test at tests/article-version-backup.browser-cases.cjs:86:3
+✖ history backup: native IDB quota abort retains old bytes, repeat succeeds; missing Web Locks read-only export (31699.008107ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('#versionBackupStatus').filter({ hasText: '空间不足' }) to be visible[22m
+
+      at status (tests/article-version-backup.browser-cases.cjs:11:75)
+      at TestContext.<anonymous> (tests/article-version-backup.browser-cases.cjs:88:62) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('#versionBackupStatus').filter({ hasText: '空间不足' }) to be visible" ]
+  }

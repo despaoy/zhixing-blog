@@ -1,0 +1,2 @@
+{"name":"exact 32 MiB old ledger exported with correct snapshot bytes","bytes":33554432,"sha256":"a2e26727d536a696e4b646240a2a180808ad92b3f18cbb3ad75f7f203d6c523a","fileSha":"c618f33f24602160f1dcde1da3d5d03ec20e352c6c446cc7cb1c0dc7146d8df7","fileBytes":33554432}
+{"name":"actual file imported at cap; +1-byte file and merged overhead blocked","fileLimit":33554432,"fileRejected":33554433,"newRecordFileBytes":224,"retainedDigest":"a2e26727d536a696e4b646240a2a180808ad92b3f18cbb3ad75f7f203d6c523a"}

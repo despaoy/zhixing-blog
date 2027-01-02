@@ -1,0 +1,52 @@
+{
+  "base": "e48aa84dfb7afec7482ff40cbaa9458f790c4267",
+  "product": "d3ee060c00f7ff5323d14b2a469091b79644cef5",
+  "tests": "8f188bb8544be15855ff3f224d81dffcb7d0960b",
+  "testCleanup": "0ba610abc4d4fd5caf1c1fa098618d4378024f79",
+  "finalTree": "88389cc636a5f32bd5c3500b757d4943af9e037c",
+  "sha256": {
+    "dist/article-versions.js": "d4e6a23e6b98dcdec5c64dfdbc24fb800b23bedc087a4f63a2235de04500fe1c",
+    "dist/article-studio.js": "8af6cbf51a704f7898cf2231c0de20ebd11c86366a08e1dc85d868a45454f6fd",
+    "README.md": "f3423f604a50b064de10a724cc5aa5988043b0a62271f571caa5c9ee8ac3be82",
+    "tests/app.test.browser.cjs": "feee2681a6abaa3440e75c1207d7f3a52ce02906cfc161bf688ee160a0983e23",
+    "tests/article-version-backup.browser-cases.cjs": "499de738d30b5d27662528a2840204fc80bc4f13c815b872a34b1eaa26b846e1",
+    ".github/workflows/checks.yml": "bc72f6046c0d9778234582db96d322dcf5de0397250d6ac88b2af72fd72989c8"
+  },
+  "portableEnvelope": "zx.articlelog.v1",
+  "legacyLedgerEnvelopeBytes": 23,
+  "portableEnvelopeBytes": 23,
+  "sizeLimitBytes": 33554432,
+  "environment": {
+    "node": "24.24.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34",
+    "platform": "Linux x64",
+    "legacyPinned": "ad9e87889af92df8cd8299418b0446e15c789783"
+  },
+  "untested": [
+    "native Windows or Edge",
+    "screen reader",
+    "physical mobile device",
+    "live deployment",
+    "full local browser job"
+  ],
+  "userDataUsed": false,
+  "networkPayloadUploaded": false,
+  "deployed": false,
+  "baseline": {
+    "savedDraftsInFreshProfile": 1,
+    "historyInFreshProfile": 0
+  },
+  "current": {
+    "nativeDraftDownloadFields": 7,
+    "relatedOldCases": 13,
+    "newCases": 7,
+    "nodePassed": 66,
+    "finalProfileRetestPassed": 2,
+    "exactLimitFileSHA256": "a860086f8a3447caa0d86dc4966c66abdaa685dda847204425f8abf5850dec8e",
+    "quota": "cold persistent context, native readwrite abort QuotaExceededError, no old-byte change",
+    "warmControl": "Chromium could still commit a warm canonical update after a CDP quota override. Not counted as a refusal.",
+    "combinedTargetedPass": 20,
+    "combinedTargetedFail": 0
+  }
+}

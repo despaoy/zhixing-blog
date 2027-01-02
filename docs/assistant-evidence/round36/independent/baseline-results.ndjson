@@ -1,0 +1,3 @@
+{"name":"baseline public route opens","chromium":"151.0.7922.34","opens":["zx-read-later-v2","zx-drafts-tx-v1","zx-wallpapers"]}
+{"name":"baseline: 2 saved versions but no portable JSON history controls","labels":["返回，不再操作","确认保留当前编辑框版本","上一组版本","下一组版本","查看所选版本","上一段源码","下一段源码","上一组差异","下一组差异","确认恢复为独立新稿","只导出此版本正文（Markdown）"]}
+{"name":"baseline export comparison","mdBytes":57,"md":"51e280b903ab97c3f9f5c0aa8e30b2729c5166effce008ccd104402012cedbeb","draftBytes":232,"draftKeys":["id","title","category","summary","body","revision","updated"],"legacyVersionBytes":576,"errors":[],"unexpected":[]}
