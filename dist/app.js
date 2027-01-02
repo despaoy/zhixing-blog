@@ -1064,6 +1064,10 @@ function visitKey(){
 function rememberView(){
  if(!view)return;
  view.y=window.scrollY||0;
+ // The native open bit changes on activation, before the queued toggle
+ // listener runs. Capture only the outgoing visit's disclosure, never its job.
+ const review=view.page==="notebook"&&view.linkReview&&el.querySelector("#noteLinkReview");
+ if(review)view.linkReview.open=review.open;
  if(listPages.includes(view.page)){view.category=category;view.query=query;view.tag=tag;scopes[listScope]={category,query,tag}}
  studioController?.dispose?.();
  if(studioController?.snapshot)view.articleInput=studioController.snapshot();
