@@ -178,24 +178,11 @@ function sameBackupNote(a,b){
  }
  return true;
 }
-function planDraftImport(current,incoming,approvedIds){
- const byId=new Map(current.map(note=>[note.id,note]));
- const added=[];
- let duplicates=0,conflicts=0,skipped=0;
- for(const note of incoming){
-  if(!byId.has(note.id)){
-   // A concurrent deletion must not turn a previewed duplicate/conflict
-   // into an unapproved restore.
-   if(!approvedIds||approvedIds.has(note.id))added.push(note);
-   else skipped++;
-  }
-  else if(sameBackupNote(byId.get(note.id),note))duplicates++;
-  else conflicts++;
- }
- return {notes:added.length?[...added,...current]:current,added:added.length,addedIds:new Set(added.map(note=>note.id)),duplicates,conflicts,skipped};
+function planDraftImport(current,incoming,approved){
+ return ZXNoteLinks.importPlan(current,incoming,approved,sameBackupNote);
 }
 function importCounts(plan){
- return `新增 ${plan.added} 篇，重复 ${plan.duplicates} 篇，冲突 ${plan.conflicts} 篇`+(plan.skipped?`，因并发删除跳过 ${plan.skipped} 篇`:"");
+ return `新增 ${plan.added} 篇，重复 ${plan.duplicates} 篇，冲突 ${plan.conflicts} 篇`+(plan.blocked?`，新增笔记中有 ${plan.blocked} 条关联因目标冲突或未获准恢复而暂停`:"")+(plan.skipped?`，因并发删除跳过 ${plan.skipped} 篇`:"");
 }
 // Recovery is a read-only view of two independently observed stores. Its
 // controls live INSIDE the private editor and disappear on route departure.
@@ -305,7 +292,7 @@ function setupDraftImport(){
    }
    let applied;
    const updated=await changeDrafts(current=>{
-    applied=planDraftImport(current,incoming,preview.addedIds);
+    applied=planDraftImport(current,incoming,preview);
     return {notes:applied.notes};
    },null,singlePage);
    completed=updated;
@@ -765,7 +752,62 @@ function guardEditorExit(form,atRisk,withdraw,discard){
 // opaque token, never notes, form content, filters or titles. New visits start fresh.
 const visitCache=new Map();
 let view=null,sequence=0,openedCard=null,topicJump=null;
-let readerControls=null,excerptTrip=null;
+let readerControls=null,excerptTrip=null,linkPanel=null,linkAttempt=null;
+function mountPrivateLinks(record){
+ const owner=view,box=document.getElementById("noteLinks"),api=globalThis.ZXNoteLinks;
+ if(!box||!api)return;
+ const state=owner.links??={};
+ const live=()=>view===owner&&box.isConnected&&location.hash===owner.hash&&(!historyAPI||historyAPI.state?.zxVisit===owner.key);
+ linkPanel=api.mount(box,drafts,record,state,{
+  live,open(target,focus){
+   if(!historyAPI||!live())return;
+   if(forwardDraftAtRisk()||!roomForPrivateVisit()){
+    box.querySelector('[role=status]').textContent="尚有未保存的编辑。请先用浏览器历史返回原编辑页，保存或明确取消后再打开关联。原输入未改动。";return;
+   }
+   const expected={id:target.id,key:api.meta(target)?.key};
+   if(!api.matches(target,expected))return;
+   owner.linkFocus=focus;
+   const key=visitSession+"-"+(++sequence),hash="#notelink";
+   const child={key,hash,y:0,trip:{...expected,origin:owner.key}};
+   // The address and history.state contain neither endpoint nor relationship.
+   // Only this live document knows which incarnation was explicitly selected.
+   try{historyAPI.pushState({zxVisit:key},"",hash)}catch{
+    box.querySelector('[role=status]').textContent="浏览器无法保留返回位置，未跳转。";return;
+   }
+   visitCache.set(key,child);void route();
+  },
+  async mutate(src,dst,remove){
+   if(!live()||linkAttempt)return;
+   const single=!hasWebLocks();
+   if((single||remove)&&!confirmDraftAction(remove?"只解除这条关联？两篇笔记正文均保留。":"确认建立这条关联？",single))return;
+   const attempt=linkAttempt={live,controller:new AbortController(),cancelled:false};
+   let unchanged=false;
+   const ok=await changeDrafts(rows=>{
+    const r=api.edit(rows,src,dst,remove,sameDraft);unchanged=r.notes===rows;return r;
+   },attempt,single);
+   if(linkAttempt===attempt)linkAttempt=null;
+   if(!live())return;
+   state.selected=null;
+   if(ok){
+    state.open=false;state.message=remove?"已解除关联，笔记正文未改动。":unchanged?"这条关联已存在。":"已建立关联，可从目标笔记查看来源。";
+    owner.relationFocus="status";
+    await route(true);
+   }else{
+    state.message=draftNoticeText.textContent||"关联未保存。请核对最新笔记，重新选择后再试。";
+    box.querySelector('[role=status]').textContent=state.message;
+    // Reload any competing snapshot even if changeDrafts already observed it.
+    await route(true);
+   }
+  }
+ });
+}
+function returnFromLink(){
+ const parent=visitCache.get(view?.trip?.origin),nav=window.navigation;
+ if(!parent||!historyAPI||historyAPI.state?.zxVisit!==view.key)return;
+ if(nav&&parent.entryKey){
+  if(nav.entries().some(e=>e.sameDocument&&e.key===parent.entryKey))nav.traverseTo(parent.entryKey).finished.catch(()=>{});
+ }else historyAPI.back(); // entry was explicitly pushed immediately after its origin
+}
 // A private-note extension, never parsed as Markdown. Unrecognized imports
 // remain untouched and exportable; do not interpret unknown schemas as URLs.
 function literalExcerpt(record){
@@ -913,22 +955,19 @@ function mountExcerpt(before,x,goBack){
 }
 // The only transfer is between this live public visit and one newly-created
 // #write entry. No excerpt, title, bookmark or thought enters browser history.
+function forwardDraftAtRisk(){
+ const nav=window.navigation,entries=nav?.entries(),index=nav?.currentEntry?.index;
+ return [...visitCache.values()].some(v=>(v.unsaved||v.articleInput)&&(!entries||entries.some(e=>e.key===v.entryKey&&e.index>index)));
+}
+function roomForPrivateVisit(){
+ return visitCache.size<64||[...visitCache.values()].some(v=>v!==view&&!v.unsaved&&!v.articleInput);
+}
 function startExcerpt(article,text){
  if(view?.hash!==(location.hash||"#home")||publicArticles.get(article.id)!==article||excerptTrip)return;
  if(!historyAPI)return "当前浏览器无法保留原阅读位置，未创建笔记。";
- const nav=window.navigation,entries=nav?.entries(),current=nav?.currentEntry?.index;
- for(const v of visitCache.values()){
-  if(!v.unsaved&&!v.articleInput)continue;
-  // A new hash truncates the forward branch. Backward drafts stay reachable;
-  // without an entry index, do not guess which way preserves the draft.
-  const owner=entries?.find(e=>e.key===v.entryKey);
-  if(!entries || (owner && owner.index>current))
-   return "尚有未保存的编辑。请先用浏览器历史返回原编辑页，保存或明确取消，再来摘录；原输入未改动。";
- }
- // Keep the existing 64-visit bound without evicting the reader or a parked
- // input to make room for this particular action.
- if(visitCache.size>=64&&!Array.from(visitCache.values()).some(v=>v!==view&&!v.unsaved&&!v.articleInput))
-  return "标签页中有多处未保存的编辑。请先保存或取消其中一处，再来摘录。";
+ const nav=window.navigation;
+ if(forwardDraftAtRisk())return "尚有未保存的编辑。请先用浏览器历史返回原编辑页，保存或明确取消，再来摘录；原输入未改动。";
+ if(!roomForPrivateVisit())return "标签页中有多处未保存的编辑。请先保存或取消其中一处，再来摘录。";
  const excerpt={v:1,articleId:article.id,title:article.title,text};
  if(!literalExcerpt({excerpt}))return "这段选区过大，未创建笔记。请缩短选区再试。";
  view.excerptMark=readerControls.capture();
@@ -1002,7 +1041,7 @@ function rememberView(){
 let clearReturnNotice=()=>{};
 function listReturnNotice(previous,neighbor,directClick){
  const list=view;
- if(![...listPages,"later","archive","notearchive","studio"].includes(list.page))return;
+ if(![...listPages,"later","archive","notearchive","studio"].includes(list.page)&&!(list.page==="post"&&list.noteScoped))return;
  const nav=window.navigation;
  let receipts=list.editReturns||[];
  if(previous!==list&&neighbor&&(previous?.unsaved||previous?.articleInput)){
@@ -1075,12 +1114,14 @@ async function route(refresh=false){
   }
  }
  const names={later:"稍后阅读",home:"首页",articles:"文章",projects:"项目",archive:"归档",about:"关于",write:"写私人笔记",post:"文章",notebook:"私人笔记",notearchive:"私人归档",studio:"文章草稿箱",compose:"编辑文章草稿"};
- let page="home",id,section=null,sectionTarget;
+ let page="home",id,section=null,sectionTarget,linkRoute=false;
  try{
   const parts=(location.hash.slice(1)||"home").split("/");
   // Parse the article independently: an obsolete/malformed chapter must not
   // send the reader home or fall through into a private note with the same ID.
-  if(parts[0]==="post"&&parts.length>=3){
+  if(parts.length===1&&parts[0]==="notelink"){
+   linkRoute=true;page="post";id=visitCache.get(historyAPI?.state?.zxVisit)?.trip?.id;
+  }else if(parts[0]==="post"&&parts.length>=3){
    id=decodeURIComponent(parts[1]);page="post";section=parts.length===3?parts[2]:"";
   }else{
   const decoded=parts.map(part=>decodeURIComponent(part));
@@ -1099,7 +1140,13 @@ async function route(refresh=false){
    if(returningEditor?.excerptOrigin===previous.key)previous.excerptMark=readerControls.capture();
    else if(!excerptTrip)delete previous.excerptMark;
   }
+  if(refresh===true&&previous&&document.activeElement?.closest?.("#noteLinks")){
+   const e=document.activeElement;
+   previous.relationControl={id:e.id,caret:e.selectionStart,open:document.getElementById("noteLinkPicker")?.open};
+  }
   clearReturnNotice();rememberView();
+  if(linkAttempt&&!linkAttempt.committed){linkAttempt.cancelled=true;linkAttempt.controller.abort()}
+  linkAttempt=null;linkPanel=null;
   detached={shelf:previous?.page==="later"?[...document.querySelectorAll("#laterEntries a.post")].map(a=>a.getAttribute("href")):[]};
   readerControls?.dispose?.();readerControls=null;
   globalThis.ZXChapters?.resetAppearance?.();
@@ -1131,11 +1178,11 @@ async function route(refresh=false){
  excerptTrip=null;
  const incomingIndex=window.navigation?.currentEntry?.index;
  view=known||{key,hash,y:0,index:incomingIndex};
- view.entryKey=window.navigation?.currentEntry?.key;
+ view.entryKey=window.navigation?.currentEntry?.key;view.index=incomingIndex;
  visitCache.set(key,view);
  if(visitCache.size>64){
-  const old=seedExcerpt?[...visitCache.values()].find(v=>v!==view&&v!==previous&&!v.unsaved&&!v.articleInput):null;
-  visitCache.delete(old?.key??visitCache.keys().next().value);
+  const old=[...visitCache.values()].find(v=>v!==view&&v!==previous&&!v.unsaved&&!v.articleInput);
+  if(old)visitCache.delete(old.key);
  }
  activeEditor=null;
  studioController=null;
@@ -1181,10 +1228,14 @@ async function route(refresh=false){
   if(from){view.studioFilters={...from.studioFilters};view.card=from.card;view.y=from.y}
  }
  const originView=visitCache.get(view.origin);
- const privateReader=page==="post"&&readNotes&&drafts.some(p=>p.id===id);
+ const privateCandidate=page==="post"&&readNotes&&drafts.find(n=>n.id===id);
+ const proof=view.trip||view.noteProof;
+ const privateNote=privateCandidate&&(!proof||globalThis.ZXNoteLinks?.matches(privateCandidate,proof))?privateCandidate:null;
+ if(privateNote&&globalThis.ZXNoteLinks?.meta(privateNote)?.key)view.noteProof={id:privateNote.id,key:ZXNoteLinks.meta(privateNote).key};
+ const privateReader=page==="post"&&!!(privateNote||linkRoute||proof);
  const returnHash=originView?({later:"#later",home:"#home",articles:"#articles",archive:"#archive",notebook:"#notebook",notearchive:"#notearchive"})[originView.page]:(privateReader?"#notebook":"#articles");
  const returnText=returnHash==="#later"?"返回稍后阅读":returnHash==="#notebook"?"返回私人笔记":returnHash==="#notearchive"?"返回私人归档":originView?.page==="home"?"返回首页文章区":originView?.page==="archive"?"返回归档":"返回文章列表";
- const backLink=`<a class="back" data-return href="${returnHash}"><span aria-hidden="true">←</span> ${returnText}</a>`;
+ const backLink=view.trip&&visitCache.has(view.trip.origin)?'<button type="button" class="smallbutton" data-link-return>返回刚才的阅读位置</button>':`<a class="back" data-return href="${returnHash}"><span aria-hidden="true">←</span> ${returnText}</a>`;
  crumb.textContent="个人博客 / "+(privateReader?"私人笔记":names[page]);
  document.querySelectorAll("[data-nav]").forEach(a=>{
   const selected=a.dataset.nav===(page==="post"?(privateReader?"notebook":originView?.page==="later"?"later":"articles"):page==="compose"?"studio":page==="write"||page==="notearchive"?"notebook":page);
@@ -1194,11 +1245,13 @@ async function route(refresh=false){
  });
 if(listPages.includes(page)){mountList()}
 else if(page==="later"){el.innerHTML=`<section class="list-wrap"><div class="section-title"><h2 id="laterHeading" tabindex="-1">稍后阅读</h2><span id="laterCount"></span></div><p class="note-help">只保存你主动收藏的公开文章，仅限当前浏览器和站点，不记录阅读历史。</p>${laterStatus}<div id="laterEntries"></div></section>`;renderLater()}
-else if(page==="post"){let p=publicArticles.get(id)||(readNotes&&drafts.find(x=>x.id===id));el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="reading-topics" id="readingTopics"></div>${p.local?"":laterButton(p)+laterStatus}${publicArticles.get(id)===p?(globalThis.ZXArticlePrint?.trigger||""):""}</header><div id="articleBody" class="article-body"></div>${p.local?`<div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';if(p){
+else if(page==="post"){let p=(!linkRoute&&publicArticles.get(id))||privateNote;el.innerHTML=p?`${backLink}<article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag">${esc(p.category)}</span><span>${esc(p.date)}</span><span>${p.local?"本地笔记":"示例文章"}</span></div><h2 class="article-title">${esc(p.title)}</h2><div class="reading-topics" id="readingTopics"></div>${p.local?"":laterButton(p)+laterStatus}${publicArticles.get(id)===p?(globalThis.ZXArticlePrint?.trigger||""):""}</header><div id="articleBody" class="article-body"></div>${p.local?`<section id="noteLinks" aria-label="私人笔记关联"></section><div class="editor-buttons"><a class="smallbutton" href="#write/${encodeURIComponent(p.id)}">编辑笔记</a></div>`:""}<footer class="reading-end"><span aria-hidden="true">◇　FIN</span>${backLink}</footer></article>`:privateReader?`<div class="page"><h2>关联的私人笔记无法打开</h2><p>目标不在本机、已删除、身份不同或本次阅读记录已失效。不会按同名或同编号自动跳转。</p>${view.trip?backLink:""} <a class="back" href="#notebook">返回私人笔记</a></div>`:'<div class="page"><h2>文章不存在</h2><a class="back" href="#articles">返回列表</a></div>';
+  if(view.trip)document.querySelectorAll('[data-link-return]').forEach(b=>b.onclick=returnFromLink);
+  if(p){
   const body=document.getElementById("articleBody");
   mountReadingTopics(p);sectionTarget=showNoteBody(body,p.body,true,publicArticles.get(id));
   if(publicArticles.get(id)===p)globalThis.ZXArticlePrint?.bind(el.querySelector("[data-article-print]"),()=>p);
-  if(p.local)mountExcerpt(body,reviewExcerpt(p));
+  if(p.local){mountExcerpt(body,reviewExcerpt(p));mountPrivateLinks(p)}
   readerControls=globalThis.ZXChapters?.mountAppearance?.(body,publicArticles.get(id)===p?text=>startExcerpt(p,text):null);
   if(originView&&historyAPI)document.querySelectorAll("[data-return]").forEach(a=>a.onclick=e=>{
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1371,6 +1424,7 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
  laterMessage();
  refreshLater();
  const returnNotice=listReturnNotice(previous,neighbor,directClick);
+ const linkReturning=previous&&previous!==view&&previous.trip?.origin===view.key;
  if(previous&&refresh!==true){
   const card=(known||page==="studio")&&view.card&&[...document.querySelectorAll(".post")].find(a=>a.getAttribute("href")===view.card);
   const fromTopic=page==="post"&&previous.topicOrigin===view.key&&
@@ -1382,8 +1436,9 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
   const near=shelfCards[Math.min(view.shelfIndex??0,shelfCards.length-1)];
   const original=page==="notebook"&&known&&view.reviewOpen&&previous.origin===view.key&&document.getElementById("excerptOriginal");
   const reviewReturn=original&&original.getAttribute("href")===previous.hash?original:null;
-  const control=card||reviewReturn||near||fromTopic||(view.topicOrigin&&document.getElementById("tagFilter"));
-  const focusTarget=returnNotice||control||el.querySelector(".article-title, h2");
+  const relationReturn=page==="post"&&linkReturning&&linkPanel?.focus?.(view.linkFocus);
+  const control=relationReturn||card||reviewReturn||near||fromTopic||(view.topicOrigin&&document.getElementById("tagFilter"));
+  const focusTarget=relationReturn||returnNotice||control||el.querySelector(".article-title, h2");
   if(focusTarget){if(!control)focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true})}
   if(returningToShelf&&!card&&focusTarget)
    view.laterRestore={focus:focusTarget,card:view.card,index:Math.max(0,view.shelfIndex??0)};
@@ -1402,11 +1457,21 @@ else if(page==="write"){const current=drafts.find(x=>x.id===id);
    const title=el.querySelector(".article-title");
    title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0);title.scrollIntoView({block:"nearest"});
   }
- }else if(returnNotice&&previous!==view)returnNotice.scrollIntoView({block:"nearest"});
+ }else if(returnNotice&&previous!==view&&!linkReturning)returnNotice.scrollIntoView({block:"nearest"});
  else {
   window.scrollTo(0,view.y);
   if(page==="later"&&previous?.origin===view.key)document.activeElement?.scrollIntoView({block:"nearest"});
   if(!known&&view.topicOrigin)document.getElementById("tagFilter").scrollIntoView({block:"nearest"});
+ }
+ if(page==="post"&&view.relationControl){
+  const saved=view.relationControl;delete view.relationControl;
+  const ctrl=saved.id&&document.getElementById(saved.id);
+  if(ctrl?.closest("#noteLinks")){ctrl.focus({preventScroll:true});if(typeof saved.caret==="number"&&ctrl.setSelectionRange)ctrl.setSelectionRange(saved.caret,saved.caret)}
+ }
+ if(page==="post"&&view.relationFocus==="status"){
+  const status=document.getElementById("noteLinkStatus");
+  if(status){status.tabIndex=-1;status.focus({preventScroll:true})}
+  delete view.relationFocus;
  }
  if(page==="post"&&readerControls&&view.excerptMark){
   readerControls.restore(view.excerptMark);

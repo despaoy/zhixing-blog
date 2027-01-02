@@ -147,3 +147,11 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--paper) 66%,transpa
 .version-sheet pre{max-height:22rem;overflow:auto;background:var(--surface);padding:.6rem}
 .version-sheet [hidden]{display:none!important}.version-sheet button{white-space:normal}
 .version-sheet .studio-actions{margin:.5rem 0}
+
+/* Controls live on a single private reader, never in the article body/print tree. */
+.note-relations {margin:2rem 0 1rem;padding:1rem;border:1px solid currentColor;border-radius:.75rem;overflow-wrap:anywhere;min-width:0}
+.note-relations ul {padding-inline-start:1.25rem}
+.note-relations li,.note-relations label {margin:.45rem 0}
+.note-relations :is(input,select) {display:block;box-sizing:border-box;width:100%;max-width:100%;font:inherit;color:inherit;background:var(--paper)}
+.note-relations .smallbutton {display:inline-block;max-width:100%;white-space:normal;text-align:start;overflow-wrap:anywhere}
+.note-relations summary {cursor:pointer}
