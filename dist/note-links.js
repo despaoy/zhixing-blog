@@ -72,12 +72,13 @@
  const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  function button(text,fn){const b=node("button",text);b.type="button";b.className="smallbutton";b.onclick=fn;return b}
  const label=n=>n.title+" · "+n.category+" · "+n.date+" · 编号："+n.id;
- function mount(box,notes,source,state,{open,mutate,live}){
+ function mount(box,notes,source,state,{open,mutate,live,same}){
   const m=meta(source),{out,back}=inventory(notes,source);
   box.className="note-relations";
   const heading=node("h3","关联笔记");heading.tabIndex=-1;box.append(heading);
   const status=node("p",state.message||"");status.id="noteLinkStatus";status.setAttribute("role","status");box.append(status);
   if(m===false){status.textContent="当前笔记的关联格式无法识别。未解析、修改或丢弃原数据。";return {}}
+  const already=new Set(out.map(r=>r.note));
   const focusables=new Map(),fkey=(kind,e)=>JSON.stringify([kind,e.id,e.key]);
   let busy=false;
   async function change(dst,remove){
@@ -90,15 +91,25 @@
    box.append(node("h4",title+"（"+items.length+"）"));
    if(!items.length){box.append(node("p",inbound?"还没有笔记引用这篇。":"还没有主动关联。"));return}
    const list=node("ul");box.append(list);
-   for(const {edge,note} of items){
+   const slot=inbound?"backPage":"outPage",kind=inbound?"来源":"关联",max=Math.ceil(items.length/40);
+   const pager=node("div"),prev=button("上一组"+kind,()=>turn(-1)),next=button("下一组"+kind,()=>turn(1)),count=node("span");
+   if(max>1){pager.append(prev," ",count," ",next);box.append(pager)}
+   const onPage=new Set();
+   function turn(step){state[slot]+=step;show();(step>0&&next.disabled?prev:step<0&&prev.disabled?next:step>0?next:prev).focus()}
+   function show(){
+   for(const k of onPage)focusables.delete(k);onPage.clear();list.replaceChildren();
+   const i=state[slot]=Math.max(0,Math.min(max-1,state[slot]||0));
+   prev.disabled=i===0;next.disabled=i===max-1;count.textContent=(i+1)+"/"+max+" 组";
+   for(const {edge,note} of items.slice(i*40,i*40+40)){
     const li=node("li");list.append(li);
     if(note){
      const key=fkey(inbound?"in":"out",edge);
      const b=button((inbound?"查看来源：":"阅读关联：")+label(note),()=>{if(!busy&&live())open(note,key)});
-     b.dataset.noteJump=inbound?"in":"out";focusables.set(key,b);li.append(b);
+     b.dataset.noteJump=inbound?"in":"out";focusables.set(key,b);onPage.add(key);li.append(b);
     }else li.append(node("span",(edge.blocked?"备份目标有冲突或未获准恢复，未连接":"目标已删除、不在本机或编号已复用，未连接")+" · 编号："+edge.id));
     if(!inbound){const drop=button("解除关联",()=>change(null,edge));drop.setAttribute("aria-label","解除关联："+(note?label(note):edge.id));li.append(" ",drop)}
    }
+   }show();
   }
   rows("这篇笔记关联到",out,false);
   rows("引用这篇的来源",back.map(n=>({note:n,edge:{id:n.id,key:meta(n).key}})),true);
@@ -117,13 +128,13 @@
   const hint=()=>{desc.textContent=state.selected?label(state.selected)+(state.selected.summary?" · "+state.selected.summary.slice(0,140):""):"尚未选择目标。";add.disabled=!state.selected};
   function render(){
    const q=query.value.trim().toLowerCase();
-   const filtered=notes.filter(n=>n!==source&&(!m||!out.some(r=>r.note===n))&&meta(n)!==false&&
+   const filtered=notes.filter(n=>n!==source&&!already.has(n)&&meta(n)!==false&&
     (!q||[n.title,n.category,n.id].some(s=>s.toLowerCase().includes(q))));
    const max=Math.max(1,Math.ceil(filtered.length/40));state.page=Math.min(max-1,Math.max(0,state.page||0));
    present=filtered.slice(state.page*40,state.page*40+40);pick.replaceChildren(new Option("请选择，不会自动关联",""));
    for(const [i,n] of present.entries())pick.append(new Option(label(n),String(i)));
    const i=present.findIndex(n=>state.selected&&n.id===state.selected.id);
-   if(i>=0&&JSON.stringify(present[i])===JSON.stringify(state.selected))pick.value=String(i);
+   if(i>=0&&same(present[i],state.selected))pick.value=String(i);
    else if(state.selected){state.selected=null;status.textContent="目标已变化或不在本组，请重新选择。"}
    hint();count.textContent=filtered.length+" 篇 · "+(state.page+1)+"/"+max+" 组";prev.disabled=!state.page;next.disabled=state.page+1===max;
   }

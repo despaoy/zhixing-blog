@@ -268,6 +268,7 @@ function setupDraftImport(){
   const report=message=>{if(stillOpen())status.textContent=message;else showDraftNotice(message)};
   let completed=false;
   try{
+   if(!globalThis.ZXNoteLinks){report("导入已暂停：私人笔记关联校验未加载。原笔记、备份文件均未改动；仍可导出，请重新打开完整网站后再导入。");return;}
    if(!file.size||file.size>MAX_NOTE_BACKUP_BYTES){
     report(`导入失败：请选择非空 UTF-8 JSON 文件，单个文件不超过 ${NOTE_BACKUP_MIB} MiB。未修改现有笔记。`);return;
    }
@@ -755,11 +756,12 @@ let view=null,sequence=0,openedCard=null,topicJump=null;
 let readerControls=null,excerptTrip=null,linkPanel=null,linkAttempt=null;
 function mountPrivateLinks(record){
  const owner=view,box=document.getElementById("noteLinks"),api=globalThis.ZXNoteLinks;
- if(!box||!api)return;
+ if(!box)return;
+ if(!api){box.textContent="私人笔记关联校验未加载，无法建立或打开关联。原笔记仍可阅读及导出。";return}
  const state=owner.links??={};
  const live=()=>view===owner&&box.isConnected&&location.hash===owner.hash&&(!historyAPI||historyAPI.state?.zxVisit===owner.key);
  linkPanel=api.mount(box,drafts,record,state,{
-  live,open(target,focus){
+  live,same:sameBackupNote,open(target,focus){
    if(!historyAPI||!live())return;
    if(forwardDraftAtRisk()||!roomForPrivateVisit()){
     box.querySelector('[role=status]').textContent="尚有未保存的编辑。请先用浏览器历史返回原编辑页，保存或明确取消后再打开关联。原输入未改动。";return;
@@ -783,7 +785,7 @@ function mountPrivateLinks(record){
    const attempt=linkAttempt={live,controller:new AbortController(),cancelled:false};
    let unchanged=false;
    const ok=await changeDrafts(rows=>{
-    const r=api.edit(rows,src,dst,remove,sameDraft);unchanged=r.notes===rows;return r;
+    const r=api.edit(rows,src,dst,remove,(a,b)=>!!a&&!!b&&sameBackupNote(a,b));unchanged=r.notes===rows;return r;
    },attempt,single);
    if(linkAttempt===attempt)linkAttempt=null;
    if(!live())return;
