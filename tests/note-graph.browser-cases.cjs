@@ -91,9 +91,15 @@ module.exports=({test,assert,isolated,go,note,read,origin,title,seedRows,upload,
  });
  test('note neighborhood: local-only viewing, private print suppressed even for open dialog, public search/print/export stay clean',async t=>{
   const {context,page:p}=await isolated(t),audit=await startAudit(context,p);await seedRows(p,rows);await origin(p,src);const raw=await read(p);
+  await p.evaluate(()=>{
+   window.graphWrites=0;
+   for(const [obj,names] of [[Storage.prototype,['setItem','removeItem','clear']],[IDBObjectStore.prototype,['add','put','delete','clear']]]){
+    for(const name of names){const old=obj[name];obj[name]=function(...args){window.graphWrites++;return old.apply(this,args)}}
+   }
+  });
   await open(p);await enter(p,jump(p,D));await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await p.emulateMedia({media:'print'});
   assert.equal(await graph(p).isVisible(),false);assert.equal(await p.locator('#articlePrintSheet').count(),0);await p.emulateMedia({media:'screen'});
-  await p.keyboard.press('Escape');assert.equal(await read(p),raw);await p.locator('[data-nav=articles]').click();await p.locator('#search').fill(src.title);
+  await p.keyboard.press('Escape');assert.equal(await read(p),raw);assert.equal(await p.evaluate(()=>graphWrites),0);await p.locator('[data-nav=articles]').click();await p.locator('#search').fill(src.title);
   assert.equal(await p.locator('#posts .post').count(),0);assert.equal(await graph(p).count(),0);await origin(p,{id:'point-dg'});
   assert.equal(await p.locator('#noteGraphTop, #noteLinks').count(),0);
   await p.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'))});await p.locator('[data-article-print]').click();
