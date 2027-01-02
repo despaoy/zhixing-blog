@@ -377,13 +377,20 @@
     // Native Tab may focus a copy button without scrolling it out from under
     // this bar. Correct only a still-focused interactive target, after the
     // browser has had its own chance to position it.
+    let focusEpoch=0;
+    body.addEventListener("pointerdown",e=>{
+      // Pressing an already focused citation does not fire another focusin.
+      if(e.target.closest(".bib-cite"))++focusEpoch;
+    });
     body.addEventListener("focusin",e=>{
-      const item=e.target;
+      const item=e.target,epoch=++focusEpoch;
       // Citation return restores its measured pointer/keyboard reading origin
       // synchronously. Do not shift it a second time on the next frame.
-      if(globalThis.ZXBibliography?.isReturning(item) || !item.matches("a,button,input,textarea,select,pre,.math-block,.note-table"))return;
+      // A pressed citation is already under the pointer. Moving it before click
+      // would replace the reading origin with one chosen by the sticky bar.
+      if(globalThis.ZXBibliography?.isReturning(item) || item.matches(".bib-cite:active") || !item.matches("a,button,input,textarea,select,pre,.math-block,.note-table"))return;
       requestAnimationFrame(()=>{
-        if(document.activeElement!==item)return;
+        if(epoch!==focusEpoch || document.activeElement!==item)return;
         const b=bar.getBoundingClientRect(),r=item.getBoundingClientRect();
         if(b.top<=1 && b.bottom>0 && r.top<b.bottom+3 && r.bottom>=0 &&
            (r.height<innerHeight-b.height || r.bottom<=b.bottom+3)){

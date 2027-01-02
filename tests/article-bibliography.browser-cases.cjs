@@ -83,6 +83,85 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
       }
     }
   });
+  const paint=p=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const position=cite=>cite.evaluate(e=>({scroll:document.scrollingElement.scrollTop,focused:document.activeElement===e}));
+  const placeAtEdge=(cite,gap)=>cite.evaluate((e,g)=>{
+    const s=document.scrollingElement,bar=document.querySelector('.chapter-nav');
+    e.scrollIntoView({block:'center'});s.scrollTop+=e.getBoundingClientRect().top-(bar.getBoundingClientRect().bottom+g);
+    const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.bottom-2;
+    return {x,y,scroll:s.scrollTop,hit:document.elementFromPoint(x,y)===e};
+  },gap);
+  async function backFromReference(p){
+    assert.ok(await p.locator('#articleBody .bib-ref[data-bib="Paper.38"]').evaluate(e=>e===document.activeElement));
+    await p.keyboard.press('Tab');assert.ok(await p.locator('#articleBody .bib-back').evaluate(e=>e===document.activeElement));
+    await p.keyboard.press('Enter');
+  }
+  const holdNextFocus=cite=>cite.evaluate(e=>{
+    // Hold only requests made during the next focusin on this citation.
+    // Other frames, native input, time, later focus and cancellations run normally.
+    const raf=window.requestAnimationFrame,caf=window.cancelAnimationFrame,held=new Map();
+    let count=0,fired=false;
+    e.addEventListener('focusin',()=>{
+      fired=true;
+      window.requestAnimationFrame=fn=>{const id=-(++count);held.set(id,fn);return id;};
+      window.cancelAnimationFrame=id=>{if(!held.delete(id))caf.call(window,id);};
+      document.addEventListener('focusin',()=>{window.requestAnimationFrame=raf;},{once:true});
+    },{once:true});
+    window.releaseInitialCiteFrames=()=>{
+      window.requestAnimationFrame=raf;window.cancelAnimationFrame=caf;
+      for(const fn of held.values())requestAnimationFrame(fn);
+      return {fired,count,released:held.size};
+    };
+  });
+  for(const input of ['pointer','keyboard'])test('bibliography: a delayed first '+input+' focus frame cannot move a restored occurrence',async t=>{
+    const {p,base}=await setup(t,320);await p.goto(base+'/#post/a38');
+    const all=p.locator('#articleBody .bib-cite'),cite=all.nth(1),checks=[];
+    for(const gap of [1,-7]){
+      await all.first().focus();await paint(p);
+      const origin=await placeAtEdge(cite,gap);assert.equal(origin.hit,true);
+      await holdNextFocus(cite);
+      if(input==='pointer')await p.mouse.click(origin.x,origin.y);
+      else {await p.keyboard.press('Tab');assert.deepEqual(await position(cite),{scroll:origin.scroll,focused:true});await p.keyboard.press('Enter');}
+      await backFromReference(p);
+      const before=await position(cite),gate=await p.evaluate(()=>window.releaseInitialCiteFrames());
+      await paint(p);checks.push({gap,origin:origin.scroll,before,...gate,settled:await position(cite)});
+    }
+    t.diagnostic(JSON.stringify(checks));
+    for(const c of checks){
+      assert.ok(c.fired);const expected={scroll:c.origin,focused:true};
+      assert.deepEqual(c.before,expected);
+      assert.deepEqual(c.settled,expected,'stale first-focus frame moved the reading line; '+JSON.stringify(c));
+    }
+  });
+  test('bibliography: abandoned pointer on an already-focused citation retires its frame; later Tab still reveals it',async t=>{
+    const {p,base}=await setup(t,320);await p.goto(base+'/#post/a38');
+    const all=p.locator('#articleBody .bib-cite'),cite=all.nth(1);
+    const clearance=()=>cite.evaluate(e=>e.getBoundingClientRect().top-document.querySelector('.chapter-nav').getBoundingClientRect().bottom);
+    await all.first().focus();await paint(p);
+    const origin=await placeAtEdge(cite,-7);assert.equal(origin.hit,true);assert.ok(await clearance()<0);
+    await holdNextFocus(cite);await p.keyboard.press('Tab');assert.deepEqual(await position(cite),{scroll:origin.scroll,focused:true});
+    await p.mouse.move(origin.x,origin.y);await p.mouse.down();await p.mouse.move(2,500);await p.mouse.up();
+    assert.equal(await p.locator('#articleBody .bib-back').count(),0);
+    const gate=await p.evaluate(()=>window.releaseInitialCiteFrames());assert.ok(gate.fired);await paint(p);
+    assert.deepEqual(await position(cite),{scroll:origin.scroll,focused:true});
+    await p.keyboard.press('Shift+Tab');await paint(p);assert.ok(await all.first().evaluate(e=>document.activeElement===e));
+    await placeAtEdge(cite,-7);await p.keyboard.press('Tab');await paint(p);
+    const end=await position(cite);assert.equal(end.focused,true);assert.ok(end.scroll<origin.scroll);assert.ok(await clearance()>0);
+    t.diagnostic(JSON.stringify({origin:origin.scroll,abandoned:origin.scroll,gate,end:end.scroll,clearance:await clearance()}));
+  });
+  test('bibliography: a pointer held across native frames preserves its exact press and return line',async t=>{
+    const {p,base}=await setup(t,320);await p.goto(base+'/#post/a38');
+    const all=p.locator('#articleBody .bib-cite'),cite=all.nth(1),checks=[];
+    for(const gap of [1,-7]){
+      await all.first().focus();await paint(p);
+      const origin=await placeAtEdge(cite,gap);assert.equal(origin.hit,true);
+      await p.mouse.move(origin.x,origin.y);await p.mouse.down();await paint(p);
+      const held=await position(cite);await p.mouse.up();await backFromReference(p);await paint(p);
+      checks.push({gap,origin:origin.scroll,held,settled:await position(cite)});
+    }
+    t.diagnostic(JSON.stringify(checks));
+    for(const c of checks){const expected={scroll:c.origin,focused:true};assert.deepEqual(c.held,expected);assert.deepEqual(c.settled,expected);}
+  });
   test('bibliography: unavailable extension and source-only or mark-budget fallback never claim a clean audit',async t=>{
     const {p,base}=await setup(t,320);
     await p.goto(base+'/#compose');const field=p.locator('#articleSource'),dlg=p.locator('#articleProof');
