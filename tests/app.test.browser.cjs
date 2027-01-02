@@ -1067,3 +1067,4 @@ require('./article-versions.browser-cases.cjs')({test,assert,getBrowser:()=>brow
 require('./article-version-backup.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin});
 require('./article-print.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
 require('./article-bibliography.browser-cases.cjs')({test,assert,getBrowser:()=>browser,getOrigin:()=>origin,note});
+require('./note-links.browser-cases.cjs')({test,assert,isolated,go,note,read,selectBackup});

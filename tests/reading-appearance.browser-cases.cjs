@@ -16,7 +16,7 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    {name:'zx-theme',value:dark?'dark':'light'},{name:'zx-wall-state',value:JSON.stringify({id:wall,auto:false,interval:10,excluded:['summer']})},{name:'zx-drafts',value:priv},
    {name:'zx-article-drafts-v1',value:'[]'}
   ]}]}});t.after(()=>ctx.close());
-  const journal=[],unexpected=[],errors=[],allowed=new Set(['/',...['manga','note-render','article-print'].map(f=>'/'+f+'.css'),...['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','article-bibliography','note-render','article-print','reading-chapters','draft-store','article-backup','article-markdown-import','article-reference-check','article-compare','article-versions','article-studio','excerpt-export','app','wall'].map(f=>'/'+f+'.js'),'/wallpapers/manga.webp','/wallpapers/'+wall+'.webp']);
+  const journal=[],unexpected=[],errors=[],allowed=new Set(['/',...['manga','note-render','article-print'].map(f=>'/'+f+'.css'),...['vendor/markdown-it.min','vendor/katex.min','vendor/prism-notes.min','article-bibliography','note-render','article-print','reading-chapters','draft-store','article-backup','article-markdown-import','article-reference-check','article-compare','article-versions','article-studio','excerpt-export','note-links','app','wall'].map(f=>'/'+f+'.js'),'/wallpapers/manga.webp','/wallpapers/'+wall+'.webp']);
   ctx.on('request',r=>journal.push(r));
   await ctx.route('**/*',async r=>{
    const u=new URL(r.request().url());
