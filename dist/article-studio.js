@@ -48,8 +48,10 @@
   }
   // update() and record validation run inside the very same IDB readwrite
   // transaction. The legacy raw is input only if no canonical record exists.
-  function changeStore(live,update,signal,oncommit) {
+  function changeStore(live,update,signal,oncommit,verify) {
     return locked(async () => {
+      if (!live()) return null;
+      if (verify) await verify(); // read the immutable, reviewed version under the shared article lock
       if (!live()) return null;
       let result = null, appError;
       try {
@@ -71,7 +73,7 @@
       return result;
     },signal);
   }
-  function save(base,fields,live,attempt,review) {
+  function save(base,fields,live,attempt,review,version) {
     return changeStore(live, db => {
       if (base && !same(db.articles.find(a => a.id === base.id), base)) fail(conflict);
       // Recheck precisely the reviewed source row inside the transaction which
@@ -81,7 +83,7 @@
       if (!id) {
         for (let i=0; i<16; i++) {
           const next = "pub-" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2));
-          if (next !== review?.id && !db.articles.some(a => a.id === next)) { id=next; break; }
+          if (next !== review?.id && next !== version?.source && next !== version?.editing && !db.articles.some(a => a.id === next)) { id=next; break; }
         }
         if (!id) fail("未能分配新的草稿编号，本次未写入。返回编辑后可重试或导出当前正文。");
       }
@@ -91,7 +93,7 @@
       // when Escape arrives: only advertise cancellation while the work is queued.
       attempt.writing=true;
       return {db:{ ...db, articles: [article, ...(base ? db.articles.filter(a => a.id !== id) : db.articles)] },result:article};
-    },attempt.controller?.signal,()=>{attempt.committed=true});
+    },attempt.controller?.signal,()=>{attempt.committed=true},version?.verify);
   }
   const byId = id => document.getElementById(id);
   function markdownFilename(title) {
@@ -120,6 +122,13 @@
     const expectedHash = location.hash;
     const justForked = page === "compose" && !!id && createdCopyId === id;
     createdCopyId = undefined;
+    const versions=globalThis.ZXArticleVersions;
+    const versionButton=versions?.trigger ?? '<span class="note-help">本机版本功能未加载。</span>';
+    const versionPanel=options=>versions?.bind({locked,downloadMarkdown:({title,body})=>{
+      if(!body.length || /\p{Surrogate}/u.test(body))fail("正文为空或含不完整 Unicode，不能无损另存 Markdown；请使用独立新稿及 JSON 保全字段。");
+      downloadData(body,markdownFilename(title),"text/markdown;charset=utf-8");
+    },restore:(row,live,attempt,verify,editing)=>
+      save(null,row.fields,live,attempt,null,{source:row.source,editing,verify}),...options});
     const bind = options => backup.bind({readStore,changeStore,downloadData,...options});
     // Distinguish raw recovery of the current source from an explicitly labeled
     // old upgrade copy. Neither is a seven-field portable import.
@@ -226,7 +235,7 @@
         <label>草稿分类<select id="studioCategory"></select></label>
         <button type="button" class="smallbutton" id="studioReset">清空筛选</button></div>
         <p class="note-help" role="status" id="studioCount"></p><div id="articleDraftList"></div>
-        ${markdownImport.markup}${backup.markup}</section>`;
+        ${markdownImport.markup}<div class="studio-actions">${versionButton}</div>${backup.markup}</section>${versions?.markup||""}`;
       const target = byId("articleDraftList"), count = byId("studioCount");
       const search = byId("studioQuery"), select = byId("studioCategory");
       const filters = visit.studioFilters ||= {query:"", category:null};
@@ -290,7 +299,9 @@
       paint(articleSnapshot);
       const live = () => location.hash === expectedHash;
       bind({live, dirty:() => false, refresh});
-      return { refresh, dispose: markdownImport.bind({live,save,refresh}) };
+      const importer=markdownImport.bind({live,save,refresh});
+      const history=versionPanel({live,afterRestore:refresh});
+      return {refresh,dispose(){importer();history?.dispose();}};
     }
     let base = articleSnapshot.db?.articles.find(a => a.id === id) || null, initialError = articleSnapshot.error || "";
     // A dirty history visit keeps its ORIGINAL base. A different or missing
@@ -316,12 +327,12 @@
       <button type="button" class="smallbutton" id="articlePreview">预览阅读效果</button>
       ${compareModule?.trigger ?? '<span class="note-help">修改对照未加载；仍可编辑和导出。</span>'}
       <button type="button" class="smallbutton" id="articleMarkdown" aria-describedby="markdownHelp">导出当前正文（Markdown）</button>
-      <a class="smallbutton" id="articleCancel" href="#studio">取消编辑</a></div>
+      ${versionButton}<a class="smallbutton" id="articleCancel" href="#studio">取消编辑</a></div>
       <p id="markdownHelp" class="note-help">.md 只含当前编辑框的正文，包括尚未保存的修改；不写入草稿箱。标题用作文件名，同名稿请分别另存。</p>
       ${globalThis.ZXArticleRefCheck?.markup ?? '<p class="note-help">引用检查器未加载；仍可编辑与导出。</p>'}
       <p id="studioStatus" role="status" class="note-help"></p><p id="studioError" role="alert" class="studio-error"></p></form>${recovery}${backup.markup}</section>
       <dialog id="articleProof" class="studio-proof" aria-labelledby="proofLabel"><div class="proof-toolbar"><b id="proofLabel">阅读预览 · 仅本机</b><button type="button" class="smallbutton" id="returnToDraft" autofocus>← 返回编辑</button></div>
-      <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>${compareModule?.markup ?? ""}`;
+      <article class="page reading-sheet"><header class="reading-head"><div class="folio-label"><span>FIELD NOTES</span><i></i> 内页</div><div class="post-meta"><span class="tag" data-proof="category"></span><span>文章草稿 · 未发布</span></div><h2 class="article-title" data-proof="title"></h2><p class="muted" data-proof="summary"></p></header><div class="article-body" data-proof="body"></div><footer class="reading-end" aria-hidden="true">◇　FIN</footer></article></dialog>${compareModule?.markup ?? ""}${versions?.markup||""}`;
     showRecovery(articleSnapshot);
     const fields = { title: byId("articleTitle"), category: byId("articleCategory"), summary: byId("articleSummary"), body: byId("articleSource") };
     const fill = values => Object.entries(fields).forEach(([k,f]) => { f.value = values?.[k] ?? ""; });
@@ -338,9 +349,9 @@
     const form = byId("articleForm"), preview = byId("articlePreview"), dialog = byId("articleProof");
     const submit = byId("articleSave"), status = byId("studioStatus"), error = byId("studioError");
     const report = msg => { error.textContent = msg; };
-    let disposed = false, pending = null, comparison;
+    let disposed = false, pending = null, comparison, history;
     function discard() {
-      disposed = true; delete visit.articleInput; comparison?.dispose();
+      disposed = true; delete visit.articleInput; comparison?.dispose(); history?.dispose();
       if (pending && !pending.committed) pending.controller?.abort();
     }
     function withdraw() {
@@ -355,7 +366,7 @@
     const markdown = byId("articleMarkdown"), check = byId("articleCheckRefs");
     globalThis.ZXArticleRefCheck?.bind(fields.body, () => live() && !pending);
     comparison=compareModule?.bind({fields,base:()=>base,candidate,canOpen:()=>live()&&!pending,verify:verifyComparison,same,saveCopy:persist,withdraw,restored:suspended?.position});
-    const disable = value => { for (const f of [...Object.values(fields), submit, preview, markdown, check, byId("articleCompare")]) if(f) f.disabled = value; };
+    const disable = value => { for (const f of [...Object.values(fields), submit, preview, markdown, check, byId("articleCompare"), byId("articleVersions")]) if(f) f.disabled = value; };
     markdown.onclick = () => {
       if (!live() || pending) return;
       const body = source(); // never search by title or reread a possibly newer revision
@@ -448,6 +459,8 @@
       if(check===checkEpoch)applyObservation(snapshot.db,snapshot.error);
       showRecovery(snapshot);
     };
+    history=versionPanel({live:()=>live()&&!pending,editor:()=>({source:base?.id??null,revision:base?.revision??null,fields:{...values(),body:source()}}),
+      caret:()=>comparison?.position(),refocus:pos=>comparison?.refocus(pos),afterRestore:refresh});
     refreshAfterChange=refresh;
     bind({live,dirty,refresh});
     return {

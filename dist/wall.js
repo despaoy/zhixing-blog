@@ -317,7 +317,7 @@
   // A decode started before entry must not save even if the reader exits again
   // before that decode completes. Manual/other-tab changes remain authoritative.
   let appearanceEpoch = 0;
-  const paused = () => document.documentElement.hasAttribute("data-quiet-reader") || byId("articleDiffDialog")?.open;
+  const paused = () => document.documentElement.hasAttribute("data-quiet-reader") || byId("articleDiffDialog")?.open || byId("versionDialog")?.open;
   const pauseChanged = () => { ++appearanceEpoch; restart(); };
   document.addEventListener("zx-reader-appearance", pauseChanged);
   document.addEventListener("zx-article-review", pauseChanged);

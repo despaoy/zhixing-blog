@@ -61,7 +61,7 @@
   const counts = p => `新增 ${p.add.length} 篇，重复 ${p.duplicate} 篇，冲突 ${p.conflict} 篇` +
     (p.removed ? `，因其他标签页删除而跳过 ${p.removed} 篇` : "");
   const markup = `<section class="article-backup" aria-label="本机文章草稿备份">
-    <h3>文章草稿备份</h3><p class="note-help">只包含已保存的文章草稿及 Markdown 源码，不含私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。</p>
+    <h3>文章草稿备份</h3><p class="note-help">只包含已保存的文章草稿及 Markdown 源码，不含手动保留的本机版本、私人笔记、壁纸或未保存的输入。清理资料前，请先保存各标签页的编辑并妥善保管下载的 JSON。文件未加密。</p>
     <div class="studio-actions"><button type="button" class="smallbutton" id="articleExport">导出文章草稿（JSON）</button></div>
     <label for="articleImport">导入文章草稿备份（JSON）</label>
     <input id="articleImport" type="file" accept=".json,application/json" aria-describedby="articleImportHelp">

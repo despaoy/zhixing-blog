@@ -79,6 +79,25 @@
   const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
   const blank={title:"",category:"",summary:"",body:""};
   const endName={"\n":"LF","\r\n":"CRLF","\r":"CR","":"无换行"};
+    function side(label,x) {
+      const box=el("div","");
+      let detail=x.line ? "第 "+x.line+" 行 · "+endName[x.eol] : "";
+      if(x.value==="")detail+=(detail?" · ":"")+(x.line?"空行":"空值");
+      else if(/^\s+$/u.test(x.value))detail+=(detail?" · ":"")+"仅空白";
+      box.append(el("small",label+(detail?" · "+detail:"")),el("pre",x.value));
+      return box;
+    }
+  function renderRows(rows,offset,before,after){
+      const frag=document.createDocumentFragment();
+      for(const r of rows.slice(offset,offset+PAGE)){
+        const li=el("li","");li.dataset.kind=r.kind;
+        li.append(el("strong",r.field+" · "+names[r.kind]));
+        if(r.before)li.append(side(before,r.before));
+        if(r.after)li.append(side(after,r.after));
+        frag.append(li);
+      }
+    return frag;
+  }
   function bind({fields,base,candidate,verify,canOpen,same,saveCopy,withdraw,restored}) {
     const id=s=>document.getElementById(s), button=id("articleCompare"), dialog=id("articleDiffDialog"),
       status=id("articleDiffStatus"),authority=id("articleDiffAuthority"),list=id("articleDiffRows"),
@@ -100,23 +119,8 @@
     }
     restore(restored,false);
     const clear=()=>{list.replaceChildren();pager.hidden=true;pageLabel.textContent="";result=null;offset=0;};
-    function side(label,x) {
-      const box=el("div","");
-      let detail=x.line ? "第 "+x.line+" 行 · "+endName[x.eol] : "";
-      if(x.value==="")detail+=(detail?" · ":"")+(x.line?"空行":"空值");
-      else if(/^\s+$/u.test(x.value))detail+=(detail?" · ":"")+"仅空白";
-      box.append(el("small",label+(detail?" · "+detail:"")),el("pre",x.value));
-      return box;
-    }
     function paint(){
-      const {rows}=result,frag=document.createDocumentFragment();
-      for(const r of rows.slice(offset,offset+PAGE)){
-        const li=el("li","");li.dataset.kind=r.kind;
-        li.append(el("strong",r.field+" · "+names[r.kind]));
-        if(r.before)li.append(side("原稿",r.before));
-        if(r.after)li.append(side("当前",r.after));
-        frag.append(li);
-      }
+      const {rows}=result,frag=renderRows(rows,offset,"原稿","当前");
       list.start=offset+1;list.replaceChildren(frag);
       pager.hidden=rows.length<=PAGE;prev.disabled=!offset;next.disabled=offset+PAGE>=rows.length;
       pageLabel.textContent="第 "+(1+offset/PAGE)+" / "+Math.ceil(rows.length/PAGE)+" 组";
@@ -185,7 +189,7 @@
       (control.disabled?(dir>0?prev:next):control).focus({preventScroll:true});
       pager.scrollIntoView({block:"nearest"});
     };
-    return {checked,failed,dispose,position:()=>dialog.open?caret:position()};
+    return {checked,failed,dispose,refocus:pos=>restore(pos,true),position:()=>dialog.open?caret:position()};
   }
-  globalThis.ZXArticleCompare=Object.freeze({trigger,markup,bind,compare});
+  globalThis.ZXArticleCompare=Object.freeze({trigger,markup,bind,compare,renderRows,PAGE});
 })();

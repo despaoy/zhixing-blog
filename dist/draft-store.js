@@ -3,7 +3,7 @@
 // SAME IDB transaction; its completion (not put success) is the receipt.
 (() => {
   "use strict";
-  function create(key) {
+  function create(key,{hasLegacy=true}={}) {
     const name = key + "-tx-v1", table = "data", row = "raw";
     let channel, cleanupPending = false;
     const listeners = new Set();
@@ -14,13 +14,13 @@
       };
     } catch {} // Each activation, navigation and explicit operation also reads.
     const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
-    const legacy = () => localStorage.getItem(key);
+    const legacy = () => hasLegacy ? localStorage.getItem(key) : null;
     // A canonical database may coexist with an old renderer’s localStorage
     // copy. Report observations separately; there is no cross-store atomic
     // snapshot, clock or safe "latest wins" rule.
     function observation(authority,current) {
       let raw = null, legacyUnavailable = false;
-      if (authority !== "pre-migration") {
+      if (hasLegacy && authority !== "pre-migration") {
         // Do not load or even call getItem on a retired legacy value. An
         // own-key presence check also avoids consulting a stale renderer
         // reader when there is no separate recovery copy to inspect.
@@ -71,7 +71,7 @@
               value = old; canonical = true;
               // An interrupted retirement may survive a restart. Surface it
               // without reading the legacy bytes or trusting them over IDB.
-              try { cleanupPending = Object.prototype.hasOwnProperty.call(localStorage,key); } catch {}
+              try { cleanupPending = hasLegacy && Object.prototype.hasOwnProperty.call(localStorage,key); } catch {}
             }
             if (signal?.aborted) throw cancelled();
             const next = edit?.(value);
