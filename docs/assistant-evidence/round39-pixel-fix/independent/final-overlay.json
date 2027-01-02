@@ -1,0 +1,170 @@
+{
+  "browser": "151.0.7922.34",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "mode": "overlay",
+  "results": [
+    {
+      "width": 320,
+      "caseName": "overlay-one",
+      "result": "accepted",
+      "samples": 1,
+      "mismatches": 0,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 1,
+        "channelUnits": 1,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "caseName": "overlay-two",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 2,
+        "channelUnits": 2,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            2,
+            78
+          ],
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "overlay-one",
+      "result": "accepted",
+      "samples": 1,
+      "mismatches": 0,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 1,
+        "channelUnits": 1,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "overlay-two",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 2,
+        "channelUnits": 2,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            2,
+            78
+          ],
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    }
+  ]
+}

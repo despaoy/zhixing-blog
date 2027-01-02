@@ -1,0 +1,3 @@
+# #39 Windows 壁纸就绪与流量诊断修订根验证
+
+所有者 f5299d6f75ddb6156e4dfa4a2d3dcccd110febc2/tree 4a08fc2a4761578976ccbc10ef5d0f631b50262d，最终测试冻结 32ba8da4d72f1b20295613e0bd2ef05ca5bea91c/tree7deb1225e783c021ed7f95936b6592fba6e04ac6。前后 dist 树完全一致 2fea0fb29c62d8cb028a4d46d15dec8db498ee23。根从精确 Git archive 实际执行 dist JS syntax、Node77/77、Python Chromium smoke6/6，0失败/跳过。开发长矩阵的实际一次旧打印timeout及隔离复跑保留，不用重跑冒充全量绿。完整远程 CI 预计77+365+6=448，待实际日志。历史Windows额外请求原因未由Linux自然复现证实，使用新的只增游标与脱敏trace区分；Windows原生验收仍待。

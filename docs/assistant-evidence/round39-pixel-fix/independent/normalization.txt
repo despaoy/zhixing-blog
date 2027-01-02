@@ -1,0 +1,1 @@
+Publication normalization: removed one trailing space in the independent review script. Original hashes in original-checksums.sha256; measured JSON unchanged.

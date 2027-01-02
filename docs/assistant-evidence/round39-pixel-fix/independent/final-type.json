@@ -1,0 +1,514 @@
+{
+  "browser": "151.0.7922.34",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "mode": "type",
+  "results": [
+    {
+      "width": 320,
+      "caseName": "clean",
+      "result": "pass",
+      "httpStarts": 24,
+      "firstReaderInputMs": 11008,
+      "wallRequests": [
+        {
+          "ms": 3709,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 5035,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 3751,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 5035,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":24,\"extra\":[],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-6354.17,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-4610.51,\"phase\":\"startup\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-6354.17,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-4610.57,\"phase\":\"startup\"}]}",
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "clean",
+      "result": "pass",
+      "httpStarts": 24,
+      "firstReaderInputMs": 23834,
+      "wallRequests": [
+        {
+          "ms": 20311,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 20625,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 20310,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 20625,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":24,\"extra\":[],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-3747.75,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-3105.93,\"phase\":\"startup\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-3747.79,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-3105.89,\"phase\":\"startup\"}]}",
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "clean",
+      "result": "pass",
+      "httpStarts": 24,
+      "firstReaderInputMs": 37592,
+      "wallRequests": [
+        {
+          "ms": 32563,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 32957,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 32563,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 32935,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":24,\"extra\":[],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-4920.56,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-4308.94,\"phase\":\"startup\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-4920.46,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-4308.86,\"phase\":\"startup\"}]}",
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "clean",
+      "result": "pass",
+      "httpStarts": 24,
+      "firstReaderInputMs": 47739,
+      "wallRequests": [
+        {
+          "ms": 43014,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 43675,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 43004,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 43675,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":24,\"extra\":[],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-3913.18,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-2930.66,\"phase\":\"startup\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-3913.05,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-2930.65,\"phase\":\"startup\"}]}",
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "clean",
+      "result": "pass",
+      "httpStarts": 24,
+      "firstReaderInputMs": 57007,
+      "wallRequests": [
+        {
+          "ms": 53574,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 54463,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 53574,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 54463,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":24,\"extra\":[],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-3453.91,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-2133.66,\"phase\":\"startup\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-3453.96,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-2133.66,\"phase\":\"startup\"}]}",
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "clean",
+      "result": "pass",
+      "httpStarts": 24,
+      "firstReaderInputMs": 69697,
+      "wallRequests": [
+        {
+          "ms": 64902,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 66784,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 64902,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 66775,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":24,\"extra\":[],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-5057.99,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-2612.81,\"phase\":\"startup\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-5052.68,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-2612.78,\"phase\":\"startup\"}]}",
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "clean",
+      "result": "pass",
+      "httpStarts": 24,
+      "firstReaderInputMs": 78285,
+      "wallRequests": [
+        {
+          "ms": 75679,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 75920,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 75680,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 75918,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":24,\"extra\":[],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-2706.6,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-2237.56,\"phase\":\"startup\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-2706.49,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-2237.49,\"phase\":\"startup\"}]}",
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "clean",
+      "result": "pass",
+      "httpStarts": 24,
+      "firstReaderInputMs": 88779,
+      "wallRequests": [
+        {
+          "ms": 86188,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 86548,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 86182,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 86548,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":24,\"extra\":[],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-2755.33,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-1911.11,\"phase\":\"startup\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-2754.3,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-1911.1,\"phase\":\"startup\"}]}",
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "action-image",
+      "result": "fail",
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'image',\n+     '/wallpapers/sakura.webp'\n+   ]\n+ ]\n- []\n",
+      "httpStarts": 25,
+      "firstReaderInputMs": 96705,
+      "wallRequests": [
+        {
+          "ms": 93924,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 94178,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 96755,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [
+        {
+          "ms": 96755,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "cdp": [
+        {
+          "ms": 93924,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 94178,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 96755,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "script",
+          "top": "",
+          "line": 10
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":25,\"extra\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"open typography\",\"owner\":\"reader page\"}],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"open typography\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-2721.31,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-2326.79,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"script\",\"source\":null,\"line\":null,\"ms\":223.94,\"phase\":\"open typography\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-2721.44,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-2326.84,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":223.86,\"phase\":\"open typography\"}]}"
+      ]
+    },
+    {
+      "width": 320,
+      "caseName": "action-fetch",
+      "result": "fail",
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'fetch',\n+     '/wallpapers/sakura.webp'\n+   ]\n+ ]\n- []\n",
+      "httpStarts": 25,
+      "firstReaderInputMs": 103333,
+      "wallRequests": [
+        {
+          "ms": 100861,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 101015,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 103382,
+          "method": "GET",
+          "resource": "fetch",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [
+        {
+          "ms": 103382,
+          "method": "GET",
+          "resource": "fetch",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "cdp": [
+        {
+          "ms": 100864,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 101008,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 103383,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Fetch",
+          "initiator": "script",
+          "top": "",
+          "line": 11
+        }
+      ],
+      "diagnostics": [
+        "request trace {\"from\":24,\"total\":25,\"extra\":[{\"method\":\"GET\",\"type\":\"fetch\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"open typography\",\"owner\":\"reader page\"}],\"requests\":[{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/manga.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"image\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"startup\",\"owner\":\"reader page\"},{\"method\":\"GET\",\"type\":\"fetch\",\"path\":\"/wallpapers/sakura.webp\",\"observed\":\"open typography\",\"owner\":\"reader page\"}],\"starts\":[{\"url\":\"/wallpapers/manga.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/manga.css\",\"line\":null,\"ms\":-2497.55,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"parser\",\"source\":\"/\",\"line\":46,\"ms\":-2199.83,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"cdpInitiator\":\"script\",\"source\":null,\"line\":null,\"ms\":130.88,\"phase\":\"open typography\"}],\"resources\":[{\"url\":\"/wallpapers/manga.webp\",\"initiatorType\":\"css\",\"ms\":-2497.51,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"img\",\"ms\":-2199.81,\"phase\":\"startup\"},{\"url\":\"/wallpapers/sakura.webp\",\"initiatorType\":\"fetch\",\"ms\":130.99,\"phase\":\"open typography\"}]}"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "browser": "151.0.7922.34",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "mode": "snapshot",
+  "results": [
+    {
+      "width": 320,
+      "caseName": "after-ready-before-controls",
+      "result": "pass",
+      "httpStarts": 25,
+      "firstReaderInputMs": 8013,
+      "wallRequests": [
+        {
+          "ms": 3868,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 4501,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 7710,
+          "method": "GET",
+          "resource": "fetch",
+          "path": "/wallpapers/sakura.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [],
+      "cdp": [
+        {
+          "ms": 3869,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 4501,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 7709,
+          "path": "/wallpapers/sakura.webp",
+          "type": "Fetch",
+          "initiator": "script",
+          "top": "",
+          "line": 1
+        }
+      ],
+      "diagnostics": [
+        "{\"width\":320,\"dark\":false,\"before\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"large\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"returned\":{\"gap\":59.90625,\"y\":17898,\"overflow\":0,\"size\":\"22px\",\"line\":\"49.5px\",\"bar\":170.625},\"closed\":{\"gap\":9.984375,\"y\":8555,\"overflow\":0,\"size\":\"16px\",\"line\":\"30.4px\",\"bar\":86.234375},\"requests\":0,\"appearanceStoreAccess\":0}"
+      ]
+    }
+  ]
+}

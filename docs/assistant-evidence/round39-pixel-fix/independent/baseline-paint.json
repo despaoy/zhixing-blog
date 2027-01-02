@@ -1,0 +1,606 @@
+{
+  "browser": "151.0.7922.34",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "mode": "paint",
+  "results": [
+    {
+      "width": 320,
+      "caseName": "unchanged",
+      "result": "accepted",
+      "samples": 1,
+      "mismatches": 0,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      }
+    },
+    {
+      "width": 320,
+      "caseName": "encoding",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      }
+    },
+    {
+      "width": 320,
+      "caseName": "one",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 1,
+        "channelUnits": 1,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "caseName": "two",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 2,
+        "channelUnits": 2,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "caseName": "many",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 32,
+        "channelUnits": 32,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "caseName": "large",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 1,
+        "channelUnits": 3,
+        "maxChannelDelta": 3,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "caseName": "alpha",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 1,
+        "channelUnits": 1,
+        "maxChannelDelta": 1,
+        "alphaChanged": 1,
+        "firstDifferences": [
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "caseName": "wrong-bytes",
+      "result": "rejected",
+      "err": "saved night wallpaper was not painted in the empty reader gutter",
+      "samples": 84,
+      "mismatches": 84,
+      "realRef": [
+        33,
+        34,
+        62,
+        255
+      ],
+      "realSite": [
+        109,
+        89,
+        95,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 512,
+        "channelUnits": 72038,
+        "maxChannelDelta": 81,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "unchanged",
+      "result": "accepted",
+      "samples": 1,
+      "mismatches": 0,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "encoding",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "one",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 1,
+        "channelUnits": 1,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "two",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 2,
+        "channelUnits": 2,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "many",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 32,
+        "channelUnits": 32,
+        "maxChannelDelta": 1,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "large",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 1,
+        "channelUnits": 3,
+        "maxChannelDelta": 3,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "alpha",
+      "result": "rejected",
+      "err": "two independently sampled comparison failures",
+      "samples": 2,
+      "mismatches": 2,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 0,
+        "channelUnits": 0,
+        "maxChannelDelta": 0,
+        "alphaChanged": 0,
+        "firstDifferences": []
+      },
+      "modelDiff": {
+        "changedPixels": 1,
+        "channelUnits": 1,
+        "maxChannelDelta": 1,
+        "alphaChanged": 1,
+        "firstDifferences": [
+          [
+            3,
+            79
+          ]
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "caseName": "wrong-bytes",
+      "result": "rejected",
+      "err": "saved night wallpaper was not painted in the empty reader gutter",
+      "samples": 40,
+      "mismatches": 40,
+      "realRef": [
+        44,
+        40,
+        71,
+        255
+      ],
+      "realSite": [
+        69,
+        66,
+        67,
+        255
+      ],
+      "realDiff": {
+        "changedPixels": 512,
+        "channelUnits": 41248,
+        "maxChannelDelta": 79,
+        "alphaChanged": 0,
+        "firstDifferences": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

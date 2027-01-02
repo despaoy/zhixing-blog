@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "clean320light": 8,
+    "cleanTotalStarts": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "wallDifferencesAtBothWidths": [
+      512,
+      512
+    ],
+    "initialSnapshotInjectedGet": "pass",
+    "mutatedTypeControls": [
+      [
+        "action-image",
+        "fail"
+      ],
+      [
+        "action-fetch",
+        "fail"
+      ]
+    ]
+  },
+  "final": {
+    "clean320light": 8,
+    "cleanTotalStarts": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "wallDifferencesAtBothWidths": [
+      512,
+      512
+    ],
+    "initialSnapshotInjectedGet": "fail",
+    "mutatedTypeControls": [
+      [
+        "action-image",
+        "fail"
+      ],
+      [
+        "action-fetch",
+        "fail"
+      ]
+    ]
+  },
+  "gatedControls": [
+    "late saved night",
+    "decoded image is not",
+    "GET with restore pending",
+    "GET with restore settled"
+  ],
+  "additionalImageControls": [
+    [
+      "night-image-pending",
+      "fail"
+    ],
+    [
+      "night-image-settled",
+      "fail"
+    ],
+    [
+      "night-image-restore",
+      "fail"
+    ]
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "browser": "151.0.7922.34",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "mode": "image-controls",
+  "results": [
+    {
+      "width": 1280,
+      "caseName": "night-image-pending",
+      "result": "fail",
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'image',\n+     '$SITE/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+      "httpStarts": 25,
+      "firstReaderInputMs": 3858,
+      "wallRequests": [
+        {
+          "ms": 2602,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 2956,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 4096,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [
+        {
+          "ms": 4096,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        }
+      ],
+      "cdp": [
+        {
+          "ms": 2602,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 2955,
+          "path": "/wallpapers/night.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 4021,
+          "path": "/wallpapers/night.webp",
+          "type": "Image",
+          "initiator": "script",
+          "top": "",
+          "line": 6
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "width": 1280,
+      "caseName": "night-image-settled",
+      "result": "fail",
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'image',\n+     '$SITE/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+      "httpStarts": 25,
+      "firstReaderInputMs": 8733,
+      "wallRequests": [
+        {
+          "ms": 5783,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 6393,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 9490,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [
+        {
+          "ms": 9490,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        }
+      ],
+      "cdp": [
+        {
+          "ms": 5795,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 6376,
+          "path": "/wallpapers/night.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 9489,
+          "path": "/wallpapers/night.webp",
+          "type": "Image",
+          "initiator": "script",
+          "top": "",
+          "line": 6
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "width": 1280,
+      "caseName": "night-image-restore",
+      "result": "fail",
+      "err": "no new request starts\n+ actual - expected\n\n+ [\n+   [\n+     'GET',\n+     'image',\n+     '$SITE/wallpapers/night.webp'\n+   ]\n+ ]\n- []\n",
+      "httpStarts": 25,
+      "firstReaderInputMs": 13327,
+      "wallRequests": [
+        {
+          "ms": 10653,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/manga.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 11493,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        },
+        {
+          "ms": 14679,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        }
+      ],
+      "startsAtOrAfterReaderInput": [
+        {
+          "ms": 14679,
+          "method": "GET",
+          "resource": "image",
+          "path": "/wallpapers/night.webp",
+          "fromSite": true
+        }
+      ],
+      "cdp": [
+        {
+          "ms": 10652,
+          "path": "/wallpapers/manga.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 11482,
+          "path": "/wallpapers/night.webp",
+          "type": "Image",
+          "initiator": "parser",
+          "top": null,
+          "line": null
+        },
+        {
+          "ms": 14678,
+          "path": "/wallpapers/night.webp",
+          "type": "Image",
+          "initiator": "script",
+          "top": "",
+          "line": 6
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}
