@@ -113,13 +113,11 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
  test('reading type: trace delayed sakura and reject an extra request from a leading change',async t=>{
   const gate=Promise.withResolvers();let trace,start=null;
   try{
-   const {p,wallURL,journal,ready}=await session(t,320,false,source,{deferReady:true,traceRequests:true,onTrace:x=>{trace=x},
+   const {p,wallURL,journal,ready}=await session(t,320,false,source,{deferReady:true,traceRequests:true,splitPhase:'script-held',onTrace:x=>{trace=x},
     beforeNavigation:async(ctx,origin)=>{
      // Separate the native detached decode (CORS) and stylesheet fetch
      // (no-CORS), so both consumers have observable starts in this control.
-     await ctx.addInitScript(()=>{const NativeImage=Image;
-      window.Image=class extends NativeImage{constructor(...args){super(...args);this.crossOrigin='anonymous'}};
-     });
+     await require('./reader-split.cjs').installSplit(ctx,'sakura');
      await ctx.route(origin+'/wall.js',async route=>{await gate.promise;await route.fallback()});
     }});
    assert.equal(journal.some(r=>r.url()===wallURL),false);
@@ -144,7 +142,10 @@ module.exports=({test,assert,session,stores,state,paint,shot})=>{
    assert.throws(()=>assertQuiet(journal,start,trace.pathOnly),e=>{assert.deepEqual(e.actual,[['GET','fetch',url]]);return true});
    t.diagnostic('control request trace '+JSON.stringify(result));
   }catch(e){
-   if(trace)t.diagnostic('delayed sakura failure request trace '+JSON.stringify(await trace.report(start)));
+   if(trace){
+    t.diagnostic('delayed sakura failure request trace '+JSON.stringify(await trace.report(start)));
+    try{t.diagnostic('delayed sakura completed source evidence '+JSON.stringify(await trace.splitImages()))}catch{}
+   }
    throw e;
   }finally{gate.resolve()}
  });

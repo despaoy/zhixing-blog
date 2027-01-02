@@ -3,7 +3,7 @@
 // No browser dependency is needed to use the static site or run app.test.cjs.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const http = require('node:http');
+const {staticServer}=require('./reader-http.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
@@ -13,13 +13,7 @@ const root = path.resolve(__dirname, '../dist');
 const key = 'zx-drafts';
 let server, origin, browser;
 before(async () => {
-  server = http.createServer((req, res) => {
-    const file = path.resolve(root, '.' + new URL(req.url, 'http://localhost').pathname.replace(/^\/$/, '/index.html'));
-    if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) return res.writeHead(404).end();
-    const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp' };
-    res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
-    fs.createReadStream(file).pipe(res);
-  });
+  server = staticServer(root);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   origin = 'http://127.0.0.1:' + server.address().port;
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true });
