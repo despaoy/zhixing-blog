@@ -1021,6 +1021,41 @@ for(const area of ['note list','note editor','article editor']){
   });
 }
 
+// The repair preview contains private identities even without an open editor.
+test('link repair: pending article-store read detaches private repair controls before the new screen mounts',async t=>{
+  const {context,page:p}=await isolated(t),holder=await context.newPage();await holder.goto(origin);
+  const articleKey='zx-article-drafts-v1',source=note('source-pending41','合成来源待核41'),missing='absent-pending41';
+  source.noteLinks={v:1,key:'a'.repeat(32),to:[{id:missing,key:'b'.repeat(32)}]};
+  const raw=JSON.stringify([source]);await writeRaw(holder,key,raw);
+  await writeRaw(holder,articleKey,JSON.stringify({version:1,articles:[]}));
+  await go(p,'#notebook');await p.locator('#noteLinkReview summary').click();
+  await p.getByRole('button',{name:'处理这条关联',exact:true}).click();
+  await p.getByRole('button',{name:'预览解除关联',exact:true}).click();
+  await p.getByRole('heading',{name:'确认解除这一条关联？',exact:true}).waitFor();
+  const confirmation=await p.getByRole('button',{name:'确认解除关联',exact:true}).elementHandle();
+  await holdNoteTransaction(holder,articleKey);
+  try{
+    await p.evaluate(k=>{
+      const original=IDBDatabase.prototype.transaction;window.repairGate={issued:0,settled:0};
+      IDBDatabase.prototype.transaction=function(...args){
+        const tx=original.apply(this,args);
+        if(this.name===k+'-tx-v1'&&tx.mode==='readonly'&&location.hash==='#studio'){
+          repairGate.issued++;tx.addEventListener('complete',()=>repairGate.settled++);
+        }
+        return tx;
+      };
+    },articleKey);
+    await p.locator('[data-nav=studio]').click();await p.waitForFunction(()=>repairGate.issued>0);
+    assert.equal(await p.evaluate(()=>repairGate.settled),0);
+    assert.equal(await p.locator('#content').innerText(),'正在打开…');
+    assert.equal(await p.locator('#noteLinkReview,#repairRows,#repairStatus,#repairQuery,#repairTarget').count(),0);
+    assert.equal(await confirmation.evaluate(el=>el.isConnected),false);
+  }finally{await releaseNoteTransaction(holder)}
+  await p.locator('#studioQuery').waitFor();assert.equal(await read(p),raw);
+  await p.goBack();await p.locator('#noteLinkReview[open] #repairRows li').waitFor();
+  assert.equal(await p.getByRole('button',{name:'确认解除关联',exact:true}).count(),0);
+});
+
 require('./studio.browser-cases.cjs')({ test, assert, isolated, go, note, read, seed });
 
 require('./article-backup.browser-cases.cjs')({ test, assert, isolated, go, note, read, seed });

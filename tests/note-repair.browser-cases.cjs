@@ -8,8 +8,12 @@ module.exports=({test,assert,isolated,go,note,read,origin,title,seedRows,upload,
  const src=n('source41',1,'来源41',[e('gone41',2),e('reuse41',3),e('conflict41',4,true),e('live41',5),e('conflict41',99)]),
   reused=n('reuse41',30,'同名重建41'),blocked=n('conflict41',4,'备份不同41',[e(src.id,1)]),live=n('live41',5,'另一边41'),alt=n('alternative41',0,reused.title);
  const rows=[src,reused,blocked,live,alt],open=async p=>{
-  await go(p,'#notebook');const summary=p.locator('#noteLinkReview summary');await summary.waitFor();
-  if(!await summary.evaluate(el=>el.parentNode.open))await summary.click();await p.locator('#repairRows, #noteLinkReview p').first().waitFor({state:'attached'});
+  await go(p,'#notebook');await p.getByRole('heading',{name:'我的私人笔记',exact:true}).waitFor();
+  const summary=p.locator('#noteLinkReview summary');
+  if(!await summary.evaluate(el=>el.parentNode.open))await summary.click();
+  // The status paragraph exists even before the native details toggle has drawn
+  // anything. All these fixtures contain broken links; wait for the actual list.
+  await p.locator('#noteLinkReview[open] #repairRows li').first().waitFor();
  },row=(p,id,why)=>p.locator('#repairRows li').filter({hasText:id}).filter({hasText:why||''}),
  btn=(p,name)=>p.locator('#noteLinkReview').getByRole('button',{name,exact:true}),status=(p,s)=>p.locator('#repairStatus').filter({hasText:s}).waitFor({timeout:5000}),
  enter=async(p,el)=>{await el.focus();await p.keyboard.press('Enter')},start=async(p,id,why)=>{await enter(p,row(p,id,why).getByRole('button',{name:'处理这条关联'}));await p.locator('#repairQuery').waitFor()},
@@ -58,6 +62,25 @@ module.exports=({test,assert,isolated,go,note,read,origin,title,seedRows,upload,
   await fix(r,'live41','备份目标有冲突','live41');await enter(r,btn(r,'确认更换目标'));await status(r,'已更换这一条');
   delete before.find(n=>n.id===src.id).noteLinks.to.find(e=>e.id===live.id).blocked;assert.deepEqual(JSON.parse(await read(r)),before);assert.deepEqual(before.find(n=>n.id===live.id),authority);
  });
+ // Activation changes .open immediately; the native 'toggle' event is queued.
+ // Follow a real nav link in the very same task, then traverse to this exact visit.
+ for(const opening of [true,false])test('link repair: same-task '+(opening?'open':'close')+' and departure preserve the disclosure on Back',async t=>{
+  const {page:p}=await isolated(t);await seedRows(p,rows);
+  if(opening){await go(p,'#notebook');await p.locator('#noteLinkReview summary').waitFor()}
+  else await open(p);
+  const moved=await p.evaluate(()=>{
+   const d=document.querySelector('#noteLinkReview'),prior=d.open;
+   d.querySelector('summary').click();
+   const now=d.open;document.querySelector('[data-nav=about]').click();return [prior,now];
+  });
+  assert.deepEqual(moved,[!opening,opening]);
+  await p.getByRole('heading',{name:'关于知行札记',exact:true}).waitFor();await p.goBack();
+  const d=p.locator('#noteLinkReview');await d.locator('summary').waitFor();
+  assert.equal(await d.evaluate(el=>el.open),opening);
+  if(opening){await d.locator('#repairRows li').first().waitFor();assert.equal(await d.locator('#repairRows li').count(),4)}
+  else assert.equal(await d.locator('#repairRows li').count(),0);
+  assert.deepEqual(JSON.parse(await read(p)),rows);
+ });
  test('link repair: queued write cancellation, failure and retry never discard parked input or another edge',async t=>{
   const {context,page:p}=await isolated(t),q=await context.newPage();await q.goto(p.url());await seedRows(p,rows);await open(p);
   await go(p,'#write/'+src.id);await p.locator('#body').fill('未保存的合成输入41');await p.goBack();await row(p,'gone41').waitFor();
@@ -91,8 +114,18 @@ module.exports=({test,assert,isolated,go,note,read,origin,title,seedRows,upload,
  test('link repair: private notebook only; public search, print, article files and HTTP trace remain free of private artifacts',async t=>{
   const {context,page:p}=await isolated(t),audit=await startAudit(context,p);await seedRows(p,rows);await open(p);
   await fix(p,'gone41',null,'alternative41');await enter(p,btn(p,'取消'));
-  await p.locator('[data-nav=articles]').click();await p.locator('#search').fill(src.title);assert.equal(await p.locator('#posts .post').count(),0);
-  for(const hash of ['#home','#archive','#about','#post/point-dg']){await go(p,hash);await p.waitForFunction(()=>!document.querySelector('#content')?.textContent.includes('正在打开'));assert.equal(await p.locator('#noteLinkReview').count(),0);assert.ok(!(await p.locator('#content').textContent()).includes(src.title))}
+  await p.locator('[data-nav=articles]').click();await p.getByRole('heading',{name:'全部文章',exact:true}).waitFor();
+  await p.locator('#posts [href="#post/point-dg"]').waitFor();
+  const search=p.getByRole('searchbox',{name:'搜索文章',exact:true});await search.fill(src.title);
+  await p.locator('#posts .empty').filter({hasText:'没有找到匹配的文章'}).waitFor();
+  const noPrivate=async()=>{
+   assert.equal(await p.locator('#noteLinkReview,#repairRows,#repairQuery,#repairTarget').count(),0);
+   for(const mark of [src.title,src.id,src.body,alt.id])assert.ok(!(await p.locator('#content').textContent()).includes(mark));
+  };
+  assert.equal(await p.locator('#count').textContent(),'0 篇文章');assert.equal(await p.locator('#posts .post').count(),0);await noPrivate();
+  for(const [hash,heading] of [['#home','最近文章'],['#archive','文章归档'],['#about','关于知行札记'],['#post/point-dg','三维点云域泛化：从问题出发']]){
+   await go(p,hash);await p.getByRole('heading',{name:heading,exact:true}).waitFor();await noPrivate();
+  }
   await p.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'))});await p.locator('[data-article-print]').click();const print=await p.locator('#articlePrintSheet').textContent();
   await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')));await go(p,'#compose');await p.locator('#articleTitle').fill('公开41');await p.locator('#articleSource').fill('PUBLIC41-only');const md=await readFile(p,'#articleMarkdown');
   await p.locator('#articleSave').click();await p.waitForURL('**/#compose/pub-*');await go(p,'#studio');const backup=await readFile(p,'#articleExport');
