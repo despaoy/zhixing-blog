@@ -248,6 +248,20 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
   await assert.rejects(verifyPaint(sample=>{
    assert.equal(sample.ok,false);throw wrong;
   }),e=>e===wrong);
+  // In the optional diagnosis run, drive the same known-wrong restore all
+  // the way to its normal terminal failure. Inspect the diagnostic only
+  // AFTER that failure; a matching tint or recomposition never passes it.
+  if(process.env.READING_WALL_LAYERS==='1'){
+   await assert.rejects(verifyPaint(),e=>{
+    const prefix='saved wallpaper was not painted in the empty reader gutter: ';
+    if(!e.message.startsWith(prefix))return false;
+    const report=JSON.parse(e.message.slice(prefix.length));
+    t.diagnostic('wrong-wallpaper layer control '+JSON.stringify(report));
+    assert.equal(report.sample.ok,false);assert.ok(report.fullDifference.pixels>256);
+    assert.ok(report.components?.wallOnly.pixels>256,'wrong shipped photo must differ without its tint');
+    return true;
+   });
+  }
  });
  // Pending and settled: same path, same method and no payload. A new request
  // caused by the real control must fail, even when an earlier restore matches.
