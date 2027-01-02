@@ -147,7 +147,7 @@ async function paintedBytes(page,reference,onMismatch){
   details={protocol:'detached-anonymous-then-css',referenceClip:sha(reference.png.data),readerClip:sha(gutter.data),
    referenceViewport:sha(reference.viewport.data),readerViewport:sha(viewport.data),
    referenceCapturePaths:wallPixels(reference.png,reference.viewport),readerCapturePaths:wallPixels(gutter,viewport),
-   viewportComparison:wallPixels(reference.viewport,viewport),layout:actual};
+   viewportComparison:wallPixels(reference.viewport,viewport),geometry:{viewport:actual.viewport,scroll:actual.scroll,boxes:actual.boxes}};
  }catch{details={diagnostic:'viewport crop unavailable'}}
  assert.fail('saved wallpaper was not painted in the empty reader gutter: '+JSON.stringify({sample,details}));
 }

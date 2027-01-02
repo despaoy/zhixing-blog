@@ -143,9 +143,11 @@ module.exports=({test,assert,getBrowser,getOrigin,note})=>{
    const hash=b=>createHash('sha256').update(b).digest('hex');
    const shipped=hash(await fs.readFile(path.join(__dirname,'../dist/wallpapers/night.webp')));
    return {shipped,completed:await Promise.all(finished.map(async r=>{
-    const css=new URL(r.headers().referer).pathname==='/manga.css';
-    try{const res=await r.response();return {source:css?'css':'document',status:res.status(),sha256:hash(await res.body())}}
-    catch{return {source:css?'css':'document',body:'unavailable'}}
+    let source='unknown';try{const pathname=new URL(r.headers().referer).pathname;
+     if(pathname==='/manga.css')source='css';else if(pathname==='/')source='document'
+    }catch{}
+    try{const res=await r.response();return {source,status:res.status(),sha256:hash(await res.body())}}
+    catch{return {source,body:'unavailable'}}
    }))};
   };
   try{
